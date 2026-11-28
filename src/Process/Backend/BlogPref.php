@@ -1403,8 +1403,8 @@ class BlogPref
                         // User email
                         $mail = is_string($v['email']) && $v['email'] !== '' ?
                             (new Link())
-                                ->href('mailto:' . $v['email'])
-                                ->text($v['email'])
+                                ->href('mailto:' . Html::escapeHTML($v['email']))
+                                ->text(Html::escapeHTML($v['email']))
                             ->render() :
                             __('(none)');
 
