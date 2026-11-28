@@ -756,8 +756,8 @@ class Post
                 $items[] = new Text(null, self::$next_link);
             }
 
-            # --BEHAVIOR-- adminPageNavLinks -- MetaRecord|null
-            $items[] = new Capture(App::behavior()->callBehavior(...), ['adminPosNavLinks', self::$post ?? null, 'post']);
+            # --BEHAVIOR-- adminPostNavLinks -- MetaRecord|null, string
+            $items[] = new Capture(App::behavior()->callBehavior(...), ['adminPostNavLinks', self::$post ?? null, 'post']);
 
             echo (new Para())
                 ->class('nav_prevnext')
