@@ -240,14 +240,14 @@ class FrontendUrl extends Url
      */
     public static function pagespreview(?string $args): void
     {
-        if (!(bool) preg_match('#^(.+?)/([0-9a-z]{40})/(.+?)$#', (string) $args, $m)) {
+        if (!(bool) preg_match('#^(.+?)/([0-9]+-[0-9a-f]{64})/(.+?)$#', (string) $args, $m)) {
             # The specified Preview URL is malformed.
             self::p404();
         } else {
-            $user_id  = $m[1];
-            $user_key = $m[2];
-            $post_url = $m[3];
-            if (!App::auth()->checkUser($user_id, null, $user_key)) {
+            $user_id     = $m[1];
+            $preview_key = $m[2];
+            $post_url    = $m[3];
+            if (!App::url()->checkPreviewKey($user_id, $post_url, $preview_key)) {
                 # The user has no access to the entry.
                 self::p404();
             } else {

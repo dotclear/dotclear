@@ -26,6 +26,15 @@ use Exception;
 class Url extends UrlHandler implements UrlInterface
 {
     /**
+     * Entry preview key lifetime, in seconds.
+     *
+     * @since   2.41
+     *
+     * @var     int     PREVIEW_KEY_TTL
+     */
+    public const PREVIEW_KEY_TTL = 86400;
+
+    /**
      * URI arguments (depends on URL representation)
      */
     public ?string $args = null;
@@ -123,6 +132,71 @@ class Url extends UrlHandler implements UrlInterface
         if (is_string($url_handler[0]) && is_string($url_handler[1]) && is_string($url_handler[2]) && is_callable($url_handler[3])) {
             parent::register($url_handler[0], $url_handler[1], $url_handler[2], $url_handler[3]);
         }
+    }
+
+    /**
+     * Create an entry preview key for current user.
+     *
+     * The key is bound to the user, the blog and the entry URL,
+     * expires (see PREVIEW_KEY_TTL) and is revoked on user password change.
+     *
+     * @since   2.41
+     *
+     * @param   string  $post_url   The entry URL (post_url field)
+     *
+     * @return  string  The key to use in preview URL
+     */
+    public function getPreviewKey(string $post_url): string
+    {
+        $expires = time() + static::PREVIEW_KEY_TTL;
+
+        return $expires . '-' . $this->hashPreviewKey($this->core->auth()->userID(), $post_url, $expires);
+    }
+
+    /**
+     * Check an entry preview key.
+     *
+     * On success, the user is loaded in App::auth().
+     *
+     * @since   2.41
+     *
+     * @param   string  $user_id    The user ID
+     * @param   string  $post_url   The entry URL
+     * @param   string  $key        The preview key
+     */
+    public function checkPreviewKey(string $user_id, string $post_url, string $key): bool
+    {
+        if (!(bool) preg_match('/^([0-9]+)-([0-9a-f]{64})$/', $key, $m)
+            || (int) $m[1] < time()
+            || !$this->core->auth()->checkUser($user_id)
+        ) {
+            return false;
+        }
+
+        return hash_equals($this->hashPreviewKey($user_id, $post_url, (int) $m[1]), $m[2]);
+    }
+
+    /**
+     * Compute an entry preview key hash.
+     *
+     * User must be loaded in App::auth().
+     *
+     * @param   string  $user_id    The user ID
+     * @param   string  $post_url   The entry URL
+     * @param   int     $expires    The key expiration timestamp
+     */
+    protected function hashPreviewKey(string $user_id, string $post_url, int $expires): string
+    {
+        $user_pwd = $this->core->auth()->getInfo('user_pwd');
+
+        return hash_hmac('sha256', implode("\n", [
+            'preview',
+            $user_id,
+            $this->core->blog()->id(),
+            rawurldecode($post_url),
+            (string) $expires,
+            is_string($user_pwd) ? $user_pwd : '',
+        ]), $this->core->config()->masterKey());
     }
 
     /**
@@ -749,14 +823,14 @@ class Url extends UrlHandler implements UrlInterface
      */
     public static function preview(?string $args): void
     {
-        if (!(bool) preg_match('#^(.+?)/([0-9a-z]{40})/(.+?)$#', (string) $args, $m)) {
+        if (!(bool) preg_match('#^(.+?)/([0-9]+-[0-9a-f]{64})/(.+?)$#', (string) $args, $m)) {
             // The specified Preview URL is malformed.
             self::p404();
         } else {
-            $user_id  = $m[1];
-            $user_key = $m[2];
-            $post_url = $m[3];
-            if (!App::auth()->checkUser($user_id, null, $user_key)) {
+            $user_id     = $m[1];
+            $preview_key = $m[2];
+            $post_url    = $m[3];
+            if (!App::url()->checkPreviewKey($user_id, $post_url, $preview_key)) {
                 // The user has no access to the entry.
                 self::p404();
             } else {
