@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:40\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:56\n"
 "Last-Translator: \n"
 "Language-Team: Arabic\n"
 "Language: ar_SA\n"
@@ -1559,11 +1559,26 @@ msgstr "لا يوجد نسخ احتياطي في الملف المضغوط."
 msgid "WordPress import"
 msgstr "استيراد ووردبريس"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "استيراد تثبيت WordPress إلى مدونتك الحالية."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "استيراد تثبيت ووردبريس أو ملف تصدير ووردبريس (XML) إلى مدونتك الحالية."
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "سيقوم هذا باستيراد محتوى WordPress كمحتوى جديد في المدونة الحالية: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "الاستيراد من ملف تصدير ووردبريس (XML)"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "في ووردبريس، استخدم قائمة «الأدوات» > «تصدير» واختر تصدير كل المحتوى."
+
+msgid "Upload a WordPress export file"
+msgstr "تحميل ملف تصدير من ووردبريس"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "لا يتم استيراد ملفات الوسائط، بل يتم الاحتفاظ بالروابط المؤدية إليها في المدخلات كما هي."
+
+msgid "Import from a WordPress database"
+msgstr "الاستيراد من قاعدة بيانات ووردبريس"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "نحن بحاجة أولاً إلى بعض المعلومات حول تثبيت ووردبريس القديم."
@@ -1601,8 +1616,23 @@ msgstr "تنسيق محتوى التعليق:"
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "استيراد البيانات من %1$d إلى %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "يتمتع المستخدمون الذين تم استيرادهم من ملف تصدير ووردبريس بأذونات محدودة على المدونة (حيث لا يحتوي الملف على أدوارهم)، ويمكنك تغييرها من خلال إدارة المستخدمين."
+
+msgid "This file is not a WordPress export file."
+msgstr "هذا الملف ليس ملف تصدير من ووردبريس."
+
+msgid "Please choose a WordPress export file."
+msgstr "يرجى اختيار ملف تصدير من ووردبريس."
+
 msgid "WordPress tables not found."
 msgstr "لم يتم العثور على جداول ووردبريس."
+
+msgid "Unable to read the WordPress export file."
+msgstr "تعذر قراءة ملف التصدير من ووردبريس."
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "ملف التصدير الخاص بـ WordPress ليس بتنسيق XML صالح (السطر %d)."
 
 msgid "Servicing"
 msgstr "تقديم الخدمات"

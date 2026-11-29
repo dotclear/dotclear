@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:40\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:56\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh_CN\n"
@@ -1524,11 +1524,26 @@ msgstr "压缩文件中没有备份。"
 msgid "WordPress import"
 msgstr "WordPress 导入"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "从 WordPress 导入您当前博客。"
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "将 WordPress 安装包或 WordPress 导出文件（XML）导入到您当前的博客中。"
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "这将会把您的 WordPress 内容作为新内容导入到当前博客：%s。"
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "从 WordPress 导出文件（XML）导入"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "在 WordPress 中，请使用“工具”>“导出”菜单，并选择导出所有内容。"
+
+msgid "Upload a WordPress export file"
+msgstr "上传 WordPress 导出文件"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "媒体文件不会被导入，条目中指向这些文件的链接将保持不变。"
+
+msgid "Import from a WordPress database"
+msgstr "从 WordPress 数据库导入"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "我们首先需要一些关于您以前 WordPress 的一些信息。"
@@ -1566,8 +1581,23 @@ msgstr "评论内容格式："
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "将条目从 %1$d 导入到 %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "从 WordPress 导出文件导入的用户在博客上的权限有限（该文件未包含其角色信息），您可以在用户管理中进行修改。"
+
+msgid "This file is not a WordPress export file."
+msgstr "此文件不是 WordPress 导出文件。"
+
+msgid "Please choose a WordPress export file."
+msgstr "请选择一个 WordPress 导出文件。"
+
 msgid "WordPress tables not found."
 msgstr "找不到 WordPress 表格。"
+
+msgid "Unable to read the WordPress export file."
+msgstr "无法读取 WordPress 导出文件。"
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "WordPress 导出文件不是有效的 XML（第 %d 行）。"
 
 msgid "Servicing"
 msgstr "提供服务"

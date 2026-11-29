@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:41\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:56\n"
 "Last-Translator: \n"
 "Language-Team: Greek\n"
 "Language: el_GR\n"
@@ -1531,11 +1531,26 @@ msgstr "Δεν υπάρχει αντίγραφο ασφαλείας σε συμ�
 msgid "WordPress import"
 msgstr "Εισαγωγή WordPress"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "Εισαγωγή μιας εγκατάστασης WordPress στο τρέχον ιστολόγιό σας."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "Εισάγετε μια εγκατάσταση WordPress ή ένα αρχείο εξαγωγής WordPress (XML) στο τρέχον ιστολόγιό σας."
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "Αυτό θα εισάγει το περιεχόμενο WordPress σας ως νέο περιεχόμενο στο τρέχον ιστολόγιο: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "Εισαγωγή από αρχείο εξαγωγής του WordPress (XML)"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "Στο WordPress, χρησιμοποιήστε το μενού «Εργαλεία» > «Εξαγωγή» και επιλέξτε να εξαγάγετε όλο το περιεχόμενο."
+
+msgid "Upload a WordPress export file"
+msgstr "Ανεβάστε ένα αρχείο εξαγωγής από το WordPress"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "Τα αρχεία πολυμέσων δεν εισάγονται, ενώ οι σύνδεσμοι προς αυτά στις καταχωρήσεις διατηρούνται ως έχουν."
+
+msgid "Import from a WordPress database"
+msgstr "Εισαγωγή δεδομένων από βάση δεδομένων WordPress"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "Πρώτα χρειαζόμαστε κάποιες πληροφορίες σχετικά με την παλιά εγκατάσταση WordPress σας."
@@ -1573,8 +1588,23 @@ msgstr "Σχόλιο μορφοποιητή περιεχομένου:"
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "Εισαγωγή καταχωρίσεων από το %1$d στο %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "Οι χρήστες που έχουν εισαχθεί από ένα αρχείο εξαγωγής του WordPress έχουν περιορισμένα δικαιώματα πρόσβασης στο ιστολόγιο (το αρχείο δεν περιέχει τους ρόλους τους). Μπορείτε να τα αλλάξετε από τη διαχείριση χρηστών."
+
+msgid "This file is not a WordPress export file."
+msgstr "Αυτό το αρχείο δεν είναι αρχείο εξαγωγής του WordPress."
+
+msgid "Please choose a WordPress export file."
+msgstr "Παρακαλώ επιλέξτε ένα αρχείο εξαγωγής WordPress."
+
 msgid "WordPress tables not found."
 msgstr "Δεν εντοπίστηκαν πίνακες WordPress."
+
+msgid "Unable to read the WordPress export file."
+msgstr "Δεν είναι δυνατή η ανάγνωση του αρχείου εξαγωγής του WordPress."
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "Το αρχείο εξαγωγής του WordPress δεν είναι έγκυρο XML (γραμμή %d)."
 
 msgid "Servicing"
 msgstr "Εξυπηρέτηση"

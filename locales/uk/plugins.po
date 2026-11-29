@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:43\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:58\n"
 "Last-Translator: \n"
 "Language-Team: Ukrainian\n"
 "Language: uk_UA\n"
@@ -1545,11 +1545,26 @@ msgstr "Відсутність резервної копії в стислому
 msgid "WordPress import"
 msgstr "Імпорт WordPress"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "Імпортуйте інсталяцію WordPress до вашого поточного блогу."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "Імпортуйте інсталяцію WordPress або файл експорту WordPress (XML) у свій поточний блог."
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "Це імпортує ваш вміст WordPress як новий вміст у поточний блог: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "Імпорт із файлу експорту WordPress (XML)"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "У WordPress скористайтеся меню «Інструменти» > «Експорт» і виберіть опцію експорту всього вмісту."
+
+msgid "Upload a WordPress export file"
+msgstr "Завантажити файл експорту з WordPress"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "Медіафайли не імпортуються, посилання на них у записах зберігаються без змін."
+
+msgid "Import from a WordPress database"
+msgstr "Імпорт з бази даних WordPress"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "Спочатку нам потрібна інформація про вашу стару версію WordPress."
@@ -1587,8 +1602,23 @@ msgstr "Формат вмісту коментарів:"
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "Імпорт записів з %1$d на %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "Користувачі, імпортовані з файлу експорту WordPress, мають обмежені права доступу до блогу (файл не містить інформації про їхні ролі); ви можете змінити їх у розділі управління користувачами."
+
+msgid "This file is not a WordPress export file."
+msgstr "Цей файл не є файлом експорту з WordPress."
+
+msgid "Please choose a WordPress export file."
+msgstr "Будь ласка, виберіть файл експорту WordPress."
+
 msgid "WordPress tables not found."
 msgstr "Таблиці WordPress не знайдені."
+
+msgid "Unable to read the WordPress export file."
+msgstr "Не вдалося прочитати файл експорту WordPress."
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "Файл експорту WordPress не відповідає стандарту XML (рядок %d)."
 
 msgid "Servicing"
 msgstr "Обслуговування"

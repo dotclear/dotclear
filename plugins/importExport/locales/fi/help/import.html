@@ -21,8 +21,12 @@
   <p>Syötä palvelimen URL-osoite, jossa tuotava Dotclear 1.2 -tietokanta sijaitsee, ja syötä sitten tietokannan nimi, käyttäjänimi ja salasana, jolla tietokantaan muodostetaan yhteys, sekä tietokantataulujen etuliite, jota käytetään Dotclear 1.2 -asennuksessa. Nämä tiedot löytyvät Dotclear 1.2 -asennuksen <code>conf/config.php</code> -tiedostosta.</p>
   <p>Napsauta <strong>Tuo blogini nyt</strong> -painiketta aloittaaksesi tuontiprosessin.</p>
   <p>Voit vähentää tai lisätä kerralla tuotavien merkintöjen määrää käyttämällä <strong>Number of entries to import at once</strong> -kenttää Dotclear 1.2 -asennuksen yhteysnopeuden mukaan.</p>
-  <h4>Wordpress tuonti</h4>
-  <p>Tämän ominaisuuden avulla voit tuoda Wordpress-asennuksen nykyiseen blogiisi. Tämä prosessi korvaa nykyisen blogin kategoriat, blogirullat, merkinnät ja kommentit.</p>
+  <h4>WordPress-tuonti</h4>
+  <p>Tämän toiminnon avulla voit tuoda WordPress-asennuksen nykyiseen blogiisi joko WordPress-vientitiedostosta tai suoraan sen tietokannasta. Tämä prosessi korvaa nykyisen blogin kategoriat, blogilistat, kirjoitukset ja kommentit.</p>
+  <h5>Vientitiedostosta (XML)</h5>
+  <p>Käytä WordPress-hallintapaneelissa <strong>Työkalut &gt; Vie-valikkoa</strong> ja valitse kaikkien sisältöjen vieminen. Lataa sitten XML-tiedosto tai siirrä se mediahallinnan juurihakemistoon, jos se on liian suuri ladattavaksi.</p>
+  <p>Tämä tiedosto ei sisällä käyttäjien rooleja, blogilistaa eikä pysyvien linkkien rakennetta: tuoduilla käyttäjillä on rajoitetut käyttöoikeudet blogissa, ja kunkin kirjoituksen URL-osoite otetaan tiedostossa olevasta linkistä. Mediatiedostoja ei tuoda.</p>
+  <h5>Tietokannasta</h5>
   <p>Syötä palvelimen URL-osoite, jossa tuotava Wordpress-tietokanta sijaitsee, ja syötä sitten tietokannan nimi, käyttäjänimi ja salasana tietokantaan yhdistämistä varten sekä Wordpress-asennuksessa käytettyjen tietokantataulujen etuliite.</p>
   <p>Voit määrittää muutamia tuontivaihtoehtoja, jotka koskevat tuotavia luokkia ja kerralla tuotavien merkintöjen määrää. Voit myös määritellä merkintöjen ja kommenttien sisällön syntaksin (HTML, Wiki tai muut, riippuen tällä hetkellä asennetuista ja aktivoiduista syntakseista).</p>
   <p>Napsauta <strong>Import my blog now</strong> aloittaaksesi tuontiprosessin.</p>

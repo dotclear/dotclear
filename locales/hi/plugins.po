@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:43\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:58\n"
 "Last-Translator: \n"
 "Language-Team: Hindi\n"
 "Language: hi_IN\n"
@@ -1531,11 +1531,26 @@ msgstr "संकुचित फ़ाइल में कोई बैकअ�
 msgid "WordPress import"
 msgstr "वर्डप्रेस आयात"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "अपने मौजूदा ब्लॉग में वर्डप्रेस अधिष्ठापन आयात करें."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "अपने वर्तमान ब्लॉग में वर्डप्रेस इंस्टॉलेशन या वर्डप्रेस एक्सपोर्ट फ़ाइल (XML) आयात करें।"
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "यह आपकी वर्डप्रेस सामग्री को वर्तमान ब्लॉग में नई सामग्री के रूप में आयात करेगा: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "WordPress निर्यात फ़ाइल (XML) से आयात करें"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "WordPress में, Tools > Export मेनू का उपयोग करें और सभी सामग्री निर्यात करने का विकल्प चुनें।"
+
+msgid "Upload a WordPress export file"
+msgstr "WordPress निर्यात फ़ाइल अपलोड करें"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "मीडिया फ़ाइलें आयात नहीं की जाती हैं, प्रविष्टियों में उनके लिंक जस के तस रखे जाते हैं।"
+
+msgid "Import from a WordPress database"
+msgstr "WordPress डेटाबेस से आयात करें"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "हम पहली बार अपने पुराने वर्डप्रेस अधिष्ठापन के बारे में कुछ जानकारी की जरूरत है."
@@ -1573,8 +1588,23 @@ msgstr "टिप्पणी सामग्री फार्मेटर:"
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "%1$d से %2$d में प्रविष्टियाँ आयात करना / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "WordPress एक्सपोर्ट फ़ाइल से आयात किए गए उपयोगकर्ताओं को ब्लॉग पर सीमित अनुमतियाँ प्राप्त हैं (फ़ाइल में उनकी भूमिकाएँ शामिल नहीं हैं), आप इन्हें उपयोगकर्ता प्रबंधन में बदल सकते हैं।"
+
+msgid "This file is not a WordPress export file."
+msgstr "यह फ़ाइल वर्डप्रेस एक्सपोर्ट फ़ाइल नहीं है।"
+
+msgid "Please choose a WordPress export file."
+msgstr "कृपया एक वर्डप्रेस एक्सपोर्ट फ़ाइल चुनें।"
+
 msgid "WordPress tables not found."
 msgstr "WordPress तालिकाएँ नहीं मिलीं।"
+
+msgid "Unable to read the WordPress export file."
+msgstr "वर्डप्रेस एक्सपोर्ट फ़ाइल को पढ़ने में असमर्थ।"
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "WordPress निर्यात फ़ाइल वैध XML नहीं है (लाइन %d)।"
 
 msgid "Servicing"
 msgstr "सर्विसिंग"

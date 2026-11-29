@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:42\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:58\n"
 "Last-Translator: \n"
 "Language-Team: Thai\n"
 "Language: th_TH\n"
@@ -1524,11 +1524,26 @@ msgstr "ไม่มีไฟล์สำรองในไฟล์ที่ถ
 msgid "WordPress import"
 msgstr "การนำเข้า WordPress"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "นำเข้าการติดตั้ง WordPress ไปยังบล็อกปัจจุบันของคุณ"
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "นำเข้าการติดตั้ง WordPress หรือไฟล์ส่งออก WordPress (XML) เข้าสู่บล็อกของคุณในปัจจุบัน"
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "นี่จะนำเข้าเนื้อหา WordPress ของคุณเป็นเนื้อหาใหม่ในบล็อกปัจจุบัน: %s"
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "นำเข้าจากไฟล์ส่งออกของ WordPress (XML)"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "ใน WordPress ให้ใช้เมนู Tools > Export และเลือกส่งออกเนื้อหาทั้งหมด"
+
+msgid "Upload a WordPress export file"
+msgstr "อัปโหลดไฟล์ส่งออกจาก WordPress"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "ไฟล์สื่อไม่ถูกนำเข้า แต่ลิงก์ไปยังไฟล์เหล่านั้นในรายการจะยังคงอยู่ตามเดิม"
+
+msgid "Import from a WordPress database"
+msgstr "นำเข้าจากฐานข้อมูล WordPress"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "เราต้องการข้อมูลบางอย่างเกี่ยวกับการติดตั้ง WordPress เก่าของคุณก่อน"
@@ -1566,8 +1581,23 @@ msgstr "ผู้จัดรูปแบบเนื้อหาความค
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "การนำข้อมูลจาก %1$d มาสู่ %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "ผู้ใช้ที่ถูกนำเข้าจากไฟล์ส่งออกของ WordPress มีสิทธิ์การใช้งานที่จำกัดบนบล็อก (ไฟล์ดังกล่าวไม่ระบุบทบาทของพวกเขา) คุณสามารถปรับเปลี่ยนสิทธิ์เหล่านี้ได้ในส่วนการจัดการผู้ใช้"
+
+msgid "This file is not a WordPress export file."
+msgstr "ไฟล์นี้ไม่ใช่ไฟล์ส่งออกของ WordPress."
+
+msgid "Please choose a WordPress export file."
+msgstr "โปรดเลือกไฟล์ส่งออก WordPress"
+
 msgid "WordPress tables not found."
 msgstr "ไม่พบตาราง WordPress"
+
+msgid "Unable to read the WordPress export file."
+msgstr "ไม่สามารถอ่านไฟล์ส่งออกของ WordPress ได้"
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "ไฟล์ส่งออกของ WordPress ไม่เป็น XML ที่ถูกต้อง (บรรทัด %d)."
 
 msgid "Servicing"
 msgstr "การให้บริการ"

@@ -21,8 +21,12 @@
   <p>Masukkan URL server di mana database Dotclear 1.2 yang akan diimpor berada, kemudian masukkan nama database, nama pengguna dan kata sandi untuk terhubung ke database dan awalan tabel database yang digunakan dalam instalasi Dotclear 1.2. Anda dapat menemukan informasi ini di file <code>conf/config.php</code> dari instalasi Dotclear 1.2 Anda.</p>
   <p>Klik tombol <strong>Impor blog saya sekarang</strong> untuk memulai proses impor.</p>
   <p>Anda dapat mengurangi atau menambah jumlah entri yang diimpor sekaligus menggunakan bidang <strong>Jumlah entri yang akan diimpor sekaligus</strong> , tergantung pada kecepatan akses instalasi Dotclear 1.2 Anda.</p>
-  <h4>Impor Wordpress</h4>
-  <p>Fitur ini memungkinkan Anda untuk mengimpor instalasi Wordpress ke dalam blog Anda saat ini. Proses ini akan menggantikan kategori, blogroll, entri, dan komentar pada blog saat ini.</p>
+  <h4>Impor WordPress</h4>
+  <p>Fitur ini memungkinkan Anda mengimpor instalasi WordPress ke dalam blog Anda saat ini, baik dari berkas ekspor WordPress maupun langsung dari basis datanya. Proses ini akan menggantikan kategori, daftar blog, entri, dan komentar di blog Anda saat ini.</p>
+  <h5>Dari berkas ekspor (XML)</h5>
+  <p>Di dasbor WordPress, gunakan menu <strong>Tools &gt; Export</strong>, lalu pilih opsi untuk mengekspor semua konten. Setelah itu, unggah berkas XML tersebut, atau simpan di direktori akar pengelola media Anda jika ukurannya terlalu besar untuk diunggah.</p>
+  <p>Berkas ini tidak berisi peran pengguna, daftar blog, maupun struktur permalink: pengguna yang diimpor memiliki izin terbatas di blog ini, dan URL setiap entri diambil dari tautannya di berkas tersebut. Berkas media tidak diimpor.</p>
+  <h5>Dari basis data</h5>
   <p>Masukkan URL server tempat database Wordpress yang akan diimpor berada, lalu masukkan nama database, nama pengguna dan kata sandi untuk menyambung ke database, serta awalan tabel database yang digunakan dalam instalasi Wordpress.</p>
   <p>Anda dapat mengatur beberapa opsi impor terkait impor kategori dan jumlah entri yang akan diimpor sekaligus. Anda juga dapat menentukan sintaks yang digunakan untuk entri dan konten komentar (HTML, Wiki, atau lainnya, tergantung pada sintaks yang sedang diinstal dan diaktifkan).</p>
   <p>Klik <strong>Impor blog saya sekarang</strong> untuk memulai proses impor.</p>

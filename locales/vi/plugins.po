@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:43\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:58\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "Language: vi_VN\n"
@@ -1524,11 +1524,26 @@ msgstr "Không có bản sao lưu trong tệp nén."
 msgid "WordPress import"
 msgstr "Nhập dữ liệu WordPress"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "Nhập một bản cài đặt WordPress vào blog hiện tại của bạn."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "Nhập một bản cài đặt WordPress hoặc tệp xuất WordPress (XML) vào blog hiện tại của bạn."
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "Điều này sẽ nhập nội dung WordPress của bạn thành nội dung mới trong blog hiện tại: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "Nhập từ tệp xuất từ WordPress (XML)"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "Trong WordPress, hãy sử dụng menu Công cụ > Xuất và chọn xuất toàn bộ nội dung."
+
+msgid "Upload a WordPress export file"
+msgstr "Tải lên tệp xuất từ WordPress"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "Các tệp phương tiện không được nhập vào, các liên kết đến các tệp này trong các mục vẫn được giữ nguyên."
+
+msgid "Import from a WordPress database"
+msgstr "Nhập dữ liệu từ cơ sở dữ liệu WordPress"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "Chúng tôi cần một số thông tin về cài đặt WordPress cũ của bạn."
@@ -1566,8 +1581,23 @@ msgstr "Trình định dạng nội dung bình luận:"
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "Nhập các mục từ %1$d vào %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "Người dùng được nhập từ tệp xuất của WordPress chỉ có quyền hạn chế trên blog (tệp này không chứa thông tin về vai trò của họ); bạn có thể thay đổi các quyền này trong phần quản lý người dùng."
+
+msgid "This file is not a WordPress export file."
+msgstr "Tệp này không phải là tệp xuất từ WordPress."
+
+msgid "Please choose a WordPress export file."
+msgstr "Vui lòng chọn một tệp xuất từ WordPress."
+
 msgid "WordPress tables not found."
 msgstr "Không tìm thấy các bảng WordPress."
+
+msgid "Unable to read the WordPress export file."
+msgstr "Không thể đọc tệp xuất từ WordPress."
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "Tệp xuất từ WordPress không phải là tệp XML hợp lệ (dòng %d)."
 
 msgid "Servicing"
 msgstr "Dịch vụ"

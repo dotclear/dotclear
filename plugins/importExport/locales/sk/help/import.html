@@ -21,8 +21,12 @@
   <p>Zadajte adresu URL servera, kde sa nachádza databáza Dotclear 1.2 na import, potom zadajte názov databázy, meno používateľa a heslo na pripojenie k databáze a predponu databázových tabuliek použitú v inštalácii Dotclear 1.2. Tieto informácie nájdete v súbore <code>conf/config.php</code> z vašej inštalácie Dotclear 1.2.</p>
   <p>Kliknutím na tlačidlo <strong>Importovať môj blog teraz</strong> spustíte proces importu.</p>
   <p>Množstvo záznamov importovaných naraz môžete znížiť alebo zvýšiť pomocou poľa <strong>Počet záznamov, ktoré chcete naraz importovať</strong> , v závislosti od rýchlosti prístupu vašej inštalácie Dotclear 1.2.</p>
-  <h4>Import Wordpress</h4>
-  <p>Táto funkcia vám umožňuje importovať inštaláciu Wordpressu do vášho aktuálneho blogu. Tento proces nahradí kategórie, blogrolls, záznamy a komentáre aktuálneho blogu.</p>
+  <h4>Import WordPress</h4>
+  <p>Táto funkcia vám umožňuje importovať inštaláciu WordPressu do vášho súčasného blogu – buď z exportného súboru WordPressu, alebo priamo z jeho databázy. Tento proces nahradí kategórie, zoznamy odkazov, príspevky a komentáre súčasného blogu.</p>
+  <h5>Z exportného súboru (XML)</h5>
+  <p>V riadiacom paneli WordPressu použite ponuku <strong>Nástroje &gt; Exportovať</strong> a vyberte možnosť exportovať celý obsah. Následne nahrajte súbor XML alebo ho umiestnite do koreňového adresára správcu médií, ak je súbor príliš veľký na nahratie.</p>
+  <p>Tento súbor neobsahuje ani úlohy používateľov, ani zoznam odkazov na blogy, ani štruktúru trvalých odkazov: importovaní používatelia majú na blogu obmedzené oprávnenia a URL každého príspevku sa preberá z príslušného odkazu v súbore. Multimediálne súbory sa neimportujú.</p>
+  <h5>Z databázy</h5>
   <p>Zadajte URL servera, kde sa nachádza databáza Wordpress na import, potom zadajte názov databázy, meno používateľa a heslo na pripojenie k databáze a predponu databázových tabuliek použitú pri inštalácii Wordpressu.</p>
   <p>Môžete nastaviť niekoľko možností importu týkajúcich sa importu kategórií a počtu záznamov, ktoré sa majú importovať naraz. Môžete tiež definovať syntax použitú pre položky a obsah komentárov (HTML, Wiki alebo iné v závislosti od aktuálne nainštalovaných a aktivovaných syntaxí).</p>
   <p>Kliknutím na <strong>Importovať môj blog teraz</strong> spustíte proces importu.</p>

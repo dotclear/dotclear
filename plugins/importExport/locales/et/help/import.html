@@ -21,8 +21,12 @@
   <p>Sisestage serveri URL, kus asub imporditav Dotclear 1.2 andmebaas, seejärel sisestage andmebaasi nimi, kasutajanimi ja parool andmebaasiga ühendumiseks ning Dotclear 1.2 paigaldamisel kasutatud andmebaasi tabelite eesliide. Selle teabe leiate oma Dotcleari 1.2 installimise failist <code>conf/config.php</code>.</p>
   <p>Vajutage nupule <strong>Import my blog now</strong>, et alustada impordiprotsessi.</p>
   <p>Saate vähendada või suurendada korraga imporditavate kirjete arvu, kasutades väljal <strong>Number of entries to import at once</strong> (korraga <strong>imporditavate kirjete arv</strong> ), sõltuvalt teie Dotcleari 1.2 paigalduse juurdepääsukiirusest.</p>
-  <h4>Wordpressi import</h4>
-  <p>See funktsioon võimaldab teil importida Wordpressi installi oma praegusesse blogisse. See protsess asendab praeguse blogi kategooriad, blogirullid, kirjed ja kommentaarid.</p>
+  <h4>WordPressi import</h4>
+  <p>See funktsioon võimaldab teil importida WordPressi installatsiooni oma praegusesse blogisse kas WordPressi ekspordifailist või otse selle andmebaasist. See protsess asendab praeguse blogi kategooriad, blogirullid, postitused ja kommentaarid.</p>
+  <h5>Ekspordifailist (XML)</h5>
+  <p>Kasuta WordPressi juhtpaneelis menüüd <strong>„Tools“ (Tööriistad) → „ &gt; “ (Sisukogumik) → „Export“ (Eksport</strong>) ja vali kogu sisu eksportimine. Seejärel laadi XML-fail üles või kopeeri see meediahalduri juurkataloogi, kui fail on üleslaadimiseks liiga suur.</p>
+  <p>See fail ei sisalda ei kasutajate rolle, blogirulli ega püsilinkide struktuuri: imporditud kasutajatel on blogis piiratud õigused ning iga sissekande URL võetakse failis olevast lingist. Meediafaile ei impordita.</p>
+  <h5>Andmebaasist</h5>
   <p>Sisestage serveri URL, kus asub imporditav Wordpressi andmebaas, seejärel sisestage andmebaasi nimi, kasutajanimi ja parool andmebaasiga ühendumiseks ning andmebaasi tabelite eesliide, mida kasutatakse Wordpressi paigaldamisel.</p>
   <p>Saate määrata mõned impordivalikud seoses kategooriate importimisega ja korraga imporditavate kirjete arvuga. Samuti saate määrata kirjete ja kommentaaride sisu jaoks kasutatava süntaksi (HTML, Wiki või muud sõltuvalt hetkel paigaldatud ja aktiveeritud süntaksist).</p>
   <p>Klõpsake importimise alustamiseks nuppu <strong>Import my blog now</strong>.</p>

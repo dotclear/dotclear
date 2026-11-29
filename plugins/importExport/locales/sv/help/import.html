@@ -21,8 +21,12 @@
   <p>Ange serverns URL där Dotclear 1.2-databasen som ska importeras finns, ange sedan databasens namn, användarnamn och lösenord för att ansluta till databasen och prefixet för de databastabeller som används i Dotclear 1.2-installationen. Du hittar denna information i filen <code>conf/config.php</code> från din Dotclear 1.2-installation.</p>
   <p>Klicka på knappen <strong>Importera min blogg nu</strong> för att starta importprocessen.</p>
   <p>Du kan minska eller öka antalet poster som importeras på en gång med hjälp av fältet <strong>Number of entries to import at once</strong> , beroende på åtkomsthastigheten för din Dotclear 1.2-installation.</p>
-  <h4>Wordpress-import</h4>
-  <p>Med den här funktionen kan du importera en Wordpress-installation till din nuvarande blogg. Denna process kommer att ersätta kategorier, bloggrullar, poster och kommentarer i den aktuella bloggen.</p>
+  <h4>Importera WordPress</h4>
+  <p>Med den här funktionen kan du importera en WordPress-installation till din nuvarande blogg, antingen från en WordPress-exportfil eller direkt från dess databas. Denna process kommer att ersätta kategorierna, blogglistorna, inläggen och kommentarerna i den nuvarande bloggen.</p>
+  <h5>Från en exportfil (XML)</h5>
+  <p>I WordPress-instrumentpanelen använder du menyn <strong>Verktyg &gt; Exportera</strong> och väljer att exportera allt innehåll. Ladda sedan upp XML-filen, eller placera den i rotkatalogen i din mediehanterare om den är för stor för att laddas upp.</p>
+  <p>Den här filen innehåller varken användarroller, blogglista eller permalänksstruktur: importerade användare har begränsade behörigheter på bloggen och varje inläggs URL hämtas från dess länk i filen. Mediefiler importeras inte.</p>
+  <h5>Från databasen</h5>
   <p>Ange serveradressen där Wordpress-databasen som ska importeras finns, ange sedan databasnamnet, användarnamnet och lösenordet för att ansluta till databasen samt prefixet för de databastabeller som används i Wordpress-installationen.</p>
   <p>Du kan ställa in några importalternativ för import av kategorier och antalet poster som ska importeras på en gång. Du kan också definiera vilken syntax som ska användas för posterna och kommentarerna (HTML, Wiki eller andra beroende på vilka syntaxer som är installerade och aktiverade).</p>
   <p>Klicka på <strong>Importera min blogg nu</strong> för att starta importprocessen.</p>

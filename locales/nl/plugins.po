@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:40\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:56\n"
 "Last-Translator: \n"
 "Language-Team: Dutch\n"
 "Language: nl_NL\n"
@@ -1531,11 +1531,26 @@ msgstr "Geen back-up in gecomprimeerd bestand."
 msgid "WordPress import"
 msgstr "WordPress importeren"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "Importeer een WordPress-installatie in je huidige blog."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "Importeer een WordPress-installatie of een WordPress-exportbestand (XML) in je huidige blog."
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "Hierdoor wordt je WordPress-inhoud geïmporteerd als nieuwe inhoud in de huidige blog: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "Importeren vanuit een WordPress-exportbestand (XML)"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "Gebruik in WordPress het menu ‘Extra’ > ‘Exporteren’ en kies ervoor om alle inhoud te exporteren."
+
+msgid "Upload a WordPress export file"
+msgstr "Een WordPress-exportbestand uploaden"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "Mediabestanden worden niet geïmporteerd; links naar deze bestanden in de vermeldingen blijven ongewijzigd."
+
+msgid "Import from a WordPress database"
+msgstr "Importeren vanuit een WordPress-database"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "We hebben eerst wat informatie nodig over je oude WordPress installatie."
@@ -1573,8 +1588,23 @@ msgstr "Formatteren van commentaarinhoud:"
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "Items importeren van %1$d naar %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "Gebruikers die vanuit een WordPress-exportbestand zijn geïmporteerd, hebben beperkte rechten op de blog (het bestand bevat hun rollen niet); je kunt deze aanpassen in het gebruikersbeheer."
+
+msgid "This file is not a WordPress export file."
+msgstr "Dit bestand is geen WordPress-exportbestand."
+
+msgid "Please choose a WordPress export file."
+msgstr "Kies een WordPress-exportbestand."
+
 msgid "WordPress tables not found."
 msgstr "WordPress-tabellen niet gevonden."
+
+msgid "Unable to read the WordPress export file."
+msgstr "Het WordPress-exportbestand kan niet worden gelezen."
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "Het WordPress-exportbestand is geen geldige XML (regel %d)."
 
 msgid "Servicing"
 msgstr "Onderhoud"

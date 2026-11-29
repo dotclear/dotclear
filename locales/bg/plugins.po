@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:40\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:56\n"
 "Last-Translator: \n"
 "Language-Team: Bulgarian\n"
 "Language: bg_BG\n"
@@ -1531,11 +1531,26 @@ msgstr "Няма резервно копие в компресирания фа�
 msgid "WordPress import"
 msgstr "Импорт на WordPress"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "Импортиране на инсталация на WordPress в текущия ви блог."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "Импортирайте инсталация на WordPress или файл за експортиране от WordPress (XML) в настоящия си блог."
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "Това ще импортира съдържанието ви в WordPress като ново съдържание в текущия блог: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "Импортиране от файл за експортиране от WordPress (XML)"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "В WordPress използвайте менюто „Инструменти“ > „Експортиране“ и изберете да експортирате цялото съдържание."
+
+msgid "Upload a WordPress export file"
+msgstr "Качете файл с експортни данни от WordPress"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "Медийните файлове не се импортират, а линковете към тях в записите се запазват без промяна."
+
+msgid "Import from a WordPress database"
+msgstr "Импортиране от база данни на WordPress"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "Първо се нуждаем от малко информация за старата ви инсталация на WordPress."
@@ -1573,8 +1588,23 @@ msgstr "Форматиране на съдържанието на комента
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "Импортиране на записи от %1$d в %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "Потребителите, импортирани от файл за експортиране на WordPress, имат ограничени права за достъп в блога (файлът не съдържа техните роли); можете да ги промените в раздела за управление на потребителите."
+
+msgid "This file is not a WordPress export file."
+msgstr "Този файл не е файл за експортиране от WordPress."
+
+msgid "Please choose a WordPress export file."
+msgstr "Моля, изберете файл за експортиране от WordPress."
+
 msgid "WordPress tables not found."
 msgstr "Не бяха открити таблици на WordPress."
+
+msgid "Unable to read the WordPress export file."
+msgstr "Не е възможно да се прочете файлът за експортиране от WordPress."
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "Файлът за експортиране от WordPress не е валиден XML (ред %d)."
 
 msgid "Servicing"
 msgstr "Обслужване на"

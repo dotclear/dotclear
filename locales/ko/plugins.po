@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:41\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:57\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "Language: ko_KR\n"
@@ -1524,11 +1524,26 @@ msgstr "압축 파일로 백업하지 않습니다."
 msgid "WordPress import"
 msgstr "워드프레스 가져오기"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "워드프레스 설치를 현재 블로그로 가져옵니다."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "워드프레스 설치 파일이나 워드프레스 내보내기 파일(XML)을 현재 블로그로 가져오세요."
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "이렇게 하면 워드프레스 콘텐츠를 현재 블로그의 새 콘텐츠로 가져옵니다: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "워드프레스 내보내기 파일(XML)에서 가져오기"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "워드프레스에서 ‘도구 > 내보내기’ 메뉴를 사용하여 모든 콘텐츠를 내보내도록 선택하세요."
+
+msgid "Upload a WordPress export file"
+msgstr "워드프레스 내보내기 파일 업로드하기"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "미디어 파일은 가져오지 않으며, 항목 내의 해당 파일 링크는 그대로 유지됩니다."
+
+msgid "Import from a WordPress database"
+msgstr "워드프레스 데이터베이스에서 가져오기"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "먼저 기존 워드프레스 설치에 대한 몇 가지 정보가 필요합니다."
@@ -1566,8 +1581,23 @@ msgstr "댓글 콘텐츠 서식:"
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "%1$d 에서 %2$d 으로 항목 가져오기 / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "워드프레스 내보내기 파일에서 가져온 사용자는 블로그에서 제한된 권한을 갖습니다(파일에는 해당 사용자의 역할 정보가 포함되어 있지 않기 때문이며), 사용자 관리에서 이를 변경할 수 있습니다."
+
+msgid "This file is not a WordPress export file."
+msgstr "이 파일은 워드프레스 내보내기 파일이 아닙니다."
+
+msgid "Please choose a WordPress export file."
+msgstr "워드프레스 내보내기 파일을 선택해 주세요."
+
 msgid "WordPress tables not found."
 msgstr "워드프레스 테이블을 찾을 수 없습니다."
+
+msgid "Unable to read the WordPress export file."
+msgstr "워드프레스 내보내기 파일을 읽을 수 없습니다."
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "워드프레스 내보내기 파일이 유효한 XML이 아닙니다( %d 행)."
 
 msgid "Servicing"
 msgstr "서비스"

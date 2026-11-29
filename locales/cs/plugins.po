@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:40\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:56\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
 "Language: cs_CZ\n"
@@ -1545,11 +1545,26 @@ msgstr "Žádná záloha v komprimovaném souboru."
 msgid "WordPress import"
 msgstr "WordPress import"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "Importovat WordPress instalaci do vašeho blogu."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "Naimportujte instalaci WordPressu nebo exportní soubor WordPressu (XML) do svého stávajícího blogu."
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "Tímto naimportujete váš obsah WordPressu jako nový obsah tohoto blogu: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "Import z exportního souboru WordPressu (XML)"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "Ve WordPressu použijte nabídku Nástroje > Exportovat a vyberte možnost exportovat veškerý obsah."
+
+msgid "Upload a WordPress export file"
+msgstr "Nahrajte exportní soubor z WordPressu"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "Mediální soubory se neimportují, odkazy na ně v záznamech zůstávají beze změny."
+
+msgid "Import from a WordPress database"
+msgstr "Import z databáze WordPressu"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "Nejdříve potřebujeme nějaké informace ohledně vaší staré instalace WordPressu."
@@ -1587,8 +1602,23 @@ msgstr "Formátovač obsahu komentářů:"
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "Import záznamů z %1$d na %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "Uživatelé importovaní z exportního souboru WordPressu mají na blogu omezená oprávnění (soubor neobsahuje jejich role); můžete je změnit ve správě uživatelů."
+
+msgid "This file is not a WordPress export file."
+msgstr "Tento soubor není exportním souborem z WordPressu."
+
+msgid "Please choose a WordPress export file."
+msgstr "Vyberte prosím soubor pro export z WordPressu."
+
 msgid "WordPress tables not found."
 msgstr "Tabulky WordPressu nebyly nalezeny."
+
+msgid "Unable to read the WordPress export file."
+msgstr "Nelze načíst exportní soubor z WordPressu."
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "Exportní soubor WordPressu není platným XML (řádek %d)."
 
 msgid "Servicing"
 msgstr "Údržba"

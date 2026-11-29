@@ -21,8 +21,12 @@
   <p>Adja meg a szerver URL-címét, ahol az importálandó Dotclear 1.2 adatbázis található, majd adja meg az adatbázis nevét, az adatbázishoz való csatlakozáshoz szükséges felhasználónevet és jelszót, valamint a Dotclear 1.2 telepítésében használt adatbázis táblák előtagját. Ezeket az információkat a <code>conf/config.php</code> fájlban találja a Dotclear 1.2 telepítéséből.</p>
   <p>Kattintson a <strong>Import my blog now</strong> gombra az importálási folyamat elindításához.</p>
   <p>Az egyszerre importált bejegyzések számát a <strong>Number of entries to import at once</strong> mezőben csökkentheti vagy növelheti, a Dotclear 1.2 telepítés hozzáférési sebességétől függően.</p>
-  <h4>Wordpress import</h4>
-  <p>Ez a funkció lehetővé teszi, hogy egy Wordpress telepítést importáljon a jelenlegi blogjába. Ez a folyamat lecseréli a jelenlegi blog kategóriáit, blogrolljait, bejegyzéseit és megjegyzéseit.</p>
+  <h4>WordPress importálás</h4>
+  <p>Ez a funkció lehetővé teszi, hogy egy WordPress-telepítést importálj a jelenlegi blogodba egy WordPress-exportfájlból vagy közvetlenül az adatbázisából. Ez a folyamat felülírja a jelenlegi blog kategóriáit, bloglistáit, bejegyzéseit és hozzászólásait.</p>
+  <h5>Exportfájlból (XML)</h5>
+  <p>A WordPress irányítópultján válaszd az <strong>Eszközök → &gt; → Exportálás</strong> menüpontot, és válaszd ki az összes tartalom exportálását. Ezután töltsd fel az XML-fájlt, vagy helyezd el a médiakezelő gyökérkönyvtárában, ha a fájl túl nagy a feltöltéshez.</p>
+  <p>Ez a fájl nem tartalmaz sem felhasználói szerepköröket, sem bloglistát, sem állandó linkek szerkezetét: az importált felhasználók korlátozott jogosultságokkal rendelkeznek a blogon, és minden bejegyzés URL-je a fájlban szereplő linkből származik. A médiafájlok nem kerülnek importálásra.</p>
+  <h5>Az adatbázisból</h5>
   <p>Adja meg a szerver URL-címét, ahol az importálandó Wordpress adatbázis található, majd adja meg az adatbázis nevét, az adatbázishoz való csatlakozáshoz szükséges felhasználónevet és jelszót, valamint a Wordpress telepítésben használt adatbázis táblák előtagját.</p>
   <p>Beállíthat néhány importálási lehetőséget a kategóriák importálására és az egyszerre importálandó bejegyzések számára vonatkozóan. Meghatározhatja továbbá a bejegyzések és a megjegyzések tartalmához használt szintaxist (HTML, Wiki vagy más, a jelenleg telepített és aktivált szintaxisoktól függően).</p>
   <p>Kattintson a <strong>Import my blog now</strong> gombra az importálási folyamat elindításához.</p>

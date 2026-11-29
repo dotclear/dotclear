@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:41\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:56\n"
 "Last-Translator: \n"
 "Language-Team: Hebrew\n"
 "Language: he_IL\n"
@@ -1538,11 +1538,26 @@ msgstr "אין גיבוי בקובץ דחוס."
 msgid "WordPress import"
 msgstr "יבוא WordPress"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "יבאו התקנה של WordPress לתוך הבלוג הנוכחי."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "ייבא התקנת וורדפרס או קובץ ייצוא של וורדפרס (XML) לבלוג הנוכחי שלך."
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "פעולה זו תייבא את תוכן העבודה שלכם כתוכן חדש בבלוג הנוכחי: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "ייבוא מקובץ ייצוא של וורדפרס (XML)"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "בוורדפרס, השתמש בתפריט \"כלים\" > \"ייצוא\" ובחר לייצא את כל התוכן."
+
+msgid "Upload a WordPress export file"
+msgstr "העלה קובץ ייצוא מ-WordPress"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "קובצי מדיה אינם מיובאים, והקישורים אליהם בערכים נשמרים כפי שהם."
+
+msgid "Import from a WordPress database"
+msgstr "ייבוא ממסד נתונים של וורדפרס"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "תחילה אנו זקוקים למידע אודות התקנת WordPress הישנה שלך."
@@ -1580,8 +1595,23 @@ msgstr "מעצב תוכן של הערה:"
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "ייבוא רשומות מ- %1$d אל %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "למשתמשים שיובאו מקובץ ייצוא של וורדפרס יש הרשאות מוגבלות בבלוג (הקובץ אינו מכיל את התפקידים שלהם); ניתן לשנותן בניהול המשתמשים."
+
+msgid "This file is not a WordPress export file."
+msgstr "קובץ זה אינו קובץ ייצוא של וורדפרס."
+
+msgid "Please choose a WordPress export file."
+msgstr "אנא בחר קובץ ייצוא של וורדפרס."
+
 msgid "WordPress tables not found."
 msgstr "לא נמצאו טבלאות וורדפרס."
+
+msgid "Unable to read the WordPress export file."
+msgstr "לא ניתן לקרוא את קובץ הייצוא של וורדפרס."
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "קובץ הייצוא של וורדפרס אינו קובץ XML תקין (שורה %d)."
 
 msgid "Servicing"
 msgstr "סרביתיות"

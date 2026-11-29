@@ -21,8 +21,12 @@
   <p>Indtast server-URL'en, hvor den Dotclear 1.2-database, der skal importeres, er placeret, og indtast derefter databasenavnet, brugernavnet og adgangskoden til at oprette forbindelse til databasen og databasetabellernes præfiks, der bruges i Dotclear 1.2-installationen. Du kan finde disse oplysninger i filen <code>conf/config.php</code> fra din Dotclear 1.2-installation.</p>
   <p>Klik på knappen <strong>Import my blog now</strong> for at starte importprocessen.</p>
   <p>Du kan reducere eller øge antallet af poster, der importeres på én gang, ved at bruge feltet <strong>Number of entries to import at once</strong> , afhængigt af adgangshastigheden på din Dotclear 1.2-installation.</p>
-  <h4>Wordpress-import</h4>
-  <p>Denne funktion giver dig mulighed for at importere en Wordpress-installation til din nuværende blog. Denne proces vil erstatte kategorier, blogrolls, indlæg og kommentarer på den nuværende blog.</p>
+  <h4>WordPress import</h4>
+  <p>Med denne funktion kan du importere en WordPress-installation til din nuværende blog, enten fra en WordPress-eksportfil eller direkte fra dens database. Denne proces vil erstatte kategorierne, blogrollerne, indlæggene og kommentarerne på den nuværende blog.</p>
+  <h5>Fra en eksportfil (XML)</h5>
+  <p>I WordPress-kontrolpanelet skal du gå til menuen <strong>»Værktøjer«</strong> → &gt; → <strong>»Eksport«</strong> og vælge at eksportere alt indhold. Upload derefter XML-filen, eller placer den i rodmappen i din mediehåndtering, hvis den er for stor til at blive uploadet.</p>
+  <p>Denne fil indeholder hverken brugerroller, blogroll eller permalink-struktur: importerede brugere har begrænsede rettigheder på bloggen, og URL’en til hvert indlæg hentes fra dets link i filen. Mediefiler importeres ikke.</p>
+  <h5>Fra databasen</h5>
   <p>Indtast server-URL'en, hvor den Wordpress-database, der skal importeres, er placeret, og indtast derefter databasenavnet, brugernavnet og adgangskoden til at oprette forbindelse til databasen og databasetabellernes præfiks, der bruges i Wordpress-installationen.</p>
   <p>Du kan indstille et par importindstillinger vedrørende import af kategorier og antallet af poster, der skal importeres på én gang. Du kan også definere den syntaks, der bruges til posterne og kommentarindholdet (HTML, Wiki eller andre afhængigt af de aktuelt installerede og aktiverede syntakser).</p>
   <p>Klik på <strong>Import my blog now</strong> for at starte importprocessen.</p>
