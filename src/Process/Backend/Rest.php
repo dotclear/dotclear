@@ -1061,6 +1061,19 @@ class Rest
                     App::backend()->auth()->webauthn()->store()->decodeValue($post['user'] ?? '')
                 );
 
+                // A passkey without user verification (PIN, biometrics) is only one factor,
+                // it can not replace two factors authentication
+                if ($data !== ''
+                    && !App::backend()->auth()->webauthn()->authenticator()->isUserVerified()
+                    && App::backend()->auth()->otp() !== false
+                    && App::backend()->auth()->otp()->setUser($data)->isVerified()
+                ) {
+                    return [
+                        'success' => false,
+                        'message' => __('As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics.'),
+                    ];
+                }
+
                 if ($data !== ''
                     && App::auth()->checkUser($data, null, null, false)
                     && App::auth()->findUserBlog() !== false
