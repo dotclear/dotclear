@@ -267,7 +267,20 @@ class OtpTest extends TestCase
             $otp->verifyCode($code)
         );
 
+        // A code can be used only once
+        $this->assertFalse(
+            $otp->verifyCode($code)
+        );
+
         $otp->setLeeway(25);
+        $otp->setData([
+            'secret'    => 'MZXW6YTBOI======',
+            'counter'   => 0,
+            'period'    => 30,
+            'digits'    => 6,
+            'algorithm' => 'sha1',
+            'verified'  => true,
+        ]);
 
         $code = $otp->getCode($otp->getTimestamp());
 
@@ -279,6 +292,61 @@ class OtpTest extends TestCase
         $this->assertFalse(
             $otp->verifyCode($code . $code)
         );
+    }
+
+    public function testVerifyCodeRejectsOlderCode(): void
+    {
+        $otp = new OtpTester();
+        $otp->setData([
+            'secret'   => 'MZXW6YTBOI======',
+            'period'   => 30,
+            'verified' => true,
+            // Last used code is the current one
+            'timecode' => (int) floor($otp->getTimestamp() / 30),
+        ]);
+        $otp->setLeeway(10);
+
+        // Previous code (in leeway) is refused
+        $this->assertFalse(
+            $otp->verifyCode($otp->getCode($otp->getTimestamp() - 30))
+        );
+    }
+
+    public function testVerifyCodeLock(): void
+    {
+        $otp = new OtpTester();
+        $otp->setData([
+            'secret'   => 'MZXW6YTBOI======',
+            'period'   => 30,
+            'verified' => true,
+            'failures' => \Dotclear\Helper\Otp::MAX_FAILURES - 1,
+            'failed'   => time(),
+        ]);
+
+        $this->assertFalse($otp->isLocked());
+
+        // One more failure locks verification
+        $this->assertFalse($otp->verifyCode('000000x'));
+        $this->assertTrue($otp->isLocked());
+
+        // Even a good code is refused while locked
+        $this->assertFalse(
+            $otp->verifyCode($otp->getCode($otp->getTimestamp()))
+        );
+
+        // Lock expires
+        $otp->setData([
+            'secret'   => 'MZXW6YTBOI======',
+            'period'   => 30,
+            'verified' => true,
+            'failures' => \Dotclear\Helper\Otp::MAX_FAILURES,
+            'failed'   => time() - \Dotclear\Helper\Otp::LOCK_DURATION - 1,
+        ]);
+        $this->assertFalse($otp->isLocked());
+        $this->assertTrue(
+            $otp->verifyCode($otp->getCode($otp->getTimestamp()))
+        );
+        $this->assertFalse($otp->isLocked());
     }
 
     public function testTotpRfc6238(): void
@@ -351,6 +419,12 @@ class OtpTest extends TestCase
         );
 
         $this->assertTrue(
+            $otp->verifyCode($counterCode)
+        );
+
+        // Counter is incremented, a code can be used only once
+        $this->assertSame(14, $otp->getCounter());
+        $this->assertFalse(
             $otp->verifyCode($counterCode)
         );
 

@@ -65,6 +65,24 @@ abstract class Otp
     public const SECRET_LENGTH = 32;
 
     /**
+     * Number of failed code verifications before locking verification.
+     *
+     * @since   2.41
+     *
+     * @var     int     MAX_FAILURES
+     */
+    public const MAX_FAILURES = 10;
+
+    /**
+     * Code verification lock duration (in seconds), after too many failures.
+     *
+     * @since   2.41
+     *
+     * @var     int     LOCK_DURATION
+     */
+    public const LOCK_DURATION = 900;
+
+    /**
      * Base 32 dictionary.
      *
      * @var     array<string>
@@ -353,6 +371,9 @@ abstract class Otp
             'digits'    => isset($data['digits'])    && is_numeric($data['digits']) ? (int) $data['digits'] : self::DEFAULT_DIGITS,
             'algorithm' => isset($data['algorithm']) && is_string($data['algorithm']) ? $data['algorithm'] : self::DEFAULT_ALGORITHM,
             'verified'  => isset($data['verified'])  && !empty($data['verified']),
+            'timecode'  => isset($data['timecode'])  && is_numeric($data['timecode']) ? (int) $data['timecode'] : 0, // totp, last used timecode
+            'failures'  => isset($data['failures'])  && is_numeric($data['failures']) ? (int) $data['failures'] : 0,
+            'failed'    => isset($data['failed'])    && is_numeric($data['failed']) ? (int) $data['failed'] : 0, // last failure timestamp
         ];
     }
 
@@ -495,7 +516,25 @@ abstract class Otp
     }
 
     /**
+     * Check if code verification is locked after too many failures.
+     *
+     * @since   2.41
+     *
+     * @phpstan-impure
+     */
+    public function isLocked(): bool
+    {
+        $failures = isset($this->data['failures']) && is_numeric($failures = $this->data['failures']) ? (int) $failures : 0;
+        $failed   = isset($this->data['failed'])   && is_numeric($failed = $this->data['failed']) ? (int) $failed : 0;
+
+        return $failures >= static::MAX_FAILURES && $failed + static::LOCK_DURATION > time();
+    }
+
+    /**
      * Verify a code.
+     *
+     * A code can be used only once, and verification is locked
+     * for a while after too many failures (see isLocked()).
      *
      * @param   string  $code   The code to verify
      *
@@ -503,24 +542,35 @@ abstract class Otp
      */
     public function verifyCode(string $code): bool
     {
-        if ($this->getType() === 'hotp') {
-            $verified = hash_equals($this->getCode($this->getCounter()), $code);
-        } else {
-            $ts    = $this->getTimestamp();
-            $lower = $ts - $this->getLeeway();
+        $verified = false;
 
-            if ($this->getLeeway() === 0) {
-                $verified = $this->compareTimeCode($ts, $code);
-            } else {
-                if ($this->getLeeway() >= $this->getPeriod() || $lower < 0) {
-                    throw new Exception('Invalid time leeway');
+        if (!$this->isLocked()) {
+            if ($this->getType() === 'hotp') {
+                $counter = $this->getCounter();
+                if (hash_equals($this->getCode($counter), $code)) {
+                    // A code can be used only once
+                    $this->data['counter'] = $counter + 1;
+                    $verified              = true;
                 }
-
-                $verified = $this->compareTimeCode($lower, $code)
-                    || $this->compareTimeCode($ts, $code)
-                    || $this->compareTimeCode($ts + $this->getLeeway(), $code);
+            } else {
+                $verified = $this->compareTimeCodes($code);
             }
         }
+
+        if ($verified) {
+            // if verification succeeded, set credential as verified
+            $this->setAsVerified();
+            $this->data['failures'] = 0;
+            $this->data['failed']   = 0;
+        } else {
+            // Count failures, even when locked, to keep lock while someone is trying
+            $failures               = isset($this->data['failures']) && is_numeric($failures = $this->data['failures']) ? (int) $failures : 0;
+            $this->data['failures'] = $failures + 1;
+            $this->data['failed']   = time();
+        }
+
+        // then store update credential values
+        $this->setCredential();
 
         if (!$verified) {
             // Avoid time attacks by measuring server response time during user existence check
@@ -531,7 +581,46 @@ abstract class Otp
     }
 
     /**
+     * Compare given Totp code with instance Totp codes, in leeway.
+     *
+     * A code that has already been used (or an older one) is refused.
+     *
+     * @param   string  $code       The code to compare
+     *
+     * @return  bool    True if codes match
+     */
+    protected function compareTimeCodes(string $code): bool
+    {
+        $ts = $this->getTimestamp();
+
+        if ($this->getLeeway() === 0) {
+            $timestamps = [$ts];
+        } else {
+            if ($this->getLeeway() >= $this->getPeriod() || $ts - $this->getLeeway() < 0) {
+                throw new Exception('Invalid time leeway');
+            }
+
+            $timestamps = [$ts - $this->getLeeway(), $ts, $ts + $this->getLeeway()];
+        }
+
+        $last = isset($this->data['timecode']) && is_numeric($last = $this->data['timecode']) ? (int) $last : 0;
+        foreach ($timestamps as $timestamp) {
+            $timecode = (int) floor($timestamp / $this->getPeriod());
+            if ($timecode > $last && hash_equals($this->getCode($timestamp), $code)) {
+                // Keep used timecode, a code can be used only once
+                $this->data['timecode'] = $timecode;
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Compare given Totp code with instance Totp code.
+     *
+     * @deprecated  since 2.41, use verifyCode() instead
      *
      * @param   int     $timestamp  The time to verifiy code
      * @param   string  $code       The code to compare
