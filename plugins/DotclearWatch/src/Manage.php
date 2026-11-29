@@ -53,7 +53,7 @@ class Manage
             return false;
         }
 
-        $active = is_bool(My::settings()->getGlobal('active')) ? My::settings()->getGlobal('active') : false;
+        $active = is_bool(My::settings()->getGlobal('active')) && My::settings()->getGlobal('active');
         if ($active === false) {
             // Redirect to config page
             App::backend()->url()->redirect(

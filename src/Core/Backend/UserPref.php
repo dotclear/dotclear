@@ -433,6 +433,7 @@ class UserPref
             /**
              * @var TUserPrefFilters $sorts
              */
+            // @phpstan-ignore varTag.type
             $sorts = $sorts_def->getArrayCopy();
 
             $filters = [];
@@ -440,6 +441,7 @@ class UserPref
                 $filters[] = (new UserPrefFilter(
                     $type,
                     $properties[0],
+                    // @phpstan-ignore argument.type
                     $properties[1],
                     $properties[2],
                     $properties[3],

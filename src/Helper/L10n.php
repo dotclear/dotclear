@@ -414,7 +414,7 @@ class L10n implements L10nInterface
                         // an header has key:val
                         if (false === ($h_index = strpos($h_line, ':'))) {
                             // multiline value
-                            if ($h_key !== '' && (isset($headers[$h_key]) && $headers[$h_key] !== '')) {
+                            if ($h_key !== '' && $headers[$h_key] !== '') {
                                 $headers[$h_key] = trim($headers[$h_key] . $h_line);
 
                                 continue;

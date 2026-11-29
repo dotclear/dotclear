@@ -363,7 +363,7 @@ abstract class MyModule
      *
      * @return never
      */
-    final protected static function exception(string $msg = '')
+    final protected static function exception(string $msg = ''): void
     {
         $msg = App::config()->devMode() && $msg !== '' ? ': ' . $msg : '';
 

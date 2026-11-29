@@ -80,7 +80,7 @@ class BackendBehaviors
         $current_theme = App::auth()->prefs()->get('interface')->getStr('colorsyntax_theme') ?? 'default';
 
         /**
-         * @var array<array-key, array<array-key, string>> $themes_list (0 = light, 1 = dark)
+         * @var array{0: string[], 1: string[]} $themes_list (0 = light, 1 = dark)
          */
         $themes_list = App::backend()->page()->getCodeMirrorThemes(true);
 

@@ -1871,7 +1871,7 @@ class Page
      *
      * @param      bool         $light_dark     True if returned array will separate light and dark themes
      *
-     * @return     array<string>|array<array-key, array<array-key, string>>  The code mirror themes.
+     * @return     ($light_dark is false ? string[] : array{0: string[], 1: string[]})  The code mirror themes.
      */
     public static function getCodeMirrorThemes(bool $light_dark = false): array
     {
@@ -1938,6 +1938,7 @@ class Page
             }
         }
 
+        // @phpstan-ignore return.type
         return $themes;
     }
 

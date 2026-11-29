@@ -114,8 +114,9 @@ class Pager extends HelperPager
         }
 
         # Removing session information
-        if (session_id() !== false && session_name() !== false && isset($args[session_name()])) {
-            unset($args[session_name()]);
+        $session_name = session_name();
+        if (session_id() !== false && $session_name !== false && isset($args[$session_name])) {
+            unset($args[$session_name]);
         }
 
         if (isset($args[$this->var_page])) {

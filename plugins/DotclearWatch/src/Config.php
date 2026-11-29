@@ -65,7 +65,7 @@ class Config
             App::behavior()->addBehavior('pluginsToolsHeadersV2', fn (bool $plugin): string => Page::jsLoadCodeMirror(App::auth()->prefs()->get('interface')->getStr('colorsyntax_theme', false)));
         }
 
-        self::$active          = is_bool(My::settings()->getGlobal('active')) ? My::settings()->getGlobal('active') : false;
+        self::$active          = is_bool(My::settings()->getGlobal('active')) && My::settings()->getGlobal('active');
         self::$hidden_modules  = is_string(My::settings()->getGlobal('hidden_modules')) ? My::settings()->getGlobal('hidden_modules') : '';
         self::$distant_api_url = is_string(My::settings()->getGlobal('distant_api_url')) ? My::settings()->getGlobal('distant_api_url') : '';
 

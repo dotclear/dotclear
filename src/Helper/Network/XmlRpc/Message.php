@@ -12,6 +12,7 @@ namespace Dotclear\Helper\Network\XmlRpc;
 
 use DOMDocument;
 use Exception;
+use XMLParser;
 
 /**
  * @class Message
@@ -87,10 +88,8 @@ class Message
 
     /**
      * The XML parser
-     *
-     * @var mixed   resource|XMLParser  $_parser
      */
-    protected $_parser;
+    protected XMLParser $_parser;
 
     /**
      * Constructor

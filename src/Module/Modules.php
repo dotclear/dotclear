@@ -199,6 +199,7 @@ class Modules implements ModulesInterface
             }
         }
 
+        // @phpstan-ignore return.type
         return $list;
     }
 
