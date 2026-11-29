@@ -21,8 +21,12 @@
   <p>Enter the server URL where the Dotclear 1.2 database to import is located, then input the database name, the user name and password to connect to the database and the database tables prefix used in the Dotclear 1.2 installation. You can find this information in the <code>conf/config.php</code> file from your Dotclear 1.2 installation.</p>
   <p>Click on the <strong>Import my blog now</strong> button to start the import process.</p>
   <p>You can decrease or increase the amount of entries imported at once using the <strong>Number of entries to import at once</strong> field, depending on the access speed of your Dotclear 1.2 installation.</p>
-  <h4>Wordpress import</h4>
-  <p>This feature allows you to import a Wordpress installation into your current blog. This process will replace the categories, blogrolls, entries and comments of the current blog.</p>
+  <h4>WordPress import</h4>
+  <p>This feature allows you to import a WordPress installation into your current blog, from a WordPress export file or directly from its database. This process will replace the categories, blogrolls, entries and comments of the current blog.</p>
+  <h5>From an export file (XML)</h5>
+  <p>In the WordPress dashboard, use the <strong>Tools &gt; Export</strong> menu and choose to export all content. Then upload the XML file, or pick it up in the root directory of your media manager if it is too big to be uploaded.</p>
+  <p>This file contains neither users roles, nor blogroll, nor permalinks structure: imported users have limited permissions on the blog and each entry URL is taken from its link in the file. Media files are not imported.</p>
+  <h5>From the database</h5>
   <p>Enter the server URL where the Wordpress database to import is located, then input the database name, the user name and password to connect to the database and the database tables prefix used in the Wordpress installation.</p>
   <p>You can set up a few import options regarding the categories import and the number of entries to import at once. You can also define the syntax used for the entries and the comments content (HTML, Wiki or others depending on the currently installed and activated syntaxes).</p>
   <p>Click on <strong>Import my blog now</strong> to start the import process.</p>

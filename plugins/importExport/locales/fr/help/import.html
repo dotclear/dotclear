@@ -22,7 +22,11 @@
   <p>Cliquez ensuite sur le bouton <strong>Importer mon blog maintenant</strong> pour lancer le processus.</p>
   <p>Vous pouvez réduire (ou augmenter) le nombre de billets importés à chaque passe, positionné à 20 par défaut, en fonction de la vitesse d'accès constatée à votre installation Dotclear 1.2</p>
   <h4>Importation WordPress</h4>
-  <p>Cette fonction vous permet d'importer une installation WordPress dans le blog courant.</p>
+  <p>Cette fonction vous permet d'importer une installation WordPress dans le blog courant, depuis un fichier d'export WordPress ou directement depuis sa base de données. Cette importation remplacera les catégories, la liste des liens, les billets et les commentaires présents dans votre blog.</p>
+  <h5>Depuis un fichier d'export (XML)</h5>
+  <p>Dans l'administration de WordPress, utilisez le menu <strong>Outils &gt; Exporter</strong> et choisissez d'exporter tout le contenu. Envoyez ensuite le fichier XML obtenu, ou choisissez-le dans le répertoire racine de votre gestionnaire de médias s'il est trop gros pour être envoyé.</p>
+  <p>Le fichier ne contient ni les rôles des utilisateurs, ni la liste des liens, ni la structure des permaliens : les utilisateurs importés ont des droits limités sur le blog et l'adresse de chaque billet est reprise de son lien dans le fichier. Les fichiers des médias ne sont pas importés.</p>
+  <h5>Depuis la base de données</h5>
   <p>Indiquez l'URL du serveur où est accessible la base de données de l'installation WordPress, indiquez ensuite le nom de la base de données, le nom et le mot de passe de l'utilisatrice ou utilisateur permettant de s'y connecter et enfin le préfixe de table utilisé pour WordPress.</p>
   <p>Vous pouvez définir quelques options d'importation concernant l'importation des catégories et le nombre d'entrées à importer en une seule fois. Vous pouvez également définir la syntaxe utilisée pour les entrées et le contenu des commentaires (HTML, Wiki ou autres en fonction des syntaxes actuellement installées et activées).</p>
   <p>Cliquez ensuite sur le bouton <strong>Importer mon blog maintenant</strong> pour lancer le processus.</p>

@@ -13,18 +13,23 @@ namespace Dotclear\Plugin\importExport;
 use ArrayObject;
 use Dotclear\App;
 use Dotclear\Database\MetaRecord;
-use Dotclear\Database\Record;
 use Dotclear\Helper\Crypt;
+use Dotclear\Helper\File\Files;
 use Dotclear\Helper\Html\Form\Checkbox;
 use Dotclear\Helper\Html\Form\Div;
+use Dotclear\Helper\Html\Form\Fieldset;
+use Dotclear\Helper\Html\Form\File;
 use Dotclear\Helper\Html\Form\Form;
 use Dotclear\Helper\Html\Form\Hidden;
 use Dotclear\Helper\Html\Form\Input;
 use Dotclear\Helper\Html\Form\Label;
+use Dotclear\Helper\Html\Form\Legend;
+use Dotclear\Helper\Html\Form\None;
 use Dotclear\Helper\Html\Form\Note;
 use Dotclear\Helper\Html\Form\Number;
 use Dotclear\Helper\Html\Form\Para;
 use Dotclear\Helper\Html\Form\Password;
+use Dotclear\Helper\Html\Form\Radio;
 use Dotclear\Helper\Html\Form\Select;
 use Dotclear\Helper\Html\Form\Set;
 use Dotclear\Helper\Html\Form\Submit;
@@ -40,13 +45,121 @@ use Exception;
  * @brief   The WP import module handler.
  * @ingroup importExport
  *
+ * Content can be read from the WordPress database
+ * or from a WordPress export file (WXR, Tools > Export in WordPress).
+ * Both sources are read into the same normalized arrays before being written in the blog.
+ *
  * @todo switch to SqlStatement
+ *
+ * @phpstan-type WpUser array{
+ *      wp_id: int,
+ *      login: string,
+ *      email: string,
+ *      url: string,
+ *      display_name: string,
+ *      registered: string,
+ *      first_name: string,
+ *      last_name: string,
+ *      description: string,
+ *      rich_editing: ?bool,
+ *      role: string
+ * }
+ * @phpstan-type WpCategory array{
+ *      term_id: int,
+ *      slug: string,
+ *      name: string,
+ *      description: string,
+ *      parent: string
+ * }
+ * @phpstan-type WpLink array{
+ *      url: string,
+ *      name: string,
+ *      description: string,
+ *      rel: string
+ * }
+ * @phpstan-type WpComment array{
+ *      author: string,
+ *      email: string,
+ *      url: string,
+ *      ip: string,
+ *      date: string,
+ *      content: string,
+ *      approved: string,
+ *      type: string
+ * }
+ * @phpstan-type WpPost array{
+ *      wp_id: int,
+ *      author: string,
+ *      title: string,
+ *      date: string,
+ *      modified: string,
+ *      name: string,
+ *      type: string,
+ *      status: string,
+ *      password: string,
+ *      comment_status: string,
+ *      ping_status: string,
+ *      content: string,
+ *      url: string,
+ *      categories: list<array{slug: string, name: string}>,
+ *      tags: list<string>,
+ *      pings: list<string>,
+ *      comments: list<WpComment>
+ * }
+ * @phpstan-type WpVars array{
+ *      source: string,
+ *      xml_file: string,
+ *      xml_unlink: int,
+ *      db_host: string,
+ *      db_name: string,
+ *      db_user: string,
+ *      db_pwd: string,
+ *      db_prefix: string,
+ *      ignore_first_cat: int,
+ *      ignored_cat: string,
+ *      cat_import: int,
+ *      cat_as_tags: int,
+ *      cat_tags_prefix: string,
+ *      post_limit: int,
+ *      post_count: int,
+ *      post_formater: string,
+ *      comment_formater: string,
+ *      user_ids: array<string, string>,
+ *      cat_ids: array<string, int>,
+ *      permalink_template: string
+ * }
  */
 class ModuleImportWp extends Module
 {
+    /**
+     * Source: WordPress database.
+     */
+    public const SOURCE_DB = 'db';
+
+    /**
+     * Source: WordPress export file (WXR).
+     */
+    public const SOURCE_XML = 'xml';
+
+    /**
+     * WordPress entries status that are not imported.
+     *
+     * @var list<string>
+     */
+    public const SKIPPED_STATUS = ['auto-draft', 'trash', 'inherit'];
+
+    /**
+     * WordPress comments types that are imported (others, like block notes, are not).
+     *
+     * @var list<string>
+     */
+    public const COMMENT_TYPES = ['', 'comment', 'trackback', 'pingback'];
+
     protected ConnectionInterface $con;
 
-    protected ConnectionInterface $wordpress_db;
+    protected ?ConnectionInterface $wordpress_db = null;
+
+    protected ?WpXmlReader $wordpress_xml = null;
 
     protected string $prefix;
 
@@ -60,7 +173,12 @@ class ModuleImportWp extends Module
 
     protected int $post_limit = 20;
 
-    protected int $post_count = 0;
+    /**
+     * WordPress categories parents (slug => parent slug), used for permalinks.
+     *
+     * @var null|array<string, string>  $category_parents
+     */
+    protected ?array $category_parents = null;
 
     /**
      * @var array<string, bool>     $has_table
@@ -68,75 +186,52 @@ class ModuleImportWp extends Module
     protected array $has_table = [];
 
     /**
-     * @var array{
-     *      db_host: string,
-     *      db_name: string,
-     *      db_user: string,
-     *      db_pwd: string,
-     *      db_prefix: string,
-     *      ignore_first_cat: int,
-     *      cat_import: int,
-     *      cat_as_tags: int,
-     *      cat_tags_prefix: string,
-     *      post_limit: int,
-     *      post_formater: string,
-     *      comment_formater: string,
-     *      user_ids: array<int, string>,
-     *      cat_ids: array<int, int>,
-     *      permalink_template: string,
-     *      permalink_tags: array<array-key, string>
-     * }    @vars
+     * @var WpVars  $vars
      */
     protected array $vars;
 
     /**
-     * @var array{
-     *      db_host: string,
-     *      db_name: string,
-     *      db_user: string,
-     *      db_pwd: string,
-     *      db_prefix: string,
-     *      ignore_first_cat: int,
-     *      cat_import: int,
-     *      cat_as_tags: int,
-     *      cat_tags_prefix: string,
-     *      post_limit: int,
-     *      post_formater: string,
-     *      comment_formater: string,
-     *      user_ids: array<int, string>,
-     *      cat_ids: array<int, int>,
-     *      permalink_template: string,
-     *      permalink_tags: array<array-key, string>
-     * }    @base_vars
+     * @var WpVars  $base_vars
      */
     protected array $base_vars = [
+        'source'             => self::SOURCE_XML,
+        'xml_file'           => '',
+        'xml_unlink'         => 0,
         'db_host'            => '',
         'db_name'            => '',
         'db_user'            => '',
         'db_pwd'             => '',
         'db_prefix'          => 'wp_',
         'ignore_first_cat'   => 1,
+        'ignored_cat'        => '',
         'cat_import'         => 1,
         'cat_as_tags'        => 0,
         'cat_tags_prefix'    => 'cat: ',
         'post_limit'         => 20,
+        'post_count'         => 0,
         'post_formater'      => 'xhtml',
         'comment_formater'   => 'xhtml',
         'user_ids'           => [],
         'cat_ids'            => [],
-        'permalink_template' => 'p=%post_id%',
-        'permalink_tags'     => [
-            '%year%',
-            '%monthnum%',
-            '%day%',
-            '%hour%',
-            '%minute%',
-            '%second%',
-            '%postname%',
-            '%post_id%',
-            '%category%',
-            '%author%',
-        ],
+        'permalink_template' => '',
+    ];
+
+    /**
+     * WordPress permalink tags.
+     *
+     * @var list<string>
+     */
+    protected array $permalink_tags = [
+        '%year%',
+        '%monthnum%',
+        '%day%',
+        '%hour%',
+        '%minute%',
+        '%second%',
+        '%postname%',
+        '%post_id%',
+        '%category%',
+        '%author%',
     ];
 
     /**
@@ -151,7 +246,7 @@ class ModuleImportWp extends Module
     {
         $this->type        = 'import';
         $this->name        = __('WordPress import');
-        $this->description = __('Import a WordPress installation into your current blog.');
+        $this->description = __('Import a WordPress installation or a WordPress export file (XML) into your current blog.');
     }
 
     public function init(): void
@@ -164,7 +259,6 @@ class ModuleImportWp extends Module
 
         if ($this->vars['post_limit'] > 0) {
             $this->post_limit = $this->vars['post_limit'];
-            $this->writeVars();
         }
 
         $this->formaters = App::backend()->combos()->getFormatersCombo();
@@ -172,28 +266,14 @@ class ModuleImportWp extends Module
 
     protected function readVars(): void
     {
-        if (is_array(App::session()->get('wp_import_vars'))) {
+        $vars = App::session()->get('wp_import_vars');
+        if (is_array($vars)) {
             /**
-             * @var array{
-             *      db_host: string,
-             *      db_name: string,
-             *      db_user: string,
-             *      db_pwd: string,
-             *      db_prefix: string,
-             *      ignore_first_cat: int,
-             *      cat_import: int,
-             *      cat_as_tags: int,
-             *      cat_tags_prefix: string,
-             *      post_limit: int,
-             *      post_formater: string,
-             *      comment_formater: string,
-             *      user_ids: array<int, string>,
-             *      cat_ids: array<int, int>,
-             *      permalink_template: string,
-             *      permalink_tags: array<array-key, string>
-             * }    @vars
+             * Merge with default values (vars may come from an older version)
+             *
+             * @var WpVars  $vars
              */
-            $vars       = App::session()->get('wp_import_vars');
+            $vars       = array_merge($this->base_vars, array_intersect_key($vars, $this->base_vars));
             $this->vars = $vars;
         } else {
             $this->resetVars();
@@ -207,8 +287,25 @@ class ModuleImportWp extends Module
 
     public function resetVars(): void
     {
+        if (isset($this->vars)) {
+            $this->cleanFile();
+        }
+
         $this->vars = $this->base_vars;
         $this->writeVars();
+    }
+
+    /**
+     * Delete uploaded export file if any.
+     */
+    protected function cleanFile(): void
+    {
+        if ($this->vars['xml_unlink'] !== 0 && $this->vars['xml_file'] !== '' && is_file($this->vars['xml_file'])) {
+            @unlink($this->vars['xml_file']);
+        }
+
+        $this->vars['xml_file']   = '';
+        $this->vars['xml_unlink'] = 0;
     }
 
     public function process(string $do): void
@@ -227,24 +324,39 @@ class ModuleImportWp extends Module
     {
         switch ($do) {
             case 'step1':
-                $post_formater    = is_string($post_formater = $_POST['post_formater']) ? $post_formater : '';
-                $comment_formater = is_string($comment_formater = $_POST['comment_formater']) ? $comment_formater : '';
+                $post_formater    = is_string($post_formater = $_POST['post_formater'] ?? '') ? $post_formater : '';
+                $comment_formater = is_string($comment_formater = $_POST['comment_formater'] ?? '') ? $comment_formater : '';
 
-                $this->vars['db_host']          = is_string($_POST['db_host']) ? $_POST['db_host'] : '';
-                $this->vars['db_name']          = is_string($_POST['db_name']) ? $_POST['db_name'] : '';
-                $this->vars['db_user']          = is_string($_POST['db_user']) ? $_POST['db_user'] : '';
-                $this->vars['db_pwd']           = is_string($_POST['db_pwd']) ? $_POST['db_pwd'] : '';
-                $this->vars['db_prefix']        = is_string($_POST['db_prefix']) ? $_POST['db_prefix'] : '';
+                $this->vars['source']           = ($_POST['source'] ?? '') === self::SOURCE_DB ? self::SOURCE_DB : self::SOURCE_XML;
+                $this->vars['db_host']          = is_string($_POST['db_host'] ?? null) ? $_POST['db_host'] : '';
+                $this->vars['db_name']          = is_string($_POST['db_name'] ?? null) ? $_POST['db_name'] : '';
+                $this->vars['db_user']          = is_string($_POST['db_user'] ?? null) ? $_POST['db_user'] : '';
+                $this->vars['db_pwd']           = is_string($_POST['db_pwd'] ?? null) ? $_POST['db_pwd'] : '';
+                $this->vars['db_prefix']        = is_string($_POST['db_prefix'] ?? null) ? $_POST['db_prefix'] : '';
                 $this->vars['ignore_first_cat'] = (int) isset($_POST['ignore_first_cat']);
                 $this->vars['cat_import']       = (int) isset($_POST['cat_import']);
                 $this->vars['cat_as_tags']      = (int) isset($_POST['cat_as_tags']);
-                $this->vars['cat_tags_prefix']  = is_string($_POST['cat_tags_prefix']) ? $_POST['cat_tags_prefix'] : '';
-                $this->vars['post_limit']       = is_numeric($_POST['post_limit']) ? (int) $_POST['post_limit'] : 0;
+                $this->vars['cat_tags_prefix']  = is_string($_POST['cat_tags_prefix'] ?? null) ? $_POST['cat_tags_prefix'] : '';
+                $this->vars['post_limit']       = is_numeric($_POST['post_limit'] ?? null) ? (int) $_POST['post_limit'] : 0;
                 $this->vars['post_formater']    = isset($this->formaters[$post_formater]) ? $post_formater : 'xhtml';
                 $this->vars['comment_formater'] = isset($this->formaters[$comment_formater]) ? $comment_formater : 'xhtml';
+                $this->vars['user_ids']         = [];
+                $this->vars['cat_ids']          = [];
+                $this->vars['ignored_cat']      = '';
 
-                $db = $this->db();
-                $db->close();
+                if ($this->vars['post_limit'] > 0) {
+                    $this->post_limit = $this->vars['post_limit'];
+                }
+
+                if ($this->vars['source'] === self::SOURCE_DB) {
+                    $this->cleanFile();
+                    $this->db();
+                    $this->closeDb();
+                } else {
+                    $this->setXmlFile();
+                    $this->vars['post_count'] = $this->xml()->postCount();
+                }
+
                 $this->writeVars();
                 $this->step = 2;
                 echo $this->progressBar(1);
@@ -260,7 +372,7 @@ class ModuleImportWp extends Module
             case 'step3':
                 $this->step = 3;
                 $this->importCategories();
-                if (App::plugins()->moduleExists('blogroll')) {
+                if ($this->vars['source'] === self::SOURCE_DB && App::plugins()->moduleExists('blogroll')) {
                     $this->step = 4;
                     echo $this->progressBar(5);
                 } else {
@@ -278,7 +390,7 @@ class ModuleImportWp extends Module
                 break;
             case 'step5':
                 $this->step        = 5;
-                $this->post_offset = is_numeric($_REQUEST['offset']) ? (int) $_REQUEST['offset'] : 0;
+                $this->post_offset = is_numeric($_REQUEST['offset'] ?? null) ? (int) $_REQUEST['offset'] : 0;
                 $percent           = 0;
                 if ($this->importPosts($percent) === -1) {
                     Http::redirect($this->getURL() . '&do=ok');
@@ -321,51 +433,100 @@ class ModuleImportWp extends Module
                     ->text(__('Please note that this process will empty your categories, blogroll, entries and comments on the current blog.'))
                 ->render();
 
+                $public_files = $this->getPublicFiles();
+
                 $text = (new Set())
                     ->items([
-                        (new Para())
+                        // Must be set before file input
+                        (new Hidden(['MAX_FILE_SIZE'], (string) App::config()->maxUploadSize())),
+                        (new Fieldset())
+                            ->legend(new Legend(
+                                (new Radio(['source', 'source_xml'], $this->vars['source'] === self::SOURCE_XML))
+                                    ->value(self::SOURCE_XML)
+                                    ->label(new Label(__('Import from a WordPress export file (XML)'), Label::INSIDE_TEXT_AFTER))
+                                    ->render()
+                            ))
                             ->items([
-                                (new Text(null, __('We first need some information about your old WordPress installation.'))),
+                                (new Note())
+                                    ->class('form-note')
+                                    ->text(__('In WordPress, use the Tools > Export menu and choose to export all content.')),
+                                (new Para())
+                                    ->items([
+                                        (new File('xml_file'))
+                                            ->label(
+                                                (new Label(
+                                                    __('Upload a WordPress export file') . ' (' . sprintf(
+                                                        __('maximum size %s'),
+                                                        Files::size(App::config()->maxUploadSize())
+                                                    ) . ')',
+                                                    Label::OUTSIDE_TEXT_BEFORE
+                                                ))
+                                            ),
+                                    ]),
+                                ($public_files !== [] ?
+                                    (new Para())
+                                        ->items([
+                                            (new Select('public_xml_file'))
+                                                ->items(['-' => '', ...$public_files])
+                                                ->label((new Label(__('or pick up a local file in your public directory'), Label::OUTSIDE_TEXT_BEFORE))),
+                                        ]) :
+                                    (new None())),
+                                (new Note())
+                                    ->class('form-note')
+                                    ->text(__('Media files are not imported, links to them in entries are kept as is.')),
                             ]),
-                        (new Para())
+                        (new Fieldset())
+                            ->legend(new Legend(
+                                (new Radio(['source', 'source_db'], $this->vars['source'] === self::SOURCE_DB))
+                                    ->value(self::SOURCE_DB)
+                                    ->label(new Label(__('Import from a WordPress database'), Label::INSIDE_TEXT_AFTER))
+                                    ->render()
+                            ))
                             ->items([
-                                (new Input('db_host'))
-                                    ->size(30)
-                                    ->maxlength(255)
-                                    ->value(Html::escapeHTML($this->vars['db_host']))
-                                    ->label((new Label(__('Database Host Name:'), Label::OUTSIDE_TEXT_BEFORE))),
-                            ]),
-                        (new Para())
-                            ->items([
-                                (new Input('db_name'))
-                                    ->size(30)
-                                    ->maxlength(255)
-                                    ->value(Html::escapeHTML($this->vars['db_name']))
-                                    ->label((new Label(__('Database Name:'), Label::OUTSIDE_TEXT_BEFORE))),
-                            ]),
-                        (new Para())
-                            ->items([
-                                (new Input('db_user'))
-                                    ->size(30)
-                                    ->maxlength(255)
-                                    ->value(Html::escapeHTML($this->vars['db_user']))
-                                    ->label((new Label(__('Database User Name:'), Label::OUTSIDE_TEXT_BEFORE))),
-                            ]),
-                        (new Para())
-                            ->items([
-                                (new Password('db_pwd'))
-                                    ->size(30)
-                                    ->maxlength(255)
-                                    ->value(Html::escapeHTML($this->vars['db_pwd']))
-                                    ->label((new Label(__('Database Password:'), Label::OUTSIDE_TEXT_BEFORE))),
-                            ]),
-                        (new Para())
-                            ->items([
-                                (new Input('db_prefix'))
-                                    ->size(30)
-                                    ->maxlength(255)
-                                    ->value(Html::escapeHTML($this->vars['db_prefix']))
-                                    ->label((new Label(__('Database Tables Prefix:'), Label::OUTSIDE_TEXT_BEFORE))),
+                                (new Para())
+                                    ->items([
+                                        (new Text(null, __('We first need some information about your old WordPress installation.'))),
+                                    ]),
+                                (new Para())
+                                    ->items([
+                                        (new Input('db_host'))
+                                            ->size(30)
+                                            ->maxlength(255)
+                                            ->value(Html::escapeHTML($this->vars['db_host']))
+                                            ->label((new Label(__('Database Host Name:'), Label::OUTSIDE_TEXT_BEFORE))),
+                                    ]),
+                                (new Para())
+                                    ->items([
+                                        (new Input('db_name'))
+                                            ->size(30)
+                                            ->maxlength(255)
+                                            ->value(Html::escapeHTML($this->vars['db_name']))
+                                            ->label((new Label(__('Database Name:'), Label::OUTSIDE_TEXT_BEFORE))),
+                                    ]),
+                                (new Para())
+                                    ->items([
+                                        (new Input('db_user'))
+                                            ->size(30)
+                                            ->maxlength(255)
+                                            ->value(Html::escapeHTML($this->vars['db_user']))
+                                            ->label((new Label(__('Database User Name:'), Label::OUTSIDE_TEXT_BEFORE))),
+                                    ]),
+                                (new Para())
+                                    ->items([
+                                        (new Password('db_pwd'))
+                                            ->size(30)
+                                            ->maxlength(255)
+                                            ->value(Html::escapeHTML($this->vars['db_pwd']))
+                                            ->label((new Label(__('Database Password:'), Label::OUTSIDE_TEXT_BEFORE))),
+                                    ]),
+                                (new Para())
+                                    ->items([
+                                        (new Input('db_prefix'))
+                                            ->size(30)
+                                            ->maxlength(255)
+                                            ->value(Html::escapeHTML($this->vars['db_prefix']))
+                                            ->label((new Label(__('Database Tables Prefix:'), Label::OUTSIDE_TEXT_BEFORE))),
+                                    ]),
                             ]),
                         (new Text('h3', __('Entries import options')))->class('vertical-separator'),
                         (new Div())
@@ -437,7 +598,7 @@ class ModuleImportWp extends Module
                 ->render();
 
                 printf(
-                    $this->imForm(1, __('General information'), __('Import my blog now')),
+                    $this->imForm(1, __('General information'), __('Import my blog now'), true),
                     $text
                 );
 
@@ -467,8 +628,8 @@ class ModuleImportWp extends Module
                 $text = sprintf(
                     __('Importing entries from %1$d to %2$d / %3$d'),
                     $this->post_offset,
-                    min([$this->post_offset + $this->post_limit, $this->post_count]),
-                    $this->post_count
+                    min([$this->post_offset + $this->post_limit, $this->vars['post_count']]),
+                    $this->vars['post_count']
                 );
                 printf(
                     $this->imForm(5, $text),
@@ -486,6 +647,9 @@ class ModuleImportWp extends Module
                             ->text(__('Every newly imported user has received a random password ' .
                             'and will need to ask for a new one by following the "I forgot my password" link on the login page ' .
                             '(Their registered email address has to be valid.)')),
+                        (new Note())
+                            ->class('message')
+                            ->text(__('Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management.')),
                     ])
                 ->render();
 
@@ -501,16 +665,23 @@ class ModuleImportWp extends Module
      * @param   int     $step           The step
      * @param   string  $legend         The legend
      * @param   string  $submit_value   The submit value
+     * @param   bool    $upload         Form with file upload
      */
-    protected function imForm(int $step, string $legend, ?string $submit_value = null): string
+    protected function imForm(int $step, string $legend, ?string $submit_value = null, bool $upload = false): string
     {
         if (!(bool) $submit_value) {
             $submit_value = __('next step') . ' >';
         }
 
-        return (new Form('im-form'))
+        $form = (new Form('im-form'))
             ->method('post')
-            ->action($this->getURL(true))
+            ->action($this->getURL(true));
+
+        if ($upload) {
+            $form->enctype('multipart/form-data');
+        }
+
+        return $form
             ->fields([
                 (new Text('h3', $legend))->class('vertical-separator'),
                 ...My::hiddenFields(),
@@ -538,6 +709,96 @@ class ModuleImportWp extends Module
         App::backend()->notices()->error('<strong>' . __('Errors:') . '</strong>' . '<p>' . $e->getMessage() . '</p>', false, false);
     }
 
+    // Sources
+
+    /**
+     * Get the WordPress export files from blog public directory.
+     *
+     * @return  array<string, string>   The public files (filename, path).
+     */
+    protected function getPublicFiles(): array
+    {
+        $public_files = [];
+        $dir          = @dir(App::blog()->publicPath());
+        if ($dir !== false) {
+            while (($entry = $dir->read()) !== false) {
+                $entry_path = $dir->path . '/' . $entry;
+                if (str_ends_with(strtolower($entry), '.xml') && is_file($entry_path) && is_readable($entry_path) && WpXmlReader::check($entry_path)) {
+                    $public_files[$entry] = $entry_path;
+                }
+            }
+
+            $dir->close();
+        }
+
+        ksort($public_files);
+
+        return $public_files;
+    }
+
+    /**
+     * Set the WordPress export file from upload or public directory.
+     *
+     * @throws  Exception
+     */
+    protected function setXmlFile(): void
+    {
+        $public = is_string($public = $_POST['public_xml_file'] ?? '') ? $public : '';
+
+        if (isset($_FILES['xml_file']) && is_array($_FILES['xml_file']) && is_string($_FILES['xml_file']['name'] ?? null) && $_FILES['xml_file']['name'] !== '') {
+            /**
+             * @var array{name: string, type: string, size: int, tmp_name: string, error?: int, full_path: string}  $upload
+             */
+            $upload = $_FILES['xml_file'];
+            Files::uploadStatus($upload);
+
+            $file = App::config()->cacheRoot() . '/wp-import-' . md5(uniqid('', true)) . '.xml';
+            if (!move_uploaded_file($upload['tmp_name'], $file)) {
+                throw new Exception(__('Unable to move uploaded file.'));
+            }
+
+            if (!WpXmlReader::check($file)) {
+                @unlink($file);
+
+                throw new Exception(__('This file is not a WordPress export file.'));
+            }
+
+            $this->cleanFile();
+            $this->vars['xml_file']   = $file;
+            $this->vars['xml_unlink'] = 1;
+        } elseif ($public !== '' && in_array($public, $this->getPublicFiles(), true)) {
+            $this->cleanFile();
+            $this->vars['xml_file']   = $public;
+            $this->vars['xml_unlink'] = 0;
+        } elseif ($this->vars['xml_file'] === '' || !is_file($this->vars['xml_file'])) {
+            throw new Exception(__('Please choose a WordPress export file.'));
+        }
+
+        try {
+            // Scan and check file
+            $this->xml();
+        } catch (Exception $exception) {
+            $this->cleanFile();
+            $this->writeVars();
+
+            throw $exception;
+        }
+    }
+
+    /**
+     * WordPress export file reader init.
+     *
+     * @throws  Exception
+     */
+    protected function xml(): WpXmlReader
+    {
+        if (!$this->wordpress_xml instanceof WpXmlReader) {
+            $this->wordpress_xml = new WpXmlReader($this->vars['xml_file']);
+        }
+
+        return $this->wordpress_xml;
+    }
+
     /**
      * DB init.
      *
@@ -545,13 +806,13 @@ class ModuleImportWp extends Module
      */
     protected function db(): ConnectionInterface
     {
-        if (isset($this->wordpress_db)) {
+        if ($this->wordpress_db instanceof ConnectionInterface) {
             return $this->wordpress_db;
         }
 
         $db = App::db()->newCon('mysqli', $this->vars['db_host'], $this->vars['db_name'], $this->vars['db_user'], $this->vars['db_pwd']);
 
-        $rs = $db->select("SHOW TABLES LIKE '" . $this->vars['db_prefix'] . "%'");
+        $rs = $db->select("SHOW TABLES LIKE '" . $db->escapeStr(addcslashes($this->vars['db_prefix'], '%_')) . "%'");
         if ($rs->isEmpty()) {
             throw new Exception(__('WordPress tables not found.'));
         }
@@ -563,26 +824,479 @@ class ModuleImportWp extends Module
             }
         }
 
-        # Set this to read data as they were written
-        try {
-            $db->execute('SET NAMES DEFAULT');
-        } catch (Exception) {
+        # Read data as they were written, according to WordPress tables charset
+        $rs_status = $db->select("SHOW TABLE STATUS LIKE '" . $db->escapeStr(addcslashes($this->dbTable('posts'), '%_')) . "'");
+        $collation = is_string($rs_status->Collation) ? strtolower($rs_status->Collation) : '';
+        $charset   = match (true) {
+            str_starts_with($collation, 'utf8mb4') => 'utf8mb4',
+            str_starts_with($collation, 'utf8')    => 'utf8',
+            // Old WordPress versions wrote UTF-8 strings in latin1 tables
+            str_starts_with($collation, 'latin1') => 'latin1',
+            default                               => '',
+        };
+
+        if ($charset !== '') {
+            $db->execute('SET NAMES ' . $charset);
+        } else {
+            try {
+                $db->execute('SET NAMES DEFAULT');
+            } catch (Exception) {
+            }
+
+            $db->execute('SET CHARACTER SET DEFAULT');
+            $db->execute('SET COLLATION_CONNECTION = DEFAULT');
+            $db->execute('SET COLLATION_SERVER = DEFAULT');
+            $db->execute('SET CHARACTER_SET_SERVER = DEFAULT');
+            $db->execute('SET CHARACTER_SET_DATABASE = DEFAULT');
         }
-
-        $db->execute('SET CHARACTER SET DEFAULT');
-        $db->execute('SET COLLATION_CONNECTION = DEFAULT');
-        $db->execute('SET COLLATION_SERVER = DEFAULT');
-        $db->execute('SET CHARACTER_SET_SERVER = DEFAULT');
-        $db->execute('SET CHARACTER_SET_DATABASE = DEFAULT');
-
-        $this->post_count = is_numeric($post_count = $db->select(
-            'SELECT COUNT(ID) FROM ' . $this->vars['db_prefix'] . 'posts ' .
-            'WHERE post_type = \'post\' OR post_type = \'page\''
-        )->f(0)) ? (int) $post_count : 0;
 
         $this->wordpress_db = $db;
 
+        $this->vars['post_count'] = is_numeric($post_count = $db->select(
+            'SELECT COUNT(ID) FROM ' . $this->dbTable('posts') . ' ' .
+            'WHERE ' . $this->dbPostsWhere()
+        )->f(0)) ? (int) $post_count : 0;
+
         return $db;
+    }
+
+    /**
+     * Close WordPress database connection.
+     */
+    protected function closeDb(): void
+    {
+        if ($this->wordpress_db instanceof ConnectionInterface) {
+            $this->wordpress_db->close();
+            $this->wordpress_db = null;
+        }
+    }
+
+    /**
+     * Get a WordPress table name.
+     *
+     * @param   string  $table  The table name, without prefix
+     */
+    protected function dbTable(string $table): string
+    {
+        return $this->vars['db_prefix'] . $table;
+    }
+
+    /**
+     * Get WordPress entries SQL condition.
+     */
+    protected function dbPostsWhere(string $alias = ''): string
+    {
+        return $alias . "post_type IN ('post', 'page') " .
+            'AND ' . $alias . "post_status NOT IN ('" . implode("', '", self::SKIPPED_STATUS) . "') ";
+    }
+
+    /**
+     * Get a WordPress option.
+     *
+     * @param   string  $name   The option name
+     */
+    protected function dbOption(string $name): string
+    {
+        $value = $this->db()->select(
+            'SELECT option_value FROM ' . $this->dbTable('options') . ' ' .
+            "WHERE option_name = '" . $this->db()->escapeStr($name) . "'"
+        )->f(0);
+
+        return is_string($value) || is_numeric($value) ? (string) $value : '';
+    }
+
+    /**
+     * Get users.
+     *
+     * @return  list<WpUser>
+     */
+    protected function readUsers(): array
+    {
+        if ($this->vars['source'] === self::SOURCE_XML) {
+            return $this->xml()->users();
+        }
+
+        // Variable data helpers
+        $_Str = fn (mixed $var): string => is_string($var) || is_numeric($var) ? (string) $var : '';
+
+        $db    = $this->db();
+        $users = [];
+        $rs    = $db->select('SELECT * FROM ' . $this->dbTable('users') . ' ORDER BY ID ASC');
+        while ($rs->fetch()) {
+            $user = [
+                'wp_id'        => is_numeric($rs->ID) ? (int) $rs->ID : 0,
+                'login'        => $_Str($rs->user_login),
+                'email'        => $_Str($rs->user_email),
+                'url'          => $_Str($rs->user_url),
+                'display_name' => $_Str($rs->display_name),
+                'registered'   => $_Str($rs->user_registered),
+                'first_name'   => '',
+                'last_name'    => '',
+                'description'  => '',
+                'rich_editing' => null,
+                'role'         => '',
+            ];
+
+            $level   = null;
+            $rs_meta = $db->select('SELECT meta_key, meta_value FROM ' . $this->dbTable('usermeta') . ' WHERE user_id = ' . $user['wp_id']);
+            while ($rs_meta->fetch()) {
+                $meta_value = $_Str($rs_meta->meta_value);
+                switch ($rs_meta->meta_key) {
+                    case 'first_name':
+                        $user['first_name'] = $meta_value;
+
+                        break;
+                    case 'last_name':
+                        $user['last_name'] = $meta_value;
+
+                        break;
+                    case 'description':
+                        $user['description'] = $meta_value;
+
+                        break;
+                    case 'rich_editing':
+                        $user['rich_editing'] = $meta_value === 'true';
+
+                        break;
+                    case $this->vars['db_prefix'] . 'capabilities':
+                        // Serialized array of roles
+                        $caps = @unserialize($meta_value, ['allowed_classes' => false]);
+                        if (is_array($caps)) {
+                            foreach (['administrator', 'editor', 'author', 'contributor', 'subscriber'] as $role) {
+                                if (isset($caps[$role]) && (bool) $caps[$role]) {
+                                    $user['role'] = $role;
+
+                                    break;
+                                }
+                            }
+                        }
+
+                        break;
+                    case $this->vars['db_prefix'] . 'user_level':
+                        // Deprecated in WordPress but still there
+                        $level = (int) $meta_value;
+
+                        break;
+                }
+            }
+
+            if ($user['role'] === '' && $level !== null) {
+                $user['role'] = match (true) {
+                    $level >= 8  => 'administrator',
+                    $level >= 5  => 'editor',
+                    $level >= 2  => 'author',
+                    $level === 1 => 'contributor',
+                    default      => 'subscriber',
+                };
+            }
+
+            $users[] = $user;
+        }
+
+        return $users;
+    }
+
+    /**
+     * Get categories, sorted by WordPress term id.
+     *
+     * @return  list<WpCategory>
+     */
+    protected function readCategories(): array
+    {
+        if ($this->vars['source'] === self::SOURCE_XML) {
+            return $this->xml()->categories();
+        }
+
+        $rs = $this->db()->select(
+            'SELECT t.term_id, t.name, t.slug, x.description, x.parent ' .
+            'FROM ' . $this->dbTable('terms') . ' AS t, ' . $this->dbTable('term_taxonomy') . ' AS x ' .
+            "WHERE x.taxonomy = 'category' " .
+            'AND t.term_id = x.term_id ' .
+            'ORDER BY t.term_id ASC'
+        );
+
+        $categories = [];
+        $slugs      = [];
+        $parents    = [];
+        while ($rs->fetch()) {
+            $term_id = is_numeric($rs->term_id) ? (int) $rs->term_id : 0;
+            $slug    = is_string($rs->slug) ? rawurldecode($rs->slug) : '';
+
+            $slugs[$term_id]   = $slug;
+            $parents[$term_id] = is_numeric($rs->parent) ? (int) $rs->parent : 0;
+            $categories[]      = [
+                'term_id'     => $term_id,
+                'slug'        => $slug,
+                'name'        => is_string($rs->name) ? $rs->name : '',
+                'description' => is_string($rs->description) ? $rs->description : '',
+                'parent'      => '',
+            ];
+        }
+
+        // Parents as slug, as in WordPress export file
+        foreach ($categories as $k => $category) {
+            $categories[$k]['parent'] = $slugs[$parents[$category['term_id']]] ?? '';
+        }
+
+        return $categories;
+    }
+
+    /**
+     * Get the slug of the WordPress default category ("Uncategorized").
+     */
+    protected function readDefaultCategory(): string
+    {
+        $term_id = 1;
+        if ($this->vars['source'] === self::SOURCE_DB) {
+            $option = $this->dbOption('default_category');
+            if (is_numeric($option)) {
+                $term_id = (int) $option;
+            }
+        }
+
+        $categories = $this->readCategories();
+        foreach ($categories as $category) {
+            if ($category['term_id'] === $term_id) {
+                return $category['slug'];
+            }
+        }
+
+        // Old export files have no term id, use WordPress default category slug
+        foreach ($categories as $category) {
+            if ($category['slug'] === 'uncategorized') {
+                return $category['slug'];
+            }
+        }
+
+        return '';
+    }
+
+    /**
+     * Get links.
+     *
+     * @return  list<WpLink>
+     */
+    protected function readLinks(): array
+    {
+        $links = [];
+        if ($this->vars['source'] !== self::SOURCE_DB) {
+            return $links;
+        }
+
+        $db = $this->db();
+        if (!isset($this->has_table[$this->dbTable('links')])) {
+            return $links;
+        }
+
+        $rs = $db->select('SELECT * FROM ' . $this->dbTable('links') . ' ORDER BY link_id ASC');
+        while ($rs->fetch()) {
+            $links[] = [
+                'url'         => is_string($rs->link_url) ? $rs->link_url : '',
+                'name'        => is_string($rs->link_name) ? $rs->link_name : '',
+                'description' => is_string($rs->link_description) ? $rs->link_description : '',
+                'rel'         => is_string($rs->link_rel) ? $rs->link_rel : '',
+            ];
+        }
+
+        return $links;
+    }
+
+    /**
+     * Get entries.
+     *
+     * @param   int     $offset     The offset
+     * @param   int     $limit      The limit
+     *
+     * @return  iterable<int, WpPost>
+     */
+    protected function readPosts(int $offset, int $limit): iterable
+    {
+        if ($this->vars['source'] === self::SOURCE_XML) {
+            return $this->xml()->posts($offset, $limit);
+        }
+
+        $db = $this->db();
+
+        // Variable data helpers
+        $_Str = fn (mixed $var): string => is_string($var) || is_numeric($var) ? (string) $var : '';
+
+        $rs = $db->select(
+            'SELECT p.*, u.user_login AS author_login, u.user_nicename AS author_nicename ' .
+            'FROM ' . $this->dbTable('posts') . ' AS p ' .
+            'LEFT JOIN ' . $this->dbTable('users') . ' AS u ON u.ID = p.post_author ' .
+            'WHERE ' . $this->dbPostsWhere('p.') .
+            'ORDER BY p.ID ASC ' .
+            $db->limit($offset, $limit)
+        );
+
+        $posts = [];
+        while ($rs->fetch()) {
+            $wp_id = is_numeric($rs->ID) ? (int) $rs->ID : 0;
+
+            // Categories and tags (terms are linked to posts through term_taxonomy_id, not term_id)
+            $categories = [];
+            $tags       = [];
+            $rs_terms   = $db->select(
+                'SELECT t.term_id, t.name, t.slug, x.taxonomy ' .
+                'FROM ' . $this->dbTable('terms') . ' AS t, ' .
+                $this->dbTable('term_taxonomy') . ' AS x, ' .
+                $this->dbTable('term_relationships') . ' AS r ' .
+                'WHERE t.term_id = x.term_id ' .
+                "AND x.taxonomy IN ('category', 'post_tag') " .
+                'AND x.term_taxonomy_id = r.term_taxonomy_id ' .
+                'AND r.object_id = ' . $wp_id . ' ' .
+                'ORDER BY t.term_id ASC'
+            );
+            while ($rs_terms->fetch()) {
+                $name = $_Str($rs_terms->name);
+                if ($rs_terms->taxonomy === 'category') {
+                    $categories[] = ['slug' => rawurldecode($_Str($rs_terms->slug)), 'name' => $name];
+                } elseif ($name !== '') {
+                    $tags[] = $name;
+                }
+            }
+
+            // Comments
+            $comments    = [];
+            $rs_comments = $db->select(
+                'SELECT * FROM ' . $this->dbTable('comments') . ' ' .
+                'WHERE comment_post_ID = ' . $wp_id . ' ' .
+                'ORDER BY comment_ID ASC'
+            );
+            while ($rs_comments->fetch()) {
+                $comments[] = [
+                    'author'   => $_Str($rs_comments->comment_author),
+                    'email'    => $_Str($rs_comments->comment_author_email),
+                    'url'      => $_Str($rs_comments->comment_author_url),
+                    'ip'       => $_Str($rs_comments->comment_author_IP),
+                    'date'     => $_Str($rs_comments->comment_date),
+                    'content'  => $_Str($rs_comments->comment_content),
+                    'approved' => $_Str($rs_comments->comment_approved),
+                    'type'     => $_Str($rs_comments->comment_type),
+                ];
+            }
+
+            $post = [
+                'wp_id'          => $wp_id,
+                'author'         => $_Str($rs->author_login),
+                'title'          => $_Str($rs->post_title),
+                'date'           => $_Str($rs->post_date),
+                'modified'       => $_Str($rs->post_modified),
+                'name'           => rawurldecode($_Str($rs->post_name)),
+                'type'           => $_Str($rs->post_type),
+                'status'         => $_Str($rs->post_status),
+                'password'       => $_Str($rs->post_password),
+                'comment_status' => $_Str($rs->comment_status),
+                'ping_status'    => $_Str($rs->ping_status),
+                'content'        => $_Str($rs->post_content),
+                'url'            => '',
+                'categories'     => $categories,
+                'tags'           => $tags,
+                'pings'          => array_values(array_filter(array_map(trim(...), preg_split('/\s+/', $_Str($rs->pinged)) ?: []), fn (string $url): bool => $url !== '')),
+                'comments'       => $comments,
+            ];
+
+            if ($post['type'] === 'post' && $this->vars['permalink_template'] !== '') {
+                $post['url'] = $this->dbPermalink($post, $_Str($rs->author_nicename));
+            }
+
+            $posts[] = $post;
+        }
+
+        return $posts;
+    }
+
+    /**
+     * Build entry URL from WordPress permalink structure.
+     *
+     * @param   WpPost  $post       The entry
+     * @param   string  $author     The author nicename
+     */
+    protected function dbPermalink(array $post, string $author): string
+    {
+        $ts = (int) strtotime($post['date']);
+
+        $url = str_replace(
+            $this->permalink_tags,
+            [
+                date('Y', $ts),
+                date('m', $ts),
+                date('d', $ts),
+                date('H', $ts),
+                date('i', $ts),
+                date('s', $ts),
+                $post['name'] !== '' ? $post['name'] : (string) $post['wp_id'],
+                (string) $post['wp_id'],
+                $this->dbCategoryPath($post['categories'][0]['slug'] ?? ''),
+                $author,
+            ],
+            $this->vars['permalink_template']
+        );
+
+        return trim($url, '/');
+    }
+
+    /**
+     * Get a category path (parents slugs and category slug), as in WordPress permalinks.
+     *
+     * @param   string  $slug   The category slug
+     */
+    protected function dbCategoryPath(string $slug): string
+    {
+        if ($slug === '') {
+            return '';
+        }
+
+        if ($this->category_parents === null) {
+            $this->category_parents = [];
+            foreach ($this->readCategories() as $category) {
+                $this->category_parents[$category['slug']] = $category['parent'];
+            }
+        }
+
+        $path = [$slug];
+        // Limit depth to avoid infinite loop on broken data
+        while (count($path) < 20 && ($parent = $this->category_parents[$path[0]] ?? '') !== '' && !in_array($parent, $path, true)) {
+            array_unshift($path, $parent);
+        }
+
+        return implode('/', $path);
+    }
+
+    // Import
+
+    /**
+     * Get Dotclear permissions from WordPress role.
+     *
+     * @param   string  $role   The role
+     *
+     * @return  array<string, bool>
+     */
+    protected function rolePermissions(string $role): array
+    {
+        return match ($role) {
+            'administrator' => [
+                'admin' => true,
+            ],
+            'editor' => [
+                'contentadmin' => true,
+                'categories'   => true,
+                'media_admin'  => true,
+                'pages'        => true,
+                'blogroll'     => true,
+            ],
+            'author' => [
+                'contentadmin' => true,
+                'media'        => true,
+            ],
+            'subscriber' => [],
+            // Contributor and unknown role (export file)
+            default => [
+                'usage'   => true,
+                'publish' => true,
+                'delete'  => true,
+            ],
+        };
     }
 
     /**
@@ -590,118 +1304,67 @@ class ModuleImportWp extends Module
      */
     protected function importUsers(): void
     {
-        $db        = $this->db();
-        $wp_prefix = $this->vars['db_prefix'];
-        $rs        = $db->select('SELECT * FROM ' . $wp_prefix . 'users');
-
-        // Variable data helpers
-        $_Str = fn (mixed $var, string $default = ''): string => $var !== null && is_string($val = $var) ? $val : $default;
+        $users = $this->readUsers();
 
         try {
             $this->con->begin();
 
-            while ($rs->fetch()) {
-                $user_id = is_string($user_id = $rs->user_login) ? $user_id : '';
-                $user_id = (string) preg_replace('/[^A-Za-z0-9@._-]/', '-', $user_id);
-                $wp_id   = is_numeric($rs->ID) ? (int) $rs->ID : 0;
-                if ($user_id !== '' && $wp_id !== 0 && !App::users()->userExists($user_id)) {
-                    $this->vars['user_ids'][$wp_id] = $user_id;
+            foreach ($users as $user) {
+                $user_id = (string) preg_replace('/[^A-Za-z0-9@._-]/', '-', $user['login']);
+                if ($user_id === '') {
+                    continue;
+                }
 
-                    $cur = App::auth()->openUserCursor();
-                    $cur->setStrField('user_id', $user_id);
-                    $cur->setStrField('user_pwd', Crypt::createPassword());
-                    $cur->setStrField('user_displayname', $_Str($rs->user_nicename));
-                    $cur->setStrField('user_email', $_Str($rs->user_email));
-                    $cur->setStrField('user_url', $_Str($rs->user_url));
-                    $cur->setStrField('user_creadt', $_Str($rs->user_registered));
-                    $cur->setStrField('user_lang', App::blog()->settings()->get('system')->getStr('lang'));
-                    $cur->setStrField('user_tz', App::blog()->settings()->get('system')->getStr('blog_timezone'));
-
-                    $permissions = [];
-                    $rs_meta     = $db->select('SELECT * FROM ' . $wp_prefix . 'usermeta WHERE user_id = ' . $wp_id);
-                    while ($rs_meta->fetch()) {
-                        switch ($rs_meta->meta_key) {
-                            case 'first_name':
-                                $meta_value = is_string($meta_value = $rs_meta->meta_value) ? $meta_value : '';
-                                $cur->setStrField('user_firstname', Txt::cleanStr($meta_value));
-
-                                break;
-                            case 'last_name':
-                                $meta_value = is_string($meta_value = $rs_meta->meta_value) ? $meta_value : '';
-                                $cur->setStrField('user_name', Txt::cleanStr($meta_value));
-
-                                break;
-                            case 'description':
-                                $meta_value = is_string($meta_value = $rs_meta->meta_value) ? $meta_value : '';
-                                $cur->setStrField('user_desc', Txt::cleanStr($meta_value));
-
-                                break;
-                            case 'rich_editing':
-                                $meta_value = is_string($meta_value = $rs_meta->meta_value) ? $meta_value : '';
-                                $cur->setField('user_options', new ArrayObject([
-                                    'enable_wysiwyg' => $meta_value === 'true',
-                                ]));
-
-                                break;
-                            case 'wp_user_level':
-                                $meta_value = is_numeric($meta_value = $rs_meta->meta_value) ? (int) $meta_value : 0;
-                                switch ($meta_value) {
-                                    case 0: # Subscriber
-                                        $cur->setIntField('user_status', App::status()->user()::DISABLED);
-
-                                        break;
-                                    case 1: # Contributor
-                                        $permissions['usage']   = true;
-                                        $permissions['publish'] = true;
-                                        $permissions['delete']  = true;
-
-                                        break;
-                                    case 2: # Author
-                                    case 3:
-                                    case 4:
-                                        $permissions['contentadmin'] = true;
-                                        $permissions['media']        = true;
-
-                                        break;
-                                    case 5: # Editor
-                                    case 6:
-                                    case 7:
-                                        $permissions['contentadmin'] = true;
-                                        $permissions['categories']   = true;
-                                        $permissions['media_admin']  = true;
-                                        $permissions['pages']        = true;
-                                        $permissions['blogroll']     = true;
-
-                                        break;
-                                    case 8: # Administrator
-                                    case 9:
-                                    case 10:
-                                        $permissions['admin'] = true;
-
-                                        break;
-                                }
-
-                                break;
-                        }
+                if (App::users()->userExists($user_id)) {
+                    // Same user (same login and email, ie: second import), keep it as entries author
+                    if ($user['email'] !== '' && App::users()->getUser($user_id)->strField('user_email') === $user['email']) {
+                        $this->vars['user_ids'][$user['login']] = $user_id;
                     }
 
-                    App::users()->addUser($cur);
-                    App::users()->setUserBlogPermissions(
-                        $cur->strField('user_id'),
-                        $this->blog_id,
-                        $permissions
-                    );
+                    continue;
                 }
+
+                $this->vars['user_ids'][$user['login']] = $user_id;
+
+                $cur = App::auth()->openUserCursor();
+                $cur->setStrField('user_id', $user_id);
+                $cur->setStrField('user_pwd', Crypt::createPassword());
+                $cur->setStrField('user_displayname', Txt::cleanStr($user['display_name']));
+                $cur->setStrField('user_firstname', Txt::cleanStr($user['first_name']));
+                $cur->setStrField('user_name', Txt::cleanStr($user['last_name']));
+                $cur->setStrField('user_desc', Txt::cleanStr($user['description']));
+                $cur->setStrField('user_email', $user['email']);
+                $cur->setStrField('user_url', $user['url']);
+                if ($user['registered'] !== '' && !str_starts_with($user['registered'], '0000')) {
+                    $cur->setStrField('user_creadt', $user['registered']);
+                }
+                $cur->setStrField('user_lang', App::blog()->settings()->get('system')->getStr('lang'));
+                $cur->setStrField('user_tz', App::blog()->settings()->get('system')->getStr('blog_timezone'));
+                if ($user['rich_editing'] !== null) {
+                    $cur->setField('user_options', new ArrayObject([
+                        'enable_wysiwyg' => $user['rich_editing'],
+                    ]));
+                }
+                if ($user['role'] === 'subscriber') {
+                    $cur->setIntField('user_status', App::status()->user()::DISABLED);
+                }
+
+                App::users()->addUser($cur);
+                App::users()->setUserBlogPermissions(
+                    $user_id,
+                    $this->blog_id,
+                    $this->rolePermissions($user['role'])
+                );
             }
 
             $this->con->commit();
-            $db->close();
             $this->writeVars();
         } catch (Exception $exception) {
             $this->con->rollback();
-            $db->close();
 
             throw $exception;
+        } finally {
+            $this->closeDb();
         }
     }
 
@@ -710,54 +1373,98 @@ class ModuleImportWp extends Module
      */
     protected function importCategories(): void
     {
-        $db        = $this->db();
-        $wp_prefix = $this->vars['db_prefix'];
-        $rs        = $db->select(
-            'SELECT * FROM ' . $wp_prefix . 'terms AS t, ' . $wp_prefix . 'term_taxonomy AS x ' .
-            'WHERE x.taxonomy = \'category\' ' .
-            'AND t.term_id = x.term_id ' .
-            ((bool) $this->vars['ignore_first_cat'] ? 'AND t.term_id <> 1 ' : '') .
-            'ORDER BY t.term_id ASC'
-        );
-
         try {
+            $this->vars['ignored_cat'] = (bool) $this->vars['ignore_first_cat'] ? $this->readDefaultCategory() : '';
+
+            // Keep categories to import and build tree
+            $categories = [];
+            foreach ($this->readCategories() as $category) {
+                if ($category['slug'] !== '' && $category['slug'] !== $this->vars['ignored_cat'] && !isset($categories[$category['slug']])) {
+                    $categories[$category['slug']] = $category;
+                }
+            }
+
+            $children = [];
+            foreach ($categories as $slug => $category) {
+                // Unknown or ignored parent: set as root category
+                $parent              = isset($categories[$category['parent']]) && $category['parent'] !== $slug ? $category['parent'] : '';
+                $children[$parent][] = $slug;
+            }
+
             $this->con->execute(
                 'DELETE FROM ' . $this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME . ' ' .
                 "WHERE blog_id = '" . $this->con->escapeStr($this->blog_id) . "' "
             );
 
+            $this->vars['cat_ids'] = [];
+
             $ord = 2;
-            while ($rs->fetch()) {
-                $cat_title = is_string($cat_title = $rs->name) ? $cat_title : '';
-                $cat_desc  = is_string($cat_desc = $rs->description) ? $cat_desc : '';
-                $cat_url   = is_string($cat_url = $rs->slug) ? $cat_url : '';
-                $cat_id    = is_numeric($rs->term_id) ? (int) $rs->term_id : 0;
+            $this->insertCategories($categories, $children, '', '', $ord);
 
-                $cur = App::blog()->categories()->openCategoryCursor();
-                $cur->setStrField('blog_id', $this->blog_id);
-                $cur->setStrField('cat_title', Txt::cleanStr($cat_title));
-                $cur->setStrField('cat_desc', Txt::cleanStr($cat_desc));
-                $cur->setStrField('cat_url', Txt::cleanStr($cat_url));
-                $cur->setIntField('cat_lft', $ord++);
-                $cur->setIntField('cat_rgt', $ord++);
-
-                $new_cat_id = is_numeric($new_cat_id = (new MetaRecord($this->con->select(
-                    'SELECT MAX(cat_id) FROM ' . $this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME
-                )))->f(0)) ? (int) $new_cat_id : 0;
-                $new_cat_id++;
-
-                $cur->setIntField('cat_id', $new_cat_id);
-                $this->vars['cat_ids'][$cat_id] = $new_cat_id;
-                $cur->insert();
-            }
-
-            $db->close();
             $this->writeVars();
-        } catch (Exception $exception) {
-            $db->close();
-
-            throw $exception;
+        } finally {
+            $this->closeDb();
         }
+    }
+
+    /**
+     * Insert categories recursively (nested set).
+     *
+     * @param   array<string, WpCategory>           $categories     The categories
+     * @param   array<string, list<string>>         $children       The children slugs by parent slug
+     * @param   string                              $parent         The parent slug
+     * @param   string                              $parent_url     The parent Dotclear URL
+     * @param   int                                 $ord            The current nested set position
+     */
+    protected function insertCategories(array $categories, array $children, string $parent, string $parent_url, int &$ord): void
+    {
+        foreach ($children[$parent] ?? [] as $slug) {
+            $category = $categories[$slug];
+            $cat_url  = ($parent_url !== '' ? $parent_url . '/' : '') . Txt::cleanStr($slug);
+
+            $new_cat_id = is_numeric($new_cat_id = (new MetaRecord($this->con->select(
+                'SELECT MAX(cat_id) FROM ' . $this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME
+            )))->f(0)) ? (int) $new_cat_id : 0;
+            $new_cat_id++;
+
+            $cur = App::blog()->categories()->openCategoryCursor();
+            $cur->setIntField('cat_id', $new_cat_id);
+            $cur->setStrField('blog_id', $this->blog_id);
+            $cur->setStrField('cat_title', Txt::cleanStr($category['name'] !== '' ? $category['name'] : $slug));
+            $cur->setStrField('cat_desc', Txt::cleanStr($category['description']));
+            $cur->setStrField('cat_url', $cat_url);
+
+            // Nested set: right position depends on descendants count
+            $cat_lft = $ord;
+            $cat_rgt = $cat_lft + 1 + 2 * $this->countDescendants($children, $slug);
+            $cur->setIntField('cat_lft', $cat_lft);
+            $cur->setIntField('cat_rgt', $cat_rgt);
+            $cur->insert();
+
+            $this->vars['cat_ids'][$slug] = $new_cat_id;
+
+            // Then children, inside parent bounds
+            $sub_ord = $cat_lft + 1;
+            $this->insertCategories($categories, $children, $slug, $cat_url, $sub_ord);
+
+            $ord = $cat_rgt + 1;
+        }
+    }
+
+    /**
+     * Count descendants of a category.
+     *
+     * @param   array<string, list<string>>     $children   The children slugs by parent slug
+     * @param   string                          $slug       The category slug
+     */
+    protected function countDescendants(array $children, string $slug): int
+    {
+        $count = 0;
+        foreach ($children[$slug] ?? [] as $child) {
+            $count += 1 + $this->countDescendants($children, $child);
+        }
+
+        return $count;
     }
 
     /**
@@ -765,28 +1472,21 @@ class ModuleImportWp extends Module
      */
     protected function importLinks(): void
     {
-        $db        = $this->db();
-        $wp_prefix = $this->vars['db_prefix'];
-        $rs        = $db->select('SELECT * FROM ' . $wp_prefix . 'links ORDER BY link_id ASC');
-
         try {
+            $links = $this->readLinks();
+
             $this->con->execute(
                 'DELETE FROM ' . $this->prefix . Blogroll::LINK_TABLE_NAME . ' ' .
                 "WHERE blog_id = '" . $this->con->escapeStr($this->blog_id) . "' "
             );
 
-            while ($rs->fetch()) {
-                $link_href  = is_string($link_href = $rs->link_url) ? $link_href : '';
-                $link_title = is_string($link_title = $rs->link_name) ? $link_title : '';
-                $link_desc  = is_string($link_desc = $rs->link_description) ? $link_desc : '';
-                $link_xfn   = is_string($link_xfn = $rs->link_rel) ? $link_xfn : '';
-
+            foreach ($links as $link) {
                 $cur = $this->con->openCursor($this->prefix . Blogroll::LINK_TABLE_NAME);
                 $cur->setStrField('blog_id', $this->blog_id);
-                $cur->setStrField('link_href', Txt::cleanStr($link_href));
-                $cur->setStrField('link_title', Txt::cleanStr($link_title));
-                $cur->setStrField('link_desc', Txt::cleanStr($link_desc));
-                $cur->setStrField('link_xfn', Txt::cleanStr($link_xfn));
+                $cur->setStrField('link_href', Txt::cleanStr($link['url']));
+                $cur->setStrField('link_title', Txt::cleanStr($link['name']));
+                $cur->setStrField('link_desc', Txt::cleanStr($link['description']));
+                $cur->setStrField('link_xfn', Txt::cleanStr($link['rel']));
 
                 $link_id = is_numeric($link_id = (new MetaRecord($this->con->select(
                     'SELECT MAX(link_id) FROM ' . $this->prefix . Blogroll::LINK_TABLE_NAME
@@ -796,12 +1496,8 @@ class ModuleImportWp extends Module
                 $cur->setIntField('link_id', $link_id);
                 $cur->insert();
             }
-
-            $db->close();
-        } catch (Exception $exception) {
-            $db->close();
-
-            throw $exception;
+        } finally {
+            $this->closeDb();
         }
     }
 
@@ -812,27 +1508,13 @@ class ModuleImportWp extends Module
      */
     protected function importPosts(int &$percent): ?int
     {
-        $db        = $this->db();
-        $wp_prefix = $this->vars['db_prefix'];
-
-        $plink = $db->select(
-            'SELECT option_value FROM ' . $wp_prefix . 'options ' .
-            "WHERE option_name = 'permalink_structure'"
-        )->option_value;
-        $plink = is_string($plink) ? $plink : '';
-        if ($plink !== '') {
-            $this->vars['permalink_template'] = substr($plink, 1);
-            $this->writeVars();
-        }
-
-        $rs = $db->select(
-            'SELECT * FROM ' . $wp_prefix . 'posts ' .
-            'WHERE post_type = \'post\' OR post_type = \'page\' ' .
-            'ORDER BY ID ASC ' .
-            $db->limit($this->post_offset, $this->post_limit)
-        );
-
         try {
+            if ($this->vars['source'] === self::SOURCE_DB) {
+                $plink                            = $this->dbOption('permalink_structure');
+                $this->vars['permalink_template'] = trim($plink, '/');
+                $this->writeVars();
+            }
+
             if ($this->post_offset === 0) {
                 $this->con->execute(
                     'DELETE FROM ' . $this->prefix . App::blog()::POST_TABLE_NAME . ' ' .
@@ -840,110 +1522,148 @@ class ModuleImportWp extends Module
                 );
             }
 
-            while ($rs->fetch()) {
-                $this->importPost($rs);
+            $count = 0;
+            foreach ($this->readPosts($this->post_offset, $this->post_limit) as $post) {
+                $this->importPost($post);
+                $count++;
             }
-        } catch (Exception $exception) {
-            throw $exception;
         } finally {
-            $db->close();
+            $this->closeDb();
         }
 
-        if ($rs->count() < $this->post_limit) {
+        if ($count < $this->post_limit) {
             return -1;
         }
 
         $this->post_offset += $this->post_limit;
+        if ($this->vars['post_count'] > 0 && $this->post_offset >= $this->vars['post_count']) {
+            return -1;
+        }
 
-        $percent = $this->post_offset > $this->post_count ? 100 : (int) ($this->post_offset * 100 / $this->post_count);
+        $percent = $this->vars['post_count'] === 0 || $this->post_offset > $this->vars['post_count'] ? 100 : (int) ($this->post_offset * 100 / $this->vars['post_count']);
 
         return null;
     }
 
     /**
+     * Clean WordPress entry content.
+     *
+     * Remove block editor (Gutenberg) delimiters and page breaks.
+     *
+     * @param   string  $content    The content
+     */
+    protected function cleanContent(string $content): string
+    {
+        $content = (string) preg_replace('#<!--\s*/?wp:.*?-->(\r?\n)?#s', '', $content);
+        $content = (string) preg_replace('#<!--nextpage-->#', '', $content);
+
+        return trim($content);
+    }
+
+    /**
+     * Add paragraphs and line breaks to a text, like WordPress does on display.
+     *
+     * Content from WordPress classic editor has no paragraphs (added by WordPress on display).
+     * Only used with xhtml format, for content without any block element.
+     *
+     * @param   string  $content    The content
+     */
+    protected function autop(string $content): string
+    {
+        if ($this->vars['post_formater'] !== 'xhtml' || $content === '' || preg_match('#<(p|div|ul|ol|table|blockquote|h[1-6]|pre|figure)[\s>]#i', $content) === 1) {
+            return $content;
+        }
+
+        $content = str_replace(["\r\n", "\r"], "\n", $content);
+        $blocks  = preg_split('#\n\s*\n#', $content) ?: [];
+
+        $res = [];
+        foreach ($blocks as $block) {
+            $block = trim($block);
+            if ($block === '') {
+                continue;
+            }
+
+            $res[] = '<p>' . str_replace("\n", "<br />\n", $block) . '</p>';
+        }
+
+        return implode("\n\n", $res);
+    }
+
+    /**
+     * Get a valid date.
+     *
+     * @param   string  ...$dates   The dates to try, first valid one is used
+     */
+    protected function cleanDate(string ...$dates): string
+    {
+        foreach ($dates as $date) {
+            if ($date !== '' && !str_starts_with($date, '0000') && strtotime($date) !== false) {
+                return $date;
+            }
+        }
+
+        return date('Y-m-d H:i:s');
+    }
+
+    /**
      * Entry import.
      *
-     * @param   Record                  $rs     The record
+     * @param   WpPost  $post   The entry
      */
-    protected function importPost(Record $rs): void
+    protected function importPost(array $post): void
     {
-        $db        = $this->db();
-        $wp_prefix = $this->vars['db_prefix'];
-
-        $post_dt       = is_string($post_dt = $rs->post_date) ? $post_dt : '1970-01-01 00:00';
-        $wp_id         = is_numeric($rs->post_author) ? (int) $rs->post_author : 0;
-        $user_id       = $this->vars['user_ids'][$wp_id] ?? App::auth()->userID();
-        $post_title    = is_string($post_title = $rs->post_title) ? $post_title : '';
-        $object_id     = is_numeric($object_id = $rs->ID) ? (int) $object_id : 0;
-        $post_modified = is_string($post_modified = $rs->post_modified) ? $post_modified : '1970-01-01 00:00';
+        $post_dt  = $this->cleanDate($post['date'], $post['modified']);
+        $post_upd = $this->cleanDate($post['modified'], $post_dt);
 
         $cur = App::blog()->openPostCursor();
         $cur->setStrField('blog_id', $this->blog_id);
-        $cur->setStrField('user_id', $user_id);
+        $cur->setStrField('user_id', $this->vars['user_ids'][$post['author']] ?? App::auth()->userID());
         $cur->setStrField('post_dt', $post_dt);
         $cur->setStrField('post_creadt', $post_dt);
-        $cur->setStrField('post_upddt', $post_modified);
-        $cur->setStrField('post_title', Txt::cleanStr($post_title));
+        $cur->setStrField('post_upddt', $post_upd);
+        $cur->setStrField('post_title', Txt::cleanStr($post['title']));
 
         if ($cur->strField('post_title') === '') {
             $cur->setStrField('post_title', 'No title');
         }
 
-        if ((bool) $this->vars['cat_import'] || (bool) $this->vars['cat_as_tags']) {
-            $old_cat_ids = $db->select(
-                'SELECT * FROM ' . $wp_prefix . 'terms AS t, ' .
-                $wp_prefix . 'term_taxonomy AS x, ' .
-                $wp_prefix . 'term_relationships AS r ' .
-                'WHERE t.term_id = x.term_id ' .
-                ((bool) $this->vars['ignore_first_cat'] ? 'AND t.term_id <> 1 ' : '') .
-                'AND x.taxonomy = \'category\' ' .
-                'AND t.term_id = r.term_taxonomy_id ' .
-                'AND r.object_id =' . $object_id . ' ' .
-                'ORDER BY t.term_id ASC'
-            );
+        // Categories (ignored category excepted)
+        $categories = array_values(array_filter(
+            $post['categories'],
+            fn (array $category): bool => $category['slug'] !== $this->vars['ignored_cat'] || $this->vars['ignored_cat'] === ''
+        ));
 
-            if (!$old_cat_ids->isEmpty() && (bool) $this->vars['cat_import']) {
-                $term_id = is_numeric($term_id = $old_cat_ids->term_id) ? (int) $term_id : 0;
-                $cur->setIntField('cat_id', $this->vars['cat_ids'][$term_id]);
+        if ((bool) $this->vars['cat_import']) {
+            // Lowest numbered category (categories have been inserted by WordPress term id order)
+            $cat_ids = [];
+            foreach ($categories as $category) {
+                if (isset($this->vars['cat_ids'][$category['slug']])) {
+                    $cat_ids[] = $this->vars['cat_ids'][$category['slug']];
+                }
+            }
+
+            if ($cat_ids !== []) {
+                $cur->setIntField('cat_id', min($cat_ids));
             }
         }
 
-        /**
-         * @var array<array-key, string>    $permalink_infos
-         */
-        $permalink_infos = [
-            date('Y', (int) strtotime($post_dt)),
-            date('m', (int) strtotime($post_dt)),
-            date('d', (int) strtotime($post_dt)),
-            date('H', (int) strtotime($post_dt)),
-            date('i', (int) strtotime($post_dt)),
-            date('s', (int) strtotime($post_dt)),
-            $rs->post_name,
-            (string) $object_id,
-            is_numeric($cur->intField('cat_id', true)) ? (string) $cur->intField('cat_id') : '',
-            $cur->strField('user_id'),
-        ];
-
-        $post_url = str_replace(
-            $this->vars['permalink_tags'],
-            $permalink_infos,
-            $rs->post_type === 'post' ? $this->vars['permalink_template'] : '%postname%'
-        );
-        $post_url = substr($post_url, 0, 255);
-
-        $cur->setStrField('post_url', $post_url !== '' ? $post_url : (string) $object_id);
+        $post_url = $post['url'];
+        if ($post_url === '' && $post['type'] === 'page') {
+            $post_url = $post['name'];
+        }
+        $cur->setStrField('post_url', substr($post_url, 0, 255));
 
         $cur->setStrField('post_format', $this->vars['post_formater']);
 
-        $post_content  = is_string($post_content = $rs->post_content) ? $post_content : '';
-        $_post_content = explode('<!--more-->', $post_content, 2);
+        $_post_content = preg_split('#<!--more(.*?)?-->#', $this->cleanContent($post['content']), 2) ?: [''];
         if (count($_post_content) === 1) {
             $cur->setStrField('post_excerpt', null);
             $cur->setStrField('post_excerpt_xhtml', null);
-            $cur->setStrField('post_content', Txt::cleanStr($_post_content[0]));
+            $cur->setStrField('post_content', Txt::cleanStr($this->autop(trim($_post_content[0]))));
         } else {
-            $cur->setStrField('post_excerpt', Txt::cleanStr($_post_content[0]));
-            $cur->setStrField('post_content', Txt::cleanStr($_post_content[1]));
+            $cur->setStrField('post_excerpt', Txt::cleanStr($this->autop(trim($_post_content[0]))));
+            $cur->setStrField('post_content', Txt::cleanStr($this->autop(trim($_post_content[1]))));
         }
 
         $cur->setStrField(
@@ -957,16 +1677,17 @@ class ModuleImportWp extends Module
             );
         }
 
-        $cur->setIntField('post_status', match ($rs->post_status) {
-            'publish' => App::status()->post()::PUBLISHED,
-            'draft'   => App::status()->post()::UNPUBLISHED,
-            default   => App::status()->post()::PENDING,
+        $cur->setIntField('post_status', match ($post['status']) {
+            'publish'          => App::status()->post()::PUBLISHED,
+            'future'           => App::status()->post()::SCHEDULED,
+            'draft', 'private' => App::status()->post()::UNPUBLISHED,
+            default            => App::status()->post()::PENDING,
         });
 
-        $cur->setStrField('post_type', is_string($rs->post_type) ? $rs->post_type : '');
-        $cur->setStrField('post_password', is_string($rs->post_password) && $rs->post_password !== '' ? $rs->post_password : null);
-        $cur->setBoolField('post_open_comment', $rs->comment_status === 'open');
-        $cur->setBoolField('post_open_tb', $rs->ping_status === 'open');
+        $cur->setStrField('post_type', $post['type']);
+        $cur->setStrField('post_password', $post['password'] !== '' ? $post['password'] : null);
+        $cur->setBoolField('post_open_comment', $post['comment_status'] === 'open');
+        $cur->setBoolField('post_open_tb', $post['ping_status'] === 'open');
 
         $cur->setStrField('post_words', implode(' ', Txt::splitWords(
             $cur->strField('post_title') . ' ' .
@@ -984,19 +1705,19 @@ class ModuleImportWp extends Module
         $cur->setStrField('post_url', App::blog()->getPostURL($cur->strField('post_url'), $cur->strField('post_dt'), $cur->strField('post_title'), $cur->intField('post_id')));
 
         $cur->insert();
-        $this->importComments($object_id, $new_post_id);
-        $this->importPings($object_id, $new_post_id);
+
+        $this->importComments($post['comments'], $new_post_id);
+        $this->importPings($post['pings'], $new_post_id, $post_dt);
 
         # Create tags
-        $this->importTags($object_id, $new_post_id);
+        foreach ($post['tags'] as $tag) {
+            App::meta()->setPostMeta($new_post_id, 'tag', Txt::cleanStr($tag));
+        }
 
-        if (isset($old_cat_ids) && !$old_cat_ids->isEmpty() && (bool) $this->vars['cat_as_tags']) {
-            $old_cat_ids->moveStart();
-            while ($old_cat_ids->fetch()) {
-                $name = is_string($old_cat_ids->name) ? $old_cat_ids->name : '';
-                if ($name !== '') {
-                    App::meta()->setPostMeta($new_post_id, 'tag', Txt::cleanStr($this->vars['cat_tags_prefix'] . $name));
-                }
+        if ((bool) $this->vars['cat_as_tags']) {
+            foreach ($categories as $category) {
+                $name = $category['name'] !== '' ? $category['name'] : $category['slug'];
+                App::meta()->setPostMeta($new_post_id, 'tag', Txt::cleanStr($this->vars['cat_tags_prefix'] . $name));
             }
         }
     }
@@ -1004,46 +1725,36 @@ class ModuleImportWp extends Module
     /**
      * Comments import.
      *
-     * @param   int                     $post_id        The post identifier
-     * @param   int                     $new_post_id    The new post identifier
+     * @param   list<WpComment>     $comments       The comments
+     * @param   int                 $new_post_id    The new post identifier
      */
-    protected function importComments(int $post_id, int $new_post_id): void
+    protected function importComments(array $comments, int $new_post_id): void
     {
-        $db        = $this->db();
-        $wp_prefix = $this->vars['db_prefix'];
-        $count_c   = 0;
-        $count_t   = 0;
+        $count_c = 0;
+        $count_t = 0;
 
-        $rs = $db->select(
-            'SELECT * FROM ' . $wp_prefix . 'comments ' .
-            'WHERE comment_post_ID = ' . $post_id . ' '
-        );
-
-        while ($rs->fetch()) {
-            $comment_author    = is_string($comment_author = $rs->comment_author) ? $comment_author : '';
-            $comment_status    = is_numeric($comment_status = $rs->comment_approved) ? (int) $comment_status : App::status()->comment()::UNPUBLISHED;
-            $comment_email     = is_string($comment_email = $rs->comment_author_email) ? $comment_email : '';
-            $comment_content   = is_string($comment_content = $rs->comment_content) ? $comment_content : '';
-            $comment_site      = is_string($comment_site = $rs->comment_author_url) ? $comment_site : '';
-            $comment_date      = is_string($comment_date = $rs->comment_date) ? $comment_date : '';
-            $comment_author_IP = is_string($comment_author_IP = $rs->comment_author_IP) ? $comment_author_IP : '';
+        foreach ($comments as $comment) {
+            if (!in_array($comment['type'], self::COMMENT_TYPES, true)) {
+                continue;
+            }
 
             $cur = App::blog()->openCommentCursor();
             $cur->setIntField('post_id', $new_post_id);
-            $cur->setStrField('comment_author', Txt::cleanStr($comment_author));
-            $cur->setIntField('comment_status', $comment_status);
-            $cur->setStrField('comment_dt', $comment_date);
-            $cur->setStrField('comment_email', Txt::cleanStr($comment_email));
-            $cur->setStrField('comment_content', App::formater()->callEditorFormater('dcLegacyEditor', $this->vars['comment_formater'], Txt::cleanStr($comment_content)));
-            $cur->setStrField('comment_ip', $comment_author_IP);
-            $cur->setBoolField('comment_trackback', $rs->comment_type === 'trackback');
-            $cur->setStrField('comment_site', substr(Txt::cleanStr($comment_site), 0, 255));
+            $cur->setStrField('comment_author', Txt::cleanStr($comment['author']));
+            $cur->setIntField('comment_status', match ($comment['approved']) {
+                '1'     => App::status()->comment()::PUBLISHED,
+                '0'     => App::status()->comment()::PENDING,
+                'spam'  => App::status()->comment()::JUNK,
+                default => App::status()->comment()::UNPUBLISHED,
+            });
+            $cur->setStrField('comment_dt', $this->cleanDate($comment['date']));
+            $cur->setStrField('comment_email', Txt::cleanStr($comment['email']));
+            $cur->setStrField('comment_content', App::formater()->callEditorFormater('dcLegacyEditor', $this->vars['comment_formater'], Txt::cleanStr($comment['content'])));
+            $cur->setStrField('comment_ip', $comment['ip']);
+            $cur->setBoolField('comment_trackback', in_array($comment['type'], ['trackback', 'pingback'], true));
+            $cur->setStrField('comment_site', substr(Txt::cleanStr($comment['url']), 0, 255));
             if ($cur->strField('comment_site') === '') {
                 $cur->setStrField('comment_site', null);
-            }
-
-            if ($rs->comment_approved === 'spam') {
-                $cur->setIntField('comment_status', App::status()->comment()::JUNK);
             }
 
             $cur->setStrField('comment_words', implode(' ', Txt::splitWords($cur->strField('comment_content'))));
@@ -1078,69 +1789,26 @@ class ModuleImportWp extends Module
     /**
      * Pings import.
      *
-     * @param   int                     $post_id        The post identifier
-     * @param   int                     $new_post_id    The new post identifier
+     * @param   list<string>    $pings          The pinged URLs
+     * @param   int             $new_post_id    The new post identifier
+     * @param   string          $post_dt        The post date (WordPress does not keep pings date)
      */
-    protected function importPings(int $post_id, int $new_post_id): void
+    protected function importPings(array $pings, int $new_post_id, string $post_dt): void
     {
-        $db        = $this->db();
-        $wp_prefix = $this->vars['db_prefix'];
-
         $urls = [];
-
-        $rs = $db->select(
-            'SELECT pinged FROM ' . $wp_prefix . 'posts ' .
-            'WHERE ID = ' . $post_id
-        );
-        $pings = explode("\n", is_string($rs->pinged) ? $rs->pinged : '') ;
-        unset($pings[0]);
-
         foreach ($pings as $ping_url) {
             $url = Txt::cleanStr($ping_url);
-            if (isset($urls[$url])) {
+            if ($url === '' || isset($urls[$url])) {
                 continue;
             }
 
             $cur = $this->con->openCursor($this->prefix . App::trackback()::PING_TABLE_NAME);
             $cur->setIntField('post_id', $new_post_id);
             $cur->setStrField('ping_url', $url);
+            $cur->setStrField('ping_dt', $post_dt);
             $cur->insert();
 
             $urls[$url] = true;
-        }
-    }
-
-    /**
-     * Meta import.
-     *
-     * @param   int                     $post_id        The post identifier
-     * @param   int                     $new_post_id    The new post identifier
-     */
-    protected function importTags(int $post_id, int $new_post_id): void
-    {
-        $db        = $this->db();
-        $wp_prefix = $this->vars['db_prefix'];
-
-        $rs = $db->select(
-            'SELECT * FROM ' . $wp_prefix . 'terms AS t, ' .
-            $wp_prefix . 'term_taxonomy AS x, ' .
-            $wp_prefix . 'term_relationships AS r ' .
-            'WHERE t.term_id = x.term_id ' .
-            'AND x.taxonomy = \'post_tag\' ' .
-            'AND t.term_id = r.term_taxonomy_id ' .
-            'AND r.object_id =' . $post_id .
-            ' ORDER BY t.term_id ASC'
-        );
-
-        if ($rs->isEmpty()) {
-            return;
-        }
-
-        while ($rs->fetch()) {
-            $name = is_string($rs->name) ? $rs->name : '';
-            if ($name !== '') {
-                App::meta()->setPostMeta($new_post_id, 'tag', Txt::cleanStr($name));
-            }
         }
     }
 }
