@@ -155,6 +155,24 @@ class Blog implements BlogInterface
      */
     protected CategoriesInterface $categories;
 
+    /*
+     * Optimisation properties
+     */
+
+    /**
+     * Category counter
+     *
+     * @var array<int, int> $category_counter
+     */
+    protected static array $category_counter = [];
+
+    /**
+     * Category counter params
+     *
+     * @var array<string, mixed> $category_counter_params
+     */
+    protected static array $category_counter_params = [];
+
     /**
      * Constructs a new instance.
      *
@@ -524,7 +542,17 @@ class Blog implements BlogInterface
             unset($params['post_type']);
         }
 
-        $counter = $this->getCategoriesCounter($c_params);
+        // In order to avoid calling x times getCategoriesCounter(), we store in cache (local static properties) the result
+        // and the next time, if the parameters are the same, we return the cached result
+        if (self::$category_counter !== [] && $c_params === self::$category_counter_params) {
+            $counter = self::$category_counter;
+        } else {
+            $counter = $this->getCategoriesCounter($c_params);
+
+            // Store result and parameters
+            self::$category_counter        = $counter;
+            self::$category_counter_params = $c_params;
+        }
 
         if (isset($params['without_empty'])) {
             $without_empty = (bool) $params['without_empty'];
@@ -677,7 +705,7 @@ class Blog implements BlogInterface
      *
      * @param      array<string, mixed>|ArrayObject<string, mixed>  $params  The parameters
      *
-     * @return     array<int|string, int>  The categories counter.
+     * @return     array<int, int>  The categories counter.
      */
     private function getCategoriesCounter(array|ArrayObject $params = []): array
     {
