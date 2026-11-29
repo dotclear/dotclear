@@ -71,10 +71,11 @@ class LoginStep
      * @param   string  $user_id        The user ID
      * @param   bool    $remember       Set remember cookie on login
      * @param   bool    $safe_mode      Use safe mode on login
+     * @param   bool    $deferred       Keep the token in session to show the step form after a redirection (see takeDeferred())
      *
      * @return  string  The token to send with the form
      */
-    public static function start(string $step, string $user_id, bool $remember = false, bool $safe_mode = false): string
+    public static function start(string $step, string $user_id, bool $remember = false, bool $safe_mode = false, bool $deferred = false): string
     {
         $token = bin2hex(random_bytes(32));
 
@@ -86,9 +87,43 @@ class LoginStep
             'hash'      => hash('sha256', $token),
             'time'      => time(),
             'tries'     => 0,
+            'token'     => $deferred ? $token : '',
         ]);
 
         return $token;
+    }
+
+    /**
+     * Get (once) a deferred pending login step.
+     *
+     * Used when a login step starts before a redirection (ie: oAuth2 sign in).
+     *
+     * @return  null|array{step: string, user: string, token: string}   The deferred step, null if none
+     */
+    public static function takeDeferred(): ?array
+    {
+        $data = App::session()->get(static::SESSION_KEY);
+        if (!is_array($data)
+            || !isset($data['token'], $data['step'], $data['user'], $data['time'])
+            || !is_string($data['token'])
+            || $data['token'] === ''
+            || !is_string($data['step'])
+            || !is_string($data['user'])
+            || !is_int($data['time'])
+            || $data['time'] + static::TTL < time()
+        ) {
+            return null;
+        }
+
+        $token         = $data['token'];
+        $data['token'] = '';
+        App::session()->set(static::SESSION_KEY, $data);
+
+        return [
+            'step'  => $data['step'],
+            'user'  => $data['user'],
+            'token' => $token,
+        ];
     }
 
     /**

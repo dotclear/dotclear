@@ -168,6 +168,21 @@ class Auth
             App::backend()->auth()->oauth2()->requestAction(App::auth()->userID());
         }
 
+        // Pending login step started before a redirection (oAuth2 sign in)
+        if ($_POST === [] && ($deferred = LoginStep::takeDeferred()) !== null) {
+            self::$user_id    = $deferred['user'];
+            self::$login_data = $deferred['token'];
+
+            if ($deferred['step'] === LoginStep::STEP_2FA) {
+                App::backend()->require_2fa = true;
+            } elseif (App::auth()->allowPassChange()) {
+                self::$change_pwd = true;
+                App::error()->add(__('In order to login, you have to change your password now.'));
+            }
+
+            return true;
+        }
+
         $headers = [];
         if (self::$recover
             && !empty($_POST['user_id'])

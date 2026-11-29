@@ -51,6 +51,7 @@ use Dotclear\Helper\Html\Form\Tr;
 use Dotclear\Helper\Html\Form\Ul;
 use Dotclear\Helper\Html\Form\Url;
 use Dotclear\Helper\Html\Html;
+use Dotclear\Helper\Network\Http;
 use Dotclear\Helper\Process\TraitProcess;
 use Dotclear\Helper\Text as Txt;
 use Exception;
@@ -386,6 +387,23 @@ class UserPreferences
 
         // oauth2 action
         if (App::backend()->auth()->oauth2() !== false) {
+            // link an application, user must confirm its identity (password or passkey)
+            if (!empty($_POST['oauth2_authorize']) && is_array($_POST['oauth2_authorize'])) {
+                $service = is_string($service = key($_POST['oauth2_authorize'])) ? $service : '';
+                if (App::auth()->allowPassChange() && !App::backend()->auth()->checkPassword($_Str('cur_pwd'))) {
+                    App::error()->add(__('If you want to link an application you must provide your current password or use your passkey.'));
+                } else {
+                    $url = App::backend()->auth()->oauth2()->getAuthorizeUrl(
+                        $service,
+                        App::backend()->url()->get('admin.user.preferences') . '#user-profile.user_options_oauth2'
+                    );
+                    if ($url !== '') {
+                        App::backend()->auth()->oauth2()->confirmLink($service);
+                        Http::redirect($url);
+                    }
+                }
+            }
+
             // process oAuth2 client action
             App::backend()->auth()->oauth2()->requestAction(App::auth()->userID());
         }
@@ -1000,6 +1018,15 @@ class UserPreferences
                             ]);
                     }
 
+                    // Linking an application requires user identity confirmation, see process()
+                    $oauth2_token = App::backend()->auth()->oauth2()->store()->getToken($service_id, App::auth()->userID());
+                    if (empty($oauth2_token->get('access_token'))) {
+                        $oauth2_name = is_string($oauth2_name = $oauth2_service::getName()) ? $oauth2_name : $service_id;
+                        $oauth2_desc = is_string($oauth2_desc = $oauth2_service::getDescription()) ? $oauth2_desc : '';
+                        $oauth2_link = (new Submit(['oauth2_authorize[' . $service_id . ']'], sprintf(__('Authorize %s connection'), $oauth2_name)))
+                            ->title(Html::escapeHTML($oauth2_desc));
+                    }
+
                     $oauth2_items[] = (new Div())
                         ->class(['three-boxes'])
                         ->items([...$oauth2_div, $oauth2_link]);
@@ -1153,7 +1180,12 @@ class UserPreferences
                         $oauth2_items === [] ? new None() : (new Fieldset('user_options_oauth2'))
                             ->legend(new Legend(__('Authentication applications')))
                             ->separator('')
-                            ->items($oauth2_items),
+                            ->items([
+                                ...$oauth2_items,
+                                App::auth()->allowPassChange() ? (new Note())
+                                    ->class(['form-note', 'info'])
+                                    ->text(__('To link an application, provide your current password (or use your passkey) in the field above.')) : new None(),
+                            ]),
                     ]),
             ])
         ->render();
