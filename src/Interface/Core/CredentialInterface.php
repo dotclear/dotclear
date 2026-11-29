@@ -33,6 +33,17 @@ interface CredentialInterface
     public const CREDENTIAL_TABLE_NAME = 'credential';
 
     /**
+     * Credential type of remember tokens.
+     *
+     * All remember tokens of a user are deleted on its password change.
+     *
+     * @since   2.41
+     *
+     * @var     string  REMEMBER_TOKEN_TYPE
+     */
+    public const REMEMBER_TOKEN_TYPE = 'remember';
+
+    /**
      * Open a credential database table cursor.
      *
      * @return  Cursor  The credential database table cursor
@@ -70,6 +81,16 @@ interface CredentialInterface
      * @param   bool            $global             True for global or false for current blog
      */
     public function delCredentials(string $credential_type, string $credential_value = '', ?string $user_id = null, bool $global = true): void;
+
+    /**
+     * Delete all credentials of a type for a user (global credentials).
+     *
+     * @since   2.41
+     *
+     * @param   string  $credential_type    The credential type
+     * @param   string  $user_id            The user ID
+     */
+    public function delUserCredentials(string $credential_type, string $user_id): void;
 
     /**
      * Encrypt data.

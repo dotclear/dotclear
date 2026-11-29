@@ -13,7 +13,7 @@ namespace Dotclear\Process\Backend;
 
 use Dotclear\App;
 use Dotclear\Core\Backend\Auth\LoginStep;
-use Dotclear\Core\RememberToken;
+use Dotclear\Core\Backend\Auth\RememberToken;
 use Dotclear\Helper\Html\Html;
 use Dotclear\Helper\Network\Http;
 use Dotclear\Helper\Network\Mail\Mail;

@@ -20,6 +20,7 @@ use Dotclear\Database\Statement\SelectStatement;
 use Dotclear\Database\Statement\UpdateStatement;
 use Dotclear\Exception\BadRequestException;
 use Dotclear\Exception\UnauthorizedException;
+use Dotclear\Interface\Core\CredentialInterface;
 use Dotclear\Interface\Core\UsersInterface;
 use Dotclear\Schema\Extension\User;
 
@@ -230,7 +231,7 @@ class Users implements UsersInterface
 
         // Password change revokes all remember tokens of the user
         if ($cur->strField('user_pwd', true) !== null) {
-            RememberToken::revokeUser($id);
+            $this->core->credential()->delUserCredentials(CredentialInterface::REMEMBER_TOKEN_TYPE, $id);
         }
 
         # --BEHAVIOR-- coreAfterUpdUser -- Cursor

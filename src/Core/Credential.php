@@ -216,6 +216,17 @@ class Credential implements CredentialInterface
         $sql->delete();
     }
 
+    public function delUserCredentials(string $credential_type, string $user_id): void
+    {
+        $sql = new DeleteStatement();
+        $sql
+            ->from($this->credential_table)
+            ->where('credential_type = ' . $sql->quote($credential_type))
+            ->and('user_id = ' . $sql->quote($user_id))
+            ->and($sql->isNull('blog_id'))
+            ->delete();
+    }
+
     public function encryptData(array|ArrayObject $data): string
     {
         $data = (string) json_encode($data, JSON_UNESCAPED_SLASHES);

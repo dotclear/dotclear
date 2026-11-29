@@ -19,8 +19,8 @@ declare(strict_types=1);
 namespace Dotclear\Core\Upgrade;
 
 use Dotclear\App;
+use Dotclear\Core\Backend\Auth\RememberToken;
 use Dotclear\Core\Backend\Resources;
-use Dotclear\Core\RememberToken;
 use Dotclear\Exception\ContextException;
 use Dotclear\Exception\PreconditionException;
 use Dotclear\Helper\Process\AbstractUtility;

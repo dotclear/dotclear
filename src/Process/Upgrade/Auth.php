@@ -13,7 +13,7 @@ namespace Dotclear\Process\Upgrade;
 
 use Dotclear\App;
 use Dotclear\Core\Backend\Auth\LoginStep;
-use Dotclear\Core\RememberToken;
+use Dotclear\Core\Backend\Auth\RememberToken;
 use Dotclear\Helper\Html\Form\Checkbox;
 use Dotclear\Helper\Html\Form\Div;
 use Dotclear\Helper\Html\Form\Fieldset;

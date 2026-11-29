@@ -19,8 +19,8 @@ declare(strict_types=1);
 namespace Dotclear\Core\Backend;
 
 use Dotclear\App;
+use Dotclear\Core\Backend\Auth\RememberToken;
 use Dotclear\Core\PostType;
-use Dotclear\Core\RememberToken;
 use Dotclear\Helper\Network\Http;
 use Dotclear\Helper\Process\AbstractUtility;
 use Dotclear\Exception\ContextException;

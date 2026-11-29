@@ -8,11 +8,11 @@
  */
 declare(strict_types=1);
 
-namespace Dotclear\Core;
+namespace Dotclear\Core\Backend\Auth;
 
 use ArrayObject;
 use Dotclear\App;
-use Dotclear\Database\Statement\DeleteStatement;
+use Dotclear\Interface\Core\CredentialInterface;
 use Throwable;
 
 /**
@@ -34,7 +34,7 @@ class RememberToken
      *
      * @var     string  CREDENTIAL_TYPE
      */
-    public const CREDENTIAL_TYPE = 'remember';
+    public const CREDENTIAL_TYPE = CredentialInterface::REMEMBER_TOKEN_TYPE;
 
     /**
      * Token lifetime, in seconds (15 days).
@@ -167,12 +167,7 @@ class RememberToken
         }
 
         try {
-            $sql = new DeleteStatement();
-            $sql
-                ->from(App::db()->con()->prefix() . App::credential()::CREDENTIAL_TABLE_NAME)
-                ->where('credential_type = ' . $sql->quote(static::CREDENTIAL_TYPE))
-                ->and('user_id = ' . $sql->quote($user_id))
-                ->delete();
+            App::credential()->delUserCredentials(static::CREDENTIAL_TYPE, $user_id);
         } catch (Throwable) {
             // Credential table may not exist yet (upgrade)
         }
