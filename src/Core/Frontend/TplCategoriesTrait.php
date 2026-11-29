@@ -311,14 +311,17 @@ trait TplCategoriesTrait
      * attributes:
      *
      *      - count_only      (1|0)   Display only counter value
+     *      - with_sub        (1|0)   Include entries of sub-categories
      *      - any filters     See self::getFilters()
      *
      * @param      ArrayObject<string, mixed>    $attr     The attributes
      */
     public function CategoryEntriesCount(ArrayObject $attr): string
     {
+        $field = isset($attr['with_sub']) && (bool) $attr['with_sub'] ? 'nb_total' : 'nb_post';
+
         return $this->displayCounter(
-            sprintf($this->getFilters($attr), 'App::frontend()->context()->categories->nb_post'),
+            sprintf($this->getFilters($attr), 'App::frontend()->context()->categories->' . $field),
             [
                 'none' => 'No post',
                 'one'  => 'One post',
