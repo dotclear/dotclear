@@ -35,7 +35,8 @@ class WpXmlReader
      * Known namespaces (WXR version independant).
      */
     protected const NS_CONTENT = 'http://purl.org/rss/1.0/modules/content/';
-    protected const NS_DC      = 'http://purl.org/dc/elements/1.1/';
+
+    protected const NS_DC = 'http://purl.org/dc/elements/1.1/';
 
     /**
      * WordPress export namespace (depends on WXR version).
