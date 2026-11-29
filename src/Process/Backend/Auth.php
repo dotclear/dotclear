@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Dotclear\Process\Backend;
 
 use Dotclear\App;
+use Dotclear\Core\Backend\Auth\LoginStep;
 use Dotclear\Helper\Html\Html;
 use Dotclear\Helper\Network\Http;
 use Dotclear\Helper\Network\Mail\Mail;
@@ -228,38 +229,22 @@ class Auth
             // Change password and retry to log
 
             try {
-                $tmp_data = explode('/', self::$login_data);
-                if (count($tmp_data) !== 3) {
-                    throw new Exception();
-                }
-
-                $data = [
-                    'user_id'       => base64_decode($tmp_data[0], true),
-                    'cookie_admin'  => $tmp_data[1],
-                    'user_remember' => $tmp_data[2] === '1',
-                ];
-                if ($data['user_id'] === false) {
-                    throw new Exception();
-                }
-
-                // Check login informations
-                $check_user = false;
-                if (strlen($data['cookie_admin']) === 104) {
-                    $user_id = substr($data['cookie_admin'], 40);
-                    $user_id = @unpack('a32', @pack('H*', $user_id));
-                    if (is_array($user_id)) {
-                        $user_id        = trim($data['user_id']);
-                        self::$user_key = substr($data['cookie_admin'], 0, 40);
-                        $check_user     = App::auth()->checkUser($user_id, null, self::$user_key);
-                    } else {
-                        $user_id = trim((string) $user_id);
-                    }
-
-                    self::$user_id = $user_id;
-                }
-
-                if (!App::auth()->allowPassChange() || !$check_user) {
+                // Check pending login (user has already proven its identity)
+                $pending = LoginStep::get(LoginStep::STEP_CHANGE, self::$login_data);
+                if ($pending === null) {
                     self::$change_pwd = false;
+
+                    throw new Exception(__('Your login session has expired, please sign in again.'));
+                }
+
+                self::$user_id = $pending['user'];
+
+                if (!App::auth()->allowPassChange()
+                    || !App::auth()->checkUser(self::$user_id, null, null, false)
+                    || App::auth()->findUserBlog() === false
+                ) {
+                    self::$change_pwd = false;
+                    LoginStep::done();
 
                     throw new Exception();
                 }
@@ -280,80 +265,79 @@ class Auth
                 $cur->setStrField('user_pwd', $new_pwd);
                 App::users()->updUser(App::auth()->userID(), $cur);
 
-                App::session()->set('sess_user_id', self::$user_id);
-                App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
+                self::$change_pwd = false;
 
-                if ($data['user_remember']) {
-                    setcookie(
-                        App::backend()::COOKIE_NAME,
-                        $data['cookie_admin'],
-                        [
-                            'expires' => strtotime('+15 days'),
-                            'path'    => '',
-                            'domain'  => '',
-                            'secure'  => App::config()->adminSsl(),
-                        ]
-                    );
+                // Check if user need 2fa, a password change must not skip it
+                App::backend()->require_2fa = App::backend()->auth()->otp() !== false && App::backend()->auth()->otp()->setUser(self::$user_id)->isVerified();
+                if (App::backend()->require_2fa) {
+                    self::$login_data = LoginStep::start(LoginStep::STEP_2FA, self::$user_id, $pending['remember'], $pending['safe_mode']);
+                    self::$msg        = __('Your password has been changed.');
+                } else {
+                    LoginStep::done();
+                    self::login(self::$user_id, $pending['remember'], $pending['safe_mode']);
+
+                    App::backend()->url()->redirect('admin.home');
+                }
+            } catch (Exception $e) {
+                if (self::$change_pwd) {
+                    // Let user retry while pending login is valid
+                    self::$change_pwd = LoginStep::canRetry();
                 }
 
-                App::backend()->url()->redirect('admin.home');
-            } catch (Exception $e) {
                 App::error()->add($e->getMessage());
             }
         } elseif ((bool) App::backend()->verify_code) {
             //Check 2fa code
             try {
-                $tmp_data = explode('/', self::$login_data);
-                if (count($tmp_data) !== 4) {
-                    throw new Exception();
+                // Check pending login (user has already proven its identity)
+                $pending = LoginStep::get(LoginStep::STEP_2FA, self::$login_data);
+                if ($pending === null) {
+                    throw new Exception(__('Your login session has expired, please sign in again.'));
                 }
 
-                $data = [
-                    'user_id'       => base64_decode($tmp_data[0], true),
-                    'cookie_admin'  => $tmp_data[1],
-                    'user_remember' => $tmp_data[2] === '1',
-                    'safe_mode'     => $tmp_data[3] === '1',
-                ];
-                if ($data['user_id'] === false) {
-                    throw new Exception();
-                }
-
-                // Check login informations
-                $check_user = false;
-                if (strlen($data['cookie_admin']) === 104) {
-                    $user_id = substr($data['cookie_admin'], 40);
-                    $user_id = @unpack('a32', @pack('H*', $user_id));
-                    if (is_array($user_id)) {
-                        $user_id        = trim($data['user_id']);
-                        self::$user_key = substr($data['cookie_admin'], 0, 40);
-                        $check_user     = App::auth()->checkUser($user_id, null, self::$user_key);
-                    } else {
-                        $user_id = null;
-                    }
-
-                    self::$user_id = $user_id ?? '';
-                }
+                self::$user_id = $pending['user'];
 
                 // Check user permissions
-                if (!$check_user || App::auth()->findUserBlog() === false) {
+                if (!App::auth()->checkUser(self::$user_id, null, null, false) || App::auth()->findUserBlog() === false) {
+                    LoginStep::done();
+
                     throw new Exception();
+                }
+
+                $otp = App::backend()->auth()->otp();
+                if ($otp === false) {
+                    LoginStep::done();
+
+                    throw new Exception();
+                }
+
+                $otp->setUser(self::$user_id);
+                if ($otp->isLocked()) {
+                    LoginStep::done();
+
+                    throw new Exception(__('Too many failed attempts, please try again later.'));
                 }
 
                 $user_code = isset($_POST['user_code']) && is_string($user_code = $_POST['user_code']) ? $user_code : '';
-                if (App::backend()->auth()->otp() !== false && !App::backend()->auth()->otp()->setUser(self::$user_id)->verifyCode($user_code)) {
+                if (!$otp->verifyCode($user_code)) {
+                    if ($otp->isLocked()) {
+                        LoginStep::done();
+
+                        throw new Exception(__('Too many failed attempts, please try again later.'));
+                    }
+
+                    if (LoginStep::canRetry()) {
+                        // Let user retry
+                        App::backend()->require_2fa = true;
+                    } else {
+                        LoginStep::done();
+                    }
+
                     throw new Exception(__('Code validation failed.'));
                 }
 
-                App::session()->set('sess_user_id', self::$user_id);
-                App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
-
-                if ($data['safe_mode'] && App::auth()->isSuperAdmin()) {
-                    App::session()->set('sess_safe_mode', true);
-                }
-
-                if ($data['user_remember']) {
-                    setcookie(App::backend()::COOKIE_NAME, $data['cookie_admin'], ['expires' => strtotime('+15 days'), 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
-                }
+                LoginStep::done();
+                self::login(self::$user_id, $pending['remember'], $pending['safe_mode']);
 
                 App::backend()->url()->redirect('admin.home');
             } catch (Exception $e) {
@@ -378,11 +362,12 @@ class Auth
             if ($check_perms && App::auth()->mustChangePassword()) {
                 // User need to change password
 
-                self::$login_data = implode('/', [
-                    base64_encode(self::$user_id),
-                    $cookie_admin,
-                    empty($_POST['user_remember']) ? '0' : '1',
-                ]);
+                self::$login_data = LoginStep::start(
+                    LoginStep::STEP_CHANGE,
+                    self::$user_id,
+                    !empty($_POST['user_remember']),
+                    (bool) App::backend()->safe_mode && App::auth()->isSuperAdmin()
+                );
 
                 if (!App::auth()->allowPassChange()) {
                     App::error()->add(__('You have to change your password before you can login.'));
@@ -406,12 +391,12 @@ class Auth
                 if (App::backend()->require_2fa) {
                     // Required 2fa authentication. Skip normal login and go to 2fa form
 
-                    self::$login_data = implode('/', [
-                        base64_encode(self::$user_id),
-                        $cookie_admin,
-                        empty($_POST['user_remember']) ? '0' : '1',
-                        (bool) App::backend()->safe_mode ? '1' : '0',
-                    ]);
+                    self::$login_data = LoginStep::start(
+                        LoginStep::STEP_2FA,
+                        self::$user_id,
+                        !empty($_POST['user_remember']),
+                        (bool) App::backend()->safe_mode
+                    );
                 } else {
                     // normal login
 
@@ -852,6 +837,30 @@ class Auth
         ->render();
 
         echo self::html_end();
+    }
+
+    /**
+     * Log in a user (after a pending login step).
+     *
+     * User must be loaded in App::auth().
+     *
+     * @param   string  $user_id    The user ID
+     * @param   bool    $remember   Set remember cookie
+     * @param   bool    $safe_mode  Use safe mode (super admin only)
+     */
+    private static function login(string $user_id, bool $remember, bool $safe_mode): void
+    {
+        App::session()->set('sess_user_id', $user_id);
+        App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
+
+        if ($safe_mode && App::auth()->isSuperAdmin()) {
+            App::session()->set('sess_safe_mode', true);
+        }
+
+        if ($remember) {
+            $cookie_admin = Http::browserUID(App::config()->masterKey() . $user_id . App::auth()->cryptLegacy($user_id)) . bin2hex(pack('a32', $user_id));
+            setcookie(App::backend()::COOKIE_NAME, $cookie_admin, ['expires' => strtotime('+15 days'), 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
+        }
     }
 
     private static function thenGo(string $go): string
