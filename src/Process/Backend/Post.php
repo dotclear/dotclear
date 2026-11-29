@@ -52,7 +52,6 @@ use Dotclear\Helper\Html\Form\Tr;
 use Dotclear\Helper\Html\Form\Ul;
 use Dotclear\Helper\Html\Form\Url;
 use Dotclear\Helper\Html\Html;
-use Dotclear\Helper\Network\Http;
 use Dotclear\Helper\Process\TraitProcess;
 use Dotclear\Helper\Stack\Status;
 use Dotclear\Helper\Text as Txt;
@@ -1050,7 +1049,7 @@ class Post
                     App::url()->getURLFor(
                         'preview',
                         App::auth()->userID() . '/' .
-                        Http::browserUID(App::config()->masterKey() . App::auth()->userID() . App::auth()->cryptLegacy(App::auth()->userID())) .
+                        App::url()->getPreviewKey(self::$post->strField('post_url')) .
                         '/' . self::$post->strField('post_url')
                     );
 

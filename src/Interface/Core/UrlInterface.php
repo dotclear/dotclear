@@ -65,6 +65,30 @@ interface UrlInterface
     public function isHome(string $type): bool;
 
     /**
+     * Create an entry preview key for current user.
+     *
+     * @since   2.41
+     *
+     * @param   string  $post_url   The entry URL (post_url field)
+     *
+     * @return  string  The key to use in preview URL
+     */
+    public function getPreviewKey(string $post_url): string;
+
+    /**
+     * Check an entry preview key.
+     *
+     * On success, the user is loaded in App::auth().
+     *
+     * @since   2.41
+     *
+     * @param   string  $user_id    The user ID
+     * @param   string  $post_url   The entry URL
+     * @param   string  $key        The preview key
+     */
+    public function checkPreviewKey(string $user_id, string $post_url, string $key): bool;
+
+    /**
      * Gets the URL for a specified type.
      *
      * @param      string  $type   The type

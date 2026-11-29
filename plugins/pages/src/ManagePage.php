@@ -48,7 +48,6 @@ use Dotclear\Helper\Html\Form\Thead;
 use Dotclear\Helper\Html\Form\Tr;
 use Dotclear\Helper\Html\Form\Url;
 use Dotclear\Helper\Html\Html;
-use Dotclear\Helper\Network\Http;
 use Dotclear\Helper\Stack\Status;
 use Dotclear\Helper\Process\TraitProcess;
 use Exception;
@@ -935,7 +934,7 @@ class ManagePage
                     App::url()->getURLFor(
                         'pagespreview',
                         App::auth()->userID() . '/' .
-                        Http::browserUID(App::config()->masterKey() . App::auth()->userID() . App::auth()->cryptLegacy(App::auth()->userID())) .
+                        App::url()->getPreviewKey(self::$post->strField('post_url')) .
                         '/' . self::$post->strField('post_url')
                     );
 
