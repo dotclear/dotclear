@@ -367,22 +367,31 @@ class UserPreferences
             }
 
             if (!empty($_POST['otp_delete']) || !empty($_POST['otp_regenerate'])) {
-                // delete credential
-                App::backend()->auth()->otp()->delCredential();
-                App::backend()->auth()->otp()->setUser(App::auth()->userID()); // reload info
+                if (App::backend()->auth()->otp()->isVerified() && !App::backend()->auth()->confirmIdentity($_Str('cur_pwd'))) {
+                    // disabling two factors authentication requires user identity confirmation
+                    App::error()->add(__('If you want to change your authentication methods you must provide your current password or use your passkey.'));
+                } else {
+                    // delete credential
+                    App::backend()->auth()->otp()->delCredential();
+                    App::backend()->auth()->otp()->setUser(App::auth()->userID()); // reload info
 
-                App::backend()->notices()->addSuccessNotice(__('Two factors authentication secret regenerated.'));
+                    App::backend()->notices()->addSuccessNotice(__('Two factors authentication secret regenerated.'));
+                }
             }
         }
 
         // webauthn action
         if (App::backend()->auth()->webauthn() !== false && !empty($_POST['webauthn']) && is_array($_POST['webauthn'])) {
-            // process webauhtn key deletion
+            // process webauhtn key deletion, it requires user identity confirmation
             $webauthn = is_string($webauthn = key($_POST['webauthn'])) ? $webauthn : '';
-            App::backend()->auth()->webauthn()->store()->delCredential((string) base64_decode($webauthn, true));
+            if (!App::backend()->auth()->confirmIdentity($_Str('cur_pwd'))) {
+                App::error()->add(__('If you want to change your authentication methods you must provide your current password or use your passkey.'));
+            } else {
+                App::backend()->auth()->webauthn()->store()->delCredential((string) base64_decode($webauthn, true));
 
-            App::backend()->notices()->addSuccessNotice(__('Passkey successfully deleted.'));
-            App::backend()->url()->redirect('admin.user.preferences', [], '#user-profile');
+                App::backend()->notices()->addSuccessNotice(__('Passkey successfully deleted.'));
+                App::backend()->url()->redirect('admin.user.preferences', [], '#user-profile');
+            }
         }
 
         // oauth2 action
@@ -390,8 +399,8 @@ class UserPreferences
             // link an application, user must confirm its identity (password or passkey)
             if (!empty($_POST['oauth2_authorize']) && is_array($_POST['oauth2_authorize'])) {
                 $service = is_string($service = key($_POST['oauth2_authorize'])) ? $service : '';
-                if (App::auth()->allowPassChange() && !App::backend()->auth()->checkPassword($_Str('cur_pwd'))) {
-                    App::error()->add(__('If you want to link an application you must provide your current password or use your passkey.'));
+                if (!App::backend()->auth()->confirmIdentity($_Str('cur_pwd'))) {
+                    App::error()->add(__('If you want to change your authentication methods you must provide your current password or use your passkey.'));
                 } else {
                     $url = App::backend()->auth()->oauth2()->getAuthorizeUrl(
                         $service,
@@ -1034,6 +1043,11 @@ class UserPreferences
             }
         }
 
+        // Changing authentication methods requires user identity confirmation, see process()
+        $auth_note = App::auth()->allowPassChange() ? (new Note())
+            ->class(['form-note', 'info'])
+            ->text(__('To change your authentication methods, provide your current password (or use your passkey) in the field above.')) : new None();
+
         $zones = [];
         foreach (Date::getZones(true, true) as $key => $value) {
             $zones[] = (new Optgroup($key))
@@ -1162,7 +1176,10 @@ class UserPreferences
                         App::backend()->auth()->otp() === false ? new None() : (new Fieldset('user_options_otp'))
                             ->legend(new Legend(__('Two factors authentication')))
                             ->separator('')
-                            ->items($otp_items),
+                            ->items([
+                                ...$otp_items,
+                                App::backend()->auth()->otp()->isVerified() ? $auth_note : new None(),
+                            ]),
                         // wenauthn
                         App::backend()->auth()->webauthn() === false ? new None() : (new Fieldset('user_options_webauthn'))
                             ->legend(new Legend(__('Authentication keys')))
@@ -1175,6 +1192,7 @@ class UserPreferences
                                         (new Button(['webauthn_button'], __('Register a new key'))),
                                     ])
                                     ->class(['hidden-if-no-js']),
+                                $auth_note,
                             ]),
                         // oauth2
                         $oauth2_items === [] ? new None() : (new Fieldset('user_options_oauth2'))
@@ -1182,9 +1200,7 @@ class UserPreferences
                             ->separator('')
                             ->items([
                                 ...$oauth2_items,
-                                App::auth()->allowPassChange() ? (new Note())
-                                    ->class(['form-note', 'info'])
-                                    ->text(__('To link an application, provide your current password (or use your passkey) in the field above.')) : new None(),
+                                $auth_note,
                             ]),
                     ]),
             ])
