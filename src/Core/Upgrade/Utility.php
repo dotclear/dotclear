@@ -367,6 +367,8 @@ class Utility extends AbstractUtility
                 'path'    => '',
                 'domain'  => '',
                 'secure'  => App::config()->adminSsl(),
+                'httponly' => true,
+                'samesite' => 'Lax',
             ]);
         }
     }

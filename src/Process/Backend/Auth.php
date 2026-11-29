@@ -292,6 +292,8 @@ class Auth
                             'path'    => '',
                             'domain'  => '',
                             'secure'  => App::config()->adminSsl(),
+                            'httponly' => true,
+                            'samesite' => 'Lax',
                         ]
                     );
                 }
@@ -352,7 +354,7 @@ class Auth
                 }
 
                 if ($data['user_remember']) {
-                    setcookie(App::backend()::COOKIE_NAME, $data['cookie_admin'], ['expires' => strtotime('+15 days'), 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
+                    setcookie(App::backend()::COOKIE_NAME, $data['cookie_admin'], ['expires' => strtotime('+15 days'), 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl(), 'httponly' => true, 'samesite' => 'Lax']);
                 }
 
                 App::backend()->url()->redirect('admin.home');
@@ -429,7 +431,7 @@ class Auth
                     }
 
                     if (!empty($_POST['user_remember'])) {
-                        setcookie(App::backend()::COOKIE_NAME, $cookie_admin, ['expires' => strtotime('+15 days'), 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
+                        setcookie(App::backend()::COOKIE_NAME, $cookie_admin, ['expires' => strtotime('+15 days'), 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl(), 'httponly' => true, 'samesite' => 'Lax']);
                     }
 
                     if (isset($_REQUEST['go'])
@@ -458,7 +460,7 @@ class Auth
 
                 if (isset($_COOKIE[App::backend()::COOKIE_NAME])) {
                     unset($_COOKIE[App::backend()::COOKIE_NAME]);
-                    setcookie(App::backend()::COOKIE_NAME, '', ['expires' => -600, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
+                    setcookie(App::backend()::COOKIE_NAME, '', ['expires' => -600, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl(), 'httponly' => true, 'samesite' => 'Lax']);
                 }
             }
         }

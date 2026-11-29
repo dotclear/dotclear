@@ -167,7 +167,7 @@ class Auth
                 App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
 
                 if ($data['user_remember']) {
-                    setcookie(App::upgrade()::COOKIE_NAME, $data['cookie_admin'], ['expires' => strtotime('+15 days'), 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
+                    setcookie(App::upgrade()::COOKIE_NAME, $data['cookie_admin'], ['expires' => strtotime('+15 days'), 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl(), 'httponly' => true, 'samesite' => 'Lax']);
                 }
 
                 App::upgrade()->url()->redirect('upgrade.home');
@@ -190,7 +190,7 @@ class Auth
 
                 if (isset($_COOKIE[App::upgrade()::COOKIE_NAME])) {
                     unset($_COOKIE[App::upgrade()::COOKIE_NAME]);
-                    setcookie(App::upgrade()::COOKIE_NAME, '', ['expires' => -600, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
+                    setcookie(App::upgrade()::COOKIE_NAME, '', ['expires' => -600, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl(), 'httponly' => true, 'samesite' => 'Lax']);
                 }
             }
         } elseif (self::$user_id !== null && (self::$user_pwd !== null || self::$user_key !== null)) {
@@ -232,7 +232,7 @@ class Auth
                     }
 
                     if (!empty($_POST['user_remember'])) {
-                        setcookie(App::upgrade()::COOKIE_NAME, $cookie_admin, ['expires' => strtotime('+15 days'), 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
+                        setcookie(App::upgrade()::COOKIE_NAME, $cookie_admin, ['expires' => strtotime('+15 days'), 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl(), 'httponly' => true, 'samesite' => 'Lax']);
                     }
 
                     App::upgrade()->url()->redirect('upgrade.home');
@@ -252,7 +252,7 @@ class Auth
 
                 if (isset($_COOKIE[App::upgrade()::COOKIE_NAME])) {
                     unset($_COOKIE[App::upgrade()::COOKIE_NAME]);
-                    setcookie(App::upgrade()::COOKIE_NAME, '', ['expires' => -600, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
+                    setcookie(App::upgrade()::COOKIE_NAME, '', ['expires' => -600, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl(), 'httponly' => true, 'samesite' => 'Lax']);
                 }
             }
         }
