@@ -54,6 +54,16 @@ interface SessionInterface
     public function start(): void;
 
     /**
+     * Change session identifier, keeping session data.
+     *
+     * Must be called when user privileges change (ie: on login)
+     * to prevent session fixation.
+     *
+     * @since   2.41
+     */
+    public function regenerate(): void;
+
+    /**
      * Session Destroy.
      *
      * This method destroies all session data and removes cookie.

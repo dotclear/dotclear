@@ -396,6 +396,8 @@ class Auth
                 } else {
                     // normal login
 
+                    App::session()->regenerate();
+
                     App::session()->set('sess_user_id', self::$user_id);
                     App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
 
@@ -846,6 +848,7 @@ class Auth
      */
     private static function login(string $user_id, bool $remember, bool $safe_mode): void
     {
+        App::session()->regenerate();
         App::session()->set('sess_user_id', $user_id);
         App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
 

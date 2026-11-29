@@ -95,6 +95,8 @@ class Session implements SessionInterface
             @ini_set('session.use_only_cookies', '1');
             @ini_set('url_rewriter.tags', '');
             @ini_set('session.use_trans_sid', '0');
+            // Refuse unknown session identifiers (the handler validates them)
+            @ini_set('session.use_strict_mode', '1');
             @ini_set('session.cookie_path', $this->cookie_path);
             @ini_set('session.cookie_domain', $this->cookie_domain);
             @ini_set('session.cookie_secure', (string) $this->cookie_secure);
@@ -127,11 +129,20 @@ class Session implements SessionInterface
         }
 
         if (!isset($_COOKIE[$this->cookie_name])) {
-            session_id(sha1(uniqid((string) random_int(0, mt_getrandmax()), true)));
+            // Session identifiers are 40 hexadecimal characters in Dotclear
+            session_id(bin2hex(random_bytes(20)));
         }
 
         session_name($this->cookie_name);
         session_start();
+    }
+
+    public function regenerate(): void
+    {
+        if ($this->exists()) {
+            // Keep session data, change session identifier and delete old session
+            session_regenerate_id(true);
+        }
     }
 
     public function destroy(): void

@@ -55,6 +55,7 @@ class OAuth2Client extends Client
     protected function checkUser(string $user_id): bool
     {
         if (App::auth()->checkUser($user_id, null, null, false)) {
+            App::session()->regenerate();
             App::session()->set('sess_user_id', $user_id);
             App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
 
