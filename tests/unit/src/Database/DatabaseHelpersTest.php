@@ -247,7 +247,7 @@ class DatabaseHelpersTest extends TestCase
                 $pdo->db_close(null);
             } finally {
                 chdir($workingDirectory);
-                $persistentDatabase = $temporaryDirectory . '/dbname=:memory:;host=;';
+                $persistentDatabase = $temporaryDirectory . '/dbname=:memory:;';
                 if (file_exists($persistentDatabase)) {
                     unlink($persistentDatabase);
                 }

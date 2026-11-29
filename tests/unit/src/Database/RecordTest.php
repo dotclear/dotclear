@@ -444,12 +444,15 @@ class RecordTest extends TestCase
         // Extend
         $record->extend(\Dotclear\Tests\Database\RecordExtend::class);
 
-        $this->assertEquals(
-            [
-                'isEditable' => \Dotclear\Tests\Database\RecordExtend::isEditable(...),
-            ],
-            $record->extensions()
-        );
+        $extensions = $record->extensions();
+
+        $this->assertArrayHasKey('isEditable', $extensions);
+        $this->assertInstanceOf(\Closure::class, $extensions['isEditable']);
+
+        $reflection = new \ReflectionFunction($extensions['isEditable']);
+        $this->assertSame('isEditable', $reflection->getName());
+        $this->assertSame(\Dotclear\Tests\Database\RecordExtend::class, $reflection->getClosureScopeClass()?->getName());
+
         $this->assertTrue(
             // @phpstan-ignore method.notFound
             $record->isEditable()
@@ -508,6 +511,7 @@ class RecordTest extends TestCase
         ]);
 
         set_error_handler(static fn (int $errno, string $errstr): bool => true, E_USER_WARNING);
+
         try {
             $this->assertNull($record->unknown());
         } finally {

@@ -152,15 +152,23 @@ class RestServerTest extends TestCase
         $this->assertNull(
             $rest->json
         );
-        $this->assertEquals(
-            [
-                'TrueFn'  => self::restTrueFn(...),
-                'JsonFn'  => self::restJsonFn(...),
-                'XmlFn'   => self::restXmlFn(...),
-                'ErrorFn' => self::restErrorFn(...),
-            ],
-            $rest->functions
-        );
+
+        $expectedMethods = [
+            'TrueFn'  => 'restTrueFn',
+            'JsonFn'  => 'restJsonFn',
+            'XmlFn'   => 'restXmlFn',
+            'ErrorFn' => 'restErrorFn',
+        ];
+
+        $this->assertSame(array_keys($expectedMethods), array_keys($rest->functions));
+
+        foreach ($expectedMethods as $key => $methodName) {
+            $this->assertInstanceOf(\Closure::class, $rest->functions[$key]);
+
+            $reflection = new \ReflectionFunction($rest->functions[$key]);
+            $this->assertSame($methodName, $reflection->getName());
+            $this->assertSame(self::class, $reflection->getClosureScopeClass()?->getName());
+        }
     }
 
     #[BackupGlobals(true)]

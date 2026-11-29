@@ -455,12 +455,15 @@ class MetaRecordTest extends TestCase
         // Extend
         $record->extend(\Dotclear\Tests\Database\MetaRecordExtend::class);
 
-        $this->assertEquals(
-            [
-                'isEditable' => \Dotclear\Tests\Database\MetaRecordExtend::isEditable(...),
-            ],
-            $record->extensions()
-        );
+        $extensions = $record->extensions();
+
+        $this->assertSame(['isEditable'], array_keys($extensions));
+        $this->assertInstanceOf(\Closure::class, $extensions['isEditable']);
+
+        $reflection = new \ReflectionFunction($extensions['isEditable']);
+        $this->assertSame('isEditable', $reflection->getName());
+        $this->assertSame(\Dotclear\Tests\Database\MetaRecordExtend::class, $reflection->getClosureScopeClass()?->getName());
+
         $this->assertTrue(
             $record->isEditable()
         );
@@ -510,6 +513,7 @@ class MetaRecordTest extends TestCase
         $record = new \Dotclear\Database\MetaRecord(\Dotclear\Database\StaticRecord::newFromArray(null));
 
         set_error_handler(static fn (int $errno, string $errstr): bool => true, E_USER_WARNING);
+
         try {
             $this->assertNull($record->unknown());
         } finally {
@@ -789,12 +793,16 @@ class MetaRecordTest extends TestCase
         // Extend
         $record->extend(\Dotclear\Tests\Database\MetaRecordExtend::class);
 
-        $this->assertEquals(
-            [
-                'isEditable' => \Dotclear\Tests\Database\MetaRecordExtend::isEditable(...),
-            ],
-            $record->extensions()
-        );
+        $extensions = $record->extensions();
+
+        $this->assertCount(1, $extensions);
+        $this->assertArrayHasKey('isEditable', $extensions);
+        $this->assertInstanceOf(\Closure::class, $extensions['isEditable']);
+
+        $reflection = new \ReflectionFunction($extensions['isEditable']);
+        $this->assertSame('isEditable', $reflection->getName());
+        $this->assertSame(\Dotclear\Tests\Database\MetaRecordExtend::class, $reflection->getClosureScopeClass()?->getName());
+
         $this->assertTrue(
             $record->isEditable()
         );
