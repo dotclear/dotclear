@@ -563,7 +563,14 @@ class L10n implements L10nInterface
      */
     protected static function cleanPoString(string $_): string
     {
-        return stripslashes(str_replace(['\n', '\r\n'], "\n", $_));
+        // Unescape in one pass, so that \\n stays a backslash followed by n
+        return (string) preg_replace_callback('/\\\\(.?)/s', fn (array $m): string => match ($m[1]) {
+            'n'     => "\n",
+            'r'     => "\r",
+            't'     => "\t",
+            '0'     => "\0",
+            default => $m[1],
+        }, $_);
     }
 
     /**

@@ -406,6 +406,28 @@ class L10nTest extends TestCase
         }
     }
 
+    public function testEscapedStrings(): void
+    {
+        $content = 'msgid "Say \"hi\"\nnow"' . "\n" . 'msgstr "Dire \"salut\"\nmaintenant"' . "\n\n";
+        $content .= 'msgid "Back\\\\slash and \\\\n"' . "\n" . 'msgstr "Antislash et \\\\n"' . "\n\n";
+        $content .= 'msgid "Tab\there"' . "\n" . 'msgstr "Tabulation\tici"' . "\n\n";
+        $content .= 'msgid "Windows\r\nline"' . "\n" . 'msgstr "Ligne\r\nWindows"' . "\n";
+
+        $tmp_file = $this->tempPoFile($content);
+        $strings  = \Dotclear\Helper\L10n::getPoFile((string) $tmp_file);
+
+        $this->assertSame([
+            "Say \"hi\"\nnow"      => "Dire \"salut\"\nmaintenant",
+            'Back\\slash and \\n'  => 'Antislash et \\n',
+            "Tab\there"            => "Tabulation\tici",
+            "Windows\r\nline"      => "Ligne\r\nWindows",
+        ], $strings);
+
+        if (file_exists((string) $tmp_file)) {
+            unlink((string) $tmp_file);
+        }
+    }
+
     public function testSimpleStringInPhpFile(): void
     {
         \Dotclear\Helper\L10n::init();
