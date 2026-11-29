@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:41\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:57\n"
 "Last-Translator: \n"
 "Language-Team: Portuguese, Brazilian\n"
 "Language: pt_BR\n"
@@ -1531,11 +1531,26 @@ msgstr "Nenhum backup no arquivo compactado."
 msgid "WordPress import"
 msgstr "Importação do WordPress"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "Importe uma instalação WordPress para seu blog atual."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "Importe uma instalação do WordPress ou um arquivo de exportação do WordPress (XML) para o seu blog atual."
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "Isso irá importar seu conteúdo WordPress como novo conteúdo no blog atual: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "Importar a partir de um arquivo de exportação do WordPress (XML)"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "No WordPress, acesse o menu Ferramentas > Exportar e selecione a opção de exportar todo o conteúdo."
+
+msgid "Upload a WordPress export file"
+msgstr "Carregar um arquivo de exportação do WordPress"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "Os arquivos de mídia não são importados; os links para eles nas entradas são mantidos como estão."
+
+msgid "Import from a WordPress database"
+msgstr "Importar de um banco de dados do WordPress"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "Primeiro, precisamos de algumas informações sobre a sua antiga instalação do WordPress."
@@ -1573,8 +1588,23 @@ msgstr "Comentário de formatador:"
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "Importando registros de %1$d para %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "Os usuários importados a partir de um arquivo de exportação do WordPress têm permissões limitadas no blog (o arquivo não contém suas funções); você pode alterá-las na seção de gerenciamento de usuários."
+
+msgid "This file is not a WordPress export file."
+msgstr "Este arquivo não é um arquivo de exportação do WordPress."
+
+msgid "Please choose a WordPress export file."
+msgstr "Por favor, escolha um arquivo de exportação do WordPress."
+
 msgid "WordPress tables not found."
 msgstr "Tabelas do WordPress não encontradas."
+
+msgid "Unable to read the WordPress export file."
+msgstr "Não foi possível ler o arquivo de exportação do WordPress."
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "O arquivo de exportação do WordPress não está no formato XML válido (linha %d)."
 
 msgid "Servicing"
 msgstr "Serviço"

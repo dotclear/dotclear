@@ -21,8 +21,12 @@
   <p>Wprowadź adres URL serwera, na którym znajduje się baza danych Dotclear 1.2 do zaimportowania, a następnie wprowadź nazwę bazy danych, nazwę użytkownika i hasło do połączenia z bazą danych oraz prefiks tabel bazy danych używany w instalacji Dotclear 1.2. Informacje te można znaleźć w pliku <code>conf/config.php</code> z instalacji Dotclear 1.2.</p>
   <p>Kliknij przycisk <strong>Import my blog now</strong>, aby rozpocząć proces importowania.</p>
   <p>Możesz zmniejszyć lub zwiększyć ilość wpisów importowanych na raz za pomocą pola <strong>Liczba wpisów do zaimportowania na raz</strong>, w zależności od szybkości dostępu Twojej instalacji Dotclear 1.2.</p>
-  <h4>Import Wordpress</h4>
-  <p>Ta funkcja umożliwia zaimportowanie instalacji Wordpress do bieżącego bloga. Proces ten zastąpi kategorie, blogrolle, wpisy i komentarze obecnego bloga.</p>
+  <h4>Import WordPress-a</h4>
+  <p>Ta funkcja umożliwia zaimportowanie instalacji WordPressa do obecnego bloga – z pliku eksportu WordPressa lub bezpośrednio z jego bazy danych. Proces ten spowoduje zastąpienie kategorii, list linków, wpisów i komentarzy obecnego bloga.</p>
+  <h5>Z pliku eksportowego (XML)</h5>
+  <p>W panelu administracyjnym WordPressa skorzystaj z menu <strong>„Narzędzia” → „ &gt; ”</strong> → <strong>„Eksportuj”</strong> i wybierz opcję eksportu całej zawartości. Następnie prześlij plik XML lub umieść go w katalogu głównym menedżera multimediów, jeśli jest zbyt duży, by go przesłać.</p>
+  <p>Ten plik nie zawiera ani ról użytkowników, ani listy blogów, ani struktury linków stałych: zaimportowani użytkownicy mają ograniczone uprawnienia na blogu, a adres URL każdego wpisu pochodzi z linku zawartego w pliku. Pliki multimedialne nie są importowane.</p>
+  <h5>Z bazy danych</h5>
   <p>Wprowadź adres URL serwera, na którym znajduje się baza danych Wordpress do zaimportowania, a następnie wprowadź nazwę bazy danych, nazwę użytkownika i hasło do połączenia z bazą danych oraz prefiks tabel bazy danych używany w instalacji Wordpress.</p>
   <p>Można skonfigurować kilka opcji importu dotyczących importu kategorii i liczby wpisów do zaimportowania jednocześnie. Można również zdefiniować składnię używaną dla wpisów i treści komentarzy (HTML, Wiki lub inne w zależności od aktualnie zainstalowanych i aktywowanych składni).</p>
   <p>Kliknij na <strong>Import my blog now</strong>, aby rozpocząć proces importowania.</p>

@@ -21,8 +21,12 @@
   <p>Skriv inn serveradressen der Dotclear 1.2-databasen som skal importeres befinner seg, skriv deretter inn databasenavnet, brukernavnet og passordet for å koble til databasen og prefikset for databasetabellene som brukes i Dotclear 1.2-installasjonen. Du finner denne informasjonen i <code>conf/config.php-filen</code> fra Dotclear 1.2-installasjonen.</p>
   <p>Klikk på knappen <strong>Importer bloggen min nå</strong> for å starte importprosessen.</p>
   <p>Du kan redusere eller øke antallet oppføringer som <strong>importeres</strong> samtidig ved hjelp av feltet <strong>Antall oppføringer som skal importeres</strong> samtidig, avhengig av tilgangshastigheten til Dotclear 1.2-installasjonen din.</p>
-  <h4>Wordpress-import</h4>
-  <p>Med denne funksjonen kan du importere en Wordpress-installasjon til din nåværende blogg. Denne prosessen vil erstatte kategorier, bloggruller, innlegg og kommentarer i den nåværende bloggen.</p>
+  <h4>WordPress-import</h4>
+  <p>Denne funksjonen lar deg importere en WordPress-installasjon til din nåværende blogg, enten fra en WordPress-eksportfil eller direkte fra databasen. Denne prosessen vil erstatte kategoriene, bloggrollene, innleggene og kommentarene i den nåværende bloggen.</p>
+  <h5>Fra en eksportfil (XML)</h5>
+  <p>I WordPress-kontrollpanelet går du til menyen <strong>Verktøy &gt; Eksporter</strong> og velger å eksportere alt innhold. Deretter laster du opp XML-filen, eller plasserer den i rotkatalogen i mediefilerhåndteringen din hvis den er for stor til å lastes opp.</p>
+  <p>Denne filen inneholder verken brukerroller, bloggroll eller struktur for faste lenker: importerte brukere har begrensede rettigheter på bloggen, og URL-en til hvert innlegg hentes fra lenken i filen. Mediefiler blir ikke importert.</p>
+  <h5>Fra databasen</h5>
   <p>Skriv inn serveradressen der Wordpress-databasen som skal importeres, ligger, og skriv deretter inn databasenavnet, brukernavnet og passordet for å koble til databasen og prefikset for databasetabellene som brukes i Wordpress-installasjonen.</p>
   <p>Du kan angi noen få importalternativer for import av kategorier og antall oppføringer som skal importeres samtidig. Du kan også definere syntaksen som skal brukes for oppføringene og kommentarinnholdet (HTML, Wiki eller andre, avhengig av hvilke syntakser som er installert og aktivert).</p>
   <p>Klikk på <strong>Importer bloggen min nå</strong> for å starte importprosessen.</p>

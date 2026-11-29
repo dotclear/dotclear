@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:41\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:56\n"
 "Last-Translator: \n"
 "Language-Team: Finnish\n"
 "Language: fi_FI\n"
@@ -1531,11 +1531,26 @@ msgstr "Pakatussa tiedostossa ei ole varmistusta."
 msgid "WordPress import"
 msgstr "WordPress-tuonti"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "Tuo WordPress-asennuksesi tähän blogiin."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "Tuo WordPress-asennus tai WordPress-vientitiedosto (XML) nykyiseen blogiisi."
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "Tämä tuo WordPress-sisältösi uutena sisältönä tähän blogiin: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "Tuo WordPress-vientitiedostosta (XML)"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "WordPressissä valitse valikko Työkalut > Vie ja valitse, että kaikki sisältö viedään."
+
+msgid "Upload a WordPress export file"
+msgstr "Lataa WordPress-vientitiedosto"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "Mediatiedostoja ei tuoda, vaan niihin viittaavat linkit merkinnöissä säilytetään ennallaan."
+
+msgid "Import from a WordPress database"
+msgstr "Tuo WordPress-tietokannasta"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "Joitain tietoja aiemmasta WordPress-asennuksestasi tarvitaan ensiksi."
@@ -1573,8 +1588,23 @@ msgstr "Kommenttien sisällön muotoilija:"
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "Tietueiden tuominen osoitteesta %1$d osoitteeseen %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "WordPress-vientitiedostosta tuoduilla käyttäjillä on rajoitetut käyttöoikeudet blogissa (tiedosto ei sisällä heidän roolejaan), ja voit muuttaa niitä käyttäjähallinnassa."
+
+msgid "This file is not a WordPress export file."
+msgstr "Tämä tiedosto ei ole WordPress-vientitiedosto."
+
+msgid "Please choose a WordPress export file."
+msgstr "Valitse WordPress-vientitiedosto."
+
 msgid "WordPress tables not found."
 msgstr "WordPress-taulukoita ei löytynyt."
+
+msgid "Unable to read the WordPress export file."
+msgstr "WordPress-vientitiedostoa ei voitu lukea."
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "WordPress-vientitiedosto ei ole kelvollista XML-muotoa (rivi %d)."
 
 msgid "Servicing"
 msgstr "Huoltotoimet"

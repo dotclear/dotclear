@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:41\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:57\n"
 "Last-Translator: \n"
 "Language-Team: Lithuanian\n"
 "Language: lt_LT\n"
@@ -1545,11 +1545,26 @@ msgstr "Suspaustame faile nėra atsarginės kopijos."
 msgid "WordPress import"
 msgstr "Wordpress importavimas"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "Importuoja WordPress instaliaciją į jūsų dabartinį blogą."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "Įkelkite „WordPress“ diegimą arba „WordPress“ eksporto failą (XML) į savo esamą tinklaraštį."
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "WordPress turinys bus importuotas naujo turinio pavidalu į jūsų blogą: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "Importavimas iš „WordPress“ eksporto failo (XML)"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "„WordPress“ sistemoje naudokite meniu „Įrankiai“ > „Eksportuoti“ ir pasirinkite eksportuoti visą turinį."
+
+msgid "Upload a WordPress export file"
+msgstr "Įkelkite „WordPress“ eksporto failą"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "Medijos failai nėra importuojami, o įrašuose esančios nuorodos į juos išlieka tokios, kokios yra."
+
+msgid "Import from a WordPress database"
+msgstr "Importavimas iš „WordPress“ duomenų bazės"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "Pirmiausiai mums reikalinga tam tikra informacija apie jūsų WordPress instaliaciją."
@@ -1587,8 +1602,23 @@ msgstr "Komentarų turinio formatavimas:"
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "Įrašų importavimas iš %1$d į %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "Vartotojai, importuoti iš „WordPress“ eksporto failo, turi ribotas teises tinklaraštyje (failas neapima jų vaidmenų), jas galite pakeisti vartotojų valdymo skyriuje."
+
+msgid "This file is not a WordPress export file."
+msgstr "Šis failas nėra „WordPress“ eksporto failas."
+
+msgid "Please choose a WordPress export file."
+msgstr "Prašome pasirinkti „WordPress“ eksporto failą."
+
 msgid "WordPress tables not found."
 msgstr "WordPress lentelių nerasta."
+
+msgid "Unable to read the WordPress export file."
+msgstr "Nepavyko atidaryti „WordPress“ eksporto failo."
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "„WordPress“ eksporto failas neatitinka XML standarto (eilutė %d)."
 
 msgid "Servicing"
 msgstr "Aptarnavimas"

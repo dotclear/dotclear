@@ -21,8 +21,12 @@
   <p>Introduza o URL do servidor onde se encontra a base de dados Dotclear 1.2 a importar, depois introduza o nome da base de dados, o nome de utilizador e a palavra-passe para se ligar à base de dados e o prefixo das tabelas da base de dados utilizadas na instalação Dotclear 1.2. Pode encontrar esta informação no ficheiro <code>conf/config.php</code> da sua instalação Dotclear 1.2.</p>
   <p>Clique no botão <strong>Import my blog now</strong> para iniciar o processo de importação.</p>
   <p>Pode diminuir ou aumentar a quantidade de entradas importadas de uma só vez usando o campo <strong>Number of entries to import at once</strong> , dependendo da velocidade de acesso da sua instalação Dotclear 1.2.</p>
-  <h4>Importação do Wordpress</h4>
-  <p>Esta funcionalidade permite-lhe importar uma instalação do Wordpress para o seu blogue atual. Este processo substituirá as categorias, os blogrolls, as entradas e os comentários do blog atual.</p>
+  <h4>Importação do WordPress</h4>
+  <p>Esse recurso permite importar uma instalação do WordPress para o seu blog atual, a partir de um arquivo de exportação do WordPress ou diretamente do banco de dados dele. Esse processo substituirá as categorias, listas de blogs, postagens e comentários do blog atual.</p>
+  <h5>A partir de um arquivo de exportação (XML)</h5>
+  <p>No painel do WordPress, acesse o menu <strong>Ferramentas &gt; Exportar</strong> e selecione a opção de exportar todo o conteúdo. Em seguida, faça o upload do arquivo XML ou salve-o no diretório raiz do seu gerenciador de mídia, caso ele seja grande demais para ser enviado.</p>
+  <p>Este arquivo não contém funções dos usuários, lista de blogs nem estrutura de permalinks: os usuários importados têm permissões limitadas no blog e a URL de cada postagem é obtida a partir do link correspondente no arquivo. Os arquivos de mídia não são importados.</p>
+  <h5>Do banco de dados</h5>
   <p>Introduza o URL do servidor onde se encontra a base de dados do Wordpress a importar e, em seguida, introduza o nome da base de dados, o nome de utilizador e a palavra-passe para ligar à base de dados e o prefixo das tabelas da base de dados utilizadas na instalação do Wordpress.</p>
   <p>Pode configurar algumas opções de importação relativamente à importação de categorias e ao número de entradas a importar de uma só vez. Pode também definir a sintaxe utilizada para o conteúdo das entradas e dos comentários (HTML, Wiki ou outras, consoante as sintaxes atualmente instaladas e activadas).</p>
   <p>Clique em <strong>Importar o meu blogue agora</strong> para iniciar o processo de importação.</p>

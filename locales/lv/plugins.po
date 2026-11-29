@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:41\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:57\n"
 "Last-Translator: \n"
 "Language-Team: Latvian\n"
 "Language: lv_LV\n"
@@ -1538,11 +1538,26 @@ msgstr "Saspiestā failā nav dublējuma."
 msgid "WordPress import"
 msgstr "WordPress importēšana"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "Importējiet WordPress instalāciju savā pašreizējā emuārā."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "Importējiet WordPress instalāciju vai WordPress eksporta failu (XML) savā pašreizējā blogā."
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "Tādējādi jūsu WordPress saturs tiks importēts kā jauns pašreizējā emuāra saturs: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "Importēšana no WordPress eksporta faila (XML)"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "WordPress lietojiet izvēlni „Rīki” > „Eksportēt” un izvēlieties eksportēt visu saturu."
+
+msgid "Upload a WordPress export file"
+msgstr "Augšupielādējiet WordPress eksporta failu"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "Multivides faili netiek importēti, bet uz tiem norādošās saites ierakstos tiek saglabātas tādas, kādas tās ir."
+
+msgid "Import from a WordPress database"
+msgstr "Importēšana no WordPress datu bāzes"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "Vispirms mums ir nepieciešama informācija par jūsu veco WordPress instalāciju."
@@ -1580,8 +1595,23 @@ msgstr "Komentāru satura formatētājs:"
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "Ierakstu importēšana no %1$d uz %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "Lietotājiem, kas importēti no WordPress eksporta faila, blogā ir ierobežotas atļaujas (failā nav norādītas viņu lomas); tās varat mainīt lietotāju pārvaldības sadaļā."
+
+msgid "This file is not a WordPress export file."
+msgstr "Šis fails nav WordPress eksporta fails."
+
+msgid "Please choose a WordPress export file."
+msgstr "Lūdzu, izvēlieties WordPress eksporta failu."
+
 msgid "WordPress tables not found."
 msgstr "WordPress tabulas nav atrastas."
+
+msgid "Unable to read the WordPress export file."
+msgstr "Nav iespējams atvērt WordPress eksporta failu."
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "WordPress eksporta fails neatbilst XML standartam (rinda „ %d”)."
 
 msgid "Servicing"
 msgstr "Apkope"

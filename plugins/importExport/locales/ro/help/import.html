@@ -21,8 +21,12 @@
   <p>Introduceți URL-ul serverului unde se află baza de date Dotclear 1.2 care urmează să fie importată, apoi introduceți numele bazei de date, numele de utilizator și parola pentru conectarea la baza de date și prefixul tabelelor de bază de date utilizate în instalarea Dotclear 1.2. Puteți găsi aceste informații în fișierul <code>conf/config.php</code> din fișierul de instalare Dotclear 1.2.</p>
   <p>Faceți clic pe butonul <strong>Import my blog now</strong> pentru a începe procesul de import.</p>
   <p>Puteți micșora sau mări numărul de intrări importate deodată folosind câmpul <strong>Numărul de intrări de importat deodată</strong>, în funcție de viteza de acces a instalației Dotclear 1.2.</p>
-  <h4>Wordpress import</h4>
-  <p>Această funcție vă permite să importați o instalație Wordpress în blogul dvs. actual. Acest proces va înlocui categoriile, blogrolurile, intrările și comentariile blogului actual.</p>
+  <h4>Import WordPress</h4>
+  <p>Această funcție vă permite să importați o instalare WordPress în blogul dvs. actual, dintr-un fișier de export WordPress sau direct din baza sa de date. Acest proces va înlocui categoriile, listele de bloguri, articolele și comentariile din blogul actual.</p>
+  <h5>Dintr-un fișier de export (XML)</h5>
+  <p>În panoul de control WordPress, accesați meniul <strong>Instrumente &gt; Export</strong> și selectați opțiunea de a exporta tot conținutul. Apoi încărcați fișierul XML sau salvați-l în directorul rădăcină al managerului de fișiere media, dacă este prea mare pentru a fi încărcat.</p>
+  <p>Acest fișier nu conține nici rolurile utilizatorilor, nici lista de bloguri, nici structura permalinks-urilor: utilizatorii importați au permisiuni limitate pe blog, iar URL-ul fiecărei postări este preluat din linkul corespunzător din fișier. Fișierele media nu sunt importate.</p>
+  <h5>Din baza de date</h5>
   <p>Introduceți URL-ul serverului unde se află baza de date Wordpress care urmează să fie importată, apoi introduceți numele bazei de date, numele de utilizator și parola pentru conectarea la baza de date și prefixul tabelelor de bază de date utilizate în instalarea Wordpress.</p>
   <p>Puteți configura câteva opțiuni de import în ceea ce privește categoriile de import și numărul de intrări care trebuie importate simultan. De asemenea, puteți defini sintaxa utilizată pentru intrările și conținutul comentariilor (HTML, Wiki sau altele, în funcție de sintaxele instalate și activate în prezent).</p>
   <p>Faceți clic pe <strong>Import my blog now</strong> pentru a începe procesul de import.</p>

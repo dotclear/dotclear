@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:42\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:58\n"
 "Last-Translator: \n"
 "Language-Team: Slovenian\n"
 "Language: sl_SI\n"
@@ -1545,11 +1545,26 @@ msgstr "V stisnjeni datoteki ni varnostne kopije."
 msgid "WordPress import"
 msgstr "WordPress uvoz"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "Uvozite namestitev programa WordPress v svoj trenutni spletni dnevnik."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "Uvozite namestitev WordPressa ali izvozno datoteko WordPressa (XML) v svoj trenutni blog."
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "S tem boste uvozili vašo vsebino WordPress kot novo vsebino v trenutnem spletnem dnevniku: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "Uvoz iz izvozne datoteke WordPressa (XML)"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "V WordPressu uporabite meni Orodja > Izvoz in izberite možnost izvoza celotne vsebine."
+
+msgid "Upload a WordPress export file"
+msgstr "Naloži izvozno datoteko iz WordPressa"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "Multimedijske datoteke se ne uvozijo, povezave do njih v vnosih pa ostanejo nespremenjene."
+
+msgid "Import from a WordPress database"
+msgstr "Uvoz iz baze podatkov WordPressa"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "Najprej potrebujemo nekaj informacij o vaši stari namestitvi WordPressa."
@@ -1587,8 +1602,23 @@ msgstr "Oblikovalnik vsebine komentarja:"
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "Uvoz vnosov iz %1$d v %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "Uporabniki, uvoženi iz izvozne datoteke WordPressa, imajo na blogu omejena dovoljenja (datoteka ne vsebuje njihovih vlog); ta lahko spremenite v upravljanju uporabnikov."
+
+msgid "This file is not a WordPress export file."
+msgstr "Ta datoteka ni izvozna datoteka iz WordPressa."
+
+msgid "Please choose a WordPress export file."
+msgstr "Izberite datoteko za izvoz iz WordPressa."
+
 msgid "WordPress tables not found."
 msgstr "Tabele WordPressa niso bile najdene."
+
+msgid "Unable to read the WordPress export file."
+msgstr "Datoteke za izvoz iz WordPressa ni mogoče prebrati."
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "Izvozna datoteka WordPressa ni veljavna v formatu XML (vrstica %d)."
 
 msgid "Servicing"
 msgstr "Servisiranje"

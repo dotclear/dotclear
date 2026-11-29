@@ -21,8 +21,12 @@
   <p>Voer de server URL in waar de Dotclear 1.2 database die u wilt importeren zich bevindt, voer vervolgens de database naam in, de gebruikersnaam en het wachtwoord om verbinding te maken met de database en de database tabellen prefix gebruikt in de Dotclear 1.2 installatie. U kunt deze informatie vinden in het <code>conf/config.php</code> bestand van uw Dotclear 1.2 installatie.</p>
   <p>Klik op de knop <strong>Mijn blog nu importeren</strong> om het importeren te starten.</p>
   <p>U kunt het aantal in één keer geïmporteerde items verlagen of verhogen met het veld <strong>Aantal in één keer te importeren items</strong>, afhankelijk van de toegangssnelheid van uw Dotclear 1.2 installatie.</p>
-  <h4>Wordpress importeren</h4>
-  <p>Met deze functie kunt u een Wordpress-installatie importeren in uw huidige blog. Dit proces vervangt de categorieën, blogrollen, vermeldingen en opmerkingen van het huidige blog.</p>
+  <h4>WordPress importeren</h4>
+  <p>Met deze functie kun je een WordPress-installatie in je huidige blog importeren, vanuit een WordPress-exportbestand of rechtstreeks vanuit de database ervan. Dit proces zal de categorieën, blogrolls, berichten en reacties van de huidige blog vervangen.</p>
+  <h5>Uit een exportbestand (XML)</h5>
+  <p>Ga in het WordPress-dashboard naar het menu <strong>‘Tools’ ‘ &gt; ’ ‘Export’</strong> en kies ervoor om alle inhoud te exporteren. Upload vervolgens het XML-bestand, of plaats het in de hoofdmap van je mediabeheerder als het te groot is om te uploaden.</p>
+  <p>Dit bestand bevat noch gebruikersrollen, noch een blogroll, noch een permalinkstructuur: geïmporteerde gebruikers hebben beperkte rechten op de blog en de URL van elk bericht wordt overgenomen uit de link in het bestand. Mediabestanden worden niet geïmporteerd.</p>
+  <h5>Uit de database</h5>
   <p>Voer de server URL in waar de Wordpress database die geïmporteerd moet worden zich bevindt, voer vervolgens de databasenaam in, de gebruikersnaam en het wachtwoord om verbinding te maken met de database en de voorvoegsels van de databasetabellen die gebruikt worden in de Wordpress installatie.</p>
   <p>Je kunt een aantal importopties instellen met betrekking tot het importeren van categorieën en het aantal items dat in één keer wordt geïmporteerd. Je kunt ook de syntaxis definiëren die wordt gebruikt voor de items en de inhoud van het commentaar (HTML, Wiki of andere, afhankelijk van de momenteel geïnstalleerde en geactiveerde syntaxes).</p>
   <p>Klik op <strong>Nu mijn blog importeren</strong> om het importeren te starten.</p>

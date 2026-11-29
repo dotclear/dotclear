@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:22+0100\n"
-"PO-Revision-Date: 2026-11-27 08:41\n"
+"POT-Creation-Date: 2026-11-29 17:27+0100\n"
+"PO-Revision-Date: 2026-11-29 16:57\n"
 "Last-Translator: \n"
 "Language-Team: Romanian\n"
 "Language: ro_RO\n"
@@ -1538,11 +1538,26 @@ msgstr "Nicio copie de rezervă în fișierul comprimat."
 msgid "WordPress import"
 msgstr "Import WordPress"
 
-msgid "Import a WordPress installation into your current blog."
-msgstr "Importați o instalare WordPress în blogul curent."
+msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
+msgstr "Importați o instalare WordPress sau un fișier de export WordPress (XML) în blogul dvs. actual."
 
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr "Aceasta va importa continutul tau WordPress ca un nou continut in blog-ul curent: %s."
+
+msgid "Import from a WordPress export file (XML)"
+msgstr "Import dintr-un fișier de export WordPress (XML)"
+
+msgid "In WordPress, use the Tools > Export menu and choose to export all content."
+msgstr "În WordPress, accesați meniul Instrumente > Export și selectați opțiunea de a exporta tot conținutul."
+
+msgid "Upload a WordPress export file"
+msgstr "Încărcați un fișier de export WordPress"
+
+msgid "Media files are not imported, links to them in entries are kept as is."
+msgstr "Fișierele media nu sunt importate, iar linkurile către acestea din intrări sunt păstrate așa cum sunt."
+
+msgid "Import from a WordPress database"
+msgstr "Import dintr-o bază de date WordPress"
 
 msgid "We first need some information about your old WordPress installation."
 msgstr "Mai întâi avem nevoie de câteva informaţii despre vechea instalare WordPress."
@@ -1580,8 +1595,23 @@ msgstr "Conținut formator comentariu:"
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr "Importarea înregistrărilor de pe %1$d pe %2$d / %3$d"
 
+msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
+msgstr "Utilizatorii importați dintr-un fișier de export WordPress au permisiuni limitate pe blog (fișierul nu conține rolurile acestora); le puteți modifica din secțiunea de gestionare a utilizatorilor."
+
+msgid "This file is not a WordPress export file."
+msgstr "Acest fișier nu este un fișier de export WordPress."
+
+msgid "Please choose a WordPress export file."
+msgstr "Vă rugăm să alegeți un fișier de export WordPress."
+
 msgid "WordPress tables not found."
 msgstr "Nu s-au găsit tabelele WordPress."
+
+msgid "Unable to read the WordPress export file."
+msgstr "Nu se poate citi fișierul de export WordPress."
+
+msgid "The WordPress export file is not valid XML (line %d)."
+msgstr "Fișierul de export WordPress nu este un fișier XML valid (linia %d)."
 
 msgid "Servicing"
 msgstr "Serviciu"
