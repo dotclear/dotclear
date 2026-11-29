@@ -140,13 +140,9 @@ class Auth
             if ($cookie !== '') {
                 // If we have a remember cookie, go through auth process with it (a token can be used only once)
 
+                // An invalid cookie is not removed here: another request may have just set a new one
                 self::$user_id    = RememberToken::consume($cookie);
                 self::$remembered = self::$user_id !== '';
-                if (!self::$remembered) {
-                    // Invalid, expired or old fashion cookie
-                    unset($_COOKIE[App::backend()::COOKIE_NAME]);
-                    setcookie(App::backend()::COOKIE_NAME, '', ['expires' => -600, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
-                }
             }
         }
 
