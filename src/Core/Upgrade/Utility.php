@@ -20,6 +20,7 @@ namespace Dotclear\Core\Upgrade;
 
 use Dotclear\App;
 use Dotclear\Core\Backend\Resources;
+use Dotclear\Core\RememberToken;
 use Dotclear\Exception\ContextException;
 use Dotclear\Exception\PreconditionException;
 use Dotclear\Helper\Process\AbstractUtility;
@@ -361,6 +362,11 @@ class Utility extends AbstractUtility
 
         // Unset cookie if necessary
         if (isset($_COOKIE[self::COOKIE_NAME])) {
+            // Revoke remember token
+            if (is_string($_COOKIE[self::COOKIE_NAME])) {
+                RememberToken::revoke($_COOKIE[self::COOKIE_NAME]);
+            }
+
             unset($_COOKIE[self::COOKIE_NAME]);
             setcookie(self::COOKIE_NAME, '', [
                 'expires' => -600,

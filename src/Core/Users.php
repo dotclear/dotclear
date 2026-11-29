@@ -228,6 +228,11 @@ class Users implements UsersInterface
 
         $sql->update($cur);
 
+        // Password change revokes all remember tokens of the user
+        if ($cur->strField('user_pwd', true) !== null) {
+            RememberToken::revokeUser($id);
+        }
+
         # --BEHAVIOR-- coreAfterUpdUser -- Cursor
         $this->core->behavior()->callBehavior('coreAfterUpdUser', $cur);
 

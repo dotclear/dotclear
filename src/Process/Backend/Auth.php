@@ -13,6 +13,7 @@ namespace Dotclear\Process\Backend;
 
 use Dotclear\App;
 use Dotclear\Core\Backend\Auth\LoginStep;
+use Dotclear\Core\RememberToken;
 use Dotclear\Helper\Html\Html;
 use Dotclear\Helper\Network\Http;
 use Dotclear\Helper\Network\Mail\Mail;
@@ -62,7 +63,10 @@ class Auth
 
     protected static string $user_pwd;
 
-    protected static string $user_key;
+    /**
+     * User comes from a valid remember cookie.
+     */
+    protected static bool $remembered = false;
 
     protected static string $user_email;
 
@@ -108,7 +112,6 @@ class Auth
 
         self::$user_id    = '';
         self::$user_pwd   = '';
-        self::$user_key   = '';
         self::$user_email = '';
 
         // Auto upgrade, keep it for backward compatibility. (now on Dotclear\Process\Upgrade\Auth)
@@ -134,20 +137,16 @@ class Auth
             self::$user_pwd = $_POST['user_pwd'];
         } else {
             $cookie = isset($_COOKIE[App::backend()::COOKIE_NAME]) && is_string($cookie = $_COOKIE[App::backend()::COOKIE_NAME]) ? $cookie : '';
-            if ($cookie !== '' && strlen($cookie) === 104) {
-                // If we have a remember cookie, go through auth process with user_key
+            if ($cookie !== '') {
+                // If we have a remember cookie, go through auth process with it (a token can be used only once)
 
-                $user_id = substr($cookie, 40);
-                $user_id = @unpack('a32', @pack('H*', $user_id));
-                if (is_array($user_id) && isset($user_id[1]) && is_string($user_id[1])) {
-                    $user_id        = trim($user_id[1]);
-                    self::$user_key = substr($cookie, 0, 40);
-                    self::$user_pwd = '';
-                } else {
-                    $user_id = null;
+                self::$user_id    = RememberToken::consume($cookie);
+                self::$remembered = self::$user_id !== '';
+                if (!self::$remembered) {
+                    // Invalid, expired or old fashion cookie
+                    unset($_COOKIE[App::backend()::COOKIE_NAME]);
+                    setcookie(App::backend()::COOKIE_NAME, '', ['expires' => -600, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
                 }
-
-                self::$user_id = $user_id ?? '';
             }
         }
 
@@ -343,21 +342,22 @@ class Auth
             } catch (Exception $e) {
                 App::error()->add($e->getMessage());
             }
-        } elseif (self::$user_id !== '' && (self::$user_pwd !== '' || self::$user_key !== '')) {
+        } elseif (self::$user_id !== '' && (self::$user_pwd !== '' || self::$remembered)) {
             // Try to log
 
-            // We check the user
+            // We check the user (with password, or already checked from remember cookie)
             $check_user = App::auth()->checkUser(
                 self::$user_id,
-                self::$user_pwd,
-                self::$user_key,
+                self::$remembered ? null : self::$user_pwd,
+                null,
                 false
             );
 
             // Check user permissions
             $check_perms = $check_user && App::auth()->findUserBlog() !== false;
 
-            $cookie_admin = Http::browserUID(App::config()->masterKey() . self::$user_id . App::auth()->cryptLegacy(self::$user_id)) . bin2hex(pack('a32', self::$user_id));
+            // Keep user remembered (a remember token is renewed on each use)
+            $remember = !empty($_POST['user_remember']) || self::$remembered;
 
             if ($check_perms && App::auth()->mustChangePassword()) {
                 // User need to change password
@@ -365,7 +365,7 @@ class Auth
                 self::$login_data = LoginStep::start(
                     LoginStep::STEP_CHANGE,
                     self::$user_id,
-                    !empty($_POST['user_remember']),
+                    $remember,
                     (bool) App::backend()->safe_mode && App::auth()->isSuperAdmin()
                 );
 
@@ -394,7 +394,7 @@ class Auth
                     self::$login_data = LoginStep::start(
                         LoginStep::STEP_2FA,
                         self::$user_id,
-                        !empty($_POST['user_remember']),
+                        $remember,
                         (bool) App::backend()->safe_mode
                     );
                 } else {
@@ -413,8 +413,8 @@ class Auth
                         App::session()->set('sess_safe_mode', true);
                     }
 
-                    if (!empty($_POST['user_remember'])) {
-                        setcookie(App::backend()::COOKIE_NAME, $cookie_admin, ['expires' => strtotime('+15 days'), 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
+                    if ($remember) {
+                        self::setRememberCookie(self::$user_id);
                     }
 
                     if (isset($_REQUEST['go'])
@@ -858,8 +858,20 @@ class Auth
         }
 
         if ($remember) {
-            $cookie_admin = Http::browserUID(App::config()->masterKey() . $user_id . App::auth()->cryptLegacy($user_id)) . bin2hex(pack('a32', $user_id));
-            setcookie(App::backend()::COOKIE_NAME, $cookie_admin, ['expires' => strtotime('+15 days'), 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
+            self::setRememberCookie($user_id);
+        }
+    }
+
+    /**
+     * Set the remember cookie with a new remember token.
+     *
+     * @param   string  $user_id    The user ID
+     */
+    private static function setRememberCookie(string $user_id): void
+    {
+        $token = RememberToken::create($user_id);
+        if ($token !== '') {
+            setcookie(App::backend()::COOKIE_NAME, $token, ['expires' => time() + RememberToken::TTL, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
         }
     }
 

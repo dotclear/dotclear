@@ -679,6 +679,9 @@ class Auth implements AuthInterface
 
         $sql->update($cur);
 
+        // Password change revokes all remember tokens of the user
+        RememberToken::revokeUser($rs->strField('user_id'));
+
         return [
             'user_email' => $rs->strField('user_email'),
             'user_id'    => $rs->strField('user_id'),
