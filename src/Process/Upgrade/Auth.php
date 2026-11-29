@@ -163,6 +163,7 @@ class Auth
             $check_code  = $check_perms               && App::upgrade()->otp()->setUser(self::$user_id)->verifyCode($user_code);
 
             if ($check_code) {
+                App::session()->regenerate();
                 App::session()->set('sess_user_id', self::$user_id);
                 App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
 
@@ -224,6 +225,7 @@ class Auth
                         empty($_POST['user_remember']) ? '0' : '1',
                     ]);
                 } else {
+                    App::session()->regenerate();
                     App::session()->set('sess_user_id', self::$user_id);
                     App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
 

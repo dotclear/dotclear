@@ -280,6 +280,7 @@ class Auth
                 $cur->setStrField('user_pwd', $new_pwd);
                 App::users()->updUser(App::auth()->userID(), $cur);
 
+                App::session()->regenerate();
                 App::session()->set('sess_user_id', self::$user_id);
                 App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
 
@@ -344,6 +345,7 @@ class Auth
                     throw new Exception(__('Code validation failed.'));
                 }
 
+                App::session()->regenerate();
                 App::session()->set('sess_user_id', self::$user_id);
                 App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
 
@@ -415,6 +417,7 @@ class Auth
                 } else {
                     // normal login
 
+                    App::session()->regenerate();
                     App::session()->set('sess_user_id', self::$user_id);
                     App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
 
