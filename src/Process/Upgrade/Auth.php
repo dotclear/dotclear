@@ -244,7 +244,7 @@ class Auth
 
                 if (isset($_COOKIE[App::upgrade()::COOKIE_NAME])) {
                     unset($_COOKIE[App::upgrade()::COOKIE_NAME]);
-                    setcookie(App::upgrade()::COOKIE_NAME, '', ['expires' => -600, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
+                    setcookie(App::upgrade()::COOKIE_NAME, '', ['expires' => -600, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl(), 'httponly' => true, 'samesite' => 'Lax']);
                 }
             }
         }
@@ -265,7 +265,7 @@ class Auth
     {
         $token = RememberToken::create($user_id);
         if ($token !== '') {
-            setcookie(App::upgrade()::COOKIE_NAME, $token, ['expires' => time() + RememberToken::TTL, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
+            setcookie(App::upgrade()::COOKIE_NAME, $token, ['expires' => time() + RememberToken::TTL, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl(), 'httponly' => true, 'samesite' => 'Lax']);
         }
     }
 

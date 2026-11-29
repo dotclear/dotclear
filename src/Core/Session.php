@@ -100,6 +100,9 @@ class Session implements SessionInterface
             @ini_set('session.cookie_path', $this->cookie_path);
             @ini_set('session.cookie_domain', $this->cookie_domain);
             @ini_set('session.cookie_secure', (string) $this->cookie_secure);
+            // Session cookie is not readable from javascript and not sent on cross-site requests (but top level navigation)
+            @ini_set('session.cookie_httponly', '1');
+            @ini_set('session.cookie_samesite', 'Lax');
         }
     }
 
@@ -162,6 +165,7 @@ class Session implements SessionInterface
             $this->cookie_path,
             $this->cookie_domain,
             $this->cookie_secure,
+            true, // httponly
         ];
     }
 
