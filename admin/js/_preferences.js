@@ -152,7 +152,7 @@ dotclear.ready(() => {
         json: 1,
         step: 'prepare',
         // Registering a passkey requires user identity confirmation (current password or passkey verification token)
-        cur_pwd: document.getElementById('cur_pwd')?.value || '',
+        cur_pwd: document.getElementById('auth_pwd')?.value || document.getElementById('cur_pwd')?.value || '',
         [dotclear.getData('webauthn_verify')?.name || 'webauthn_verify']:
           document.querySelector(`input[type="hidden"][name="${dotclear.getData('webauthn_verify')?.name || 'webauthn_verify'}"]`)?.value || '',
       },
