@@ -511,6 +511,8 @@ class SqlStatement
      * Quote and escape a SQL identifier (table, schema, column, alias).
      *
      * Dotted names are quoted segment by segment; trailing wildcard segments are preserved.
+     *
+     * @since 2.41
      */
     public function quoteName(string $name): string
     {
@@ -526,6 +528,8 @@ class SqlStatement
 
     /**
      * quoteName() alias
+     *
+     * @since 2.41
      */
     public function quoteIdentifier(string $name): string
     {
@@ -648,6 +652,8 @@ class SqlStatement
      *
      * @param null|string|int|array<array-key, int|string|null> $list         The list of values
      * @param string                                            $cast         Cast given not null values to specified type
+     *
+     * @since 2.41
      */
     public function notIn(null|string|int|array $list, string $cast = ''): string
     {
@@ -670,6 +676,8 @@ class SqlStatement
      *
      * @param      string             $field  The field
      * @param      SelectStatement    $sql    The sql
+     *
+     * @since 2.41
      */
     public function notInSelect(string $field, SelectStatement $sql): string
     {
@@ -722,6 +730,8 @@ class SqlStatement
      * @param      string  $field  The field
      * @param      string  $min    The minimum SQL expression
      * @param      string  $max    The maximum SQL expression
+     *
+     * @since 2.41
      */
     public function betweenExpression(string $field, string $min, string $max): string
     {
@@ -730,6 +740,8 @@ class SqlStatement
 
     /**
      * betweenExpression() alias
+     *
+     * @since 2.41
      */
     public function betweenRaw(string $field, string $min, string $max): string
     {
@@ -738,6 +750,8 @@ class SqlStatement
 
     /**
      * Return an SQL NOT BETWEEN clause
+     *
+     * @since 2.41
      */
     public function notBetween(string $field, mixed $min, mixed $max): string
     {
@@ -746,6 +760,8 @@ class SqlStatement
 
     /**
      * Return an SQL NOT BETWEEN clause with SQL expression boundaries
+     *
+     * @since 2.41
      */
     public function notBetweenExpression(string $field, string $min, string $max): string
     {
@@ -754,6 +770,8 @@ class SqlStatement
 
     /**
      * notBetweenExpression() alias
+     *
+     * @since 2.41
      */
     public function notBetweenRaw(string $field, string $min, string $max): string
     {
@@ -847,6 +865,8 @@ class SqlStatement
 
     /**
      * Return an SQL arithmetic expression with a value added.
+     *
+     * @since 2.41
      */
     public function plus(string $expression, int|float|string $value): string
     {
@@ -855,6 +875,8 @@ class SqlStatement
 
     /**
      * Return an SQL arithmetic expression with a value subtracted.
+     *
+     * @since 2.41
      */
     public function minus(string $expression, int|float|string $value): string
     {
@@ -886,6 +908,8 @@ class SqlStatement
      * Return an IS NULL clause
      *
      * @param      string       $field     The field
+     *
+     * @since 2.41 was protected before
      */
     public function isNull(string $field): string
     {

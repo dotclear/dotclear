@@ -107,6 +107,8 @@ class UpdateStatement extends SqlStatement
      * @param      string  $column  The column name
      * @param      mixed   $value   The value
      * @param      boolean $reset   reset previous update value(s) first
+     *
+     * @since 2.41
      */
     public function setValue(string $column, mixed $value, bool $reset = false): UpdateStatement
     {
@@ -119,6 +121,8 @@ class UpdateStatement extends SqlStatement
      * @param      string  $column      The column name
      * @param      string  $expression  The SQL expression
      * @param      boolean $reset       reset previous update value(s) first
+     *
+     * @since 2.41
      */
     public function setExpression(string $column, string $expression, bool $reset = false): UpdateStatement
     {
@@ -127,6 +131,8 @@ class UpdateStatement extends SqlStatement
 
     /**
      * setExpression() alias
+     *
+     * @since 2.41
      */
     public function setRaw(string $column, string $expression, bool $reset = false): UpdateStatement
     {
