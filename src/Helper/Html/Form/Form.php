@@ -56,10 +56,8 @@ class Form extends Component
      * Set the action attribute
      *
      * @return static    self instance, enabling to chain calls
-     *
-     * @todo remove null as possible value ()
      */
-    public function action(?string $action): static
+    public function action(string $action): static
     {
         $this->action = $action;
 
