@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 23:04+0100\n"
-"PO-Revision-Date: 2026-11-30 06:42\n"
+"POT-Creation-Date: 2026-11-30 09:20+0100\n"
+"PO-Revision-Date: 2026-11-30 08:57\n"
 "Last-Translator: \n"
 "Language-Team: Ukrainian\n"
 "Language: uk_UA\n"
@@ -3925,6 +3925,9 @@ msgstr "Ключ автентифікації успішно зареєстро�
 msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
 msgstr "Оскільки увімкнено двофакторну автентифікацію, цей пароль потрібно розблокувати за допомогою PIN-коду або біометричних даних."
 
+msgid "This passkey is not registered on this site. Choose another passkey on your device, or delete this one from it."
+msgstr "Цей ключ доступу не зареєстрований на цьому сайті. Оберіть інший ключ доступу на своєму пристрої або видаліть цей з нього."
+
 msgid "This key is not registered."
 msgstr "Цей ключ не зареєстрований."
 
@@ -4233,8 +4236,11 @@ msgstr "Ви ще не маєте зареєстрованого ключа."
 msgid "Linked to account:"
 msgstr "Прив'язано до облікового запису:"
 
-msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
-msgstr "Щоб змінити методи автентифікації, введіть свій поточний пароль (або скористайтеся ключем доступу) у поле вище."
+msgid "Confirm your identity"
+msgstr "Підтвердьте свою особу"
+
+msgid "Required to change your two factors authentication, authentication keys and applications below."
+msgstr "Необхідно змінити наведені нижче параметри двофакторної автентифікації, ключі автентифікації та додатки."
 
 msgid "My profile"
 msgstr "Мій профіль"

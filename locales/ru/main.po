@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 23:04+0100\n"
-"PO-Revision-Date: 2026-11-30 06:41\n"
+"POT-Creation-Date: 2026-11-30 09:20+0100\n"
+"PO-Revision-Date: 2026-11-30 08:55\n"
 "Last-Translator: \n"
 "Language-Team: Russian\n"
 "Language: ru_RU\n"
@@ -3925,6 +3925,9 @@ msgstr "Ключ аутентификации успешно зарегистр�
 msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
 msgstr "Поскольку включена двухфакторная аутентификация, для разблокировки этого пароля необходимо ввести PIN-код или использовать биометрические данные."
 
+msgid "This passkey is not registered on this site. Choose another passkey on your device, or delete this one from it."
+msgstr "Этот ключ доступа не зарегистрирован на этом сайте. Выберите другой ключ доступа на своём устройстве или удалите этот с него."
+
 msgid "This key is not registered."
 msgstr "Этот ключ не зарегистрирован."
 
@@ -4233,8 +4236,11 @@ msgstr "У вас еще нет зарегистрированного ключ�
 msgid "Linked to account:"
 msgstr "Привязка к учетной записи:"
 
-msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
-msgstr "Чтобы изменить методы аутентификации, введите свой текущий пароль (или используйте ключ доступа) в поле выше."
+msgid "Confirm your identity"
+msgstr "Подтвердите свою личность"
+
+msgid "Required to change your two factors authentication, authentication keys and applications below."
+msgstr "Необходимо изменить настройки двухфакторной аутентификации, ключи аутентификации и приложения, указанные ниже."
 
 msgid "My profile"
 msgstr "Мой профиль"
