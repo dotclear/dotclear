@@ -127,6 +127,7 @@ abstract class Actions
      * @param   null|string             $uri            The form uri
      * @param   array<string, string>   $redir_args     The redirection $_GET arguments,
      *                                                  if any (does not contain ids by default, ids may be merged to it)
+     * @todo remove null as possible value for $uri
      */
     public function __construct(
         protected ?string $uri,
@@ -359,9 +360,9 @@ abstract class Actions
      *
      * @return  string  The form URI
      */
-    public function getURI(): ?string
+    public function getURI(): string
     {
-        return $this->uri;
+        return $this->uri ?? '';
     }
 
     /**
