@@ -109,6 +109,10 @@ class Http
                 if (!empty($parameters)) {
                     $options[CURLOPT_POSTFIELDS] = $parameters;
                 }
+                if (is_string($parameters)) {
+                    // Raw body (ie JSON): not in query string
+                    $options[CURLOPT_URL] = $url;
+                }
         }
 
         curl_setopt_array($this->handler, $options);
