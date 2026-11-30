@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:57\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:40\n"
 "Last-Translator: \n"
 "Language-Team: Latvian\n"
 "Language: lv_LV\n"
@@ -310,6 +310,15 @@ msgstr "Mainīt valodu šai atlasei"
 
 msgid "Entry language:"
 msgstr "Ievads valoda:"
+
+msgid "Insufficient permissions."
+msgstr "Nepietiekamas atļaujas."
+
+msgid "You have to change your password before you can login."
+msgstr "Pirms pieteikšanās jums ir jānomaina sava parole."
+
+msgid "You must confirm your identity to link an application."
+msgstr "Lai saistītu lietotni, jums ir jāapstiprina sava identitāte."
 
 msgid "Most used"
 msgstr "Visbiežāk izmantotais"
@@ -982,9 +991,6 @@ msgstr "Nezināms spraudņa ID."
 
 msgid "This plugin has no configuration file."
 msgstr "Šim spraudnim nav konfigurācijas faila."
-
-msgid "Insufficient permissions."
-msgstr "Nepietiekamas atļaujas."
 
 msgid "Back"
 msgstr "Atpakaļ"
@@ -2186,6 +2192,9 @@ msgstr "Mērķa mape jau pastāv."
 msgid "Dotclear has been upgraded."
 msgstr "Dotclear ir jaunināts."
 
+msgid "In order to login, you have to change your password now."
+msgstr "Lai pieteiktos, jums tagad ir jāmaina parole."
+
 msgid "Password reset"
 msgstr "Paroles atiestatīšana"
 
@@ -2210,20 +2219,23 @@ msgstr "Jūsu jaunā parole"
 msgid "Your new password is in your mailbox."
 msgstr "Jūsu jaunā parole ir jūsu pastkastē."
 
+msgid "Your login session has expired, please sign in again."
+msgstr "Jūsu pieteikšanās sesija ir beigusies, lūdzu, pieteikties no jauna."
+
 msgid "Passwords don't match"
 msgstr "Paroles nesakrīt"
 
 msgid "You didn't change your password."
 msgstr "Jūs nemainījāt savu paroli."
 
+msgid "Your password has been changed."
+msgstr "Jūsu parole ir mainīta."
+
+msgid "Too many failed attempts, please try again later."
+msgstr "Ir bijuši pārāk daudz neveiksmīgu mēģinājumu, lūdzu, mēģiniet vēlāk."
+
 msgid "Code validation failed."
 msgstr "Koda validācija neizdevās."
-
-msgid "You have to change your password before you can login."
-msgstr "Pirms pieteikšanās jums ir jānomaina sava parole."
-
-msgid "In order to login, you have to change your password now."
-msgstr "Lai pieteiktos, jums tagad ir jāmaina parole."
 
 msgid "Safe Mode can only be used for super administrators."
 msgstr "Drošo režīmu var izmantot tikai superadministratori."
@@ -3867,8 +3879,14 @@ msgstr[2] "Ir pieejami %s atjauninājumi."
 msgid "List options saved."
 msgstr "Saraksta opcijas ir saglabātas."
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr "Ja vēlaties mainīt autentifikācijas metodes, jums ir jānorāda pašreizējā parole vai jāizmanto piekļuves atslēga."
+
 msgid "Authentication key successfully registered."
 msgstr "Autentifikācijas atslēga veiksmīgi reģistrēta."
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "Tā kā ir ieslēgta divpakāpju autentifikācija, šo piekļuves atslēgu ir jāatbloķē, izmantojot PIN kodu vai biometrisko datu pārbaudi."
 
 msgid "This key is not registered."
 msgstr "Šī atslēga nav reģistrēta."
@@ -4175,6 +4193,9 @@ msgstr "Jums vēl nav reģistrēta atslēga."
 
 msgid "Linked to account:"
 msgstr "Saistīts ar kontu:"
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr "Lai mainītu autentifikācijas metodes, ievadiet savu pašreizējo paroli (vai izmantojiet savu piekļuves atslēgu) augšējā laukā."
 
 msgid "My profile"
 msgstr "Mans profils"

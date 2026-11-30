@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:58\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:42\n"
 "Last-Translator: \n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
@@ -301,6 +301,15 @@ msgstr "Bu seçim için dili değiştir"
 
 msgid "Entry language:"
 msgstr "Giriş dili:"
+
+msgid "Insufficient permissions."
+msgstr "Yeterli izin yok."
+
+msgid "You have to change your password before you can login."
+msgstr "Giriş yapabilmeniz için önce şifrenizi değiştirmeniz gerekir."
+
+msgid "You must confirm your identity to link an application."
+msgstr "Bir uygulamayı bağlamak için kimliğinizi doğrulamanız gerekir."
 
 msgid "Most used"
 msgstr "Çok kullanılan"
@@ -957,9 +966,6 @@ msgstr "Bilinmeyen eklenti kimliği."
 
 msgid "This plugin has no configuration file."
 msgstr "Bu eklentinin yapılandırma dosyası yoktur."
-
-msgid "Insufficient permissions."
-msgstr "Yeterli izin yok."
 
 msgid "Back"
 msgstr "Geri"
@@ -2154,6 +2160,9 @@ msgstr "Hedef klasör zaten mevcut."
 msgid "Dotclear has been upgraded."
 msgstr "Dotclear güncellenmesi tamamlandı."
 
+msgid "In order to login, you have to change your password now."
+msgstr "Giriş yapmak için şimdi şifrenizi değiştirmeniz gerekiyor."
+
 msgid "Password reset"
 msgstr "Parola sıfırla"
 
@@ -2178,20 +2187,23 @@ msgstr "Yeni parolanız"
 msgid "Your new password is in your mailbox."
 msgstr "Yeni şifreniz posta kutunuzda."
 
+msgid "Your login session has expired, please sign in again."
+msgstr "Giriş oturumunuzun süresi doldu; lütfen tekrar giriş yapın."
+
 msgid "Passwords don't match"
 msgstr "Parolalar eşleşmiyor"
 
 msgid "You didn't change your password."
 msgstr "Şifrenizi değiştirmediniz."
 
+msgid "Your password has been changed."
+msgstr "Şifreniz değiştirildi."
+
+msgid "Too many failed attempts, please try again later."
+msgstr "Çok fazla başarısız deneme yapıldı, lütfen daha sonra tekrar deneyin."
+
 msgid "Code validation failed."
 msgstr "Kod doğrulama başarısız oldu."
-
-msgid "You have to change your password before you can login."
-msgstr "Giriş yapabilmeniz için önce şifrenizi değiştirmeniz gerekir."
-
-msgid "In order to login, you have to change your password now."
-msgstr "Giriş yapmak için şimdi şifrenizi değiştirmeniz gerekiyor."
 
 msgid "Safe Mode can only be used for super administrators."
 msgstr "Güvenli Mod yalnızca süper yöneticiler için kullanılabilir."
@@ -3830,8 +3842,14 @@ msgstr[1] "%s güncellemeler mevcuttur."
 msgid "List options saved."
 msgstr "Liste seçenekleri kaydedildi."
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr "Kimlik doğrulama yöntemlerinizi değiştirmek istiyorsanız, mevcut şifrenizi girmeli veya erişim anahtarınızı kullanmalısınız."
+
 msgid "Authentication key successfully registered."
 msgstr "Kimlik doğrulama anahtarı başarıyla kaydedildi."
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "İki faktörlü kimlik doğrulama etkinleştirildiğinden, bu şifre bir PIN kodu veya biyometrik yöntemle açılmalıdır."
 
 msgid "This key is not registered."
 msgstr "Bu anahtar kayıtlı değil."
@@ -4136,6 +4154,9 @@ msgstr "Henüz kayıtlı anahtarınız yok."
 
 msgid "Linked to account:"
 msgstr "Hesaba bağlı:"
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr "Kimlik doğrulama yöntemlerinizi değiştirmek için, yukarıdaki alana mevcut şifrenizi girin (veya erişim anahtarınızı kullanın)."
 
 msgid "My profile"
 msgstr "Benim profilim"

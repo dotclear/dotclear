@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:58\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:42\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "Language: vi_VN\n"
@@ -292,6 +292,15 @@ msgstr "Thay đổi ngôn ngữ cho lựa chọn này"
 
 msgid "Entry language:"
 msgstr "Ngôn ngữ đầu vào:"
+
+msgid "Insufficient permissions."
+msgstr "Quyền truy cập không đủ."
+
+msgid "You have to change your password before you can login."
+msgstr "Bạn phải thay đổi mật khẩu của mình trước khi có thể đăng nhập."
+
+msgid "You must confirm your identity to link an application."
+msgstr "Bạn phải xác minh danh tính để liên kết ứng dụng."
 
 msgid "Most used"
 msgstr "Được sử dụng nhiều nhất"
@@ -932,9 +941,6 @@ msgstr "ID plugin không xác định."
 
 msgid "This plugin has no configuration file."
 msgstr "Plugin này không có tệp cấu hình."
-
-msgid "Insufficient permissions."
-msgstr "Quyền truy cập không đủ."
 
 msgid "Back"
 msgstr "Quay lại"
@@ -2122,6 +2128,9 @@ msgstr "Thư mục đích đã tồn tại."
 msgid "Dotclear has been upgraded."
 msgstr "Dotclear đã được nâng cấp."
 
+msgid "In order to login, you have to change your password now."
+msgstr "Để đăng nhập, bạn phải thay đổi mật khẩu ngay bây giờ."
+
 msgid "Password reset"
 msgstr "Đặt lại mật khẩu"
 
@@ -2146,20 +2155,23 @@ msgstr "Mật khẩu mới của bạn"
 msgid "Your new password is in your mailbox."
 msgstr "Mật khẩu mới của bạn đã được gửi vào hộp thư của bạn."
 
+msgid "Your login session has expired, please sign in again."
+msgstr "Phiên đăng nhập của bạn đã hết hạn, vui lòng đăng nhập lại."
+
 msgid "Passwords don't match"
 msgstr "Mật khẩu không khớp"
 
 msgid "You didn't change your password."
 msgstr "Bạn chưa thay đổi mật khẩu của mình."
 
+msgid "Your password has been changed."
+msgstr "Mật khẩu của bạn đã được thay đổi."
+
+msgid "Too many failed attempts, please try again later."
+msgstr "Đã có quá nhiều lần thử không thành công, vui lòng thử lại sau."
+
 msgid "Code validation failed."
 msgstr "Kiểm tra mã không thành công."
-
-msgid "You have to change your password before you can login."
-msgstr "Bạn phải thay đổi mật khẩu của mình trước khi có thể đăng nhập."
-
-msgid "In order to login, you have to change your password now."
-msgstr "Để đăng nhập, bạn phải thay đổi mật khẩu ngay bây giờ."
 
 msgid "Safe Mode can only be used for super administrators."
 msgstr "Chế độ An toàn chỉ có thể được sử dụng bởi các quản trị viên cấp cao."
@@ -3793,8 +3805,14 @@ msgstr[0] "%s Các bản cập nhật hiện có sẵn."
 msgid "List options saved."
 msgstr "Các tùy chọn trong danh sách đã được lưu."
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr "Nếu bạn muốn thay đổi phương thức xác thực, bạn phải nhập mật khẩu hiện tại hoặc sử dụng mã truy cập."
+
 msgid "Authentication key successfully registered."
 msgstr "Khóa xác thực đã được đăng ký thành công."
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "Do tính năng xác thực hai yếu tố đã được kích hoạt, mã khóa này phải được mở khóa bằng mã PIN hoặc thông tin sinh trắc học."
 
 msgid "This key is not registered."
 msgstr "Khóa này chưa được đăng ký."
@@ -4097,6 +4115,9 @@ msgstr "Bạn chưa có khóa đăng ký nào."
 
 msgid "Linked to account:"
 msgstr "Đã liên kết với tài khoản:"
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr "Để thay đổi phương thức xác thực, hãy nhập mật khẩu hiện tại của bạn (hoặc sử dụng khóa truy cập) vào ô ở trên."
 
 msgid "My profile"
 msgstr "Hồ sơ của tôi"

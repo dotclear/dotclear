@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:58\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:42\n"
 "Last-Translator: \n"
 "Language-Team: Thai\n"
 "Language: th_TH\n"
@@ -292,6 +292,15 @@ msgstr "เปลี่ยนภาษาสำหรับการเลือ
 
 msgid "Entry language:"
 msgstr "ภาษาที่ใช้ในการเข้า:"
+
+msgid "Insufficient permissions."
+msgstr "สิทธิ์ไม่เพียงพอ"
+
+msgid "You have to change your password before you can login."
+msgstr "คุณต้องเปลี่ยนรหัสผ่านของคุณก่อนที่คุณจะสามารถเข้าสู่ระบบได้"
+
+msgid "You must confirm your identity to link an application."
+msgstr "คุณต้องยืนยันตัวตนเพื่อเชื่อมโยงแอปพลิเคชัน"
 
 msgid "Most used"
 msgstr "ใช้บ่อยที่สุด"
@@ -932,9 +941,6 @@ msgstr "ID ของปลั๊กอินไม่ทราบ"
 
 msgid "This plugin has no configuration file."
 msgstr "ปลั๊กอินนี้ไม่มีไฟล์การตั้งค่า"
-
-msgid "Insufficient permissions."
-msgstr "สิทธิ์ไม่เพียงพอ"
 
 msgid "Back"
 msgstr "กลับ"
@@ -2122,6 +2128,9 @@ msgstr "โฟลเดอร์ปลายทางมีอยู่แล้
 msgid "Dotclear has been upgraded."
 msgstr "Dotclear ได้รับการอัปเกรดแล้ว"
 
+msgid "In order to login, you have to change your password now."
+msgstr "เพื่อเข้าสู่ระบบ คุณต้องเปลี่ยนรหัสผ่านของคุณตอนนี้"
+
 msgid "Password reset"
 msgstr "การรีเซ็ตรหัสผ่าน"
 
@@ -2146,20 +2155,23 @@ msgstr "รหัสผ่านใหม่ของคุณ"
 msgid "Your new password is in your mailbox."
 msgstr "รหัสผ่านใหม่ของคุณอยู่ในกล่องจดหมายของคุณ"
 
+msgid "Your login session has expired, please sign in again."
+msgstr "เซสชันการเข้าสู่ระบบของคุณได้หมดอายุแล้ว โปรดเข้าสู่ระบบใหม่"
+
 msgid "Passwords don't match"
 msgstr "รหัสผ่านไม่ตรงกัน"
 
 msgid "You didn't change your password."
 msgstr "คุณไม่ได้เปลี่ยนรหัสผ่านของคุณ"
 
+msgid "Your password has been changed."
+msgstr "รหัสผ่านของคุณได้ถูกเปลี่ยนแล้ว"
+
+msgid "Too many failed attempts, please try again later."
+msgstr "มีการลองหลายครั้งแต่ไม่สำเร็จ โปรดลองอีกครั้งในภายหลัง"
+
 msgid "Code validation failed."
 msgstr "การตรวจสอบโค้ดล้มเหลว"
-
-msgid "You have to change your password before you can login."
-msgstr "คุณต้องเปลี่ยนรหัสผ่านของคุณก่อนที่คุณจะสามารถเข้าสู่ระบบได้"
-
-msgid "In order to login, you have to change your password now."
-msgstr "เพื่อเข้าสู่ระบบ คุณต้องเปลี่ยนรหัสผ่านของคุณตอนนี้"
 
 msgid "Safe Mode can only be used for super administrators."
 msgstr "โหมดปลอดภัยสามารถใช้ได้เฉพาะผู้ดูแลระบบระดับสูงสุดเท่านั้น"
@@ -3793,8 +3805,14 @@ msgstr[0] "%s มีอัปเดตพร้อมใช้งาน"
 msgid "List options saved."
 msgstr "ตัวเลือกในรายการได้บันทึกแล้ว"
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr "หากต้องการเปลี่ยนวิธีการยืนยันตัวตน คุณต้องป้อนรหัสผ่านปัจจุบันหรือใช้รหัสผ่านแบบครั้งเดียว (passkey)"
+
 msgid "Authentication key successfully registered."
 msgstr "กุญแจการยืนยันตัวตนได้ลงทะเบียนสำเร็จแล้ว"
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "เนื่องจากระบบการยืนยันตัวตนสองขั้นตอนได้ถูกเปิดใช้งานแล้ว รหัสผ่านนี้จึงต้องถูกปลดล็อกด้วยรหัส PIN หรือข้อมูลชีวมิติ"
 
 msgid "This key is not registered."
 msgstr "กุญแจนี้ยังไม่ได้รับการลงทะเบียน"
@@ -4097,6 +4115,9 @@ msgstr "คุณยังไม่มีคีย์ที่ลงทะเบ
 
 msgid "Linked to account:"
 msgstr "เชื่อมโยงกับบัญชี:"
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr "เพื่อเปลี่ยนวิธีการยืนยันตัวตน โปรดป้อนรหัสผ่านปัจจุบันของคุณ (หรือใช้รหัสผ่านแบบครั้งเดียว) ในช่องด้านบน"
 
 msgid "My profile"
 msgstr "โปรไฟล์ของฉัน"

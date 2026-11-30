@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:56\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:40\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
 "Language: cs_CZ\n"
@@ -319,6 +319,15 @@ msgstr "Změnit jazyk pro tento výběr"
 
 msgid "Entry language:"
 msgstr "Vstupní jazyk:"
+
+msgid "Insufficient permissions."
+msgstr "Nedostatečná oprávnění."
+
+msgid "You have to change your password before you can login."
+msgstr "Musíte změnit své heslo předtím, než se přihlásíte."
+
+msgid "You must confirm your identity to link an application."
+msgstr "Chcete-li propojit aplikaci, musíte potvrdit svou totožnost."
 
 msgid "Most used"
 msgstr "Nejpoužívanější"
@@ -1007,9 +1016,6 @@ msgstr "Neznámé ID pluginu."
 
 msgid "This plugin has no configuration file."
 msgstr "Tento modul nemá žádný konfigurační soubor."
-
-msgid "Insufficient permissions."
-msgstr "Nedostatečná oprávnění."
 
 msgid "Back"
 msgstr "Zpět"
@@ -2218,6 +2224,9 @@ msgstr "Cílová složka již existuje."
 msgid "Dotclear has been upgraded."
 msgstr "DotClear byl aktualizován."
 
+msgid "In order to login, you have to change your password now."
+msgstr "Aby bylo možné se přihlásit, musíte nyní změnit své heslo."
+
 msgid "Password reset"
 msgstr "Resetovat heslo"
 
@@ -2242,20 +2251,23 @@ msgstr "Vaše nové heslo"
 msgid "Your new password is in your mailbox."
 msgstr "Vaše nové heslo bylo zasláno na e-mail."
 
+msgid "Your login session has expired, please sign in again."
+msgstr "Vaše přihlašovací relace vypršela, prosím, přihlaste se znovu."
+
 msgid "Passwords don't match"
 msgstr "Hesla se neshodují"
 
 msgid "You didn't change your password."
 msgstr "Nezměnili jste své heslo."
 
+msgid "Your password has been changed."
+msgstr "Vaše heslo bylo změněno."
+
+msgid "Too many failed attempts, please try again later."
+msgstr "Došlo k příliš mnoha neúspěšným pokusům. Zkuste to prosím později."
+
 msgid "Code validation failed."
 msgstr "Ověření kódu se nezdařilo."
-
-msgid "You have to change your password before you can login."
-msgstr "Musíte změnit své heslo předtím, než se přihlásíte."
-
-msgid "In order to login, you have to change your password now."
-msgstr "Aby bylo možné se přihlásit, musíte nyní změnit své heslo."
 
 msgid "Safe Mode can only be used for super administrators."
 msgstr "Bezpečný režim lze použít pouze pro super administrátory."
@@ -3904,8 +3916,14 @@ msgstr[3] "%s aktualizace jsou k dispozici."
 msgid "List options saved."
 msgstr "Možnosti seznamu byly uloženy."
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr "Pokud chcete změnit způsoby ověřování, musíte zadat své aktuální heslo nebo použít svůj přístupový klíč."
+
 msgid "Authentication key successfully registered."
 msgstr "Ověřovací klíč byl úspěšně zaregistrován."
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "Jelikož je povoleno dvoufaktorové ověřování, je nutné tento přístupový klíč odemknout pomocí PINu nebo biometrických údajů."
 
 msgid "This key is not registered."
 msgstr "Tento klíč není zaregistrován."
@@ -4214,6 +4232,9 @@ msgstr "Zatím nemáte žádný registrovaný klíč."
 
 msgid "Linked to account:"
 msgstr "Propojeno s účtem:"
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr "Chcete-li změnit způsoby ověřování, zadejte do pole výše své aktuální heslo (nebo použijte svůj přístupový klíč)."
 
 msgid "My profile"
 msgstr "Můj profil"

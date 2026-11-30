@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:56\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:39\n"
 "Last-Translator: \n"
 "Language-Team: Arabic\n"
 "Language: ar_SA\n"
@@ -337,6 +337,15 @@ msgstr "تغيير اللغة لهذا الاختيار"
 
 msgid "Entry language:"
 msgstr "لغة الإدخال:"
+
+msgid "Insufficient permissions."
+msgstr "الأذونات غير كافية."
+
+msgid "You have to change your password before you can login."
+msgstr "عليك تغيير كلمة المرور الخاصة بك قبل أن تتمكن من تسجيل الدخول."
+
+msgid "You must confirm your identity to link an application."
+msgstr "يجب عليك تأكيد هويتك لربط أحد التطبيقات."
 
 msgid "Most used"
 msgstr "الأكثر استخداما"
@@ -1057,9 +1066,6 @@ msgstr "معرف المكون الإضافي غير معروف."
 
 msgid "This plugin has no configuration file."
 msgstr "هذه الإضافة لا تحتوي على ملف الإعدادات."
-
-msgid "Insufficient permissions."
-msgstr "الأذونات غير كافية."
 
 msgid "Back"
 msgstr "الرجوع"
@@ -2282,6 +2288,9 @@ msgstr "المجلد الوجهة موجود بالفعل."
 msgid "Dotclear has been upgraded."
 msgstr "تم ترقية Dotclear."
 
+msgid "In order to login, you have to change your password now."
+msgstr "من أجل تسجيل الدخول، عليك تغيير كلمة المرور الخاصة بك الآن."
+
 msgid "Password reset"
 msgstr "إعادة تعيين كلمة المرور"
 
@@ -2306,20 +2315,23 @@ msgstr "كلمة المرور الجديدة"
 msgid "Your new password is in your mailbox."
 msgstr "كلمة المرور الجديدة الخاصة بك موجودة في صندوق البريد الخاص بك."
 
+msgid "Your login session has expired, please sign in again."
+msgstr "انتهت صلاحية جلسة تسجيل الدخول الخاصة بك، يرجى تسجيل الدخول مرة أخرى."
+
 msgid "Passwords don't match"
 msgstr "كلمات المرور غير متطابقة"
 
 msgid "You didn't change your password."
 msgstr "لم تقم بتغيير كلمة المرور الخاصة بك."
 
+msgid "Your password has been changed."
+msgstr "تم تغيير كلمة مرورك."
+
+msgid "Too many failed attempts, please try again later."
+msgstr "تم تسجيل عدد كبير جدًّا من المحاولات الفاشلة، يرجى المحاولة مرة أخرى لاحقًا."
+
 msgid "Code validation failed."
 msgstr "فشل التحقق من صحة الرمز."
-
-msgid "You have to change your password before you can login."
-msgstr "عليك تغيير كلمة المرور الخاصة بك قبل أن تتمكن من تسجيل الدخول."
-
-msgid "In order to login, you have to change your password now."
-msgstr "من أجل تسجيل الدخول، عليك تغيير كلمة المرور الخاصة بك الآن."
 
 msgid "Safe Mode can only be used for super administrators."
 msgstr "يمكن استخدام الوضع الآمن فقط للمشرفين المتميزين."
@@ -3978,8 +3990,14 @@ msgstr[5] "%s تحديثات متوفرة."
 msgid "List options saved."
 msgstr "تم حفظ خيارات القائمة."
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr "إذا كنت ترغب في تغيير طرق المصادقة الخاصة بك، فيجب عليك إدخال كلمة المرور الحالية أو استخدام مفتاح المرور الخاص بك."
+
 msgid "Authentication key successfully registered."
 msgstr "تم تسجيل مفتاح المصادقة بنجاح."
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "نظرًا لتفعيل المصادقة الثنائية، يجب فتح هذا المفتاح باستخدام رقم التعريف الشخصي (PIN) أو البيانات البيومترية."
 
 msgid "This key is not registered."
 msgstr "هذا المفتاح غير مسجل."
@@ -4292,6 +4310,9 @@ msgstr "ليس لديك مفتاح مسجل حتى الآن."
 
 msgid "Linked to account:"
 msgstr "مرتبط بحساب:"
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr "لتغيير طرق المصادقة الخاصة بك، أدخل كلمة المرور الحالية (أو استخدم مفتاح المرور) في الحقل أعلاه."
 
 msgid "My profile"
 msgstr "ملفي الشخصي"

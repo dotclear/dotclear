@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:58\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:41\n"
 "Last-Translator: \n"
 "Language-Team: Swedish\n"
 "Language: sv_SE\n"
@@ -301,6 +301,15 @@ msgstr "Ändra språk för detta val"
 
 msgid "Entry language:"
 msgstr "Postspråk:"
+
+msgid "Insufficient permissions."
+msgstr "Otillräckliga behörigheter."
+
+msgid "You have to change your password before you can login."
+msgstr "Du måste ändra ditt lösenord innan du kan logga in."
+
+msgid "You must confirm your identity to link an application."
+msgstr "Du måste bekräfta din identitet för att koppla en ansökan."
 
 msgid "Most used"
 msgstr "Mest använda"
@@ -957,9 +966,6 @@ msgstr "Okänt plugin-ID."
 
 msgid "This plugin has no configuration file."
 msgstr "Denna plugin har ingen konfigurationsfil."
-
-msgid "Insufficient permissions."
-msgstr "Otillräckliga behörigheter."
 
 msgid "Back"
 msgstr "Tillbaka"
@@ -2154,6 +2160,9 @@ msgstr "Målmappen finns redan."
 msgid "Dotclear has been upgraded."
 msgstr "Dotclear har uppgraderats."
 
+msgid "In order to login, you have to change your password now."
+msgstr "För att logga in måste du ändra ditt lösenord nu."
+
 msgid "Password reset"
 msgstr "Återställ lösenord"
 
@@ -2178,20 +2187,23 @@ msgstr "Ditt nya lösenord"
 msgid "Your new password is in your mailbox."
 msgstr "Ditt nya lösenord finns i din brevlåda."
 
+msgid "Your login session has expired, please sign in again."
+msgstr "Din inloggningssession har löpt ut. Logga in på nytt."
+
 msgid "Passwords don't match"
 msgstr "Lösenorden matchar inte"
 
 msgid "You didn't change your password."
 msgstr "Du ändrade inte ditt lösenord."
 
+msgid "Your password has been changed."
+msgstr "Ditt lösenord har ändrats."
+
+msgid "Too many failed attempts, please try again later."
+msgstr "För många misslyckade försök. Försök igen senare."
+
 msgid "Code validation failed."
 msgstr "Kodvalideringen misslyckades."
-
-msgid "You have to change your password before you can login."
-msgstr "Du måste ändra ditt lösenord innan du kan logga in."
-
-msgid "In order to login, you have to change your password now."
-msgstr "För att logga in måste du ändra ditt lösenord nu."
 
 msgid "Safe Mode can only be used for super administrators."
 msgstr "Felsäkert läge kan endast användas för superadministratörer."
@@ -3830,8 +3842,14 @@ msgstr[1] "%s uppdateringar är tillgängliga."
 msgid "List options saved."
 msgstr "Lista över alternativ har sparats."
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr "Om du vill ändra dina autentiseringsmetoder måste du ange ditt nuvarande lösenord eller använda din passnyckel."
+
 msgid "Authentication key successfully registered."
 msgstr "Autentiseringsnyckeln har registrerats."
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "Eftersom tvåfaktorsautentisering är aktiverad måste denna åtkomstnyckel låsas upp med en PIN-kod eller biometriska uppgifter."
 
 msgid "This key is not registered."
 msgstr "Den här nyckeln är inte registrerad."
@@ -4136,6 +4154,9 @@ msgstr "Du har ingen registrerad nyckel ännu."
 
 msgid "Linked to account:"
 msgstr "Kopplat till konto:"
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr "För att ändra dina autentiseringsmetoder ska du ange ditt nuvarande lösenord (eller använda din passnyckel) i fältet ovan."
 
 msgid "My profile"
 msgstr "Min profil"
