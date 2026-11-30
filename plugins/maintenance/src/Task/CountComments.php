@@ -73,10 +73,10 @@ class CountComments extends MaintenanceTask
         $sql_count_com->and('C.comment_trackback <> 1');    // Count comment only
         $sql_count_tb->and('C.comment_trackback = 1');      // Count trackback only
 
-        $sql_com->set('nb_comment = (' . $sql_count_com->statement() . ')');
+        $sql_com->setExpression('nb_comment', '(' . $sql_count_com->statement() . ')');
         $sql_com->update();
 
-        $sql_tb->set('nb_trackback = (' . $sql_count_tb->statement() . ')');
+        $sql_tb->setExpression('nb_trackback', '(' . $sql_count_tb->statement() . ')');
         $sql_tb->update();
     }
 }

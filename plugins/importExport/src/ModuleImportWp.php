@@ -894,7 +894,7 @@ class ModuleImportWp extends Module
         $sql = new SelectStatement();
 
         return $alias . 'post_type' . $sql->in(['post', 'page']) .
-            ' AND ' . $alias . 'post_status NOT' . $sql->in(self::SKIPPED_STATUS) . ' ';
+            ' AND ' . $alias . 'post_status' . $sql->notIn(self::SKIPPED_STATUS) . ' ';
     }
 
     /**
