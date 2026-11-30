@@ -10,7 +10,9 @@ declare(strict_types=1);
 
 namespace Dotclear\Plugin\importExport;
 
+use Dotclear\App;
 use Dotclear\Database\MetaRecord;
+use Dotclear\Database\Statement\SelectStatement;
 use Dotclear\Helper\TraitDynamicProperties;
 use Dotclear\Interface\Database\ConnectionInterface;
 use Exception;
@@ -18,8 +20,6 @@ use Exception;
 /**
  * @brief   The module flat export handler.
  * @ingroup importExport
- *
- * @todo switch to SqlStatement
  */
 class FlatExport
 {
@@ -85,9 +85,11 @@ class FlatExport
 
     public function exportTable(string $table): void
     {
-        $req = 'SELECT * FROM ' . $this->con->escapeSystem($this->prefix . $table);
+        $sql = new SelectStatement();
+        $sql
+            ->from($this->con->escapeSystem(App::db()->con()->prefix() . $table));
 
-        $this->export($table, $req);
+        $this->export($table, $sql->statement());
     }
 
     /**

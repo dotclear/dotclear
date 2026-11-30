@@ -12,6 +12,7 @@ namespace Dotclear\Plugin\importExport;
 
 use Exception;
 use Dotclear\App;
+use Dotclear\Database\Statement\SelectStatement;
 use Dotclear\Helper\File\Zip\Zip;
 use Dotclear\Helper\Network\Http;
 use Dotclear\Plugin\blogroll\Blogroll;
@@ -19,8 +20,6 @@ use Dotclear\Plugin\blogroll\Blogroll;
 /**
  * @brief   The default export flat module handler.
  * @ingroup importExport
- *
- * @todo switch to SqlStatement
  */
 class ModuleExportFlat extends Module
 {
@@ -43,10 +42,11 @@ class ModuleExportFlat extends Module
             App::auth()::PERMISSION_ADMIN,
         ]), App::blog()->id())) {
             $fullname = $this->temporaryExportFilename();
-            $blog_id  = App::db()->con()->escapeStr(App::blog()->id());
+            $con      = App::db()->con();
+            $blog_id  = $con->escapeStr(App::blog()->id());
 
             try {
-                $exp = new FlatExport(App::db()->con(), $fullname, App::db()->con()->prefix());
+                $exp = new FlatExport($con, $fullname, $con->prefix());
                 if (!is_resource($exp->fp)) {
                     throw new Exception(__('Unable to create output file.'));
                 }
@@ -55,58 +55,114 @@ class ModuleExportFlat extends Module
 
                 fwrite($exp->fp, '///DOTCLEAR|' . App::config()->dotclearVersion() . "|single\n");
 
+                $sql = new SelectStatement();
+
                 $exp->export(
                     'category',
-                    'SELECT * FROM ' . App::db()->con()->prefix() . App::blog()->categories()::CATEGORY_TABLE_NAME . ' ' .
-                    "WHERE blog_id = '" . $blog_id . "'"
+                    $sql
+                        ->from($con->prefix() . App::blog()->categories()::CATEGORY_TABLE_NAME)
+                        ->where('blog_id = ' . $sql->quote($blog_id, false))
+                        ->statement()
                 );
+
+                $sql = new SelectStatement();
+
                 $exp->export(
                     'link',
-                    'SELECT * FROM ' . App::db()->con()->prefix() . Blogroll::LINK_TABLE_NAME . ' ' .
-                    "WHERE blog_id = '" . $blog_id . "'"
+                    $sql
+                        ->from($con->prefix() . Blogroll::LINK_TABLE_NAME)
+                        ->where('blog_id = ' . $sql->quote($blog_id, false))
+                        ->statement()
                 );
+
+                $sql = new SelectStatement();
+
                 $exp->export(
                     'setting',
-                    'SELECT * FROM ' . App::db()->con()->prefix() . App::blogWorkspace()::NS_TABLE_NAME . ' ' .
-                    "WHERE blog_id = '" . $blog_id . "'"
+                    $sql
+                        ->from($con->prefix() . App::blogWorkspace()::NS_TABLE_NAME)
+                        ->where('blog_id = ' . $sql->quote($blog_id, false))
+                        ->statement()
                 );
+
+                $sql = new SelectStatement();
+
                 $exp->export(
                     'post',
-                    'SELECT * FROM ' . App::db()->con()->prefix() . App::blog()::POST_TABLE_NAME . ' ' .
-                    "WHERE blog_id = '" . $blog_id . "'"
+                    $sql
+                        ->from($con->prefix() . App::blog()::POST_TABLE_NAME)
+                        ->where('blog_id = ' . $sql->quote($blog_id, false))
+                        ->statement()
                 );
+
+                $sql = new SelectStatement();
+
                 $exp->export(
                     'meta',
-                    'SELECT meta_id, meta_type, M.post_id ' .
-                    'FROM ' . App::db()->con()->prefix() . App::meta()::META_TABLE_NAME . ' M, ' . App::db()->con()->prefix() . App::blog()::POST_TABLE_NAME . ' P ' .
-                    'WHERE P.post_id = M.post_id ' .
-                    "AND P.blog_id = '" . $blog_id . "'"
+                    $sql
+                        ->column(['meta_id', 'meta_type', 'M.post_id'])
+                        ->from([
+                            $sql->as($con->prefix() . App::meta()::META_TABLE_NAME, 'M'),
+                            $sql->as($con->prefix() . App::blog()::POST_TABLE_NAME, 'P'),
+                        ])
+                        ->where('P.post_id = M.post_id')
+                        ->and('P.blog_id = ' . $sql->quote($blog_id, false))
+                        ->statement()
                 );
+
+                $sql = new SelectStatement();
+
                 $exp->export(
                     'media',
-                    'SELECT * FROM ' . App::db()->con()->prefix() . App::postMedia()::MEDIA_TABLE_NAME . " WHERE media_path = '" .
-                    App::db()->con()->escapeStr($public_path) . "'"
+                    $sql
+                        ->from($con->prefix() . App::postMedia()::MEDIA_TABLE_NAME)
+                        ->where('media_path = ' . $sql->quote($public_path))
+                        ->statement()
                 );
+
+                $sql = new SelectStatement();
+
                 $exp->export(
                     'post_media',
-                    'SELECT media_id, M.post_id ' .
-                    'FROM ' . App::db()->con()->prefix() . App::postMedia()::POST_MEDIA_TABLE_NAME . ' M, ' . App::db()->con()->prefix() . App::blog()::POST_TABLE_NAME . ' P ' .
-                    'WHERE P.post_id = M.post_id ' .
-                    "AND P.blog_id = '" . $blog_id . "'"
+                    $sql
+                        ->column(['media_id', 'M.post_id'])
+                        ->from([
+                            $sql->as($con->prefix() . App::postMedia()::POST_MEDIA_TABLE_NAME, 'M'),
+                            $sql->as($con->prefix() . App::blog()::POST_TABLE_NAME, 'P'),
+                        ])
+                        ->where('P.post_id = M.post_id')
+                        ->and('P.blog_id = ' . $sql->quote($blog_id, false))
+                        ->statement()
                 );
+
+                $sql = new SelectStatement();
+
                 $exp->export(
                     'ping',
-                    'SELECT ping.post_id, ping_url, ping_dt ' .
-                    'FROM ' . App::db()->con()->prefix() . App::trackback()::PING_TABLE_NAME . ' ping, ' . App::db()->con()->prefix() . App::blog()::POST_TABLE_NAME . ' P ' .
-                    'WHERE P.post_id = ping.post_id ' .
-                    "AND P.blog_id = '" . $blog_id . "'"
+                    $sql
+                        ->column(['ping.post_id', 'ping_url', 'ping_dt'])
+                        ->from([
+                            $sql->as($con->prefix() . App::trackback()::PING_TABLE_NAME, 'ping'),
+                            $sql->as($con->prefix() . App::blog()::POST_TABLE_NAME, 'P'),
+                        ])
+                        ->where('P.post_id = ping.post_id')
+                        ->and('P.blog_id = ' . $sql->quote($blog_id, false))
+                        ->statement()
                 );
+
+                $sql = new SelectStatement();
+
                 $exp->export(
                     'comment',
-                    'SELECT C.* ' .
-                    'FROM ' . App::db()->con()->prefix() . App::blog()::COMMENT_TABLE_NAME . ' C, ' . App::db()->con()->prefix() . App::blog()::POST_TABLE_NAME . ' P ' .
-                    'WHERE P.post_id = C.post_id ' .
-                    "AND P.blog_id = '" . $blog_id . "'"
+                    $sql
+                        ->column('C.*')
+                        ->from([
+                            $sql->as($con->prefix() . App::blog()::COMMENT_TABLE_NAME, 'C'),
+                            $sql->as($con->prefix() . App::blog()::POST_TABLE_NAME, 'P'),
+                        ])
+                        ->where('P.post_id = C.post_id')
+                        ->and('P.blog_id = ' . $sql->quote($blog_id, false))
+                        ->statement()
                 );
 
                 # --BEHAVIOR-- exportSingle -- FlatExport, string

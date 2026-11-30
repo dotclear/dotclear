@@ -14,6 +14,8 @@ use Exception;
 use Dotclear\App;
 use Dotclear\Database\Cursor;
 use Dotclear\Database\MetaRecord;
+use Dotclear\Database\Statement\DeleteStatement;
+use Dotclear\Database\Statement\SelectStatement;
 use Dotclear\Helper\Html\Html;
 use Dotclear\Interface\Database\ConnectionInterface;
 use Dotclear\Plugin\antispam\Antispam;
@@ -23,8 +25,6 @@ use UnhandledMatchError;
 /**
  * @brief   The module flat import handler.
  * @ingroup importExport
- *
- * @todo switch to SqlStatement
  */
 class FlatImportV2 extends FlatBackup
 {
@@ -209,42 +209,75 @@ class FlatImportV2 extends FlatBackup
 
         $this->blog_id = App::blog()->id();
 
-        $this->stack['categories'] = new MetaRecord($this->con->select(
-            'SELECT cat_id, cat_title, cat_url ' .
-            'FROM ' . $this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME . ' ' .
-            "WHERE blog_id = '" . $this->con->escapeStr($this->blog_id) . "' "
-        ));
+        $sql                       = new SelectStatement();
+        $this->stack['categories'] = $sql
+            ->column(['cat_id', 'cat_title', 'cat_url'])
+            ->from($this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME)
+            ->where('blog_id = ' . $sql->quote($this->blog_id))
+            ->select();
 
-        $rs = new MetaRecord($this->con->select('SELECT MAX(cat_id) FROM ' . $this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME));
+        $sql                   = new SelectStatement();
+        $this->stack['cat_id'] = (
+            $sql
+                ->column($sql->max('cat_id'))
+                ->from($this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME)
+                ->select()
+                ?->cardinal() ?? 0
+        ) + 1;
 
-        $this->stack['cat_id'] = $rs->cardinal() + 1;
+        $sql                    = new SelectStatement();
+        $this->stack['link_id'] = (
+            $sql
+                ->column($sql->max('link_id'))
+                ->from($this->prefix . Blogroll::LINK_TABLE_NAME)
+                ->select()
+                ?->cardinal() ?? 0
+        ) + 1;
 
-        $rs = new MetaRecord($this->con->select('SELECT MAX(link_id) FROM ' . $this->prefix . Blogroll::LINK_TABLE_NAME));
+        $sql                    = new SelectStatement();
+        $this->stack['post_id'] = (
+            $sql
+                ->column($sql->max('post_id'))
+                ->from($this->prefix . App::blog()::POST_TABLE_NAME)
+                ->select()
+                ?->cardinal() ?? 0
+        ) + 1;
 
-        $this->stack['link_id'] = $rs->cardinal() + 1;
+        $sql                     = new SelectStatement();
+        $this->stack['media_id'] = (
+            $sql
+                ->column($sql->max('media_id'))
+                ->from($this->prefix . App::postMedia()::MEDIA_TABLE_NAME)
+                ->select()
+                ?->cardinal() ?? 0
+        ) + 1;
 
-        $rs = new MetaRecord($this->con->select('SELECT MAX(post_id) FROM ' . $this->prefix . App::blog()::POST_TABLE_NAME));
+        $sql                       = new SelectStatement();
+        $this->stack['comment_id'] = (
+            $sql
+                ->column($sql->max('comment_id'))
+                ->from($this->prefix . App::blog()::COMMENT_TABLE_NAME)
+                ->select()
+                ?->cardinal() ?? 0
+        ) + 1;
 
-        $this->stack['post_id'] = $rs->cardinal() + 1;
+        $sql                   = new SelectStatement();
+        $this->stack['log_id'] = (
+            $sql
+                ->column($sql->max('log_id'))
+                ->from($this->prefix . App::log()::LOG_TABLE_NAME)
+                ->select()
+                ?->cardinal() ?? 0
+        ) + 1;
 
-        $rs = new MetaRecord($this->con->select('SELECT MAX(media_id) FROM ' . $this->prefix . App::postMedia()::MEDIA_TABLE_NAME));
+        $sql     = new SelectStatement();
+        $cat_rgt = $sql
+            ->column($sql->max('cat_rgt', 'cat_rgt'))
+            ->from($this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME)
+            ->where('blog_id = ' . $sql->quote(App::blog()->id()))
+            ->select()
+            ?->intField('cat_rgt') ?? 0;
 
-        $this->stack['media_id'] = $rs->cardinal() + 1;
-
-        $rs = new MetaRecord($this->con->select('SELECT MAX(comment_id) FROM ' . $this->prefix . App::blog()::COMMENT_TABLE_NAME));
-
-        $this->stack['comment_id'] = $rs->cardinal() + 1;
-
-        $rs = new MetaRecord($this->con->select('SELECT MAX(log_id) FROM ' . $this->prefix . App::log()::LOG_TABLE_NAME));
-
-        $this->stack['log_id'] = $rs->cardinal() + 1;
-
-        $rs = new MetaRecord($this->con->select(
-            'SELECT MAX(cat_rgt) AS cat_rgt FROM ' . $this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME . ' ' .
-            "WHERE blog_id = '" . $this->con->escapeStr(App::blog()->id()) . "'"
-        ));
-
-        $cat_rgt = $rs->intField('cat_rgt');
         if ($cat_rgt > 0) {
             $this->has_categories                      = true;
             $this->stack['cat_lft'][App::blog()->id()] = $cat_rgt + 1;
@@ -348,11 +381,31 @@ class FlatImportV2 extends FlatBackup
         }
 
         $this->con->begin();
-        $this->con->execute('DELETE FROM ' . $this->prefix . App::blog()::BLOG_TABLE_NAME);
-        $this->con->execute('DELETE FROM ' . $this->prefix . App::postMedia()::MEDIA_TABLE_NAME);
-        $this->con->execute('DELETE FROM ' . $this->prefix . Antispam::SPAMRULE_TABLE_NAME);
-        $this->con->execute('DELETE FROM ' . $this->prefix . App::blogWorkspace()::NS_TABLE_NAME);
-        $this->con->execute('DELETE FROM ' . $this->prefix . App::log()::LOG_TABLE_NAME);
+
+        $sql = new DeleteStatement();
+        $sql
+            ->from($this->prefix . App::blog()::BLOG_TABLE_NAME)
+            ->delete();
+
+        $sql = new DeleteStatement();
+        $sql
+            ->from($this->prefix . App::postMedia()::MEDIA_TABLE_NAME)
+            ->delete();
+
+        $sql = new DeleteStatement();
+        $sql
+            ->from($this->prefix . Antispam::SPAMRULE_TABLE_NAME)
+            ->delete();
+
+        $sql = new DeleteStatement();
+        $sql
+            ->from($this->prefix . App::blogWorkspace()::NS_TABLE_NAME)
+            ->delete();
+
+        $sql = new DeleteStatement();
+        $sql
+            ->from($this->prefix . App::log()::LOG_TABLE_NAME)
+            ->delete();
 
         $line_number = 0;
 
@@ -896,32 +949,34 @@ class FlatImportV2 extends FlatBackup
             return $this->stack['users'][$user_id];
         }
 
-        $strReq = 'SELECT user_id ' .
-        'FROM ' . $this->prefix . App::auth()::USER_TABLE_NAME . ' ' .
-        "WHERE user_id = '" . $this->con->escapeStr($user_id) . "' ";
+        $sql = new SelectStatement();
+        $rs  = $sql
+            ->column('user_id')
+            ->from($this->prefix . App::auth()::USER_TABLE_NAME)
+            ->where('user_id = ' . $sql->quote($user_id))
+            ->select();
 
-        $rs = new MetaRecord($this->con->select($strReq));
-
-        $this->stack['users'][$user_id] = !$rs->isEmpty();
+        $this->stack['users'][$user_id] = $rs instanceof MetaRecord && !$rs->isEmpty();
 
         return $this->stack['users'][$user_id];
     }
 
     private function prefExists(string $pref_ws, string $pref_id, ?string $user_id): bool
     {
-        $strReq = 'SELECT pref_id,pref_ws,user_id ' .
-        'FROM ' . $this->prefix . App::userWorkspace()::WS_TABLE_NAME . ' ' .
-        "WHERE pref_id = '" . $this->con->escapeStr($pref_id) . "' " .
-        "AND pref_ws = '" . $this->con->escapeStr($pref_ws) . "' ";
+        $sql = new SelectStatement();
+        $sql
+            ->column(['pref_id', 'pref_ws', 'user_id'])
+            ->from($this->prefix . App::userWorkspace()::WS_TABLE_NAME)
+            ->where('pref_id = ' . $sql->quote($pref_id))
+            ->and('pref_ws = ' . $sql->quote($pref_ws));
+
         if ($user_id === null) {
-            $strReq .= 'AND user_id IS NULL ';
+            $sql->and($sql->isNull('user_id'));
         } else {
-            $strReq .= "AND user_id = '" . $this->con->escapeStr($user_id) . "' ";
+            $sql->and('user_id = ' . $sql->quote($user_id));
         }
 
-        $rs = new MetaRecord($this->con->select($strReq));
-
-        return !$rs->isEmpty();
+        return $sql->select()?->isEmpty() === false;
     }
 
     private function mediaExists(): bool
@@ -929,14 +984,15 @@ class FlatImportV2 extends FlatBackup
         $media_path = $this->cur_media->strField('media_path');
         $media_file = $this->cur_media->strField('media_file');
 
-        $strReq = 'SELECT media_id ' .
-        'FROM ' . $this->prefix . App::postMedia()::MEDIA_TABLE_NAME . ' ' .
-        "WHERE media_path = '" . $this->con->escapeStr($media_path) . "' " .
-        "AND media_file = '" . $this->con->escapeStr($media_file) . "' ";
+        $sql = new SelectStatement();
 
-        $rs = new MetaRecord($this->con->select($strReq));
-
-        return !$rs->isEmpty();
+        return $sql
+            ->column('media_id')
+            ->from($this->prefix . App::postMedia()::MEDIA_TABLE_NAME)
+            ->where('media_path = ' . $sql->quote($media_path))
+            ->and('media_file = ' . $sql->quote($media_file))
+            ->select()
+            ?->isEmpty() === false;
     }
 
     private function prepareDC12line(FlatBackupItem &$line): void
