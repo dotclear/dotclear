@@ -79,15 +79,13 @@ body.auth {
 }
 
 .pw-show {
-  &,
-  &:is(:hover, :focus, :active) {
+  & {
     background-image: url(../../../images/pw-show.svg);
   }
 }
 
 .pw-hide {
-  &,
-  &:is(:hover, :focus, :active) {
+  & {
     background-image: url(../../../images/pw-hide.svg);
   }
 }
@@ -97,17 +95,11 @@ body.dark-mode {
     & {
       background-image: url(../../../images/pw-show-dark.svg);
     }
-    &:is(:hover, :focus, :active) {
-      background-image: url(../../../images/pw-show.svg);
-    }
   }
 
   .pw-hide {
     & {
       background-image: url(../../../images/pw-hide-dark.svg);
-    }
-    &:is(:hover, :focus, :active) {
-      background-image: url(../../../images/pw-hide.svg);
     }
   }
 }
