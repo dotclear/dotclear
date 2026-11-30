@@ -13,7 +13,9 @@ namespace Dotclear\Plugin\importExport;
 use ArrayObject;
 use Dotclear\App;
 use Dotclear\Database\MetaRecord;
-use Dotclear\Database\Record;
+use Dotclear\Database\Statement\DeleteStatement;
+use Dotclear\Database\Statement\SelectStatement;
+use Dotclear\Database\Statement\UpdateStatement;
 use Dotclear\Helper\Crypt;
 use Dotclear\Helper\Html\Form\Div;
 use Dotclear\Helper\Html\Form\Form;
@@ -439,15 +441,21 @@ class ModuleImportDc1 extends Module
      */
     protected function db(): ConnectionInterface
     {
-        $db = App::db()->newCon($this->vars['db_driver'], $this->vars['db_host'], $this->vars['db_name'], $this->vars['db_user'], $this->vars['db_pwd']);
+        $db = App::db()->newCon(
+            $this->vars['db_driver'],
+            $this->vars['db_host'],
+            $this->vars['db_name'],
+            $this->vars['db_user'],
+            $this->vars['db_pwd']
+        );
 
-        $rs = $db->select("SHOW TABLES LIKE '" . $this->vars['db_prefix'] . "%'");
+        $rs = new MetaRecord($db->select("SHOW TABLES LIKE '" . $this->vars['db_prefix'] . "%'"));
         if ($rs->isEmpty()) {
             throw new Exception(__('Dotclear tables not found.'));
         }
 
         while ($rs->fetch()) {
-            $table = is_string($rs->f(0)) ? $rs->f(0) : '';
+            $table = $rs->strField(0);
             if ($table !== '') {
                 $this->has_table[$table] = true;
             }
@@ -465,9 +473,12 @@ class ModuleImportDc1 extends Module
         $db->execute('SET CHARACTER_SET_SERVER = DEFAULT');
         $db->execute('SET CHARACTER_SET_DATABASE = DEFAULT');
 
-        $this->post_count = is_numeric($post_count = $db->select(
-            'SELECT COUNT(post_id) FROM ' . $this->vars['db_prefix'] . 'post '
-        )->f(0)) ? (int) $post_count : 0;
+        $sql              = new SelectStatement($db);
+        $this->post_count = $sql
+            ->column($sql->count('post_id'))
+            ->from($this->vars['db_prefix'] . 'post')
+            ->select()
+            ?->cardinal() ?? 0;
 
         return $db;
     }
@@ -479,19 +490,23 @@ class ModuleImportDc1 extends Module
     {
         $db         = $this->db();
         $dc1_prefix = $this->vars['db_prefix'];
-        $rs         = $db->select('SELECT * FROM ' . $dc1_prefix . 'user');
+
+        $sql = new SelectStatement($db);
+        $rs  = $sql
+            ->from($dc1_prefix . 'user')
+            ->select() ?? throw new Exception(__('Unable to read Dotclear 1.2 source database.'));
 
         try {
             $this->con->begin();
 
             while ($rs->fetch()) {
-                $user_id = is_string($user_id = $rs->user_id) ? $user_id : '';
+                $user_id = $rs->strField('user_id');
                 if ($user_id !== '' && !App::users()->userExists($user_id)) {
-                    $user_nom    = is_string($user_nom = $rs->user_nom) ? $user_nom : '';
-                    $user_prenom = is_string($user_prenom = $rs->user_prenom) ? $user_prenom : '';
-                    $user_pseudo = is_string($user_pseudo = $rs->user_pseudo) ? $user_pseudo : '';
-                    $user_email  = is_string($user_email = $rs->user_email) ? $user_email : '';
-                    $user_lang   = is_string($user_lang = $rs->user_lang) ? $user_lang : '';
+                    $user_nom    = $rs->strField('user_nom');
+                    $user_prenom = $rs->strField('user_prenom');
+                    $user_pseudo = $rs->strField('user_pseudo');
+                    $user_email  = $rs->strField('user_email');
+                    $user_lang   = $rs->strField('user_lang');
 
                     $cur = App::auth()->openUserCursor();
                     $cur->setStrField('user_id', $user_id);
@@ -502,14 +517,14 @@ class ModuleImportDc1 extends Module
                     $cur->setStrField('user_email', $user_email);
                     $cur->setStrField('user_lang', $user_lang);
                     $cur->setStrField('user_tz', App::blog()->settings()->get('system')->getStr('blog_timezone'));
-                    $cur->setIntField('user_post_status', (bool) $rs->user_post_pub ? App::status()->post()::PUBLISHED : App::status()->post()::PENDING);
+                    $cur->setIntField('user_post_status', $rs->boolField('user_post_pub') ? App::status()->post()::PUBLISHED : App::status()->post()::PENDING);
                     $cur->setField('user_options', new ArrayObject([
-                        'edit_size'   => is_numeric($rs->user_edit_size) ? (int) $rs->user_edit_size : 0,
-                        'post_format' => $rs->user_post_format,
+                        'edit_size'   => $rs->intField('user_edit_size'),
+                        'post_format' => $rs->strField('user_post_format'),
                     ]));
 
                     $permissions = [];
-                    switch ($rs->user_level) {
+                    switch ($rs->strField('user_level')) {
                         case '0':
                             $cur->setIntField('user_status', App::status()->user()::DISABLED);
 
@@ -556,20 +571,26 @@ class ModuleImportDc1 extends Module
     {
         $db         = $this->db();
         $dc1_prefix = $this->vars['db_prefix'];
-        $rs         = $db->select('SELECT * FROM ' . $dc1_prefix . 'categorie ORDER BY cat_ord ASC');
+
+        $sql = new SelectStatement($db);
+        $rs  = $sql
+            ->from($dc1_prefix . 'categorie')
+            ->order('cat_ord ASC')
+            ->select() ?? throw new Exception(__('Unable to read Dotclear 1.2 source database.'));
 
         try {
-            $this->con->execute(
-                'DELETE FROM ' . $this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME . ' ' .
-                "WHERE blog_id = '" . $this->con->escapeStr($this->blog_id) . "' "
-            );
+            $sql = new DeleteStatement();
+            $sql
+                ->from($this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME)
+                ->where('blog_id = ' . $sql->quote($this->blog_id))
+                ->delete();
 
             $ord = 2;
             while ($rs->fetch()) {
-                $cat_title = is_string($rs->cat_libelle) ? $rs->cat_libelle : '';
-                $cat_desc  = is_string($rs->cat_desc) ? $rs->cat_desc : '';
-                $cat_url   = is_string($rs->cat_libelle_url) ? $rs->cat_libelle_url : '';
-                $cat_id    = is_numeric($rs->cat_id) ? (int) $rs->cat_id : 0;
+                $cat_title = $rs->strField('cat_libelle');
+                $cat_desc  = $rs->strField('cat_desc');
+                $cat_url   = $rs->strField('cat_libelle_url');
+                $cat_id    = $rs->intField('cat_id');
 
                 $cur = App::blog()->categories()->openCategoryCursor();
                 $cur->setStrField('blog_id', $this->blog_id);
@@ -579,9 +600,12 @@ class ModuleImportDc1 extends Module
                 $cur->setIntField('cat_lft', $ord++);
                 $cur->setIntField('cat_rgt', $ord++);
 
-                $new_cat_id = is_numeric($new_cat_id = (new MetaRecord($this->con->select(
-                    'SELECT MAX(cat_id) FROM ' . $this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME
-                )))->f(0)) ? (int) $new_cat_id : 0;
+                $sql        = new SelectStatement();
+                $new_cat_id = $sql
+                    ->column($sql->max('cat_id'))
+                    ->from($this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME)
+                    ->select()
+                    ?->cardinal() ?? 0;
                 $new_cat_id++;
 
                 $cur->setIntField('cat_id', $new_cat_id);
@@ -605,21 +629,27 @@ class ModuleImportDc1 extends Module
     {
         $db         = $this->db();
         $dc1_prefix = $this->vars['db_prefix'];
-        $rs         = $db->select('SELECT * FROM ' . $dc1_prefix . 'link ORDER BY link_id ASC');
+
+        $sql = new SelectStatement($db);
+        $rs  = $sql
+            ->from($dc1_prefix . 'link')
+            ->order('link_id ASC')
+            ->select() ?? throw new Exception(__('Unable to read Dotclear 1.2 source database.'));
 
         try {
-            $this->con->execute(
-                'DELETE FROM ' . $this->prefix . Blogroll::LINK_TABLE_NAME . ' ' .
-                "WHERE blog_id = '" . $this->con->escapeStr($this->blog_id) . "' "
-            );
+            $sql = new DeleteStatement();
+            $sql
+                ->from($this->prefix . Blogroll::LINK_TABLE_NAME)
+                ->where('blog_id = ' . $sql->quote($this->blog_id))
+                ->delete();
 
             while ($rs->fetch()) {
-                $link_href     = is_string($link_href = $rs->href) ? $link_href : '';
-                $link_title    = is_string($link_title = $rs->label) ? $link_title : '';
-                $link_desc     = is_string($link_desc = $rs->title) ? $link_desc : '';
-                $link_lang     = is_string($link_lang = $rs->lang) ? $link_lang : '';
-                $link_xfn      = is_string($link_xfn = $rs->rel) ? $link_xfn : '';
-                $link_position = is_numeric($link_position = $rs->position) ? (int) $link_position : 0;
+                $link_href     = $rs->strField('href');
+                $link_title    = $rs->strField('label');
+                $link_desc     = $rs->strField('title');
+                $link_lang     = $rs->strField('lang');
+                $link_xfn      = $rs->strField('rel');
+                $link_position = $rs->intField('position');
 
                 $cur = $this->con->openCursor($this->prefix . Blogroll::LINK_TABLE_NAME);
                 $cur->setStrField('blog_id', $this->blog_id);
@@ -630,9 +660,12 @@ class ModuleImportDc1 extends Module
                 $cur->setStrField('link_xfn', Txt::cleanStr($link_xfn));
                 $cur->setIntField('link_position', $link_position);
 
-                $link_id = is_numeric($link_id = (new MetaRecord($this->con->select(
-                    'SELECT MAX(link_id) FROM ' . $this->prefix . Blogroll::LINK_TABLE_NAME
-                )))->f(0)) ? (int) $link_id : 0;
+                $sql     = new SelectStatement();
+                $link_id = $sql
+                    ->column($sql->max('link_id'))
+                    ->from($this->prefix . Blogroll::LINK_TABLE_NAME)
+                    ->select()
+                    ?->cardinal() ?? 0;
                 $link_id++;
 
                 $cur->setIntField('link_id', $link_id);
@@ -657,17 +690,20 @@ class ModuleImportDc1 extends Module
         $db         = $this->db();
         $dc1_prefix = $this->vars['db_prefix'];
 
-        $rs = $db->select(
-            'SELECT * FROM ' . $dc1_prefix . 'post ORDER BY post_id ASC ' .
-            $db->limit($this->post_offset, $this->post_limit)
-        );
+        $sql = new SelectStatement($db);
+        $rs  = $sql
+            ->from($dc1_prefix . 'post')
+            ->order('post_id ASC')
+            ->limit([$this->post_offset, $this->post_limit])
+            ->select() ?? throw new Exception(__('Unable to read Dotclear 1.2 source database.'));
 
         try {
             if ($this->post_offset === 0) {
-                $this->con->execute(
-                    'DELETE FROM ' . $this->prefix . App::blog()::POST_TABLE_NAME . ' ' .
-                    "WHERE blog_id = '" . $this->con->escapeStr($this->blog_id) . "' "
-                );
+                $sql = new DeleteStatement();
+                $sql
+                    ->from($this->prefix . App::blog()::POST_TABLE_NAME)
+                    ->where('blog_id = ' . $sql->quote($this->blog_id))
+                    ->delete();
             }
 
             while ($rs->fetch()) {
@@ -695,33 +731,33 @@ class ModuleImportDc1 extends Module
     /**
      * Entry import.
      *
-     * @param   Record                  $rs     The record
+     * @param   MetaRecord              $rs     The record
      * @param   ConnectionInterface     $db     The database
      */
-    protected function importPost(Record $rs, ConnectionInterface $db): void
+    protected function importPost(MetaRecord $rs, ConnectionInterface $db): void
     {
-        $user_id = is_string($user_id = $rs->user_id) ? $user_id : '';
+        $user_id = $rs->strField('user_id');
         if ($user_id === '') {
             return;
         }
 
-        $cat_id             = is_numeric($cat_id = $rs->cat_id) ? (int) $cat_id : 0;
-        $post_title         = is_string($post_title = $rs->post_titre) ? $post_title : '';
-        $post_dt            = is_string($post_dt = $rs->post_dt) ? $post_dt : '';
-        $post_id            = is_numeric($post_id = $rs->post_id) ? (int) $post_id : 0;
-        $post_url           = is_string($post_url = $rs->post_titre_url) ? $post_url : '';
-        $post_content_xhtml = is_string($post_content_xhtml = $rs->post_content) ? $post_content_xhtml : '';
-        $post_excerpt_xhtml = is_string($post_excerpt_xhtml = $rs->post_chapo) ? $post_excerpt_xhtml : '';
-        $post_content_wiki  = is_string($post_content_wiki = $rs->post_content_wiki) ? $post_content_wiki : '';
-        $post_excerpt_wiki  = is_string($post_excerpt_wiki = $rs->post_chapo_wiki) ? $post_excerpt_wiki : '';
-        $post_notes         = is_string($post_notes = $rs->post_notes) ? $post_notes : '';
-        $post_status        = is_numeric($post_status = $rs->post_pub) ? (int) $post_status : App::status()->post()::UNPUBLISHED;
-        $post_selected      = is_numeric($post_selected = $rs->post_selected) ? (int) $post_selected : 0;
-        $post_open_comment  = is_numeric($post_open_comment = $rs->post_open_comment) ? (int) $post_open_comment : 0;
-        $post_open_tb       = is_numeric($post_open_tb = $rs->post_open_tb) ? (int) $post_open_tb : 0;
-        $post_lang          = is_string($post_lang = $rs->post_lang) ? $post_lang : '';
-        $post_creadt        = is_string($post_creadt = $rs->post_creadt) ? $post_creadt : '';
-        $post_upddt         = is_string($post_upddt = $rs->post_upddt) ? $post_upddt : '';
+        $cat_id             = $rs->intField('cat_id');
+        $post_title         = $rs->strField('post_titre');
+        $post_dt            = $rs->strField('post_dt');
+        $post_id            = $rs->intField('post_id');
+        $post_url           = $rs->strField('post_titre_url');
+        $post_content_xhtml = $rs->strField('post_content');
+        $post_excerpt_xhtml = $rs->strField('post_chapo');
+        $post_content_wiki  = $rs->strField('post_content_wiki');
+        $post_excerpt_wiki  = $rs->strField('post_chapo_wiki');
+        $post_notes         = $rs->strField('post_notes');
+        $post_status        = $rs->intField('post_pub', true) ?? App::status()->post()::UNPUBLISHED;
+        $post_selected      = $rs->boolField('post_selected');
+        $post_open_comment  = $rs->boolField('post_open_comment');
+        $post_open_tb       = $rs->boolField('post_open_tb');
+        $post_lang          = $rs->strField('post_lang');
+        $post_creadt        = $rs->strField('post_creadt');
+        $post_upddt         = $rs->strField('post_upddt');
 
         $cur = App::blog()->openPostCursor();
         $cur->setStrField('blog_id', $this->blog_id);
@@ -760,9 +796,12 @@ class ModuleImportDc1 extends Module
             $cur->strField('post_content_xhtml')
         )));
 
-        $new_post_id = is_numeric($new_post_id = (new MetaRecord($this->con->select(
-            'SELECT MAX(post_id) FROM ' . $this->prefix . App::blog()::POST_TABLE_NAME
-        )))->f(0)) ? (int) $new_post_id : 0;
+        $sql         = new SelectStatement();
+        $new_post_id = $sql
+            ->column($sql->max('post_id'))
+            ->from($this->prefix . App::blog()::POST_TABLE_NAME)
+            ->select()
+            ?->cardinal() ?? 0;
         $new_post_id++;
 
         $cur->setIntField('post_id', $new_post_id);
@@ -788,21 +827,23 @@ class ModuleImportDc1 extends Module
     {
         $count_c = 0;
         $count_t = 0;
-        $rs      = $db->select(
-            'SELECT * FROM ' . $this->vars['db_prefix'] . 'comment ' .
-            'WHERE post_id = ' . $post_id . ' '
-        );
+
+        $sql = new SelectStatement($db);
+        $rs  = $sql
+            ->from($this->vars['db_prefix'] . 'comment')
+            ->where('post_id = ' . $post_id)
+            ->select() ?? throw new Exception(__('Unable to read Dotclear 1.2 source database.'));
 
         while ($rs->fetch()) {
-            $comment_author    = is_string($comment_author = $rs->comment_auteur) ? $comment_author : '';
-            $comment_status    = is_numeric($comment_status = $rs->comment_pub) ? (int) $comment_status : App::status()->comment()::UNPUBLISHED;
-            $comment_email     = is_string($comment_email = $rs->comment_email) ? $comment_email : '';
-            $comment_content   = is_string($comment_content = $rs->comment_content) ? $comment_content : '';
-            $comment_trackback = is_numeric($comment_trackback = $rs->comment_trackback) ? (int) $comment_trackback : 0;
-            $comment_site      = is_string($comment_site = $rs->comment_site) ? $comment_site : '';
-            $comment_dt        = is_string($comment_dt = $rs->comment_dt) ? $comment_dt : '';
-            $comment_upddt     = is_string($comment_upddt = $rs->comment_upddt) ? $comment_upddt : '';
-            $comment_ip        = is_string($comment_ip = $rs->comment_ip) ? $comment_ip : '';
+            $comment_author    = $rs->strField('comment_auteur');
+            $comment_status    = $rs->intField('comment_pub', true) ?? App::status()->comment()::UNPUBLISHED;
+            $comment_email     = $rs->strField('comment_email');
+            $comment_content   = $rs->strField('comment_content');
+            $comment_trackback = $rs->boolField('comment_trackback');
+            $comment_site      = $rs->strField('comment_site');
+            $comment_dt        = $rs->strField('comment_dt');
+            $comment_upddt     = $rs->strField('comment_upddt');
+            $comment_ip        = $rs->strField('comment_ip');
 
             $cur = App::blog()->openCommentCursor();
             $cur->setIntField('post_id', $new_post_id);
@@ -821,15 +862,18 @@ class ModuleImportDc1 extends Module
                 $cur->setStrField('comment_site', substr('https://' . $comment_site, 0, 255));
             }
 
-            if ($rs->exists('spam') && (bool) $rs->spam && $comment_status === App::status()->comment()::UNPUBLISHED) {
+            if ($rs->exists('spam') && $rs->boolField('spam') && $comment_status === App::status()->comment()::UNPUBLISHED) {
                 $cur->setIntField('comment_status', App::status()->comment()::JUNK);
             }
 
             $cur->setStrField('comment_words', implode(' ', Txt::splitWords($cur->strField('comment_content'))));
 
-            $new_comment_id = is_numeric($new_comment_id = (new MetaRecord($this->con->select(
-                'SELECT MAX(comment_id) FROM ' . $this->prefix . App::blog()::COMMENT_TABLE_NAME
-            )))->f(0)) ? (int) $new_comment_id : 0;
+            $sql            = new SelectStatement();
+            $new_comment_id = $sql
+                ->column($sql->max('comment_id'))
+                ->from($this->prefix . App::blog()::COMMENT_TABLE_NAME)
+                ->select()
+                ?->cardinal() ?? 0;
             $new_comment_id++;
 
             $cur->setIntField('comment_id', $new_comment_id);
@@ -845,12 +889,15 @@ class ModuleImportDc1 extends Module
         }
 
         if ($count_t > 0 || $count_c > 0) {
-            $this->con->execute(
-                'UPDATE ' . $this->prefix . App::blog()::POST_TABLE_NAME . ' SET ' .
-                'nb_comment = ' . $count_c . ', ' .
-                'nb_trackback = ' . $count_t . ' ' .
-                'WHERE post_id = ' . $new_post_id . ' '
-            );
+            $sql = new UpdateStatement();
+            $sql
+                ->reference($this->prefix . App::blog()::POST_TABLE_NAME)
+                ->set([
+                    'nb_comment = ' . $count_c,
+                    'nb_trackback = ' . $count_t,
+                ])
+                ->where('post_id = ' . $new_post_id)
+                ->update();
         }
     }
 
@@ -865,14 +912,15 @@ class ModuleImportDc1 extends Module
     {
         $urls = [];
 
-        $rs = $db->select(
-            'SELECT * FROM ' . $this->vars['db_prefix'] . 'ping ' .
-            'WHERE post_id = ' . $post_id
-        );
+        $sql = new SelectStatement($db);
+        $rs  = $sql
+            ->from($this->vars['db_prefix'] . 'ping')
+            ->where('post_id = ' . $post_id)
+            ->select() ?? throw new Exception(__('Unable to read Dotclear 1.2 source database.'));
 
         while ($rs->fetch()) {
-            $ping_url = is_string($ping_url = $rs->ping_url) ? $ping_url : '';
-            $ping_dt  = is_string($ping_dt = $rs->ping_dt) ? $ping_dt : '';
+            $ping_url = $rs->strField('ping_url');
+            $ping_dt  = $rs->strField('ping_dt');
 
             $url = Txt::cleanStr($ping_url);
             if ($url === '') {
@@ -902,18 +950,19 @@ class ModuleImportDc1 extends Module
      */
     protected function importMeta(int $post_id, int $new_post_id, ConnectionInterface $db): void
     {
-        $rs = $db->select(
-            'SELECT * FROM ' . $this->vars['db_prefix'] . 'post_meta ' .
-            'WHERE post_id = ' . $post_id . ' '
-        );
+        $sql = new SelectStatement($db);
+        $rs  = $sql
+            ->from($this->vars['db_prefix'] . 'post_meta')
+            ->where('post_id = ' . $post_id)
+            ->select() ?? throw new Exception(__('Unable to read Dotclear 1.2 source database.'));
 
         if ($rs->isEmpty()) {
             return;
         }
 
         while ($rs->fetch()) {
-            $meta_key   = is_string($meta_key = $rs->meta_key) ? $meta_key : '';
-            $meta_value = is_string($meta_value = $rs->meta_value) ? $meta_value : '';
+            $meta_key   = $rs->strField('meta_key');
+            $meta_value = $rs->strField('meta_value');
 
             App::meta()->setPostMeta($new_post_id, Txt::cleanStr($meta_key), Txt::cleanStr($meta_value));
         }
