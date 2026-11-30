@@ -34,24 +34,46 @@ class GithubConnect extends Provider
 
     public const ACCESS_TOKEN_URL = 'https://github.com/login/oauth/access_token';
 
-    public const REVOKE_TOKEN_URL = 'https://api.github.com/credentials/revoke';
+    public const REVOKE_TOKEN_URL = 'https://api.github.com/applications/%s/token';
 
     public const REQUEST_URL = 'https://api.github.com/';
 
     public const DEFAULT_SCOPE = ['read:user', 'user:email'];
 
+    /**
+     * Delete the application token (not the "credentials/revoke" API, which is for exposed tokens and alerts the user).
+     *
+     * @see https://docs.github.com/rest/apps/oauth-applications#delete-an-app-token
+     */
+    public function getRevokeToken(string|array $parameters, array $headers): void
+    {
+        // We don't take care of response
+        $this->http->request(Methods::DELETE, $this->getRevokeTokenUri(), $parameters, $headers);
+    }
+
+    public function getRevokeTokenUri(): string
+    {
+        $key = is_string($key = $this->consumer->get('key')) ? $key : '';
+
+        return sprintf(static::REVOKE_TOKEN_URL, rawurlencode($key));
+    }
+
     protected function getRevokeTokenParameters(Token $token): string
     {
         return (string) json_encode([
-            'credentials' => [$token->get('access_token')],
+            'access_token' => $token->get('access_token'),
         ]);
     }
 
     protected function getRevokeTokenHeaders(Token $token): array
     {
+        $key    = is_string($key = $this->consumer->get('key')) ? $key : '';
+        $secret = is_string($secret = $this->consumer->get('secret')) ? $secret : '';
+
         return [
-            'accept'       => 'application/vnd.github+json',
-            'content-type' => 'application/json',
+            'accept'        => 'application/vnd.github+json',
+            'content-type'  => 'application/json',
+            'authorization' => 'Basic ' . base64_encode($key . ':' . $secret),
         ];
     }
 
