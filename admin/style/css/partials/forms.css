@@ -372,5 +372,5 @@ span:is(.form-note, .form-stats) {
 
 /* Passkey verification instead of password (see js/webauthn-verify.js) */
 button.webauthn-verify {
-  margin-block-start: 0.5em;
+  margin-inline-start: 0.5em;
 }
