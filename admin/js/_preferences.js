@@ -104,7 +104,11 @@ dotclear.ready(() => {
       (prepareCreate) => {
         // error handling
         if (prepareCreate.success === false) {
-          wanError(prepareCreate.message || 'webauthn: prepareCreate failed');
+          if (prepareCreate.message) {
+            globalThis.alert(prepareCreate.message);
+          } else {
+            wanError('webauthn: prepareCreate failed');
+          }
           return;
         }
 
@@ -147,6 +151,10 @@ dotclear.ready(() => {
       {
         json: 1,
         step: 'prepare',
+        // Registering a passkey requires user identity confirmation (current password or passkey verification token)
+        cur_pwd: document.getElementById('cur_pwd')?.value || '',
+        [dotclear.getData('webauthn_verify')?.name || 'webauthn_verify']:
+          document.querySelector(`input[type="hidden"][name="${dotclear.getData('webauthn_verify')?.name || 'webauthn_verify'}"]`)?.value || '',
       },
       wanError,
     );

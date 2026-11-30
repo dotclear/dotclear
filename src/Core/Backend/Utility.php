@@ -19,6 +19,7 @@ declare(strict_types=1);
 namespace Dotclear\Core\Backend;
 
 use Dotclear\App;
+use Dotclear\Core\Backend\Auth\RememberToken;
 use Dotclear\Core\PostType;
 use Dotclear\Helper\Network\Http;
 use Dotclear\Helper\Process\AbstractUtility;
@@ -649,12 +650,19 @@ class Utility extends AbstractUtility
 
         // Unset cookie if necessary
         if (isset($_COOKIE[self::COOKIE_NAME])) {
+            // Revoke remember token
+            if (is_string($_COOKIE[self::COOKIE_NAME])) {
+                RememberToken::revoke($_COOKIE[self::COOKIE_NAME]);
+            }
+
             unset($_COOKIE[self::COOKIE_NAME]);
             setcookie(self::COOKIE_NAME, '', [
                 'expires' => -600,
                 'path'    => '',
                 'domain'  => '',
                 'secure'  => App::config()->adminSsl(),
+                'httponly' => true,
+                'samesite' => 'Lax',
             ]);
         }
     }

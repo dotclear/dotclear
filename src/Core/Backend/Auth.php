@@ -212,6 +212,22 @@ class Auth extends Container
     }
 
     /**
+     * Check current user identity to change its authentication methods
+     * (two factors authentication, passkeys, applications).
+     *
+     * Current password (or a passkey verification token, see checkPassword()) is required,
+     * except if password is not managed by Dotclear (see AuthInterface::allowPassChange()).
+     *
+     * @since   2.41
+     *
+     * @param   string  $pwd    The password given by user
+     */
+    public function confirmIdentity(string $pwd): bool
+    {
+        return !App::auth()->allowPassChange() || $this->checkPassword($pwd);
+    }
+
+    /**
      * Get backend oauth2 authentication helper instance.
      */
     public function oauth2(string $redirect_url = ''): false|OAuth2Client

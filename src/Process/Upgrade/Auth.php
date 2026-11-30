@@ -12,6 +12,8 @@ declare(strict_types=1);
 namespace Dotclear\Process\Upgrade;
 
 use Dotclear\App;
+use Dotclear\Core\Backend\Auth\LoginStep;
+use Dotclear\Core\Backend\Auth\RememberToken;
 use Dotclear\Helper\Html\Form\Checkbox;
 use Dotclear\Helper\Html\Form\Div;
 use Dotclear\Helper\Html\Form\Fieldset;
@@ -46,7 +48,10 @@ class Auth
 
     private static ?string $user_pwd = null;
 
-    private static ?string $user_key = null;
+    /**
+     * User comes from a valid remember cookie.
+     */
+    private static bool $remembered = false;
 
     private static ?string $err = null;
 
@@ -82,20 +87,16 @@ class Auth
             self::$user_pwd = is_string($user_pwd = $_POST['user_pwd']) ? $user_pwd : '';
         } else {
             $cookie = isset($_COOKIE[App::upgrade()::COOKIE_NAME]) && is_string($cookie = $_COOKIE[App::upgrade()::COOKIE_NAME]) ? $cookie : '';
-            if ($cookie !== '' && strlen($cookie) === 104) {
-                // If we have a remember cookie, go through auth process with user_key
+            if ($cookie !== '') {
+                // If we have a remember cookie, go through auth process with it (a token can be used only once)
 
-                $user_id = substr($cookie, 40);
-                $user_id = @unpack('a32', @pack('H*', $user_id));
-                if (is_array($user_id) && isset($user_id[1]) && is_string($user_id[1])) {
-                    $user_id        = trim($user_id[1]);
-                    self::$user_key = substr($cookie, 0, 40);
+                // An invalid cookie is not removed here: another request may have just set a new one
+                $user_id          = RememberToken::consume($cookie);
+                self::$remembered = $user_id !== '';
+                if (self::$remembered) {
+                    self::$user_id  = $user_id;
                     self::$user_pwd = null;
-                } else {
-                    $user_id = null;
                 }
-
-                self::$user_id = $user_id;
             }
         }
 
@@ -127,87 +128,77 @@ class Auth
             //Check 2fa code
 
             $login_data = isset($_POST['login_data']) && is_string($login_data = $_POST['login_data']) ? $login_data : '';
-            $tmp_data   = explode('/', $login_data);
-            if (count($tmp_data) !== 3) {
-                throw new Exception();
-            }
 
-            $data = [
-                'user_id'       => base64_decode($tmp_data[0], true),
-                'cookie_admin'  => $tmp_data[1],
-                'user_remember' => $tmp_data[2] === '1',
-            ];
-            if ($data['user_id'] === false) {
-                throw new Exception();
-            }
-
-            // Check login informations
-            $check_user = false;
-            if (strlen($data['cookie_admin']) === 104) {
-                $user_id = substr($data['cookie_admin'], 40);
-                $user_id = @unpack('a32', @pack('H*', $user_id));
-                if (is_array($user_id)) {
-                    $user_id    = trim($data['user_id']);
-                    $user_key   = substr($data['cookie_admin'], 0, 40);
-                    $check_user = App::auth()->checkUser($user_id, null, $user_key);
-                } else {
-                    $user_id = trim((string) $user_id);
-                }
-
-                self::$user_id = $user_id;
-            }
-
-            // Check user permissions
-            $check_perms = $check_user                && App::auth()->isSuperAdmin();
-            $user_code   = isset($_POST['user_code']) && is_string($user_code = $_POST['user_code']) ? $user_code : '';
-            $check_code  = $check_perms               && App::upgrade()->otp()->setUser(self::$user_id)->verifyCode($user_code);
-
-            if ($check_code) {
-                App::session()->set('sess_user_id', self::$user_id);
-                App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
-
-                if ($data['user_remember']) {
-                    setcookie(App::upgrade()::COOKIE_NAME, $data['cookie_admin'], ['expires' => strtotime('+15 days'), 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
-                }
-
-                App::upgrade()->url()->redirect('upgrade.home');
+            // Check pending login (user has already proven its identity)
+            $pending = LoginStep::get(LoginStep::STEP_2FA, $login_data);
+            if ($pending === null) {
+                self::$err = __('Your login session has expired, please sign in again.');
             } else {
-                // User cannot login
+                self::$user_id = $pending['user'];
 
-                if ($check_user) {
+                // Check user permissions
+                $otp         = App::upgrade()->otp();
+                $check_perms = App::auth()->checkUser(self::$user_id, null, null, false) && App::auth()->isSuperAdmin();
+                $locked      = $check_perms && $otp->setUser(self::$user_id)->isLocked();
+                $user_code   = isset($_POST['user_code']) && is_string($user_code = $_POST['user_code']) ? $user_code : '';
+                $check_code  = $check_perms && !$locked && $otp->verifyCode($user_code);
+
+                if ($check_code) {
+                    LoginStep::done();
+
+                    App::session()->regenerate();
+
+                    App::session()->set('sess_user_id', self::$user_id);
+                    App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
+
+                    if ($pending['remember']) {
+                        self::setRememberCookie(self::$user_id);
+                    }
+
+                    App::upgrade()->url()->redirect('upgrade.home');
+                } elseif (!$check_perms) {
+                    // Insufficient permissions
+                    LoginStep::done();
+
+                    self::$err = __('Insufficient permissions.');
+                } elseif ($locked) {
+                    LoginStep::done();
+
+                    self::$err = __('Too many failed attempts, please try again later.');
+                } elseif ($otp->isLocked()) {
+                    LoginStep::done();
+
+                    self::$err = __('Too many failed attempts, please try again later.');
+                } else {
                     // Code verification failed
 
                     self::$err = __('Code verification failed.');
-                } elseif (!App::auth()->isSuperAdmin()) {
-                    // Insufficient permissions
 
-                    self::$err = __('Insufficient permissions.');
-                } else {
-                    // Session expired
-
-                    self::$err = isset($_COOKIE[App::upgrade()::COOKIE_NAME]) ? __('Administration session expired.') : __('Wrong username or password.');
-                }
-
-                if (isset($_COOKIE[App::upgrade()::COOKIE_NAME])) {
-                    unset($_COOKIE[App::upgrade()::COOKIE_NAME]);
-                    setcookie(App::upgrade()::COOKIE_NAME, '', ['expires' => -600, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
+                    if (LoginStep::canRetry()) {
+                        // Let user retry
+                        self::$require_2fa = true;
+                        self::$login_data  = $login_data;
+                    } else {
+                        LoginStep::done();
+                    }
                 }
             }
-        } elseif (self::$user_id !== null && (self::$user_pwd !== null || self::$user_key !== null)) {
+        } elseif (self::$user_id !== null && (self::$user_pwd !== null || self::$remembered)) {
             // Try to log
 
-            // We check the user
+            // We check the user (with password, or already checked from remember cookie)
             $check_user = App::auth()->checkUser(
                 self::$user_id,
-                self::$user_pwd,
-                self::$user_key,
+                self::$remembered ? null : self::$user_pwd,
+                null,
                 false
             );
 
             // Check user permissions
             $check_perms = $check_user && App::auth()->isSuperAdmin();
 
-            $cookie_admin = Http::browserUID(App::config()->masterKey() . self::$user_id . App::auth()->cryptLegacy(self::$user_id)) . bin2hex(pack('a32', self::$user_id));
+            // Keep user remembered (a remember token is renewed on each use)
+            $remember = !empty($_POST['user_remember']) || self::$remembered;
 
             if ($check_perms) {
                 // User may log-in
@@ -218,12 +209,13 @@ class Auth
                 if (self::$require_2fa) {
                     // Required 2fa authentication. Skip normal login and go to 2fa form
 
-                    self::$login_data = implode('/', [
-                        base64_encode(self::$user_id),
-                        $cookie_admin,
-                        empty($_POST['user_remember']) ? '0' : '1',
-                    ]);
+                    self::$login_data = LoginStep::start(
+                        LoginStep::STEP_2FA,
+                        self::$user_id,
+                        $remember
+                    );
                 } else {
+                    App::session()->regenerate();
                     App::session()->set('sess_user_id', self::$user_id);
                     App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
 
@@ -231,8 +223,8 @@ class Auth
                         App::session()->set('sess_blog_id', $_POST['blog']);
                     }
 
-                    if (!empty($_POST['user_remember'])) {
-                        setcookie(App::upgrade()::COOKIE_NAME, $cookie_admin, ['expires' => strtotime('+15 days'), 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
+                    if ($remember) {
+                        self::setRememberCookie(self::$user_id);
                     }
 
                     App::upgrade()->url()->redirect('upgrade.home');
@@ -252,7 +244,7 @@ class Auth
 
                 if (isset($_COOKIE[App::upgrade()::COOKIE_NAME])) {
                     unset($_COOKIE[App::upgrade()::COOKIE_NAME]);
-                    setcookie(App::upgrade()::COOKIE_NAME, '', ['expires' => -600, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl()]);
+                    setcookie(App::upgrade()::COOKIE_NAME, '', ['expires' => -600, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl(), 'httponly' => true, 'samesite' => 'Lax']);
                 }
             }
         }
@@ -262,6 +254,19 @@ class Auth
         }
 
         return true;
+    }
+
+    /**
+     * Set the remember cookie with a new remember token.
+     *
+     * @param   string  $user_id    The user ID
+     */
+    private static function setRememberCookie(string $user_id): void
+    {
+        $token = RememberToken::create($user_id);
+        if ($token !== '') {
+            setcookie(App::upgrade()::COOKIE_NAME, $token, ['expires' => time() + RememberToken::TTL, 'path' => '', 'domain' => '', 'secure' => App::config()->adminSsl(), 'httponly' => true, 'samesite' => 'Lax']);
+        }
     }
 
     public static function render(): void

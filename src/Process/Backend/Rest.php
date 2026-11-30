@@ -991,7 +991,7 @@ class Rest
      * @param      array<string, string>     $get    The get
      * @param      array<string, string>     $post   The post
      *
-     * @return     array<string, string|stdClass>
+     * @return     array<string, bool|string|stdClass>
      */
     public static function webAuthnRegistration(array $get, array $post): array
     {
@@ -1005,12 +1005,39 @@ class Rest
 
         switch ($post['step'] ?? '') {
             case 'prepare':
+                // Registering a passkey requires user identity confirmation
+                if (!App::backend()->auth()->confirmIdentity($post['cur_pwd'] ?? '')) {
+                    return [
+                        'success' => false,
+                        'message' => __('If you want to change your authentication methods you must provide your current password or use your passkey.'),
+                    ];
+                }
+
+                App::session()->set('sess_webauthn_register', [
+                    'user' => App::auth()->userID(),
+                    'time' => time(),
+                ]);
+
                 return [
                     'message'   => 'ok',
                     'arguments' => App::backend()->auth()->webauthn()->prepareCreate(),
                 ];
 
             case 'process':
+                // Identity must have been confirmed on prepare step (once, for 5 minutes)
+                $confirmed = App::session()->get('sess_webauthn_register');
+                App::session()->unset('sess_webauthn_register');
+                if (!is_array($confirmed)
+                    || ($confirmed['user'] ?? '') !== App::auth()->userID()
+                    || !is_int($confirmed['time'] ?? null)
+                    || $confirmed['time'] + 300 < time()
+                ) {
+                    return [
+                        'success' => false,
+                        'message' => __('If you want to change your authentication methods you must provide your current password or use your passkey.'),
+                    ];
+                }
+
                 App::backend()->auth()->webauthn()->processCreate(
                     App::backend()->auth()->webauthn()->store()->decodeValue($post['client'] ?? ''),
                     App::backend()->auth()->webauthn()->store()->decodeValue($post['attestation'] ?? ''),
@@ -1061,11 +1088,25 @@ class Rest
                     App::backend()->auth()->webauthn()->store()->decodeValue($post['user'] ?? '')
                 );
 
+                // A passkey without user verification (PIN, biometrics) is only one factor,
+                // it can not replace two factors authentication
+                if ($data !== ''
+                    && !App::backend()->auth()->webauthn()->authenticator()->isUserVerified()
+                    && App::backend()->auth()->otp() !== false
+                    && App::backend()->auth()->otp()->setUser($data)->isVerified()
+                ) {
+                    return [
+                        'success' => false,
+                        'message' => __('As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics.'),
+                    ];
+                }
+
                 if ($data !== ''
                     && App::auth()->checkUser($data, null, null, false)
                     && App::auth()->findUserBlog() !== false
                 ) {
                     // if ok, sign in user in session then page MUST be reloaded (see auth.js)
+                    App::session()->regenerate();
                     App::session()->set('sess_user_id', $data);
                     App::session()->set('sess_browser_uid', Http::browserUID(App::config()->masterKey()));
 

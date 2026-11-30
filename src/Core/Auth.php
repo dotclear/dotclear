@@ -19,6 +19,7 @@ use Dotclear\Helper\Crypt;
 use Dotclear\Helper\Network\Http;
 use Dotclear\Exception\BadRequestException;
 use Dotclear\Interface\Core\AuthInterface;
+use Dotclear\Interface\Core\CredentialInterface;
 use Dotclear\Interface\Core\UserPreferencesInterface;
 use Dotclear\Interface\Core\UserWorkspaceInterface;
 use Dotclear\Schema\Extension\User;
@@ -678,6 +679,9 @@ class Auth implements AuthInterface
         $sql->where('user_recover_key = ' . $sql->quote($recover_key));
 
         $sql->update($cur);
+
+        // Password change revokes all remember tokens of the user
+        $this->core->credential()->delUserCredentials(CredentialInterface::REMEMBER_TOKEN_TYPE, $rs->strField('user_id'));
 
         return [
             'user_email' => $rs->strField('user_email'),
