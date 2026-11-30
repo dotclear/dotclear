@@ -354,6 +354,9 @@ class UserPreferences
         $_Int  = fn (string $name, int $default = 0): int => isset($_POST[$name]) && is_numeric($val = $_POST[$name]) ? (int) $val : $default;
         $_Str  = fn (string $name, string $default = ''): string => isset($_POST[$name]) && is_string($val = $_POST[$name]) ? $val : $default;
 
+        // Password given to confirm user identity before changing authentication methods (or the profile one)
+        $auth_pwd = $_Str('auth_pwd') !== '' ? $_Str('auth_pwd') : $_Str('cur_pwd');
+
         // otp action
         if (App::backend()->auth()->otp() !== false) {
             $otp_code = $_Str('otp_verify_code');
@@ -367,7 +370,7 @@ class UserPreferences
             }
 
             if (!empty($_POST['otp_delete']) || !empty($_POST['otp_regenerate'])) {
-                if (App::backend()->auth()->otp()->isVerified() && !App::backend()->auth()->confirmIdentity($_Str('cur_pwd'))) {
+                if (App::backend()->auth()->otp()->isVerified() && !App::backend()->auth()->confirmIdentity($auth_pwd)) {
                     // disabling two factors authentication requires user identity confirmation
                     App::error()->add(__('If you want to change your authentication methods you must provide your current password or use your passkey.'));
                 } else {
@@ -384,7 +387,7 @@ class UserPreferences
         if (App::backend()->auth()->webauthn() !== false && !empty($_POST['webauthn']) && is_array($_POST['webauthn'])) {
             // process webauhtn key deletion, it requires user identity confirmation
             $webauthn = is_string($webauthn = key($_POST['webauthn'])) ? $webauthn : '';
-            if (!App::backend()->auth()->confirmIdentity($_Str('cur_pwd'))) {
+            if (!App::backend()->auth()->confirmIdentity($auth_pwd)) {
                 App::error()->add(__('If you want to change your authentication methods you must provide your current password or use your passkey.'));
             } else {
                 App::backend()->auth()->webauthn()->store()->delCredential((string) base64_decode($webauthn, true));
@@ -399,7 +402,7 @@ class UserPreferences
             // link an application, user must confirm its identity (password or passkey)
             if (!empty($_POST['oauth2_authorize']) && is_array($_POST['oauth2_authorize'])) {
                 $service = is_string($service = key($_POST['oauth2_authorize'])) ? $service : '';
-                if (!App::backend()->auth()->confirmIdentity($_Str('cur_pwd'))) {
+                if (!App::backend()->auth()->confirmIdentity($auth_pwd)) {
                     App::error()->add(__('If you want to change your authentication methods you must provide your current password or use your passkey.'));
                 } else {
                     $url = App::backend()->auth()->oauth2()->getAuthorizeUrl(
@@ -829,7 +832,7 @@ class UserPreferences
                 'max' => sprintf(__('Password strength: %s'), __('strong')),
             ]) .
             App::backend()->page()->jsLoad('js/pwstrength.js') .
-            App::backend()->page()->jsWebAuthnVerify('cur_pwd') .
+            App::backend()->page()->jsWebAuthnVerify('cur_pwd', 'auth_pwd') .
             App::backend()->page()->jsJson('userprefs', [
                 'remove'           => __('Are you sure you want to remove selected favorites?'),
                 'passkeylabel'     => __('Enter a name for this key:'),
@@ -1044,9 +1047,28 @@ class UserPreferences
         }
 
         // Changing authentication methods requires user identity confirmation, see process()
-        $auth_note = App::auth()->allowPassChange() ? (new Note())
-            ->class(['form-note', 'info'])
-            ->text(__('To change your authentication methods, provide your current password (or use your passkey) in the field above.')) : new None();
+        $auth_confirm = (new None());
+        if (App::auth()->allowPassChange()
+            && (App::backend()->auth()->otp() !== false || App::backend()->auth()->webauthn() !== false || App::backend()->auth()->oauth2() !== false)
+        ) {
+            $auth_confirm = (new Fieldset('user_options_auth_confirm'))
+                ->legend(new Legend(__('Confirm your identity')))
+                ->items([
+                    (new Para())
+                        ->items([
+                            (new Password('auth_pwd'))
+                                ->size(20)
+                                ->maxlength(255)
+                                ->autocomplete('current-password')
+                                ->translate(false)
+                                ->ariaDescribedby('auth_pwd_help')
+                                ->label((new Label(__('Your current password:'), Label::OL_TF))),
+                        ]),
+                    (new Note('auth_pwd_help'))
+                        ->class(['form-note', 'info'])
+                        ->text(__('Required to change your two factors authentication, authentication keys and applications below.')),
+                ]);
+        }
 
         $zones = [];
         foreach (Date::getZones(true, true) as $key => $value) {
@@ -1172,13 +1194,15 @@ class UserPreferences
                                    ->class(['go-back', 'reset', 'hidden-if-no-js']),
                            ]),
 
+                        // identity confirmation for authentication methods below
+                        $auth_confirm,
+
                         // otp
                         App::backend()->auth()->otp() === false ? new None() : (new Fieldset('user_options_otp'))
                             ->legend(new Legend(__('Two factors authentication')))
                             ->separator('')
                             ->items([
                                 ...$otp_items,
-                                App::backend()->auth()->otp()->isVerified() ? $auth_note : new None(),
                             ]),
                         // wenauthn
                         App::backend()->auth()->webauthn() === false ? new None() : (new Fieldset('user_options_webauthn'))
@@ -1192,7 +1216,6 @@ class UserPreferences
                                         (new Button(['webauthn_button'], __('Register a new key'))),
                                     ])
                                     ->class(['hidden-if-no-js']),
-                                $auth_note,
                             ]),
                         // oauth2
                         $oauth2_items === [] ? new None() : (new Fieldset('user_options_oauth2'))
@@ -1200,7 +1223,6 @@ class UserPreferences
                             ->separator('')
                             ->items([
                                 ...$oauth2_items,
-                                $auth_note,
                             ]),
                     ]),
             ])
