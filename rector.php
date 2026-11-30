@@ -18,8 +18,6 @@ declare(strict_types=1);
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\CodingStyle\Rector\String_\SimplifyQuoteEscapeRector;
 use Rector\Config\RectorConfig;
-use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
-use Rector\Set\ValueObject\LevelSetList;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -32,9 +30,6 @@ return RectorConfig::configure()
     ])
     // PHP sets
     ->withPhpSets()
-    ->withSets([
-        LevelSetList::UP_TO_PHP_86,
-    ])
     // Prepared sets
     ->withPreparedSets(
         deadCode: true,
@@ -59,17 +54,6 @@ return RectorConfig::configure()
         cacheDirectory: '/tmp/dotclear/core/rector'
     )
     ->withSkip([
-        RenameMethodRector::class => [
-            /* src/Schema/Database/PdoSqlite/Handler.php:44
-                -        $handle->sqliteCreateFunction('now', $this->now(...), 0);
-                +        $handle->createFunction('now', $this->now(...), 0);
-                ...
-                -            if (!$handle->sqliteCreateCollation('utf8_unicode_ci', $this->utf8_unicode_ci->compare(...))) {
-                +            if (!$handle->createCollation('utf8_unicode_ci', $this->utf8_unicode_ci->compare(...))) {
-            */
-            __DIR__ . '/src/Schema/Database/PdoSqlite/Handler.php',
-        ],
-
         // codingStyle excluded rules:
         SimplifyQuoteEscapeRector::class,
     ])
