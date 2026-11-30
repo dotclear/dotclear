@@ -160,7 +160,7 @@ class FormTest extends TestCase
     {
         $component = $this->getVerboseForm(true);
 
-        $component->action(null);
+        $component->action('');
 
         $rendered = $component->render();
 
@@ -172,7 +172,7 @@ class FormTest extends TestCase
 
     private function getVerboseForm(bool $hasMandatoryAttributes): \Dotclear\Helper\Html\Form\Form
     {
-        return new class($hasMandatoryAttributes) extends \Dotclear\Helper\Html\Form\Form {
+        return new class ($hasMandatoryAttributes) extends \Dotclear\Helper\Html\Form\Form {
             public function __construct(private bool $hasMandatoryAttributes)
             {
                 parent::__construct('my');
