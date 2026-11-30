@@ -13,6 +13,10 @@ namespace Dotclear\Core;
 
 use Dotclear\Database\Cursor;
 use Dotclear\Database\MetaRecord;
+use Dotclear\Database\Statement\DeleteStatement;
+use Dotclear\Database\Statement\SelectStatement;
+use Dotclear\Database\Statement\SqlStatement;
+use Dotclear\Database\Statement\UpdateStatement;
 use Dotclear\Exception\BadRequestException;
 use Dotclear\Exception\ProcessException;
 use Dotclear\Interface\Core\CategoriesInterface;
@@ -27,8 +31,6 @@ use Throwable;
  * @since   2.28, categories features have been grouped in this class
  * @since   2.28, container services have been added to constructor
  * @since   2.36, constructor arguments has been replaced by Core instance
- *
- * @todo switch to SqlStatement
  */
 class Categories implements CategoriesInterface
 {
@@ -78,41 +80,82 @@ class Categories implements CategoriesInterface
     {
         $fields = $this->getFields($fields, 'C2.');
 
-        $sql   = 'SELECT C2.' . $this->f_id . ', C2.' . $this->f_left . ', C2.' . $this->f_right . ', COUNT(C1.' . $this->f_id . ') AS level ' . $fields . ' FROM ' . $this->table . ' AS C1, ' . $this->table . ' AS C2 %s ' . 'WHERE C2.' . $this->f_left . ' BETWEEN C1.' . $this->f_left . ' AND C1.' . $this->f_right . '  %s ' . $this->getCondition('AND', 'C2.') . $this->getCondition('AND', 'C1.') . 'GROUP BY C2.' . $this->f_id . ', C2.' . $this->f_left . ', C2.' . $this->f_right . ' ' . $fields . '  %s ' . 'ORDER BY C2.' . $this->f_left . ' ' . ($sort === 'asc' ? 'ASC' : 'DESC') . ' ';
-        $from  = '';
-        $where = '';
+        $sql = new SelectStatement();
+        $sql
+            ->column([
+                'C2.' . $this->f_id,
+                'C2.' . $this->f_left,
+                'C2.' . $this->f_right,
+                $sql->count('C1.' . $this->f_id, 'level'),
+                trim($fields, ', '),
+            ])
+            ->from([
+                $sql->as($this->table, 'C1'),
+                $sql->as($this->table, 'C2'),
+            ])
+            ->where($sql->betweenExpression('C2.' . $this->f_left, 'C1.' . $this->f_left, 'C1.' . $this->f_right))
+            ->where(trim($this->getCondition('', 'C2.')))
+            ->where(trim($this->getCondition('', 'C1.')))
+            ->group([
+                'C2.' . $this->f_id,
+                'C2.' . $this->f_left,
+                'C2.' . $this->f_right,
+                trim($fields, ', '),
+            ])
+            ->order('C2.' . $this->f_left . ' ' . ($sort === 'asc' ? 'ASC' : 'DESC'));
+
         if ($start > 0) {
-            $from  = ', ' . $this->table . ' AS C3';
-            $where = 'AND C3.' . $this->f_id . ' = ' . $start . ' AND C1.' . $this->f_left . ' >= C3.' . $this->f_left . ' AND C1.' . $this->f_right . ' <= C3.' . $this->f_right;
-            $where .= $this->getCondition('AND', 'C3.');
+            $sql
+                ->from($sql->as($this->table, 'C3'))
+                ->where('C3.' . $this->f_id . ' = ' . $start)
+                ->where('C1.' . $this->f_left . ' >= C3.' . $this->f_left)
+                ->where('C1.' . $this->f_right . ' <= C3.' . $this->f_right)
+                ->where(trim($this->getCondition('', 'C3.')));
         }
 
-        $having = '';
         if ($id !== null) {
-            $having = ' HAVING C2.' . $this->f_id . ' = ' . $id;
+            $sql->having('C2.' . $this->f_id . ' = ' . $id);
         }
 
         if ($max_level > 0) {
-            $having .= ' HAVING COUNT(C1.cat_id) <= ' . $max_level . ' ';
+            // Preserve legacy output; a single caller should not combine $id and $max_level.
+            $sql->sql('HAVING ' . $sql->count('C1.cat_id') . ' <= ' . $max_level);
         }
 
-        $sql = sprintf($sql, $from, $where, $having);
-
-        return new MetaRecord($this->core->db()->con()->select($sql));
+        return $sql->select() ?? MetaRecord::newFromArray([]);
     }
 
     public function getParents(int $id, array $fields = []): MetaRecord
     {
-        return new MetaRecord($this->core->db()->con()->select(
-            'SELECT C1.' . $this->f_id . ' ' . $this->getFields($fields, 'C1.') . ' FROM ' . $this->table . ' C1, ' . $this->table . ' C2 ' . 'WHERE C2.' . $this->f_id . ' = ' . $id . ' AND C1.' . $this->f_left . ' < C2.' . $this->f_left . ' AND C1.' . $this->f_right . ' > C2.' . $this->f_right . ' ' . $this->getCondition('AND', 'C2.') . $this->getCondition('AND', 'C1.') . 'ORDER BY C1.' . $this->f_left . ' ASC '
-        ));
+        $sql = new SelectStatement();
+
+        return $sql
+            ->column('C1.' . $this->f_id . $this->getFields($fields, 'C1.'))
+            ->from([$this->table . ' C1', $this->table . ' C2'])
+            ->where('C2.' . $this->f_id . ' = ' . $id)
+            ->where('C1.' . $this->f_left . ' < C2.' . $this->f_left)
+            ->where('C1.' . $this->f_right . ' > C2.' . $this->f_right)
+            ->where(trim($this->getCondition('', 'C2.')))
+            ->where(trim($this->getCondition('', 'C1.')))
+            ->order('C1.' . $this->f_left . ' ASC')
+        ->select() ?? MetaRecord::newFromArray([]);
     }
 
     public function getParent(int $id, array $fields = []): MetaRecord
     {
-        return new MetaRecord($this->core->db()->con()->select(
-            'SELECT C1.' . $this->f_id . ' ' . $this->getFields($fields, 'C1.') . ' FROM ' . $this->table . ' C1, ' . $this->table . ' C2 ' . 'WHERE C2.' . $this->f_id . ' = ' . $id . ' AND C1.' . $this->f_left . ' < C2.' . $this->f_left . ' AND C1.' . $this->f_right . ' > C2.' . $this->f_right . ' ' . $this->getCondition('AND', 'C2.') . $this->getCondition('AND', 'C1.') . 'ORDER BY C1.' . $this->f_left . ' DESC ' . $this->core->db()->con()->limit(1)
-        ));
+        $sql = new SelectStatement();
+
+        return $sql
+            ->column('C1.' . $this->f_id . $this->getFields($fields, 'C1.'))
+            ->from([$this->table . ' C1', $this->table . ' C2'])
+            ->where('C2.' . $this->f_id . ' = ' . $id)
+            ->where('C1.' . $this->f_left . ' < C2.' . $this->f_left)
+            ->where('C1.' . $this->f_right . ' > C2.' . $this->f_right)
+            ->where(trim($this->getCondition('', 'C2.')))
+            ->where(trim($this->getCondition('', 'C1.')))
+            ->order('C1.' . $this->f_left . ' DESC')
+            ->limit(1)
+        ->select() ?? MetaRecord::newFromArray([]);
     }
 
     public function addNode($data, int $target = 0): ?int
@@ -135,15 +178,22 @@ class Categories implements CategoriesInterface
         $this->core->db()->con()->writeLock($this->table);
 
         try {
-            $rs = new MetaRecord($this->core->db()->con()->select('SELECT MAX(' . $this->f_id . ') as n_id FROM ' . $this->table));
-            $id = $rs->intField('n_id');
+            $sql = new SelectStatement();
+            $id  = $sql
+                ->column($sql->max($this->f_id, 'n_id'))
+                ->from($this->table)
+            ->select()
+            ?->intField('n_id') ?? 0;
 
-            $rs = new MetaRecord($this->core->db()->con()->select(
-                'SELECT MAX(' . $this->f_right . ') as n_r ' .
-                'FROM ' . $this->table .
-                $this->getCondition('WHERE')
-            ));
-            $last = $rs->intField('n_r') === 0 ? 1 : $rs->intField('n_r');
+            $sql = new SelectStatement();
+            $n_r = $sql
+                ->column($sql->max($this->f_right, 'n_r'))
+                ->from($this->table)
+                ->where(trim($this->getCondition('', '')))
+            ->select()
+            ?->intField('n_r') ?? 0;
+
+            $last = $n_r === 0 ? 1 : $n_r;
 
             $data->{$this->f_id}    = $id   + 1;
             $data->{$this->f_left}  = $last + 1;
@@ -170,12 +220,18 @@ class Categories implements CategoriesInterface
 
     public function updatePosition(int $id, int $left, int $right): void
     {
-        $sql = 'UPDATE ' . $this->table . ' SET ' . $this->f_left . ' = ' . $left . ', ' . $this->f_right . ' = ' . $right . ' WHERE ' . $this->f_id . ' = ' . $id . $this->getCondition();
-
         $this->core->db()->con()->begin();
 
         try {
-            $this->core->db()->con()->execute($sql);
+            $sql = new UpdateStatement();
+            $sql
+                ->reference($this->table)
+                ->setValue($this->f_left, $left)
+                ->setValue($this->f_right, $right)
+                ->where($this->f_id . ' = ' . $id)
+                ->where(trim($this->getCondition('', '')))
+            ->update();
+
             $this->core->db()->con()->commit();
         } catch (Throwable $throwable) {
             $this->core->db()->con()->rollback();
@@ -198,18 +254,67 @@ class Categories implements CategoriesInterface
             $this->core->db()->con()->begin();
 
             if ($keep_children) {
-                $this->core->db()->con()->execute('DELETE FROM ' . $this->table . ' WHERE ' . $this->f_id . ' = ' . $node);
+                $sql = new DeleteStatement();
+                $sql
+                    ->from($this->table)
+                    ->where($this->f_id . ' = ' . $node)
+                ->delete();
 
-                $sql = 'UPDATE ' . $this->table . ' SET ' . $this->f_right . ' = CASE ' . 'WHEN ' . $this->f_right . ' BETWEEN ' . $node_left . ' AND ' . $node_right . ' THEN ' . $this->f_right . ' - 1 ' . 'WHEN ' . $this->f_right . ' > ' . $node_right . ' THEN ' . $this->f_right . ' - 2 ' . 'ELSE ' . $this->f_right . ' END, ' . $this->f_left . ' = CASE ' . 'WHEN ' . $this->f_left . ' BETWEEN ' . $node_left . ' AND ' . $node_right . ' THEN ' . $this->f_left . ' - 1 ' . 'WHEN ' . $this->f_left . ' > ' . $node_right . ' THEN ' . $this->f_left . ' - 2 ' . 'ELSE ' . $this->f_left . ' END ' . 'WHERE ' . $this->f_right . ' > ' . $node_left . $this->getCondition();
-
-                $this->core->db()->con()->execute($sql);
+                $sql = new UpdateStatement();
+                $sql
+                    ->reference($this->table)
+                    ->setExpression(
+                        $this->f_right,
+                        $sql->caseWhen(
+                            [
+                                $sql->betweenExpression($this->f_right, (string) $node_left, (string) $node_right) => $sql->minus($this->f_right, 1),
+                                $this->f_right . ' > ' . $node_right                                               => $sql->minus($this->f_right, 2),
+                            ],
+                            $this->f_right
+                        )
+                    )
+                    ->setExpression(
+                        $this->f_left,
+                        $sql->caseWhen(
+                            [
+                                $sql->betweenExpression($this->f_left, (string) $node_left, (string) $node_right) => $sql->minus($this->f_left, 1),
+                                $this->f_left . ' > ' . $node_right                                               => $sql->minus($this->f_left, 2),
+                            ],
+                            $this->f_left
+                        )
+                    )
+                    ->where($this->f_right . ' > ' . $node_left)
+                    ->where(trim($this->getCondition('', '')))
+                ->update();
             } else {
-                $this->core->db()->con()->execute('DELETE FROM ' . $this->table . ' WHERE ' . $this->f_left . ' BETWEEN ' . $node_left . ' AND ' . $node_right);
+                $sql = new DeleteStatement();
+                $sql
+                    ->from($this->table)
+                    ->where($sql->betweenExpression($this->f_left, (string) $node_left, (string) $node_right))
+                ->delete();
 
                 $node_delta = $node_right - $node_left + 1;
-                $sql        = 'UPDATE ' . $this->table . ' SET ' . $this->f_left . ' = CASE ' . 'WHEN ' . $this->f_left . ' > ' . $node_left . ' THEN ' . $this->f_left . ' - (' . $node_delta . ') ' . 'ELSE ' . $this->f_left . ' END, ' . $this->f_right . ' = CASE ' . 'WHEN ' . $this->f_right . ' > ' . $node_left . ' THEN ' . $this->f_right . ' - (' . $node_delta . ') ' . 'ELSE ' . $this->f_right . ' END ' . 'WHERE ' . $this->f_right . ' > ' . $node_right . $this->getCondition();
 
-                $this->core->db()->con()->execute($sql);
+                $sql = new UpdateStatement();
+                $sql
+                    ->reference($this->table)
+                    ->setExpression(
+                        $this->f_left,
+                        $sql->caseWhen(
+                            [$this->f_left . ' > ' . $node_left => $sql->minus($this->f_left, $node_delta)],
+                            $this->f_left
+                        )
+                    )
+                    ->setExpression(
+                        $this->f_right,
+                        $sql->caseWhen(
+                            [$this->f_right . ' > ' . $node_left => $sql->minus($this->f_right, $node_delta)],
+                            $this->f_right
+                        )
+                    )
+                    ->where($this->f_right . ' > ' . $node_right)
+                    ->where(trim($this->getCondition('', '')))
+                ->update();
             }
 
             $this->core->db()->con()->commit();
@@ -222,17 +327,27 @@ class Categories implements CategoriesInterface
 
     public function resetOrder(): void
     {
-        $rs = new MetaRecord($this->core->db()->con()->select(
-            'SELECT ' . $this->f_id . ' FROM ' . $this->table . ' ' . $this->getCondition('WHERE') . 'ORDER BY ' . $this->f_left . ' ASC '
-        ));
+        $sql = new SelectStatement();
+        $rs  = $sql
+            ->column($this->f_id)
+            ->from($this->table)
+            ->where(trim($this->getCondition('', '')))
+            ->order($this->f_left . ' ASC')
+        ->select() ?? MetaRecord::newFromArray([]);
+
         $lft = 2;
         $this->core->db()->con()->begin();
 
         try {
             while ($rs->fetch()) {
-                $this->core->db()->con()->execute(
-                    'UPDATE ' . $this->table . ' SET ' . $this->f_left . ' = ' . ($lft++) . ', ' . $this->f_right . ' = ' . ($lft++) . ' WHERE ' . $this->f_id . ' = ' . $rs->intField($this->f_id) . ' ' . $this->getCondition()
-                );
+                $sql = new UpdateStatement();
+                $sql
+                    ->reference($this->table)
+                    ->setValue($this->f_left, $lft++)
+                    ->setValue($this->f_right, $lft++)
+                    ->where($this->f_id . ' = ' . $rs->intField($this->f_id))
+                    ->where(trim($this->getCondition('', '')))
+                ->update();
             }
 
             $this->core->db()->con()->commit();
@@ -261,9 +376,14 @@ class Categories implements CategoriesInterface
         if ($target > 0) {
             $rs = $this->getChildren(0, $target);
         } else {
-            $rs = new MetaRecord($this->core->db()->con()->select(
-                'SELECT MIN(' . $this->f_left . ')-1 AS ' . $this->f_left . ', MAX(' . $this->f_right . ')+1 AS ' . $this->f_right . ', 0 AS level ' . 'FROM ' . $this->table . ' ' . $this->getCondition('WHERE')
-            ));
+            $sql = new SelectStatement();
+            $rs  = $sql
+                ->column($sql->as($sql->minus($sql->min($this->f_left), 1), $this->f_left))
+                ->column($sql->as($sql->plus($sql->max($this->f_right), 1), $this->f_right))
+                ->column($sql->as('0', 'level'))
+                ->from($this->table)
+                ->where(trim($this->getCondition('', '')))
+            ->select() ?? MetaRecord::newFromArray([]);
         }
 
         $target_left  = $rs->intField($this->f_left);
@@ -277,19 +397,101 @@ class Categories implements CategoriesInterface
             throw new ProcessException('Cannot move tree');
         }
 
+        $sql = new UpdateStatement();
+        $sql->reference($this->table);
+
         if ($target_left < $node_left && $target_right > $node_right && $target_level < $node_level - 1) {
             $offset = (int) ((((float) $target_right - (float) $node_right - (float) $node_level + (float) $target_level) / 2.0) * 2.0) + $node_level - $target_level - 1;
 
-            $sql = 'UPDATE ' . $this->table . ' SET ' . $this->f_right . ' = CASE ' . 'WHEN ' . $this->f_right . ' BETWEEN ' . ($node_right + 1) . ' AND ' . ($target_right - 1) . ' THEN ' . $this->f_right . '-(' . ($node_right - $node_left + 1) . ') ' . 'WHEN ' . $this->f_left . ' BETWEEN ' . $node_left . ' AND ' . $node_right . ' THEN ' . $this->f_right . '+' . $offset . ' ELSE ' . $this->f_right . ' END, ' . $this->f_left . ' = CASE ' . 'WHEN ' . $this->f_left . ' BETWEEN ' . ($node_right + 1) . ' AND ' . ($target_right - 1) . ' THEN ' . $this->f_left . '-(' . ($node_right - $node_left + 1) . ') ' . 'WHEN ' . $this->f_left . ' BETWEEN ' . $node_left . ' AND ' . $node_right . ' THEN ' . $this->f_left . '+' . $offset . ' ELSE ' . $this->f_left . ' END WHERE ' . $this->f_left . ' BETWEEN ' . ($target_left + 1) . ' AND ' . ($target_right - 1) . '';
+            $size = $node_right - $node_left + 1;
+
+            $sql
+                ->setExpression(
+                    $this->f_right,
+                    $sql->caseWhen(
+                        [
+                            $sql->betweenExpression($this->f_right, (string) ($node_right + 1), (string) ($target_right - 1)) => $sql->minus($this->f_right, $size),
+                            $sql->betweenExpression($this->f_left, (string) $node_left, (string) $node_right)                 => $sql->plus($this->f_right, $offset),
+                        ],
+                        $this->f_right
+                    )
+                )
+                ->setExpression(
+                    $this->f_left,
+                    $sql->caseWhen(
+                        [
+                            $sql->betweenExpression($this->f_left, (string) ($node_right + 1), (string) ($target_right - 1)) => $sql->minus($this->f_left, $size),
+                            $sql->betweenExpression($this->f_left, (string) $node_left, (string) $node_right)                => $sql->plus($this->f_left, $offset),
+                        ],
+                        $this->f_left
+                    )
+                )
+                ->where($sql->betweenExpression($this->f_left, (string) ($target_left + 1), (string) ($target_right - 1)));
         } elseif ($target_left < $node_left) {
-            $sql = 'UPDATE ' . $this->table . ' SET ' . $this->f_left . ' = CASE ' . 'WHEN ' . $this->f_left . ' BETWEEN ' . $target_right . ' AND ' . ($node_left - 1) . ' THEN ' . $this->f_left . '+' . ($node_right - $node_left + 1) . ' WHEN ' . $this->f_left . ' BETWEEN ' . $node_left . ' AND ' . $node_right . ' THEN ' . $this->f_left . '-(' . ($node_left - $target_right) . ') ' . 'ELSE ' . $this->f_left . ' END, ' . $this->f_right . ' = CASE ' . 'WHEN ' . $this->f_right . ' BETWEEN ' . $target_right . ' AND ' . $node_left . ' THEN ' . $this->f_right . '+' . ($node_right - $node_left + 1) . ' WHEN ' . $this->f_right . ' BETWEEN ' . $node_left . ' AND ' . $node_right . ' THEN ' . $this->f_right . '-(' . ($node_left - $target_right) . ') ' . 'ELSE ' . $this->f_right . ' END ' . 'WHERE (' . $this->f_left . ' BETWEEN ' . $target_left . ' AND ' . $node_right . ' OR ' . $this->f_right . ' BETWEEN ' . $target_left . ' AND ' . $node_right . ')';
+            $size   = $node_right - $node_left + 1;
+            $shift  = $node_left  - $target_right;
+            $orLeft = $sql->orGroup([
+                $sql->betweenExpression($this->f_left, (string) $target_left, (string) $node_right),
+                $sql->betweenExpression($this->f_right, (string) $target_left, (string) $node_right),
+            ]);
+
+            $sql
+                ->setExpression(
+                    $this->f_left,
+                    $sql->caseWhen(
+                        [
+                            $sql->betweenExpression($this->f_left, (string) $target_right, (string) ($node_left - 1)) => $sql->plus($this->f_left, $size),
+                            $sql->betweenExpression($this->f_left, (string) $node_left, (string) $node_right)         => $sql->minus($this->f_left, $shift),
+                        ],
+                        $this->f_left
+                    )
+                )
+                ->setExpression(
+                    $this->f_right,
+                    $sql->caseWhen(
+                        [
+                            $sql->betweenExpression($this->f_right, (string) $target_right, (string) $node_left) => $sql->plus($this->f_right, $size),
+                            $sql->betweenExpression($this->f_right, (string) $node_left, (string) $node_right)   => $sql->minus($this->f_right, $shift),
+                        ],
+                        $this->f_right
+                    )
+                )
+                ->where($orLeft);
         } else {
-            $sql = 'UPDATE ' . $this->table . ' SET ' . $this->f_left . ' = CASE ' . 'WHEN ' . $this->f_left . ' BETWEEN ' . $node_right . ' AND ' . $target_right . ' THEN ' . $this->f_left . '-' . ($node_right - $node_left + 1) . ' WHEN ' . $this->f_left . ' BETWEEN ' . $node_left . ' AND ' . $node_right . ' THEN ' . $this->f_left . '+' . ($target_right - 1 - $node_right) . ' ELSE ' . $this->f_left . ' END, ' . $this->f_right . ' = CASE ' . 'WHEN ' . $this->f_right . ' BETWEEN ' . ($node_right + 1) . ' AND ' . ($target_right - 1) . ' THEN ' . $this->f_right . '-' . ($node_right - $node_left + 1) . ' WHEN ' . $this->f_right . ' BETWEEN ' . $node_left . ' AND ' . $node_right . ' THEN ' . $this->f_right . '+' . ($target_right - 1 - $node_right) . ' ELSE ' . $this->f_right . ' END ' . 'WHERE (' . $this->f_left . ' BETWEEN ' . $node_left . ' AND ' . $target_right . ' OR ' . $this->f_right . ' BETWEEN ' . $node_left . ' AND ' . $target_right . ')';
+            $size   = $node_right   - $node_left + 1;
+            $shift  = $target_right - 1 - $node_right;
+            $orLeft = $sql->orGroup([
+                $sql->betweenExpression($this->f_left, (string) $node_left, (string) $target_right),
+                $sql->betweenExpression($this->f_right, (string) $node_left, (string) $target_right),
+            ]);
+
+            $sql
+                ->setExpression(
+                    $this->f_left,
+                    $sql->caseWhen(
+                        [
+                            $sql->betweenExpression($this->f_left, (string) $node_right, (string) $target_right) => $sql->minus($this->f_left, $size),
+                            $sql->betweenExpression($this->f_left, (string) $node_left, (string) $node_right)    => $sql->plus($this->f_left, $shift),
+                        ],
+                        $this->f_left
+                    )
+                )
+                ->setExpression(
+                    $this->f_right,
+                    $sql->caseWhen(
+                        [
+                            $sql->betweenExpression($this->f_right, (string) ($node_right + 1), (string) ($target_right - 1)) => $sql->minus($this->f_right, $size),
+                            $sql->betweenExpression($this->f_right, (string) $node_left, (string) $node_right)                => $sql->plus($this->f_right, $shift),
+                        ],
+                        $this->f_right
+                    )
+                )
+                ->where($orLeft);
         }
 
-        $sql .= ' ' . $this->getCondition();
-
-        $this->core->db()->con()->execute($sql);
+        $sql
+            ->where(trim($this->getCondition('', '')))
+        ->update();
     }
 
     public function setNodePosition(int $nodeA, int $nodeB, string $position = 'after'): void
@@ -325,20 +527,116 @@ class Categories implements CategoriesInterface
             throw new ProcessException('Cannot change position');
         }
 
+        $sql = new UpdateStatement();
+        $sql->reference($this->table);
+
+        $A_size = $A_right - $A_left + 1;
+
         if ($position === 'before') {
             if ($A_left > $B_left) {
-                $sql = 'UPDATE ' . $this->table . ' SET ' . $this->f_right . ' = CASE WHEN ' . $this->f_left . ' BETWEEN ' . $A_left . ' AND ' . $A_right . ' THEN ' . $this->f_right . ' - (' . ($A_left - $B_left) . ') ' . 'WHEN ' . $this->f_left . ' BETWEEN ' . $B_left . ' AND ' . ($A_left - 1) . ' THEN ' . $this->f_right . ' +  ' . ($A_right - $A_left + 1) . ' ELSE ' . $this->f_right . ' END, ' . $this->f_left . ' = CASE WHEN ' . $this->f_left . ' BETWEEN ' . $A_left . ' AND ' . $A_right . ' THEN ' . $this->f_left . ' - (' . ($A_left - $B_left) . ') ' . 'WHEN ' . $this->f_left . ' BETWEEN ' . $B_left . ' AND ' . ($A_left - 1) . ' THEN ' . $this->f_left . ' + ' . ($A_right - $A_left + 1) . ' ELSE ' . $this->f_left . ' END ' . 'WHERE ' . $this->f_left . ' BETWEEN ' . $B_left . ' AND ' . $A_right;
+                $sql
+                    ->setExpression(
+                        $this->f_right,
+                        $sql->caseWhen(
+                            [
+                                $sql->betweenExpression($this->f_left, (string) $A_left, (string) $A_right)      => $sql->minus($this->f_right, $A_left - $B_left),
+                                $sql->betweenExpression($this->f_left, (string) $B_left, (string) ($A_left - 1)) => $sql->plus($this->f_right, $A_size),
+                            ],
+                            $this->f_right
+                        )
+                    )
+                    ->setExpression(
+                        $this->f_left,
+                        $sql->caseWhen(
+                            [
+                                $sql->betweenExpression($this->f_left, (string) $A_left, (string) $A_right)      => $sql->minus($this->f_left, $A_left - $B_left),
+                                $sql->betweenExpression($this->f_left, (string) $B_left, (string) ($A_left - 1)) => $sql->plus($this->f_left, $A_size),
+                            ],
+                            $this->f_left
+                        )
+                    )
+                    ->where($sql->betweenExpression($this->f_left, (string) $B_left, (string) $A_right));
             } else {
-                $sql = 'UPDATE ' . $this->table . ' SET ' . $this->f_right . ' = CASE WHEN ' . $this->f_left . ' BETWEEN ' . $A_left . ' AND ' . $A_right . ' THEN ' . $this->f_right . ' + ' . (($B_left - $A_left) - ($A_right - $A_left + 1)) . ' WHEN ' . $this->f_left . ' BETWEEN ' . ($A_right + 1) . ' AND ' . ($B_left - 1) . ' THEN ' . $this->f_right . ' - (' . ($A_right - $A_left + 1) . ') ELSE ' . $this->f_right . ' END, ' . $this->f_left . ' = CASE WHEN ' . $this->f_left . ' BETWEEN ' . $A_left . ' AND ' . $A_right . ' THEN ' . $this->f_left . ' + ' . (($B_left - $A_left) - ($A_right - $A_left + 1)) . ' WHEN ' . $this->f_left . ' BETWEEN ' . ($A_right + 1) . ' AND ' . ($B_left - 1) . ' THEN ' . $this->f_left . ' - (' . ($A_right - $A_left + 1) . ') ELSE ' . $this->f_left . ' END ' . 'WHERE ' . $this->f_left . ' BETWEEN ' . $A_left . ' AND ' . ($B_left - 1);
+                $shift = ($B_left - $A_left) - $A_size;
+
+                $sql
+                    ->setExpression(
+                        $this->f_right,
+                        $sql->caseWhen(
+                            [
+                                $sql->betweenExpression($this->f_left, (string) $A_left, (string) $A_right)             => $sql->plus($this->f_right, $shift),
+                                $sql->betweenExpression($this->f_left, (string) ($A_right + 1), (string) ($B_left - 1)) => $sql->minus($this->f_right, $A_size),
+                            ],
+                            $this->f_right
+                        )
+                    )
+                    ->setExpression(
+                        $this->f_left,
+                        $sql->caseWhen(
+                            [
+                                $sql->betweenExpression($this->f_left, (string) $A_left, (string) $A_right)             => $sql->plus($this->f_left, $shift),
+                                $sql->betweenExpression($this->f_left, (string) ($A_right + 1), (string) ($B_left - 1)) => $sql->minus($this->f_left, $A_size),
+                            ],
+                            $this->f_left
+                        )
+                    )
+                    ->where($sql->betweenExpression($this->f_left, (string) $A_left, (string) ($B_left - 1)));
             }
         } elseif ($A_left > $B_left) {
-            $sql = 'UPDATE ' . $this->table . ' SET ' . $this->f_right . ' = CASE WHEN ' . $this->f_left . ' BETWEEN ' . $A_left . ' AND ' . $A_right . ' THEN ' . $this->f_right . ' - (' . ($A_left - $B_left - ($B_right - $B_left + 1)) . ') ' . 'WHEN ' . $this->f_left . ' BETWEEN ' . ($B_right + 1) . ' AND ' . ($A_left - 1) . ' THEN ' . $this->f_right . ' +  ' . ($A_right - $A_left + 1) . ' ELSE ' . $this->f_right . ' END, ' . $this->f_left . ' = CASE WHEN ' . $this->f_left . ' BETWEEN ' . $A_left . ' AND ' . $A_right . ' THEN ' . $this->f_left . ' - (' . ($A_left - $B_left - ($B_right - $B_left + 1)) . ') ' . 'WHEN ' . $this->f_left . ' BETWEEN ' . ($B_right + 1) . ' AND ' . ($A_left - 1) . ' THEN ' . $this->f_left . ' + ' . ($A_right - $A_left + 1) . ' ELSE ' . $this->f_left . ' END ' . 'WHERE ' . $this->f_left . ' BETWEEN ' . ($B_right + 1) . ' AND ' . $A_right;
+            $shift = $A_left - $B_left - ($B_right - $B_left + 1);
+
+            $sql
+                ->setExpression(
+                    $this->f_right,
+                    $sql->caseWhen(
+                        [
+                            $sql->betweenExpression($this->f_left, (string) $A_left, (string) $A_right)             => $sql->minus($this->f_right, $shift),
+                            $sql->betweenExpression($this->f_left, (string) ($B_right + 1), (string) ($A_left - 1)) => $sql->plus($this->f_right, $A_size),
+                        ],
+                        $this->f_right
+                    )
+                )
+                ->setExpression(
+                    $this->f_left,
+                    $sql->caseWhen(
+                        [
+                            $sql->betweenExpression($this->f_left, (string) $A_left, (string) $A_right)             => $sql->minus($this->f_left, $shift),
+                            $sql->betweenExpression($this->f_left, (string) ($B_right + 1), (string) ($A_left - 1)) => $sql->plus($this->f_left, $A_size),
+                        ],
+                        $this->f_left
+                    )
+                )
+                ->where($sql->betweenExpression($this->f_left, (string) ($B_right + 1), (string) $A_right));
         } else {
-            $sql = 'UPDATE ' . $this->table . ' SET ' . $this->f_right . ' = CASE WHEN ' . $this->f_left . ' BETWEEN ' . $A_left . ' AND ' . $A_right . ' THEN ' . $this->f_right . ' + ' . ($B_right - $A_right) . ' WHEN ' . $this->f_left . ' BETWEEN ' . ($A_right + 1) . ' AND ' . $B_right . ' THEN ' . $this->f_right . ' - (' . ($A_right - $A_left + 1) . ') ELSE ' . $this->f_right . ' END, ' . $this->f_left . ' = CASE WHEN ' . $this->f_left . ' BETWEEN ' . $A_left . ' AND ' . $A_right . ' THEN ' . $this->f_left . ' + ' . ($B_right - $A_right) . ' WHEN ' . $this->f_left . ' BETWEEN ' . ($A_right + 1) . ' AND ' . $B_right . ' THEN ' . $this->f_left . ' - (' . ($A_right - $A_left + 1) . ') ELSE ' . $this->f_left . ' END ' . 'WHERE ' . $this->f_left . ' BETWEEN ' . $A_left . ' AND ' . $B_right;
+            $shift = $B_right - $A_right;
+
+            $sql
+                ->setExpression(
+                    $this->f_left,
+                    $sql->caseWhen(
+                        [
+                            $sql->betweenExpression($this->f_left, (string) $A_left, (string) $A_right)        => $sql->plus($this->f_left, $shift),
+                            $sql->betweenExpression($this->f_left, (string) ($A_right + 1), (string) $B_right) => $sql->minus($this->f_left, $A_size),
+                        ],
+                        $this->f_left
+                    )
+                )
+                ->setExpression(
+                    $this->f_right,
+                    $sql->caseWhen(
+                        [
+                            $sql->betweenExpression($this->f_right, (string) $A_left, (string) $A_right)        => $sql->plus($this->f_right, $shift),
+                            $sql->betweenExpression($this->f_right, (string) ($A_right + 1), (string) $B_right) => $sql->minus($this->f_right, $A_size),
+                        ],
+                        $this->f_right
+                    )
+                )
+                ->where($sql->betweenExpression($this->f_left, (string) $A_left, (string) $B_right));
         }
 
-        $sql .= $this->getCondition();
-        $this->core->db()->con()->execute($sql);
+        $sql
+            ->where(trim($this->getCondition('', '')))
+        ->update();
     }
 
     /**
@@ -351,7 +649,7 @@ class Categories implements CategoriesInterface
      */
     protected function getCondition(string $start = 'AND', string $prefix = ''): string
     {
-        return ' ' . $start . ' ' . $prefix . "blog_id = '" . $this->core->db()->con()->escapeStr($this->blog_id) . "' ";
+        return ' ' . $start . ' ' . $prefix . 'blog_id = ' . (new SqlStatement())->quote($this->blog_id) . ' ';
     }
 
     /**
