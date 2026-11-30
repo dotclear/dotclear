@@ -24,6 +24,16 @@ use UnhandledMatchError;
 class Lexical implements LexicalInterface
 {
     /**
+     * Current locale set for comparison (sorting methods)
+     */
+    private static string $locale;
+
+    /**
+     * @var array<array-key, \Collator> $collators
+     */
+    private static array $collators;
+
+    /**
      * Constructs a new instance.
      *
      * @param   Core    $core   The core container
@@ -69,6 +79,7 @@ class Lexical implements LexicalInterface
                 self::CUSTOM_LOCALE => $lang,
             };
 
+            self::$locale = $set_lang;
             setlocale(LC_COLLATE, $set_lang);
         } catch (UnhandledMatchError) {
         }
@@ -86,6 +97,12 @@ class Lexical implements LexicalInterface
      */
     private function lexicalSortHelper(string $a, string $b): int
     {
-        return strcoll(strtolower(Text::removeDiacritics($a)), strtolower(Text::removeDiacritics($b)));
+        if (class_exists(\Collator::class) && !empty(self::$locale)) {
+            self::$collators[self::$locale] ??= new \Collator(self::$locale);
+
+            return (int) self::$collators[self::$locale]->compare(mb_strtolower($a), mb_strtolower($b));
+        }
+
+        return strcoll(mb_strtolower(Text::removeDiacritics($a)), mb_strtolower(Text::removeDiacritics($b)));
     }
 }
