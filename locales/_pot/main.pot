@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dotclear 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,9 +17,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: inc/core/_fake_l10n.php:9 src/Process/Backend/Auth.php:515
-#: src/Process/Backend/User.php:346 src/Process/Backend/UserPreferences.php:801
-#: src/Process/Install/Install.php:435 src/Process/Upgrade/Auth.php:408
+#: inc/core/_fake_l10n.php:9 src/Process/Backend/Auth.php:513
+#: src/Process/Backend/User.php:346 src/Process/Backend/UserPreferences.php:828
+#: src/Process/Install/Install.php:435 src/Process/Upgrade/Auth.php:413
 msgid "medium"
 msgstr ""
 
@@ -40,7 +40,7 @@ msgstr ""
 #: src/Core/Backend/Action/ActionsPosts.php:72
 #: src/Core/Backend/Favorites.php:534 src/Core/Backend/Menus.php:186
 #: src/Core/Backend/UserPref.php:53 src/Core/Backend/UserPref.php:334
-#: src/Process/Backend/Post.php:689 src/Process/Backend/Post.php:707
+#: src/Process/Backend/Post.php:688 src/Process/Backend/Post.php:706
 #: src/Process/Backend/Posts.php:95 src/Process/Backend/Posts.php:100
 msgid "Posts"
 msgstr ""
@@ -97,43 +97,43 @@ msgstr ""
 msgid "Dotclear support forum"
 msgstr ""
 
-#: src/Core/Auth.php:129
+#: src/Core/Auth.php:130
 msgid "administrator"
 msgstr ""
 
-#: src/Core/Auth.php:130
+#: src/Core/Auth.php:131
 msgid "manage all entries and comments"
 msgstr ""
 
-#: src/Core/Auth.php:131
+#: src/Core/Auth.php:132
 msgid "manage their own entries and comments"
 msgstr ""
 
-#: src/Core/Auth.php:132
+#: src/Core/Auth.php:133
 msgid "publish entries and comments"
 msgstr ""
 
-#: src/Core/Auth.php:133
+#: src/Core/Auth.php:134
 msgid "delete entries and comments"
 msgstr ""
 
-#: src/Core/Auth.php:134
+#: src/Core/Auth.php:135
 msgid "manage categories"
 msgstr ""
 
-#: src/Core/Auth.php:135
+#: src/Core/Auth.php:136
 msgid "manage all media items"
 msgstr ""
 
-#: src/Core/Auth.php:136
+#: src/Core/Auth.php:137
 msgid "manage their own media items"
 msgstr ""
 
-#: src/Core/Auth.php:639
+#: src/Core/Auth.php:640
 msgid "That user does not exist in the database."
 msgstr ""
 
-#: src/Core/Auth.php:667
+#: src/Core/Auth.php:668
 msgid "That key does not exist in the database."
 msgstr ""
 
@@ -142,7 +142,7 @@ msgstr ""
 #: src/Core/Backend/Combos.php:338 src/Core/Backend/Listing/ListingPosts.php:81
 #: src/Core/Backend/Listing/ListingPostsMini.php:63
 #: src/Core/Backend/UserPref.php:377 src/Process/Backend/Home.php:579
-#: src/Process/Backend/MediaItem.php:1209 src/Process/Backend/Post.php:956
+#: src/Process/Backend/MediaItem.php:1209 src/Process/Backend/Post.php:955
 msgid "Title"
 msgstr ""
 
@@ -190,8 +190,8 @@ msgstr ""
 #: src/Core/Backend/Listing/ListingPostsMini.php:75
 #: src/Core/Backend/Listing/ListingUsers.php:102
 #: src/Core/Backend/UserPref.php:67 src/Core/Backend/UserPref.php:83
-#: src/Core/Backend/UserPref.php:95 src/Process/Backend/Post.php:776
-#: src/Process/Backend/Post.php:1529 src/Process/Backend/Users.php:96
+#: src/Core/Backend/UserPref.php:95 src/Process/Backend/Post.php:775
+#: src/Process/Backend/Post.php:1528 src/Process/Backend/Users.php:96
 #: src/Process/Backend/UsersActions.php:434
 msgid "Status"
 msgstr ""
@@ -206,8 +206,8 @@ msgstr ""
 #: src/Core/Backend/Listing/ListingMedia.php:357
 #: src/Core/Backend/ModulesList.php:1516 src/Core/Upgrade/PluginsList.php:144
 #: src/Process/Backend/Comment.php:385 src/Process/Backend/Langs.php:263
-#: src/Process/Backend/Post.php:1086
-#: src/Process/Backend/UserPreferences.php:932 src/Process/Backend/Users.php:97
+#: src/Process/Backend/Post.php:1085
+#: src/Process/Backend/UserPreferences.php:959 src/Process/Backend/Users.php:97
 #: src/Process/Upgrade/Langs.php:309
 msgid "Delete"
 msgstr ""
@@ -254,8 +254,8 @@ msgstr[1] ""
 #: src/Core/Backend/Listing/ListingPosts.php:103
 #: src/Core/Backend/Listing/ListingPosts.php:104 src/Core/Backend/Menus.php:173
 #: src/Core/Backend/UserPref.php:58 src/Core/Backend/UserPref.php:63
-#: src/Core/Backend/UserPref.php:343 src/Process/Backend/Post.php:1163
-#: src/Process/Backend/Post.php:1195
+#: src/Core/Backend/UserPref.php:343 src/Process/Backend/Post.php:1162
+#: src/Process/Backend/Post.php:1194
 msgid "Comments"
 msgstr ""
 
@@ -273,8 +273,8 @@ msgstr ""
 #: src/Core/Backend/Listing/ListingPosts.php:93
 #: src/Core/Backend/Listing/ListingPostsMini.php:71
 #: src/Core/Backend/UserPref.php:57 src/Core/Backend/UserPref.php:66
-#: src/Process/Backend/Comment.php:322 src/Process/Backend/Post.php:1230
-#: src/Process/Backend/Post.php:1519
+#: src/Process/Backend/Comment.php:322 src/Process/Backend/Post.php:1229
+#: src/Process/Backend/Post.php:1518
 msgid "Author"
 msgstr ""
 
@@ -287,7 +287,7 @@ msgid "Blocklist IP (global)"
 msgstr ""
 
 #: src/Core/Backend/Action/ActionsCommentsDefault.php:71
-#: src/Process/Backend/Post.php:1525
+#: src/Process/Backend/Post.php:1524
 msgid "IP address"
 msgstr ""
 
@@ -431,7 +431,7 @@ msgstr ""
 
 #: src/Core/Backend/Action/ActionsPostsDefault.php:360
 #: src/Core/Backend/Filter/FilterPosts.php:130 src/Process/Backend/Home.php:605
-#: src/Process/Backend/Post.php:841
+#: src/Process/Backend/Post.php:840
 msgid "Category:"
 msgstr ""
 
@@ -442,13 +442,13 @@ msgstr ""
 #: src/Core/Backend/Action/ActionsPostsDefault.php:378
 #: src/Process/Backend/Home.php:583 src/Process/Backend/Home.php:617
 #: src/Process/Backend/Media.php:855 src/Process/Backend/MediaItem.php:1355
-#: src/Process/Backend/Post.php:855 src/Process/Backend/Post.php:961
+#: src/Process/Backend/Post.php:854 src/Process/Backend/Post.php:960
 msgid "Title:"
 msgstr ""
 
 #: src/Core/Backend/Action/ActionsPostsDefault.php:387
 #: src/Process/Backend/Category.php:308 src/Process/Backend/Category.php:366
-#: src/Process/Backend/Home.php:624 src/Process/Backend/Post.php:862
+#: src/Process/Backend/Home.php:624 src/Process/Backend/Post.php:861
 msgid "Parent:"
 msgstr ""
 
@@ -459,8 +459,8 @@ msgstr ""
 #: src/Process/Backend/Category.php:338 src/Process/Backend/Category.php:377
 #: src/Process/Backend/Category.php:413 src/Process/Backend/Comment.php:380
 #: src/Process/Backend/Home.php:634 src/Process/Backend/Home.php:690
-#: src/Process/Backend/MediaItem.php:1395 src/Process/Backend/Post.php:1046
-#: src/Process/Backend/Post.php:1274 src/Process/Backend/User.php:632
+#: src/Process/Backend/MediaItem.php:1395 src/Process/Backend/Post.php:1045
+#: src/Process/Backend/Post.php:1273 src/Process/Backend/User.php:632
 #: src/Process/Backend/UsersActions.php:572 src/Process/Install/Install.php:562
 msgid "Save"
 msgstr ""
@@ -507,6 +507,20 @@ msgstr ""
 msgid "Entry language:"
 msgstr ""
 
+#: src/Core/Backend/Auth/OAuth2Client.php:77
+#: src/Core/Backend/ModulesList.php:2125 src/Process/Backend/Auth.php:450
+#: src/Process/Upgrade/Auth.php:163 src/Process/Upgrade/Auth.php:238
+msgid "Insufficient permissions."
+msgstr ""
+
+#: src/Core/Backend/Auth/OAuth2Client.php:83 src/Process/Backend/Auth.php:384
+msgid "You have to change your password before you can login."
+msgstr ""
+
+#: src/Core/Backend/Auth/OAuth2Client.php:164
+msgid "You must confirm your identity to link an application."
+msgstr ""
+
 #: src/Core/Backend/Combos.php:196 src/Core/Backend/Combos.php:204
 msgid "Most used"
 msgstr ""
@@ -520,11 +534,11 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: src/Core/Backend/Combos.php:324 src/Process/Backend/UserPreferences.php:1204
+#: src/Core/Backend/Combos.php:324 src/Process/Backend/UserPreferences.php:1252
 msgid "Descending"
 msgstr ""
 
-#: src/Core/Backend/Combos.php:325 src/Process/Backend/UserPreferences.php:1205
+#: src/Core/Backend/Combos.php:325 src/Process/Backend/UserPreferences.php:1253
 msgid "Ascending"
 msgstr ""
 
@@ -534,12 +548,12 @@ msgstr ""
 #: src/Core/Backend/Listing/ListingPosts.php:85
 #: src/Core/Backend/Listing/ListingPostsMini.php:67
 #: src/Core/Backend/UserPref.php:55 src/Core/Backend/UserPref.php:65
-#: src/Core/Backend/UserPref.php:375 src/Process/Backend/Post.php:1521
+#: src/Core/Backend/UserPref.php:375 src/Process/Backend/Post.php:1520
 msgid "Date"
 msgstr ""
 
 #: src/Core/Backend/Combos.php:339 src/Core/Backend/Listing/ListingPosts.php:89
-#: src/Core/Backend/UserPref.php:56 src/Process/Backend/Post.php:833
+#: src/Core/Backend/UserPref.php:56 src/Process/Backend/Post.php:832
 msgid "Category"
 msgstr ""
 
@@ -625,20 +639,20 @@ msgid "Update date"
 msgstr ""
 
 #: src/Core/Backend/Favorites.php:342
-#: src/Process/Backend/UserPreferences.php:1700
+#: src/Process/Backend/UserPreferences.php:1748
 msgid "My favorites"
 msgstr ""
 
 #: src/Core/Backend/Favorites.php:515 src/Core/Backend/Menus.php:213
 #: src/Core/Backend/Page.php:462 src/Process/Backend/Media.php:874
-#: src/Process/Backend/UserPreferences.php:795
 #: src/Process/Backend/UserPreferences.php:822
+#: src/Process/Backend/UserPreferences.php:849
 msgid "Preferences"
 msgstr ""
 
 #: src/Core/Backend/Favorites.php:522 src/Core/Backend/Menus.php:199
-#: src/Process/Backend/Home.php:568 src/Process/Backend/Post.php:175
-#: src/Process/Backend/Post.php:1094 src/Process/Backend/Posts.php:117
+#: src/Process/Backend/Home.php:568 src/Process/Backend/Post.php:174
+#: src/Process/Backend/Post.php:1093 src/Process/Backend/Posts.php:117
 msgid "New post"
 msgstr ""
 
@@ -713,7 +727,7 @@ msgid "Plugins settings"
 msgstr ""
 
 #: src/Core/Backend/Favorites.php:650 src/Core/Backend/Menus.php:233
-#: src/Core/Upgrade/Utility.php:413
+#: src/Core/Upgrade/Utility.php:421
 msgid "Languages"
 msgstr ""
 
@@ -724,16 +738,16 @@ msgid "Global help"
 msgstr ""
 
 #: src/Core/Backend/Filter/FilterComments.php:36 src/Core/Backend/Page.php:1505
-#: src/Process/Backend/Auth.php:591 src/Process/Backend/BlogPref.php:1503
-#: src/Process/Backend/Comment.php:336 src/Process/Backend/Post.php:1243
+#: src/Process/Backend/Auth.php:589 src/Process/Backend/BlogPref.php:1503
+#: src/Process/Backend/Comment.php:336 src/Process/Backend/Post.php:1242
 #: src/Process/Backend/User.php:525
-#: src/Process/Backend/UserPreferences.php:1066
+#: src/Process/Backend/UserPreferences.php:1107
 #: src/Process/Install/Install.php:516
 msgid "Email:"
 msgstr ""
 
 #: src/Core/Backend/Filter/FilterComments.php:37 src/Core/Backend/Page.php:1504
-#: src/Process/Backend/Comment.php:352 src/Process/Backend/Post.php:1252
+#: src/Process/Backend/Comment.php:352 src/Process/Backend/Post.php:1251
 msgid "Web site:"
 msgstr ""
 
@@ -749,7 +763,7 @@ msgid "Type:"
 msgstr ""
 
 #: src/Core/Backend/Filter/FilterComments.php:73
-#: src/Process/Backend/Post.php:1262 src/Process/Backend/Post.php:1265
+#: src/Process/Backend/Post.php:1261 src/Process/Backend/Post.php:1264
 msgid "Comment"
 msgstr ""
 
@@ -786,9 +800,9 @@ msgstr ""
 msgid "Format:"
 msgstr ""
 
-#: src/Core/Backend/Filter/FilterPosts.php:180 src/Process/Backend/Auth.php:213
-#: src/Process/Backend/Auth.php:731 src/Process/Backend/User.php:437
-#: src/Process/Install/Install.php:604 src/Process/Upgrade/Auth.php:356
+#: src/Core/Backend/Filter/FilterPosts.php:180 src/Process/Backend/Auth.php:224
+#: src/Process/Backend/Auth.php:729 src/Process/Backend/User.php:437
+#: src/Process/Install/Install.php:604 src/Process/Upgrade/Auth.php:361
 msgid "Password:"
 msgstr ""
 
@@ -859,7 +873,7 @@ msgid "Sort:"
 msgstr ""
 
 #: src/Core/Backend/Filter/Filters.php:465
-#: src/Process/Backend/UserPreferences.php:1256
+#: src/Process/Backend/UserPreferences.php:1304
 msgid "Show"
 msgstr ""
 
@@ -924,7 +938,7 @@ msgstr[1] ""
 #: src/Core/Backend/Listing/ListingComments.php:187
 #: src/Core/Backend/Listing/ListingPosts.php:212
 #: src/Core/Backend/Listing/ListingUsers.php:165
-#: src/Process/Backend/Post.php:1545
+#: src/Process/Backend/Post.php:1544
 msgid "Legend: "
 msgstr ""
 
@@ -944,7 +958,7 @@ msgid "Switch to blog %s"
 msgstr ""
 
 #: src/Core/Backend/Listing/ListingComments.php:58
-#: src/Process/Backend/Comment.php:168 src/Process/Backend/Post.php:1167
+#: src/Process/Backend/Comment.php:168 src/Process/Backend/Post.php:1166
 msgid "No comments"
 msgstr ""
 
@@ -995,7 +1009,7 @@ msgstr ""
 
 #: src/Core/Backend/Listing/ListingComments.php:254
 #: src/Core/Backend/Listing/ListingComments.php:257
-#: src/Process/Backend/Post.php:1502 src/Process/Backend/Post.php:1531
+#: src/Process/Backend/Post.php:1501 src/Process/Backend/Post.php:1530
 msgid "Edit"
 msgstr ""
 
@@ -1075,8 +1089,8 @@ msgstr ""
 #: src/Core/Backend/Listing/ListingPosts.php:113
 #: src/Core/Backend/Listing/ListingPosts.php:116
 #: src/Core/Backend/Listing/ListingPosts.php:117
-#: src/Core/Backend/UserPref.php:59 src/Process/Backend/Post.php:1300
-#: src/Process/Backend/Post.php:1348
+#: src/Core/Backend/UserPref.php:59 src/Process/Backend/Post.php:1299
+#: src/Process/Backend/Post.php:1347
 msgid "Trackbacks"
 msgstr ""
 
@@ -1206,12 +1220,12 @@ msgstr ""
 msgid "System settings"
 msgstr ""
 
-#: src/Core/Backend/Menus.php:106 src/Core/Upgrade/Utility.php:422
+#: src/Core/Backend/Menus.php:106 src/Core/Upgrade/Utility.php:430
 msgid "Plugins"
 msgstr ""
 
 #: src/Core/Backend/Menus.php:223 src/Core/Backend/ModulesList.php:1555
-#: src/Core/Upgrade/PluginsList.php:163 src/Core/Upgrade/Utility.php:386
+#: src/Core/Upgrade/PluginsList.php:163 src/Core/Upgrade/Utility.php:394
 #: src/Process/Upgrade/Upgrade.php:60 src/Process/Upgrade/Upgrade.php:85
 #: src/Process/Upgrade/Upgrade.php:324
 msgid "Update"
@@ -1488,8 +1502,8 @@ msgstr ""
 #: src/Process/Backend/BlogPref.php:1144 src/Process/Backend/Category.php:288
 #: src/Process/Backend/Comment.php:314 src/Process/Backend/Home.php:571
 #: src/Process/Backend/Langs.php:365 src/Process/Backend/Langs.php:415
-#: src/Process/Backend/LinkPopup.php:95 src/Process/Backend/Post.php:1123
-#: src/Process/Backend/Post.php:1219 src/Process/Backend/User.php:396
+#: src/Process/Backend/LinkPopup.php:95 src/Process/Backend/Post.php:1122
+#: src/Process/Backend/Post.php:1218 src/Process/Backend/User.php:396
 #: src/Process/Backend/UsersActions.php:551 src/Process/Install/Install.php:525
 #: src/Process/Install/Wizard.php:399 src/Process/Upgrade/Langs.php:416
 #, php-format
@@ -1502,7 +1516,7 @@ msgstr ""
 
 #: src/Core/Backend/ModulesList.php:1978 src/Core/Backend/ModulesList.php:2028
 #: src/Process/Backend/Langs.php:387 src/Process/Backend/Langs.php:436
-#: src/Process/Backend/Post.php:921 src/Process/Backend/User.php:433
+#: src/Process/Backend/Post.php:920 src/Process/Backend/User.php:433
 #: src/Process/Backend/User.php:457 src/Process/Backend/User.php:625
 #: src/Process/Backend/UsersActions.php:558 src/Process/Install/Install.php:547
 #: src/Process/Install/Install.php:559 src/Process/Upgrade/Langs.php:440
@@ -1541,20 +1555,15 @@ msgstr ""
 msgid "This plugin has no configuration file."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:2125 src/Process/Backend/Auth.php:452
-#: src/Process/Upgrade/Auth.php:184 src/Process/Upgrade/Auth.php:246
-msgid "Insufficient permissions."
-msgstr ""
-
 #: src/Core/Backend/ModulesList.php:2203 src/Process/Backend/Blog.php:212
 #: src/Process/Backend/BlogDel.php:151 src/Process/Backend/BlogPref.php:1322
 #: src/Process/Backend/Category.php:341 src/Process/Backend/Comment.php:382
 #: src/Process/Backend/Media.php:949 src/Process/Backend/MediaItem.php:1486
-#: src/Process/Backend/Post.php:1076 src/Process/Backend/Search.php:216
+#: src/Process/Backend/Post.php:1075 src/Process/Backend/Search.php:216
 #: src/Process/Backend/User.php:643
-#: src/Process/Backend/UserPreferences.php:1130
-#: src/Process/Backend/UserPreferences.php:1527
-#: src/Process/Backend/UserPreferences.php:1795
+#: src/Process/Backend/UserPreferences.php:1171
+#: src/Process/Backend/UserPreferences.php:1575
+#: src/Process/Backend/UserPreferences.php:1843
 msgid "Back"
 msgstr ""
 
@@ -1576,8 +1585,8 @@ msgstr ""
 
 #: src/Core/Backend/Notices.php:434 src/Core/Backend/Notices.php:478
 #: src/Core/Backend/Notices.php:488 src/Core/Backend/Page.php:1553
-#: src/Process/Backend/Categories.php:414 src/Process/Backend/Post.php:1182
-#: src/Process/Backend/Post.php:1319 src/Process/Backend/PostsPopup.php:151
+#: src/Process/Backend/Categories.php:414 src/Process/Backend/Post.php:1181
+#: src/Process/Backend/Post.php:1318 src/Process/Backend/PostsPopup.php:151
 msgid "Ok"
 msgstr ""
 
@@ -1624,8 +1633,8 @@ msgid "Logout %s"
 msgstr ""
 
 #: src/Core/Backend/Page.php:423 src/Core/Upgrade/Page.php:209
-#: src/Process/Backend/UserPreferences.php:1690
-#: src/Process/Backend/UserPreferences.php:1692
+#: src/Process/Backend/UserPreferences.php:1738
+#: src/Process/Backend/UserPreferences.php:1740
 msgid "My dashboard"
 msgstr ""
 
@@ -1737,8 +1746,8 @@ msgstr ""
 msgid "Invert selection"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1508 src/Process/Backend/Post.php:558
-#: src/Process/Backend/Post.php:719
+#: src/Core/Backend/Page.php:1508 src/Process/Backend/Post.php:557
+#: src/Process/Backend/Post.php:718
 msgid "Entry has been successfully created."
 msgstr ""
 
@@ -1951,11 +1960,11 @@ msgstr ""
 msgid "Passkey verified, password is not needed."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1657 src/Process/Backend/Auth.php:520
+#: src/Core/Backend/Page.php:1657 src/Process/Backend/Auth.php:518
 msgid "Failed to authenticate with passkey."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1658 src/Process/Backend/Auth.php:521
+#: src/Core/Backend/Page.php:1658 src/Process/Backend/Auth.php:519
 msgid "Passkey authentication was cancelled or has timed out."
 msgstr ""
 
@@ -1993,7 +2002,7 @@ msgstr ""
 
 #: src/Core/Backend/Page.php:1710 src/Process/Backend/LinkPopup.php:125
 #: src/Process/Backend/Media.php:360 src/Process/Backend/MediaItem.php:629
-#: src/Process/Backend/MediaItem.php:884 src/Process/Backend/Post.php:1082
+#: src/Process/Backend/MediaItem.php:884 src/Process/Backend/Post.php:1081
 #: src/Process/Backend/PostMedia.php:136
 msgid "Cancel"
 msgstr ""
@@ -2381,9 +2390,9 @@ msgstr ""
 msgid "No namespace specified."
 msgstr ""
 
-#: src/Core/Blogs.php:241 src/Core/Blogs.php:287 src/Core/Users.php:193
-#: src/Core/Users.php:223 src/Core/Users.php:264 src/Core/Users.php:344
-#: src/Core/Users.php:362
+#: src/Core/Blogs.php:241 src/Core/Blogs.php:287 src/Core/Users.php:194
+#: src/Core/Users.php:224 src/Core/Users.php:270 src/Core/Users.php:350
+#: src/Core/Users.php:368
 msgid "You are not an administrator."
 msgstr ""
 
@@ -2693,62 +2702,62 @@ msgstr ""
 msgid "Something went wrong with auto upgrade: %s"
 msgstr ""
 
-#: src/Core/Upgrade/Utility.php:391 src/Process/Upgrade/Upgrade.php:334
+#: src/Core/Upgrade/Utility.php:399 src/Process/Upgrade/Upgrade.php:334
 msgid "On this page you can update dotclear to the latest release."
 msgstr ""
 
-#: src/Core/Upgrade/Utility.php:395 src/Process/Upgrade/Attic.php:71
+#: src/Core/Upgrade/Utility.php:403 src/Process/Upgrade/Attic.php:71
 #: src/Process/Upgrade/Attic.php:96 src/Process/Upgrade/Attic.php:354
 msgid "Attic"
 msgstr ""
 
-#: src/Core/Upgrade/Utility.php:400 src/Process/Upgrade/Attic.php:364
+#: src/Core/Upgrade/Utility.php:408 src/Process/Upgrade/Attic.php:364
 msgid "On this page you can update dotclear to a release between yours and latest."
 msgstr ""
 
-#: src/Core/Upgrade/Utility.php:404 src/Process/Upgrade/Backup.php:214
+#: src/Core/Upgrade/Utility.php:412 src/Process/Upgrade/Backup.php:214
 msgid "Backups"
 msgstr ""
 
-#: src/Core/Upgrade/Utility.php:409 src/Process/Upgrade/Backup.php:228
+#: src/Core/Upgrade/Utility.php:417 src/Process/Upgrade/Backup.php:228
 msgid "On this page you can revert your previous installation or delete theses files."
 msgstr ""
 
-#: src/Core/Upgrade/Utility.php:418 src/Process/Backend/Langs.php:290
+#: src/Core/Upgrade/Utility.php:426 src/Process/Backend/Langs.php:290
 #: src/Process/Upgrade/Langs.php:463
 msgid "Here you can install, upgrade or remove languages for your Dotclear installation."
 msgstr ""
 
-#: src/Core/Upgrade/Utility.php:427
+#: src/Core/Upgrade/Utility.php:435
 msgid "On this page you will manage plugins."
 msgstr ""
 
-#: src/Core/Upgrade/Utility.php:431 src/Process/Upgrade/Cache.php:69
+#: src/Core/Upgrade/Utility.php:439 src/Process/Upgrade/Cache.php:69
 msgid "Cache"
 msgstr ""
 
-#: src/Core/Upgrade/Utility.php:436 src/Process/Upgrade/Cache.php:85
+#: src/Core/Upgrade/Utility.php:444 src/Process/Upgrade/Cache.php:85
 msgid "On this page, you can clear templates and repositories cache."
 msgstr ""
 
-#: src/Core/Upgrade/Utility.php:440
+#: src/Core/Upgrade/Utility.php:448
 msgid "Digests"
 msgstr ""
 
-#: src/Core/Upgrade/Utility.php:445 src/Process/Upgrade/Digests.php:165
+#: src/Core/Upgrade/Utility.php:453 src/Process/Upgrade/Digests.php:165
 msgid "On this page, you can bypass corrupted files or modified files in order to perform update."
 msgstr ""
 
-#: src/Core/Upgrade/Utility.php:449 src/Process/Upgrade/Replay.php:75
+#: src/Core/Upgrade/Utility.php:457 src/Process/Upgrade/Replay.php:75
 #: src/Process/Upgrade/Replay.php:103
 msgid "Replay"
 msgstr ""
 
-#: src/Core/Upgrade/Utility.php:454 src/Process/Upgrade/Replay.php:89
+#: src/Core/Upgrade/Utility.php:462 src/Process/Upgrade/Replay.php:89
 msgid "On this page, you can try to replay update action from a given version if some files remain from last update."
 msgstr ""
 
-#: src/Core/Url.php:709
+#: src/Core/Url.php:783
 msgid "You must provide a valid email address."
 msgstr ""
 
@@ -2786,24 +2795,24 @@ msgstr ""
 msgid "No workspace specified."
 msgstr ""
 
-#: src/Core/Users.php:197 src/Process/Install/Install.php:175
+#: src/Core/Users.php:198 src/Process/Install/Install.php:175
 msgid "No user ID given."
 msgstr ""
 
-#: src/Core/Users.php:201 src/Process/Install/Install.php:187
+#: src/Core/Users.php:202 src/Process/Install/Install.php:187
 msgid "No password given."
 msgstr ""
 
-#: src/Core/Users.php:426 src/Process/Install/Install.php:179
+#: src/Core/Users.php:432 src/Process/Install/Install.php:179
 msgid "User ID must contain at least 2 characters using letters, numbers or symbols."
 msgstr ""
 
-#: src/Core/Users.php:439 src/Process/Backend/User.php:441
+#: src/Core/Users.php:445 src/Process/Backend/User.php:441
 #: src/Process/Install/Cli.php:732 src/Process/Install/Install.php:195
 msgid "Password must contain at least 6 characters."
 msgstr ""
 
-#: src/Core/Users.php:449
+#: src/Core/Users.php:455
 msgid "Invalid user language code."
 msgstr ""
 
@@ -3059,6 +3068,7 @@ msgid "Services does not work on local network."
 msgstr ""
 
 #: src/Helper/OAuth2/Client/Client.php:218
+#: src/Process/Backend/UserPreferences.php:1035
 #, php-format
 msgid "Authorize %s connection"
 msgstr ""
@@ -3133,7 +3143,7 @@ msgstr ""
 msgid "Failed to load provider \"%s\"."
 msgstr ""
 
-#: src/Helper/Otp.php:301
+#: src/Helper/Otp.php:319
 msgid "Two Factors authentication"
 msgstr ""
 
@@ -3273,201 +3283,209 @@ msgstr ""
 msgid "Destination folder already exists."
 msgstr ""
 
-#: src/Process/Backend/Auth.php:118 src/Process/Upgrade/Auth.php:106
+#: src/Process/Backend/Auth.php:122 src/Process/Upgrade/Auth.php:107
 msgid "Dotclear has been upgraded."
 msgstr ""
 
-#: src/Process/Backend/Auth.php:190
+#: src/Process/Backend/Auth.php:180 src/Process/Backend/Auth.php:386
+msgid "In order to login, you have to change your password now."
+msgstr ""
+
+#: src/Process/Backend/Auth.php:201
 msgid "Password reset"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:191
+#: src/Process/Backend/Auth.php:202
 msgid "Someone has requested to reset the password for the following site and username."
 msgstr ""
 
-#: src/Process/Backend/Auth.php:191
+#: src/Process/Backend/Auth.php:202
 msgid "To reset your password visit the following address, otherwise just ignore this email and nothing will happen."
 msgstr ""
 
-#: src/Process/Backend/Auth.php:191 src/Process/Backend/Auth.php:213
-#: src/Process/Backend/Auth.php:581 src/Process/Backend/Auth.php:721
+#: src/Process/Backend/Auth.php:202 src/Process/Backend/Auth.php:224
+#: src/Process/Backend/Auth.php:579 src/Process/Backend/Auth.php:719
 #: src/Process/Install/Install.php:533 src/Process/Install/Install.php:599
-#: src/Process/Upgrade/Auth.php:346
+#: src/Process/Upgrade/Auth.php:351
 msgid "Username:"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:197
+#: src/Process/Backend/Auth.php:208
 #, php-format
 msgid "The e-mail was sent successfully to %s."
 msgstr ""
 
-#: src/Process/Backend/Auth.php:201
+#: src/Process/Backend/Auth.php:212
 msgid "This removes two factors authentication."
 msgstr ""
 
-#: src/Process/Backend/Auth.php:212
+#: src/Process/Backend/Auth.php:223
 msgid "Your new password"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:218
+#: src/Process/Backend/Auth.php:229
 msgid "Your new password is in your mailbox."
 msgstr ""
 
-#: src/Process/Backend/Auth.php:271 src/Process/Backend/User.php:233
-#: src/Process/Backend/UserPreferences.php:434 src/Process/Install/Cli.php:741
+#: src/Process/Backend/Auth.php:247 src/Process/Backend/Auth.php:305
+#: src/Process/Upgrade/Auth.php:135
+msgid "Your login session has expired, please sign in again."
+msgstr ""
+
+#: src/Process/Backend/Auth.php:266 src/Process/Backend/User.php:233
+#: src/Process/Backend/UserPreferences.php:461 src/Process/Install/Cli.php:741
 msgid "Passwords don't match"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:275
+#: src/Process/Backend/Auth.php:270
 msgid "You didn't change your password."
 msgstr ""
 
-#: src/Process/Backend/Auth.php:344
+#: src/Process/Backend/Auth.php:284
+msgid "Your password has been changed."
+msgstr ""
+
+#: src/Process/Backend/Auth.php:328 src/Process/Backend/Auth.php:336
+#: src/Process/Upgrade/Auth.php:167 src/Process/Upgrade/Auth.php:171
+msgid "Too many failed attempts, please try again later."
+msgstr ""
+
+#: src/Process/Backend/Auth.php:346
 msgid "Code validation failed."
 msgstr ""
 
-#: src/Process/Backend/Auth.php:388
-msgid "You have to change your password before you can login."
-msgstr ""
-
-#: src/Process/Backend/Auth.php:390
-msgid "In order to login, you have to change your password now."
-msgstr ""
-
-#: src/Process/Backend/Auth.php:399
+#: src/Process/Backend/Auth.php:395
 msgid "Safe Mode can only be used for super administrators."
 msgstr ""
 
-#: src/Process/Backend/Auth.php:456 src/Process/Upgrade/Auth.php:188
-#: src/Process/Upgrade/Auth.php:250
+#: src/Process/Backend/Auth.php:454 src/Process/Upgrade/Auth.php:242
 msgid "Administration session expired."
 msgstr ""
 
-#: src/Process/Backend/Auth.php:456 src/Process/Upgrade/Auth.php:188
-#: src/Process/Upgrade/Auth.php:250
+#: src/Process/Backend/Auth.php:454 src/Process/Upgrade/Auth.php:242
 msgid "Wrong username or password."
 msgstr ""
 
-#: src/Process/Backend/Auth.php:514 src/Process/Backend/Auth.php:515
-#: src/Process/Backend/Auth.php:516 src/Process/Backend/User.php:345
+#: src/Process/Backend/Auth.php:512 src/Process/Backend/Auth.php:513
+#: src/Process/Backend/Auth.php:514 src/Process/Backend/User.php:345
 #: src/Process/Backend/User.php:346 src/Process/Backend/User.php:347
-#: src/Process/Backend/UserPreferences.php:800
-#: src/Process/Backend/UserPreferences.php:801
-#: src/Process/Backend/UserPreferences.php:802
+#: src/Process/Backend/UserPreferences.php:827
+#: src/Process/Backend/UserPreferences.php:828
+#: src/Process/Backend/UserPreferences.php:829
 #: src/Process/Install/Install.php:434 src/Process/Install/Install.php:435
-#: src/Process/Install/Install.php:436 src/Process/Upgrade/Auth.php:407
-#: src/Process/Upgrade/Auth.php:408 src/Process/Upgrade/Auth.php:409
+#: src/Process/Install/Install.php:436 src/Process/Upgrade/Auth.php:412
+#: src/Process/Upgrade/Auth.php:413 src/Process/Upgrade/Auth.php:414
 #, php-format
 msgid "Password strength: %s"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:514 src/Process/Backend/User.php:345
-#: src/Process/Backend/UserPreferences.php:800
-#: src/Process/Install/Install.php:434 src/Process/Upgrade/Auth.php:407
+#: src/Process/Backend/Auth.php:512 src/Process/Backend/User.php:345
+#: src/Process/Backend/UserPreferences.php:827
+#: src/Process/Install/Install.php:434 src/Process/Upgrade/Auth.php:412
 msgid "weak"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:516 src/Process/Backend/User.php:347
-#: src/Process/Backend/UserPreferences.php:802
-#: src/Process/Install/Install.php:436 src/Process/Upgrade/Auth.php:409
+#: src/Process/Backend/Auth.php:514 src/Process/Backend/User.php:347
+#: src/Process/Backend/UserPreferences.php:829
+#: src/Process/Install/Install.php:436 src/Process/Upgrade/Auth.php:414
 msgid "strong"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:568 src/Process/Backend/Auth.php:612
-#: src/Process/Backend/Auth.php:677 src/Process/Upgrade/Auth.php:332
+#: src/Process/Backend/Auth.php:566 src/Process/Backend/Auth.php:610
+#: src/Process/Backend/Auth.php:675 src/Process/Upgrade/Auth.php:337
 msgid "Back to login screen"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:576
+#: src/Process/Backend/Auth.php:574
 msgid "Request a new password"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:600
+#: src/Process/Backend/Auth.php:598
 msgid "recover"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:606 src/Process/Backend/Auth.php:816
+#: src/Process/Backend/Auth.php:604 src/Process/Backend/Auth.php:814
 msgid "Other option"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:619
+#: src/Process/Backend/Auth.php:617
 msgid "Change your password"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:624 src/Process/Backend/User.php:427
-#: src/Process/Backend/UserPreferences.php:842
+#: src/Process/Backend/Auth.php:622 src/Process/Backend/User.php:427
+#: src/Process/Backend/UserPreferences.php:869
 msgid "New password:"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:634 src/Process/Backend/User.php:451
+#: src/Process/Backend/Auth.php:632 src/Process/Backend/User.php:451
 #: src/Process/Backend/User.php:460
 msgid "Confirm password:"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:642
+#: src/Process/Backend/Auth.php:640
 msgid "change"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:655
-#: src/Process/Backend/UserPreferences.php:1136
-#: src/Process/Upgrade/Auth.php:310
+#: src/Process/Backend/Auth.php:653
+#: src/Process/Backend/UserPreferences.php:1177
+#: src/Process/Upgrade/Auth.php:315
 msgid "Two factors authentication"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:660 src/Process/Upgrade/Auth.php:315
+#: src/Process/Backend/Auth.php:658 src/Process/Upgrade/Auth.php:320
 msgid "Enter code:"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:670 src/Process/Backend/UserPreferences.php:912
-#: src/Process/Upgrade/Auth.php:325
+#: src/Process/Backend/Auth.php:668 src/Process/Backend/UserPreferences.php:939
+#: src/Process/Upgrade/Auth.php:330
 msgid "Verify"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:702
+#: src/Process/Backend/Auth.php:700
 msgid "Safe mode login"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:707
+#: src/Process/Backend/Auth.php:705
 msgid "This mode allows you to login without activating any of your plugins. This may be useful to solve compatibility problems."
 msgstr ""
 
-#: src/Process/Backend/Auth.php:710
+#: src/Process/Backend/Auth.php:708
 msgid "Update, disable or delete any plugin suspected to cause trouble, then log out and log back in normally."
 msgstr ""
 
-#: src/Process/Backend/Auth.php:741 src/Process/Upgrade/Auth.php:366
+#: src/Process/Backend/Auth.php:739 src/Process/Upgrade/Auth.php:371
 msgid "Remember my ID on this device"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:745 src/Process/Upgrade/Auth.php:370
+#: src/Process/Backend/Auth.php:743 src/Process/Upgrade/Auth.php:375
 msgid "log in"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:751
+#: src/Process/Backend/Auth.php:749
 msgid "Sign in with a passkey"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:801
+#: src/Process/Backend/Auth.php:799
 msgid "Third party applications connections"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:810 src/Process/Upgrade/Auth.php:375
+#: src/Process/Backend/Auth.php:808 src/Process/Upgrade/Auth.php:380
 msgid "You must accept cookies in order to use the private area."
 msgstr ""
 
-#: src/Process/Backend/Auth.php:822
+#: src/Process/Backend/Auth.php:820
 msgid "Get back to normal authentication"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:827
+#: src/Process/Backend/Auth.php:825
 msgid "Connection issue?"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:834
+#: src/Process/Backend/Auth.php:832
 msgid "I forgot my password"
 msgstr ""
 
-#: src/Process/Backend/Auth.php:841
+#: src/Process/Backend/Auth.php:839
 msgid "I want to log in in safe mode"
 msgstr ""
 
@@ -3659,7 +3677,7 @@ msgid "I would like to prevent search engines and archivers from indexing or arc
 msgstr ""
 
 #: src/Process/Backend/BlogPref.php:339
-#: src/Process/Backend/UserPreferences.php:1174
+#: src/Process/Backend/UserPreferences.php:1222
 msgid "Default"
 msgstr ""
 
@@ -3721,7 +3739,7 @@ msgid "Blog details"
 msgstr ""
 
 #: src/Process/Backend/BlogPref.php:660 src/Process/Backend/BlogPref.php:1153
-#: src/Process/Backend/BlogPref.php:1174 src/Process/Backend/Post.php:966
+#: src/Process/Backend/BlogPref.php:1174 src/Process/Backend/Post.php:965
 msgid "Required field"
 msgstr ""
 
@@ -3750,7 +3768,7 @@ msgstr ""
 msgid "Comments and trackbacks"
 msgstr ""
 
-#: src/Process/Backend/BlogPref.php:737 src/Process/Backend/Post.php:879
+#: src/Process/Backend/BlogPref.php:737 src/Process/Backend/Post.php:878
 msgid "Accept comments"
 msgstr ""
 
@@ -3778,7 +3796,7 @@ msgstr ""
 msgid "Preview of comment before submit is not mandatory"
 msgstr ""
 
-#: src/Process/Backend/BlogPref.php:776 src/Process/Backend/Post.php:896
+#: src/Process/Backend/BlogPref.php:776 src/Process/Backend/Post.php:895
 msgid "Accept trackbacks"
 msgstr ""
 
@@ -4321,7 +4339,7 @@ msgstr ""
 
 #: src/Process/Backend/Categories.php:399 src/Process/Backend/Category.php:319
 #: src/Process/Backend/User.php:550
-#: src/Process/Backend/UserPreferences.php:1088
+#: src/Process/Backend/UserPreferences.php:1129
 msgid "URL:"
 msgstr ""
 
@@ -4358,7 +4376,7 @@ msgstr ""
 msgid "Category information"
 msgstr ""
 
-#: src/Process/Backend/Category.php:299 src/Process/Backend/Post.php:1232
+#: src/Process/Backend/Category.php:299 src/Process/Backend/Post.php:1231
 msgid "Name:"
 msgstr ""
 
@@ -4402,7 +4420,7 @@ msgstr ""
 msgid "Entry does not exist."
 msgstr ""
 
-#: src/Process/Backend/Comment.php:129 src/Process/Backend/Post.php:727
+#: src/Process/Backend/Comment.php:129 src/Process/Backend/Post.php:726
 msgid "Comment has been successfully created."
 msgstr ""
 
@@ -4483,7 +4501,7 @@ msgstr ""
 msgid "Delete all spams"
 msgstr ""
 
-#: src/Process/Backend/Comments.php:222 src/Process/Backend/Post.php:1178
+#: src/Process/Backend/Comments.php:222 src/Process/Backend/Post.php:1177
 #: src/Process/Backend/Search.php:434
 msgid "Selected comments action:"
 msgstr ""
@@ -4568,15 +4586,15 @@ msgstr ""
 msgid "Quick post"
 msgstr ""
 
-#: src/Process/Backend/Home.php:592 src/Process/Backend/Post.php:998
+#: src/Process/Backend/Home.php:592 src/Process/Backend/Post.php:997
 msgid "Content:"
 msgstr ""
 
-#: src/Process/Backend/Home.php:598 src/Process/Backend/Post.php:995
+#: src/Process/Backend/Home.php:598 src/Process/Backend/Post.php:994
 msgid "Content"
 msgstr ""
 
-#: src/Process/Backend/Home.php:609 src/Process/Backend/Post.php:846
+#: src/Process/Backend/Home.php:609 src/Process/Backend/Post.php:845
 msgid "Add a new category"
 msgstr ""
 
@@ -4675,7 +4693,7 @@ msgid "You can change your user language in your <a href=\"%1$s\">preferences</a
 msgstr ""
 
 #: src/Process/Backend/Langs.php:299 src/Process/Backend/User.php:580
-#: src/Process/Backend/UserPreferences.php:1112
+#: src/Process/Backend/UserPreferences.php:1153
 msgid "Languages other than French and English have been automatically translated. If you spot any incorrect translations, please let us know."
 msgstr ""
 
@@ -5358,177 +5376,177 @@ msgstr ""
 msgid "Plugin configuration"
 msgstr ""
 
-#: src/Process/Backend/Post.php:245 src/Process/Backend/Post.php:1094
-#: src/Process/Backend/Post.php:1119
+#: src/Process/Backend/Post.php:244 src/Process/Backend/Post.php:1093
+#: src/Process/Backend/Post.php:1118
 msgid "Edit post"
 msgstr ""
 
-#: src/Process/Backend/Post.php:288
+#: src/Process/Backend/Post.php:287
 msgid "Next post"
 msgstr ""
 
-#: src/Process/Backend/Post.php:304
+#: src/Process/Backend/Post.php:303
 msgid "Previous post"
 msgstr ""
 
-#: src/Process/Backend/Post.php:392 src/Process/Backend/Post.php:731
+#: src/Process/Backend/Post.php:391 src/Process/Backend/Post.php:730
 msgid "All pings sent."
 msgstr ""
 
-#: src/Process/Backend/Post.php:421
+#: src/Process/Backend/Post.php:420
 msgid "Invalid publication date."
 msgstr ""
 
-#: src/Process/Backend/Post.php:538
+#: src/Process/Backend/Post.php:537
 #, php-format
 msgid "The post \"%s\" has been successfully updated."
 msgstr ""
 
-#: src/Process/Backend/Post.php:596
+#: src/Process/Backend/Post.php:595
 msgid "Don't forget to validate your XHTML conversion by saving your post."
 msgstr ""
 
-#: src/Process/Backend/Post.php:717
+#: src/Process/Backend/Post.php:716
 msgid "Entry has been successfully updated."
 msgstr ""
 
-#: src/Process/Backend/Post.php:721
+#: src/Process/Backend/Post.php:720
 msgid "File has been successfully attached."
 msgstr ""
 
-#: src/Process/Backend/Post.php:723 src/Process/Backend/PostMedia.php:111
+#: src/Process/Backend/Post.php:722 src/Process/Backend/PostMedia.php:111
 msgid "Attachment has been successfully removed."
 msgstr ""
 
-#: src/Process/Backend/Post.php:743
+#: src/Process/Backend/Post.php:742
 msgid "Go to this entry on the site"
 msgstr ""
 
-#: src/Process/Backend/Post.php:783
+#: src/Process/Backend/Post.php:782
 msgid "Entry status"
 msgstr ""
 
-#: src/Process/Backend/Post.php:791
+#: src/Process/Backend/Post.php:790
 msgid "Publication date and hour"
 msgstr ""
 
-#: src/Process/Backend/Post.php:800
+#: src/Process/Backend/Post.php:799
 msgid "Entry language"
 msgstr ""
 
-#: src/Process/Backend/Post.php:808
+#: src/Process/Backend/Post.php:807
 msgid "Text formatting"
 msgstr ""
 
-#: src/Process/Backend/Post.php:815
+#: src/Process/Backend/Post.php:814
 msgid "Convert to HTML"
 msgstr ""
 
-#: src/Process/Backend/Post.php:823
+#: src/Process/Backend/Post.php:822
 msgid "Filing"
 msgstr ""
 
-#: src/Process/Backend/Post.php:828
+#: src/Process/Backend/Post.php:827
 msgid "Selected entry"
 msgstr ""
 
-#: src/Process/Backend/Post.php:872 src/Process/Backend/User.php:568
+#: src/Process/Backend/Post.php:871 src/Process/Backend/User.php:568
 msgid "Options"
 msgstr ""
 
-#: src/Process/Backend/Post.php:875
+#: src/Process/Backend/Post.php:874
 msgid "Comments and trackbacks list"
 msgstr ""
 
-#: src/Process/Backend/Post.php:888
+#: src/Process/Backend/Post.php:887
 msgid "Warning: Comments are no longer accepted for this entry."
 msgstr ""
 
-#: src/Process/Backend/Post.php:892
+#: src/Process/Backend/Post.php:891
 msgid "Comments are not accepted on this blog so far."
 msgstr ""
 
-#: src/Process/Backend/Post.php:905
+#: src/Process/Backend/Post.php:904
 msgid "Warning: Trackbacks are no longer accepted for this entry."
 msgstr ""
 
-#: src/Process/Backend/Post.php:909
+#: src/Process/Backend/Post.php:908
 msgid "Trackbacks are not accepted on this blog so far."
 msgstr ""
 
-#: src/Process/Backend/Post.php:933
+#: src/Process/Backend/Post.php:932
 msgid "Edit basename"
 msgstr ""
 
-#: src/Process/Backend/Post.php:937
+#: src/Process/Backend/Post.php:936
 msgid "Warning: If you set the URL manually, it may conflict with another entry."
 msgstr ""
 
-#: src/Process/Backend/Post.php:979
+#: src/Process/Backend/Post.php:978
 msgid "Excerpt:"
 msgstr ""
 
-#: src/Process/Backend/Post.php:979
+#: src/Process/Backend/Post.php:978
 msgid "Introduction to the post."
 msgstr ""
 
-#: src/Process/Backend/Post.php:1015
+#: src/Process/Backend/Post.php:1014
 msgid "Personal notes:"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1015
+#: src/Process/Backend/Post.php:1014
 msgid "Unpublished notes."
 msgstr ""
 
-#: src/Process/Backend/Post.php:1069
+#: src/Process/Backend/Post.php:1068
 msgid "Preview"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1200 src/Process/Backend/Post.php:1215
+#: src/Process/Backend/Post.php:1199 src/Process/Backend/Post.php:1214
 msgid "Add a comment"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1304
+#: src/Process/Backend/Post.php:1303
 msgid "No trackback"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1315
+#: src/Process/Backend/Post.php:1314
 msgid "Selected trackbacks action:"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1338
+#: src/Process/Backend/Post.php:1337
 msgid "Previously sent pings"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1364 src/Process/Backend/Post.php:1386
+#: src/Process/Backend/Post.php:1363 src/Process/Backend/Post.php:1385
 msgid "Ping blogs"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1372
+#: src/Process/Backend/Post.php:1371
 msgid "URLs to ping:"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1380
+#: src/Process/Backend/Post.php:1379
 msgid "Excerpt to send:"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1393
+#: src/Process/Backend/Post.php:1392
 msgid "Auto discover ping URLs"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1467
+#: src/Process/Backend/Post.php:1466
 msgid "select this comment"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1467
+#: src/Process/Backend/Post.php:1466
 msgid "select this trackback"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1498
+#: src/Process/Backend/Post.php:1497
 msgid "Edit this comment"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1498
+#: src/Process/Backend/Post.php:1497
 msgid "Edit this trackback"
 msgstr ""
 
@@ -5632,11 +5650,22 @@ msgstr[1] ""
 msgid "List options saved."
 msgstr ""
 
-#: src/Process/Backend/Rest.php:1022
+#: src/Process/Backend/Rest.php:1012 src/Process/Backend/Rest.php:1037
+#: src/Process/Backend/UserPreferences.php:372
+#: src/Process/Backend/UserPreferences.php:388
+#: src/Process/Backend/UserPreferences.php:403
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr ""
+
+#: src/Process/Backend/Rest.php:1049
 msgid "Authentication key successfully registered."
 msgstr ""
 
-#: src/Process/Backend/Rest.php:1079 src/Process/Backend/Rest.php:1134
+#: src/Process/Backend/Rest.php:1100
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr ""
+
+#: src/Process/Backend/Rest.php:1120 src/Process/Backend/Rest.php:1175
 msgid "This key is not registered."
 msgstr ""
 
@@ -5797,19 +5826,19 @@ msgid "Password change required to connect"
 msgstr ""
 
 #: src/Process/Backend/User.php:494
-#: src/Process/Backend/UserPreferences.php:1033
+#: src/Process/Backend/UserPreferences.php:1074
 #: src/Process/Install/Install.php:508
 msgid "Last Name:"
 msgstr ""
 
 #: src/Process/Backend/User.php:504
-#: src/Process/Backend/UserPreferences.php:1043
+#: src/Process/Backend/UserPreferences.php:1084
 #: src/Process/Install/Install.php:499
 msgid "First Name:"
 msgstr ""
 
 #: src/Process/Backend/User.php:514
-#: src/Process/Backend/UserPreferences.php:1053
+#: src/Process/Backend/UserPreferences.php:1094
 msgid "Display name:"
 msgstr ""
 
@@ -5818,27 +5847,27 @@ msgid "Mandatory for password recovering procedure."
 msgstr ""
 
 #: src/Process/Backend/User.php:537
-#: src/Process/Backend/UserPreferences.php:1075
+#: src/Process/Backend/UserPreferences.php:1116
 msgid "Alternate emails (comma separated list):"
 msgstr ""
 
 #: src/Process/Backend/User.php:541
-#: src/Process/Backend/UserPreferences.php:1079
+#: src/Process/Backend/UserPreferences.php:1120
 msgid "Invalid emails will be automatically removed from list."
 msgstr ""
 
 #: src/Process/Backend/User.php:559
-#: src/Process/Backend/UserPreferences.php:1097
+#: src/Process/Backend/UserPreferences.php:1138
 msgid "Alternate URLs (comma separated list):"
 msgstr ""
 
 #: src/Process/Backend/User.php:563
-#: src/Process/Backend/UserPreferences.php:1101
+#: src/Process/Backend/UserPreferences.php:1142
 msgid "Invalid URLs will be automatically removed from list."
 msgstr ""
 
 #: src/Process/Backend/User.php:569
-#: src/Process/Backend/UserPreferences.php:1297
+#: src/Process/Backend/UserPreferences.php:1345
 msgid "Interface"
 msgstr ""
 
@@ -5847,22 +5876,22 @@ msgid "Timezone:"
 msgstr ""
 
 #: src/Process/Backend/User.php:588
-#: src/Process/Backend/UserPreferences.php:1464
+#: src/Process/Backend/UserPreferences.php:1512
 msgid "Edition"
 msgstr ""
 
 #: src/Process/Backend/User.php:594
-#: src/Process/Backend/UserPreferences.php:1477
+#: src/Process/Backend/UserPreferences.php:1525
 msgid "Preferred format:"
 msgstr ""
 
 #: src/Process/Backend/User.php:601
-#: src/Process/Backend/UserPreferences.php:1485
+#: src/Process/Backend/UserPreferences.php:1533
 msgid "Default entry status:"
 msgstr ""
 
 #: src/Process/Backend/User.php:606
-#: src/Process/Backend/UserPreferences.php:1491
+#: src/Process/Backend/UserPreferences.php:1539
 msgid "Entry edit field height:"
 msgstr ""
 
@@ -5912,476 +5941,480 @@ msgstr ""
 msgid "List of comments"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:313
+#: src/Process/Backend/UserPreferences.php:314
 msgid "Blog description (in blog parameters)"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:314
+#: src/Process/Backend/UserPreferences.php:315
 msgid "Category description"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:362
+#: src/Process/Backend/UserPreferences.php:363
 msgid "Two factors authentication verification failed."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:364
+#: src/Process/Backend/UserPreferences.php:365
 msgid "Two factors authentication verification succeeded."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:373
+#: src/Process/Backend/UserPreferences.php:378
 msgid "Two factors authentication secret regenerated."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:383
+#: src/Process/Backend/UserPreferences.php:392
 msgid "Passkey successfully deleted."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:401
+#: src/Process/Backend/UserPreferences.php:428
 msgid "If you want to change your email or password you must provide your current password or use your passkey."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:402
+#: src/Process/Backend/UserPreferences.php:429
 msgid "If you want to change your email or password you must provide your current password."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:466
+#: src/Process/Backend/UserPreferences.php:493
 msgid "Personal information has been successfully updated."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:638
+#: src/Process/Backend/UserPreferences.php:665
 msgid "Personal options has been successfully updated."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:669
+#: src/Process/Backend/UserPreferences.php:696
 msgid "Dashboard options has been successfully updated."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:681
+#: src/Process/Backend/UserPreferences.php:708
 msgid "No favorite selected"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:696
+#: src/Process/Backend/UserPreferences.php:723
 msgid "Favorites have been successfully added."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:709
+#: src/Process/Backend/UserPreferences.php:736
 msgid "No favorite selected."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:727
+#: src/Process/Backend/UserPreferences.php:754
 msgid "Favorites have been successfully removed."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:758
+#: src/Process/Backend/UserPreferences.php:785
 msgid "Favorites have been successfully updated."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:770
+#: src/Process/Backend/UserPreferences.php:797
 msgid "Default favorites have been successfully updated."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:784
+#: src/Process/Backend/UserPreferences.php:811
 msgid "Dashboard items order have been successfully reset."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:807
+#: src/Process/Backend/UserPreferences.php:834
 msgid "Are you sure you want to remove selected favorites?"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:808
+#: src/Process/Backend/UserPreferences.php:835
 msgid "Enter a name for this key:"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:809
+#: src/Process/Backend/UserPreferences.php:836
 msgid "Failed to register passkey."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:810
+#: src/Process/Backend/UserPreferences.php:837
 msgid "Passkey registration was cancelled or has timed out."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:832
+#: src/Process/Backend/UserPreferences.php:859
 msgid "Change my password"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:851
+#: src/Process/Backend/UserPreferences.php:878
 msgid "Confirm new password:"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:861
+#: src/Process/Backend/UserPreferences.php:888
 msgid "Your current password:"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:865
+#: src/Process/Backend/UserPreferences.php:892
 msgid "If you have changed your email or password you must provide your current password to save these modifications."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:874
+#: src/Process/Backend/UserPreferences.php:901
 msgid "Your account is registered to two factors authentication."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:875
+#: src/Process/Backend/UserPreferences.php:902
 msgid "Disable two factors authentication"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:882
+#: src/Process/Backend/UserPreferences.php:909
 msgid "Unable to create the QR code image, please use the secret below."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:887
+#: src/Process/Backend/UserPreferences.php:914
 msgid "Scan this QR code with your authentication application:"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:900
+#: src/Process/Backend/UserPreferences.php:927
 msgid "Or enter this secret into your authentication application:"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:901
+#: src/Process/Backend/UserPreferences.php:928
 msgid "Regenerate"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:911
+#: src/Process/Backend/UserPreferences.php:938
 msgid "Enter verification code:"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:928
+#: src/Process/Backend/UserPreferences.php:955
 msgid "unlabeled key"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:930
+#: src/Process/Backend/UserPreferences.php:957
 #, php-format
 msgid "valid on %s"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:939
+#: src/Process/Backend/UserPreferences.php:966
 msgid "You have no registered key yet."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:997
+#: src/Process/Backend/UserPreferences.php:1024
 msgid "Linked to account:"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1018
-#: src/Process/Backend/UserPreferences.php:1020
+#: src/Process/Backend/UserPreferences.php:1049
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr ""
+
+#: src/Process/Backend/UserPreferences.php:1059
+#: src/Process/Backend/UserPreferences.php:1061
 msgid "My profile"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1057
+#: src/Process/Backend/UserPreferences.php:1098
 msgid "This display name, if provided, will be used in place of last and first name, or login if these are not provided too."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1108
+#: src/Process/Backend/UserPreferences.php:1149
 msgid "Language for my interface:"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1119
+#: src/Process/Backend/UserPreferences.php:1160
 msgid "My timezone:"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1128
+#: src/Process/Backend/UserPreferences.php:1169
 msgid "Update my profile"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1141
+#: src/Process/Backend/UserPreferences.php:1185
 msgid "Authentication keys"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1148
+#: src/Process/Backend/UserPreferences.php:1192
 msgid "Register a new key"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1154
+#: src/Process/Backend/UserPreferences.php:1199
 msgid "Authentication applications"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1165
+#: src/Process/Backend/UserPreferences.php:1213
 msgid "Light"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1166
+#: src/Process/Backend/UserPreferences.php:1214
 msgid "Dark"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1167
+#: src/Process/Backend/UserPreferences.php:1215
 msgid "Automatic"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1172
+#: src/Process/Backend/UserPreferences.php:1220
 msgid "Smallest"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1173
+#: src/Process/Backend/UserPreferences.php:1221
 msgid "Smaller"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1175
+#: src/Process/Backend/UserPreferences.php:1223
 msgid "Larger"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1176
+#: src/Process/Backend/UserPreferences.php:1224
 msgid "Largest"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1250
+#: src/Process/Backend/UserPreferences.php:1298
 msgid "List"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1252
+#: src/Process/Backend/UserPreferences.php:1300
 msgid "Order by"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1254
+#: src/Process/Backend/UserPreferences.php:1302
 msgid "Sort"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1265
+#: src/Process/Backend/UserPreferences.php:1313
 #, php-format
 msgid "Preferred editor for %s:"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1270
+#: src/Process/Backend/UserPreferences.php:1318
 msgid "Choose an editor"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1289
-#: src/Process/Backend/UserPreferences.php:1295
+#: src/Process/Backend/UserPreferences.php:1337
+#: src/Process/Backend/UserPreferences.php:1343
 msgid "My options"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1302
+#: src/Process/Backend/UserPreferences.php:1350
 msgid "Presentation"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1308
+#: src/Process/Backend/UserPreferences.php:1356
 msgid "Theme:"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1314
+#: src/Process/Backend/UserPreferences.php:1362
 msgid "Activate enhanced uploader in media manager"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1320
+#: src/Process/Backend/UserPreferences.php:1368
 msgid "Hide all secondary information and notes"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1326
+#: src/Process/Backend/UserPreferences.php:1374
 msgid "Hide help button"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1333
+#: src/Process/Backend/UserPreferences.php:1381
 msgid "Font size:"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1339
+#: src/Process/Backend/UserPreferences.php:1387
 msgid "Use dynamic letter spacing"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1343
+#: src/Process/Backend/UserPreferences.php:1391
 msgid "If checked, the larger the font size in interface texts, the smaller the space between characters will be, and vice versa."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1348
+#: src/Process/Backend/UserPreferences.php:1396
 msgid "Use operating system font"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1354
+#: src/Process/Backend/UserPreferences.php:1402
 msgid "Number of recent folders proposed in media manager:"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1358
+#: src/Process/Backend/UserPreferences.php:1406
 msgid "Set to 0 (zero) to ignore, displayed only if Javascript is enabled in your browser."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1365
+#: src/Process/Backend/UserPreferences.php:1413
 msgid "Do not use standard favicon"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1366
+#: src/Process/Backend/UserPreferences.php:1414
 msgid "This will be applied for all users"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1375
+#: src/Process/Backend/UserPreferences.php:1423
 msgid "Keep the main menu at the top of the page as much as possible"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1381
+#: src/Process/Backend/UserPreferences.php:1429
 msgid "Hide the menu collapse button"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1387
+#: src/Process/Backend/UserPreferences.php:1435
 msgid "Do not include the number of notifications in the page title"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1393
+#: src/Process/Backend/UserPreferences.php:1441
 msgid "Behavior"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1398
+#: src/Process/Backend/UserPreferences.php:1446
 msgid "Preview the entry being edited in a blank window or tab (depending on your browser settings)."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1405
+#: src/Process/Backend/UserPreferences.php:1453
 msgid "Disable javascript powered drag and drop for ordering items"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1409
+#: src/Process/Backend/UserPreferences.php:1457
 msgid "If checked, numeric fields will allow to type the elements' ordering number."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1414
+#: src/Process/Backend/UserPreferences.php:1462
 msgid "Disable the right and left arrow keys for navigating between items (posts, pages, …)"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1421
+#: src/Process/Backend/UserPreferences.php:1469
 msgid "Disable Ad-blocker check"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1425
+#: src/Process/Backend/UserPreferences.php:1473
 msgid "Some ad-blockers (Ghostery, Adblock plus, uBloc origin, …) may interfere with some feature as inserting link or media in entries with CKEditor; in this case you should disable it for this Dotclear installation (backend only). Note that Dotclear do not add ads ot trackers in the backend."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1428
+#: src/Process/Backend/UserPreferences.php:1476
 msgid "Note also that deactivating this detection of ad blockers will not deactivate the installed ad blockers. Dotclear cannot interfere with the operation of browser extensions!"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1436
+#: src/Process/Backend/UserPreferences.php:1484
 msgid "Quick menu character:"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1440
+#: src/Process/Backend/UserPreferences.php:1488
 msgid "Leave empty to use the default character <kbd>:</kbd>"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1445
+#: src/Process/Backend/UserPreferences.php:1493
 msgid "Don't ask to clear entry URL if its title or its date change (if used to compose entry URL)"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1450
+#: src/Process/Backend/UserPreferences.php:1498
 msgid "Optional columns displayed in lists"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1453
+#: src/Process/Backend/UserPreferences.php:1501
 msgid "Options for lists"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1459
+#: src/Process/Backend/UserPreferences.php:1507
 msgid "Apply filters on the fly"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1497
+#: src/Process/Backend/UserPreferences.php:1545
 msgid "Enable WYSIWYG mode"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1503
+#: src/Process/Backend/UserPreferences.php:1551
 msgid "Display editor's toolbar at bottom of textarea (if possible)"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1509
+#: src/Process/Backend/UserPreferences.php:1557
 msgid "Use HTML editor for:"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1514
+#: src/Process/Backend/UserPreferences.php:1562
 msgid "Other options"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1525
+#: src/Process/Backend/UserPreferences.php:1573
 msgid "Save my options"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1569
+#: src/Process/Backend/UserPreferences.php:1617
 #, php-format
 msgid "position of %s"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1592
+#: src/Process/Backend/UserPreferences.php:1640
 msgid "Save order"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1593
+#: src/Process/Backend/UserPreferences.php:1641
 msgid "Delete selected favorites"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1600
+#: src/Process/Backend/UserPreferences.php:1648
 msgid "If you are a super administrator, you may define this set of favorites to be used by default on all blogs of this installation."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1603
+#: src/Process/Backend/UserPreferences.php:1651
 msgid "Define as default favorites"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1612
+#: src/Process/Backend/UserPreferences.php:1660
 msgid "Currently no personal favorites."
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1665
+#: src/Process/Backend/UserPreferences.php:1713
 msgid "(default favorite)"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1681
+#: src/Process/Backend/UserPreferences.php:1729
 msgid "Add to my favorites"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1705
+#: src/Process/Backend/UserPreferences.php:1753
 msgid "Other available favorites"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1717
+#: src/Process/Backend/UserPreferences.php:1765
 msgid "Menu"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1723
+#: src/Process/Backend/UserPreferences.php:1771
 msgid "Display favorites at the top of the menu"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1727
+#: src/Process/Backend/UserPreferences.php:1775
 msgid "Dashboard icons"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1733
+#: src/Process/Backend/UserPreferences.php:1781
 msgid "Display dashboard icons"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1739
+#: src/Process/Backend/UserPreferences.php:1787
 msgid "Use a dense layout of dashboard icons"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1743
+#: src/Process/Backend/UserPreferences.php:1791
 msgid "Dashboard modules"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1749
+#: src/Process/Backend/UserPreferences.php:1797
 msgid "Display documentation links"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1755
+#: src/Process/Backend/UserPreferences.php:1803
 msgid "Display donate links"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1761
+#: src/Process/Backend/UserPreferences.php:1809
 msgid "Display Dotclear news"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1767
+#: src/Process/Backend/UserPreferences.php:1815
 msgid "Display quick entry form"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1774
+#: src/Process/Backend/UserPreferences.php:1822
 msgid "Do not display Dotclear updates"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1780
+#: src/Process/Backend/UserPreferences.php:1828
 msgid "Use a dense layout of dashboard boxes"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1793
+#: src/Process/Backend/UserPreferences.php:1841
 msgid "Save my dashboard options"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1806
+#: src/Process/Backend/UserPreferences.php:1854
 msgid "Dashboard items order"
 msgstr ""
 
-#: src/Process/Backend/UserPreferences.php:1809
+#: src/Process/Backend/UserPreferences.php:1857
 msgid "Reset dashboard items order"
 msgstr ""
 
@@ -7128,15 +7161,15 @@ msgstr ""
 msgid "Finish the update."
 msgstr ""
 
-#: src/Process/Upgrade/Auth.php:180
+#: src/Process/Upgrade/Auth.php:175
 msgid "Code verification failed."
 msgstr ""
 
-#: src/Process/Upgrade/Auth.php:280 src/Process/Upgrade/Auth.php:398
+#: src/Process/Upgrade/Auth.php:285 src/Process/Upgrade/Auth.php:403
 msgid "Upgrade"
 msgstr ""
 
-#: src/Process/Upgrade/Auth.php:382
+#: src/Process/Upgrade/Auth.php:387
 msgid "Back to normal dashboard"
 msgstr ""
 
