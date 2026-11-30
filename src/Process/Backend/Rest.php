@@ -1115,9 +1115,16 @@ class Rest
                     ];
                 }
 
+                // The passkey given by the device may be unknown here (ie: deleted from the blog but still on the device)
+                $credential_id = App::backend()->auth()->webauthn()->store()->decodeValue($post['id'] ?? '');
+                $unknown       = $data === '' && $credential_id !== '' && App::backend()->auth()->webauthn()->store()->getCredentials($credential_id) === [];
+
                 return [
                     'success' => false,
-                    'message' => __('This key is not registered.'),
+                    'unknown' => $unknown,
+                    'message' => $unknown ?
+                        __('This passkey is not registered on this site. Choose another passkey on your device, or delete this one from it.') :
+                        __('This key is not registered.'),
                 ];
 
             default:

@@ -107,6 +107,19 @@ dotclear.ready(() => {
               (processValidate) => {
                 // error handling
                 if (processValidate.success === false) {
+                  // Tell the browser (or the passkey provider) that this passkey no longer exists on this site,
+                  // so it can be removed from the device and not be proposed by default anymore
+                  if (processValidate.unknown && typeof PublicKeyCredential.signalUnknownCredential === 'function') {
+                    PublicKeyCredential.signalUnknownCredential({
+                      rpId: prepareValidate.arguments?.publicKey?.rpId || globalThis.location.hostname,
+                      credentialId: wanHelper.atb(publicKeyCredential.rawId)
+                        .replaceAll('+', '-')
+                        .replaceAll('/', '_')
+                        .replace(/=+$/, ''),
+                    }).catch((error) => {
+                      if (dotclear.debug) console.log(error);
+                    });
+                  }
                   globalThis.alert(processValidate.message || webauthnData.failed);
                 } else {
                   // on success, reload page to get user session from rest service
