@@ -65,7 +65,14 @@ class SessionHandlerTest extends TestCase
         $this->assertGreaterThan(1, $updatedAt);
         $this->assertLessThanOrEqual(time(), $updatedAt);
         $this->assertSame('session-data', $record->field('ses_value'));
-        $this->assertFalse($this->handler->updateTimestamp(str_repeat('b', 40), 'session-data'));
+        // A session not stored yet is stored if it has data
+        $this->assertTrue($this->handler->updateTimestamp(str_repeat('b', 40), 'session-data'));
+        $this->assertTrue($this->handler->validateId(str_repeat('b', 40)));
+
+        // An empty session not stored yet is not stored
+        $this->assertTrue($this->handler->updateTimestamp(str_repeat('c', 40), ''));
+        $this->assertFalse($this->handler->validateId(str_repeat('c', 40)));
+
         $this->assertFalse($this->handler->updateTimestamp('invalid-id', 'session-data'));
     }
 }

@@ -132,8 +132,14 @@ class SessionHandler implements SessionHandlerInterface, SessionIdInterface, Ses
     public function updateTimestamp(string $id, string $data): bool
     {
         $id = $this->checkID($id);
-        if ($id === '' || !$this->validateId($id)) {
+        if ($id === '') {
             return false;
+        }
+
+        if (!$this->validateId($id)) {
+            // Session is not stored (yet): nothing to keep if it is empty, otherwise store it.
+            // Returning false here makes PHP warn that session data can not be written.
+            return $data === '' || $this->write($id, $data);
         }
 
         $sql = new UpdateStatement($this->con, $this->con->syntax());
