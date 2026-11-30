@@ -371,7 +371,42 @@ span:is(.form-note, .form-stats) {
 }
 
 /* Passkey verification instead of password (see js/webauthn-verify.js) */
-button.webauthn-verify,
 span.webauthn-verified {
   margin-inline-start: 0.5em;
+}
+
+.webauthn-verify {
+  inline-size: 2.25em;
+  block-size: 1.75em;
+  margin-inline-start: 0.5em;
+
+  &,
+  &:is(:hover, :focus, :active) {
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+  }
+
+  &:is(:hover, :focus, :active) {
+    background-color: #fff;
+  }
+}
+
+body.auth {
+  .webauthn-verify {
+    block-size: 2em;
+  }
+}
+
+.webauthn-verify {
+  & {
+    background-image: url(../../../images/passkey.svg);
+  }
+}
+
+body.dark-mode {
+  .webauthn-verify {
+    & {
+      background-image: url(../../../images/passkey-dark.svg);
+    }
+  }
 }

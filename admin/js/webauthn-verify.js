@@ -119,10 +119,11 @@ dotclear.ready(() => {
       const form = field.form;
       if (!form) continue;
 
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.classList.add('webauthn-verify');
-      button.textContent = data.button;
+      // Compose button
+      const buttonTemplate = dotclear.htmlToNode(
+        `<button type="button" class="webauthn-verify" title="${data.button}" aria-label="${data.button}"><span class="sr-only">${data.button}</span></button>`,
+      );
+      const button = buttonTemplate.cloneNode(true);
 
       // Put button after the field (or after its label if field is inside it),
       // but keep the show/hide password button just after the field (see dotclear.passwordHelpers)
