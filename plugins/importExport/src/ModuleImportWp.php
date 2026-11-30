@@ -13,6 +13,9 @@ namespace Dotclear\Plugin\importExport;
 use ArrayObject;
 use Dotclear\App;
 use Dotclear\Database\MetaRecord;
+use Dotclear\Database\Statement\DeleteStatement;
+use Dotclear\Database\Statement\SelectStatement;
+use Dotclear\Database\Statement\UpdateStatement;
 use Dotclear\Helper\Crypt;
 use Dotclear\Helper\File\Files;
 use Dotclear\Helper\Html\Form\Checkbox;
@@ -48,8 +51,6 @@ use Exception;
  * Content can be read from the WordPress database
  * or from a WordPress export file (WXR, Tools > Export in WordPress).
  * Both sources are read into the same normalized arrays before being written in the blog.
- *
- * @todo switch to SqlStatement
  *
  * @phpstan-type WpUser array{
  *      wp_id: int,
@@ -812,21 +813,22 @@ class ModuleImportWp extends Module
 
         $db = App::db()->newCon('mysqli', $this->vars['db_host'], $this->vars['db_name'], $this->vars['db_user'], $this->vars['db_pwd']);
 
-        $rs = $db->select("SHOW TABLES LIKE '" . $db->escapeStr(addcslashes($this->vars['db_prefix'], '%_')) . "%'");
+        $rs = new MetaRecord($db->select("SHOW TABLES LIKE '" . $db->escapeStr(addcslashes($this->vars['db_prefix'], '%_')) . "%'"));
         if ($rs->isEmpty()) {
             throw new Exception(__('WordPress tables not found.'));
         }
 
         while ($rs->fetch()) {
-            $table = is_string($rs->f(0)) ? $rs->f(0) : '';
+            $table = $rs->strField(0);
             if ($table !== '') {
                 $this->has_table[$table] = true;
             }
         }
 
         # Read data as they were written, according to WordPress tables charset
-        $rs_status = $db->select("SHOW TABLE STATUS LIKE '" . $db->escapeStr(addcslashes($this->dbTable('posts'), '%_')) . "'");
-        $collation = is_string($rs_status->Collation) ? strtolower($rs_status->Collation) : '';
+        $rs_status = new MetaRecord($db->select("SHOW TABLE STATUS LIKE '" . $db->escapeStr(addcslashes($this->dbTable('posts'), '%_')) . "'"));
+
+        $collation = strtolower($rs_status->strField('Collation'));
         $charset   = match (true) {
             str_starts_with($collation, 'utf8mb4') => 'utf8mb4',
             str_starts_with($collation, 'utf8')    => 'utf8',
@@ -852,10 +854,13 @@ class ModuleImportWp extends Module
 
         $this->wordpress_db = $db;
 
-        $this->vars['post_count'] = is_numeric($post_count = $db->select(
-            'SELECT COUNT(ID) FROM ' . $this->dbTable('posts') . ' ' .
-            'WHERE ' . $this->dbPostsWhere()
-        )->f(0)) ? (int) $post_count : 0;
+        $sql                      = new SelectStatement($db);
+        $this->vars['post_count'] = $sql
+            ->column($sql->count('ID'))
+            ->from($this->dbTable('posts'))
+            ->where($this->dbPostsWhere())
+            ->select()
+            ?->cardinal() ?? 0;
 
         return $db;
     }
@@ -886,8 +891,10 @@ class ModuleImportWp extends Module
      */
     protected function dbPostsWhere(string $alias = ''): string
     {
-        return $alias . "post_type IN ('post', 'page') " .
-            'AND ' . $alias . "post_status NOT IN ('" . implode("', '", self::SKIPPED_STATUS) . "') ";
+        $sql = new SelectStatement();
+
+        return $alias . 'post_type' . $sql->in(['post', 'page']) .
+            ' AND ' . $alias . 'post_status NOT' . $sql->in(self::SKIPPED_STATUS) . ' ';
     }
 
     /**
@@ -897,12 +904,14 @@ class ModuleImportWp extends Module
      */
     protected function dbOption(string $name): string
     {
-        $value = $this->db()->select(
-            'SELECT option_value FROM ' . $this->dbTable('options') . ' ' .
-            "WHERE option_name = '" . $this->db()->escapeStr($name) . "'"
-        )->f(0);
+        $sql = new SelectStatement($this->db());
 
-        return is_string($value) || is_numeric($value) ? (string) $value : '';
+        return $sql
+            ->column('option_value')
+            ->from($this->dbTable('options'))
+            ->where('option_name = ' . $sql->quote($name))
+            ->select()
+            ?->strField(0) ?? '';
     }
 
     /**
@@ -916,20 +925,24 @@ class ModuleImportWp extends Module
             return $this->xml()->users();
         }
 
-        // Variable data helpers
-        $_Str = fn (mixed $var): string => is_string($var) || is_numeric($var) ? (string) $var : '';
-
         $db    = $this->db();
         $users = [];
-        $rs    = $db->select('SELECT * FROM ' . $this->dbTable('users') . ' ORDER BY ID ASC');
+
+        $sql = new SelectStatement($db);
+        $rs  = $sql
+            ->from($this->dbTable('users'))
+            ->order('ID ASC')
+            ->select()
+            ?? throw new Exception(__('Unable to read WordPress users.'));
+
         while ($rs->fetch()) {
             $user = [
-                'wp_id'        => is_numeric($rs->ID) ? (int) $rs->ID : 0,
-                'login'        => $_Str($rs->user_login),
-                'email'        => $_Str($rs->user_email),
-                'url'          => $_Str($rs->user_url),
-                'display_name' => $_Str($rs->display_name),
-                'registered'   => $_Str($rs->user_registered),
+                'wp_id'        => $rs->intField('ID'),
+                'login'        => $rs->strField('user_login'),
+                'email'        => $rs->strField('user_email'),
+                'url'          => $rs->strField('user_url'),
+                'display_name' => $rs->strField('display_name'),
+                'registered'   => $rs->strField('user_registered'),
                 'first_name'   => '',
                 'last_name'    => '',
                 'description'  => '',
@@ -937,11 +950,19 @@ class ModuleImportWp extends Module
                 'role'         => '',
             ];
 
-            $level   = null;
-            $rs_meta = $db->select('SELECT meta_key, meta_value FROM ' . $this->dbTable('usermeta') . ' WHERE user_id = ' . $user['wp_id']);
+            $level = null;
+
+            $sql     = new SelectStatement($db);
+            $rs_meta = $sql
+                ->column(['meta_key', 'meta_value'])
+                ->from($this->dbTable('usermeta'))
+                ->where('user_id = ' . $user['wp_id'])
+                ->select()
+                ?? throw new Exception(__('Unable to read WordPress user metadata.'));
+
             while ($rs_meta->fetch()) {
-                $meta_value = $_Str($rs_meta->meta_value);
-                switch ($rs_meta->meta_key) {
+                $meta_value = $rs_meta->strField('meta_value');
+                switch ($rs_meta->strField('meta_key')) {
                     case 'first_name':
                         $user['first_name'] = $meta_value;
 
@@ -1007,28 +1028,33 @@ class ModuleImportWp extends Module
             return $this->xml()->categories();
         }
 
-        $rs = $this->db()->select(
-            'SELECT t.term_id, t.name, t.slug, x.description, x.parent ' .
-            'FROM ' . $this->dbTable('terms') . ' AS t, ' . $this->dbTable('term_taxonomy') . ' AS x ' .
-            "WHERE x.taxonomy = 'category' " .
-            'AND t.term_id = x.term_id ' .
-            'ORDER BY t.term_id ASC'
-        );
+        $sql = new SelectStatement($this->db());
+        $rs  = $sql
+            ->column(['t.term_id', 't.name', 't.slug', 'x.description', 'x.parent'])
+            ->from([
+                $sql->as($this->dbTable('terms'), 't'),
+                $sql->as($this->dbTable('term_taxonomy'), 'x'),
+            ])
+            ->where('x.taxonomy = ' . $sql->quote('category'))
+            ->and('t.term_id = x.term_id')
+            ->order('t.term_id ASC')
+            ->select()
+            ?? throw new Exception(__('Unable to read WordPress categories.'));
 
         $categories = [];
         $slugs      = [];
         $parents    = [];
         while ($rs->fetch()) {
-            $term_id = is_numeric($rs->term_id) ? (int) $rs->term_id : 0;
-            $slug    = is_string($rs->slug) ? rawurldecode($rs->slug) : '';
+            $term_id = $rs->intField('term_id');
+            $slug    = rawurldecode($rs->strField('slug'));
 
             $slugs[$term_id]   = $slug;
-            $parents[$term_id] = is_numeric($rs->parent) ? (int) $rs->parent : 0;
+            $parents[$term_id] = $rs->intField('parent');
             $categories[]      = [
                 'term_id'     => $term_id,
                 'slug'        => $slug,
-                'name'        => is_string($rs->name) ? $rs->name : '',
-                'description' => is_string($rs->description) ? $rs->description : '',
+                'name'        => $rs->strField('name'),
+                'description' => $rs->strField('description'),
                 'parent'      => '',
             ];
         }
@@ -1088,13 +1114,19 @@ class ModuleImportWp extends Module
             return $links;
         }
 
-        $rs = $db->select('SELECT * FROM ' . $this->dbTable('links') . ' ORDER BY link_id ASC');
+        $sql = new SelectStatement($db);
+        $rs  = $sql
+            ->from($this->dbTable('links'))
+            ->order('link_id ASC')
+            ->select()
+            ?? throw new Exception(__('Unable to read WordPress links.'));
+
         while ($rs->fetch()) {
             $links[] = [
-                'url'         => is_string($rs->link_url) ? $rs->link_url : '',
-                'name'        => is_string($rs->link_name) ? $rs->link_name : '',
-                'description' => is_string($rs->link_description) ? $rs->link_description : '',
-                'rel'         => is_string($rs->link_rel) ? $rs->link_rel : '',
+                'url'         => $rs->strField('link_url'),
+                'name'        => $rs->strField('link_name'),
+                'description' => $rs->strField('link_description'),
+                'rel'         => $rs->strField('link_rel'),
             ];
         }
 
@@ -1117,87 +1149,96 @@ class ModuleImportWp extends Module
 
         $db = $this->db();
 
-        // Variable data helpers
-        $_Str = fn (mixed $var): string => is_string($var) || is_numeric($var) ? (string) $var : '';
-
-        $rs = $db->select(
-            'SELECT p.*, u.user_login AS author_login, u.user_nicename AS author_nicename ' .
-            'FROM ' . $this->dbTable('posts') . ' AS p ' .
-            'LEFT JOIN ' . $this->dbTable('users') . ' AS u ON u.ID = p.post_author ' .
-            'WHERE ' . $this->dbPostsWhere('p.') .
-            'ORDER BY p.ID ASC ' .
-            $db->limit($offset, $limit)
-        );
+        $sql = new SelectStatement($db);
+        $rs  = $sql
+            ->column(['p.*', 'u.user_login AS author_login', 'u.user_nicename AS author_nicename'])
+            ->from($sql->as($this->dbTable('posts'), 'p'))
+            ->join('LEFT JOIN ' . $sql->as($this->dbTable('users'), 'u') . ' ON u.ID = p.post_author')
+            ->where($this->dbPostsWhere('p.'))
+            ->order('p.ID ASC')
+            ->limit([$offset, $limit])
+            ->select()
+            ?? throw new Exception(__('Unable to read WordPress posts.'));
 
         $posts = [];
         while ($rs->fetch()) {
-            $wp_id = is_numeric($rs->ID) ? (int) $rs->ID : 0;
+            $wp_id = $rs->intField('ID');
 
             // Categories and tags (terms are linked to posts through term_taxonomy_id, not term_id)
             $categories = [];
             $tags       = [];
-            $rs_terms   = $db->select(
-                'SELECT t.term_id, t.name, t.slug, x.taxonomy ' .
-                'FROM ' . $this->dbTable('terms') . ' AS t, ' .
-                $this->dbTable('term_taxonomy') . ' AS x, ' .
-                $this->dbTable('term_relationships') . ' AS r ' .
-                'WHERE t.term_id = x.term_id ' .
-                "AND x.taxonomy IN ('category', 'post_tag') " .
-                'AND x.term_taxonomy_id = r.term_taxonomy_id ' .
-                'AND r.object_id = ' . $wp_id . ' ' .
-                'ORDER BY t.term_id ASC'
-            );
+
+            $sql      = new SelectStatement($db);
+            $rs_terms = $sql
+                ->column(['t.term_id', 't.name', 't.slug', 'x.taxonomy'])
+                ->from([
+                    $sql->as($this->dbTable('terms'), 't'),
+                    $sql->as($this->dbTable('term_taxonomy'), 'x'),
+                    $sql->as($this->dbTable('term_relationships'), 'r'),
+                ])
+                ->where('t.term_id = x.term_id')
+                ->and('x.taxonomy' . $sql->in(['category', 'post_tag']))
+                ->and('x.term_taxonomy_id = r.term_taxonomy_id')
+                ->and('r.object_id = ' . $wp_id)
+                ->order('t.term_id ASC')
+                ->select()
+                ?? throw new Exception(__('Unable to read WordPress terms.'));
+
             while ($rs_terms->fetch()) {
-                $name = $_Str($rs_terms->name);
-                if ($rs_terms->taxonomy === 'category') {
-                    $categories[] = ['slug' => rawurldecode($_Str($rs_terms->slug)), 'name' => $name];
+                $name = $rs_terms->strField('name');
+                if ($rs_terms->strField('taxonomy') === 'category') {
+                    $categories[] = ['slug' => rawurldecode($rs_terms->strField('slug')), 'name' => $name];
                 } elseif ($name !== '') {
                     $tags[] = $name;
                 }
             }
 
             // Comments
-            $comments    = [];
-            $rs_comments = $db->select(
-                'SELECT * FROM ' . $this->dbTable('comments') . ' ' .
-                'WHERE comment_post_ID = ' . $wp_id . ' ' .
-                'ORDER BY comment_ID ASC'
-            );
+            $comments = [];
+
+            $sql         = new SelectStatement($db);
+            $rs_comments = $sql
+                ->from($this->dbTable('comments'))
+                ->where('comment_post_ID = ' . $wp_id)
+                ->order('comment_ID ASC')
+                ->select()
+                ?? throw new Exception(__('Unable to read WordPress comments.'));
+
             while ($rs_comments->fetch()) {
                 $comments[] = [
-                    'author'   => $_Str($rs_comments->comment_author),
-                    'email'    => $_Str($rs_comments->comment_author_email),
-                    'url'      => $_Str($rs_comments->comment_author_url),
-                    'ip'       => $_Str($rs_comments->comment_author_IP),
-                    'date'     => $_Str($rs_comments->comment_date),
-                    'content'  => $_Str($rs_comments->comment_content),
-                    'approved' => $_Str($rs_comments->comment_approved),
-                    'type'     => $_Str($rs_comments->comment_type),
+                    'author'   => $rs_comments->strField('comment_author'),
+                    'email'    => $rs_comments->strField('comment_author_email'),
+                    'url'      => $rs_comments->strField('comment_author_url'),
+                    'ip'       => $rs_comments->strField('comment_author_IP'),
+                    'date'     => $rs_comments->strField('comment_date'),
+                    'content'  => $rs_comments->strField('comment_content'),
+                    'approved' => $rs_comments->strField('comment_approved'),
+                    'type'     => $rs_comments->strField('comment_type'),
                 ];
             }
 
             $post = [
                 'wp_id'          => $wp_id,
-                'author'         => $_Str($rs->author_login),
-                'title'          => $_Str($rs->post_title),
-                'date'           => $_Str($rs->post_date),
-                'modified'       => $_Str($rs->post_modified),
-                'name'           => rawurldecode($_Str($rs->post_name)),
-                'type'           => $_Str($rs->post_type),
-                'status'         => $_Str($rs->post_status),
-                'password'       => $_Str($rs->post_password),
-                'comment_status' => $_Str($rs->comment_status),
-                'ping_status'    => $_Str($rs->ping_status),
-                'content'        => $_Str($rs->post_content),
+                'author'         => $rs->strField('author_login'),
+                'title'          => $rs->strField('post_title'),
+                'date'           => $rs->strField('post_date'),
+                'modified'       => $rs->strField('post_modified'),
+                'name'           => rawurldecode($rs->strField('post_name')),
+                'type'           => $rs->strField('post_type'),
+                'status'         => $rs->strField('post_status'),
+                'password'       => $rs->strField('post_password'),
+                'comment_status' => $rs->strField('comment_status'),
+                'ping_status'    => $rs->strField('ping_status'),
+                'content'        => $rs->strField('post_content'),
                 'url'            => '',
                 'categories'     => $categories,
                 'tags'           => $tags,
-                'pings'          => array_values(array_filter(array_map(trim(...), preg_split('/\s+/', $_Str($rs->pinged)) ?: []), fn (string $url): bool => $url !== '')),
+                'pings'          => array_values(array_filter(array_map(trim(...), preg_split('/\s+/', $rs->strField('pinged')) ?: []), fn (string $url): bool => $url !== '')),
                 'comments'       => $comments,
             ];
 
             if ($post['type'] === 'post' && $this->vars['permalink_template'] !== '') {
-                $post['url'] = $this->dbPermalink($post, $_Str($rs->author_nicename));
+                $post['url'] = $this->dbPermalink($post, $rs->strField('author_nicename'));
             }
 
             $posts[] = $post;
@@ -1391,10 +1432,11 @@ class ModuleImportWp extends Module
                 $children[$parent][] = $slug;
             }
 
-            $this->con->execute(
-                'DELETE FROM ' . $this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME . ' ' .
-                "WHERE blog_id = '" . $this->con->escapeStr($this->blog_id) . "' "
-            );
+            $sql = new DeleteStatement();
+            $sql
+                ->from($this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME)
+                ->where('blog_id = ' . $sql->quote($this->blog_id))
+                ->delete();
 
             $this->vars['cat_ids'] = [];
 
@@ -1422,9 +1464,12 @@ class ModuleImportWp extends Module
             $category = $categories[$slug];
             $cat_url  = ($parent_url !== '' ? $parent_url . '/' : '') . Txt::cleanStr($slug);
 
-            $new_cat_id = is_numeric($new_cat_id = (new MetaRecord($this->con->select(
-                'SELECT MAX(cat_id) FROM ' . $this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME
-            )))->f(0)) ? (int) $new_cat_id : 0;
+            $sql        = new SelectStatement();
+            $new_cat_id = $sql
+                ->column($sql->max('cat_id'))
+                ->from($this->prefix . App::blog()->categories()::CATEGORY_TABLE_NAME)
+                ->select()
+                ?->cardinal() ?? 0;
             $new_cat_id++;
 
             $cur = App::blog()->categories()->openCategoryCursor();
@@ -1475,10 +1520,11 @@ class ModuleImportWp extends Module
         try {
             $links = $this->readLinks();
 
-            $this->con->execute(
-                'DELETE FROM ' . $this->prefix . Blogroll::LINK_TABLE_NAME . ' ' .
-                "WHERE blog_id = '" . $this->con->escapeStr($this->blog_id) . "' "
-            );
+            $sql = new DeleteStatement();
+            $sql
+                ->from($this->prefix . Blogroll::LINK_TABLE_NAME)
+                ->where('blog_id = ' . $sql->quote($this->blog_id))
+                ->delete();
 
             foreach ($links as $link) {
                 $cur = $this->con->openCursor($this->prefix . Blogroll::LINK_TABLE_NAME);
@@ -1488,9 +1534,12 @@ class ModuleImportWp extends Module
                 $cur->setStrField('link_desc', Txt::cleanStr($link['description']));
                 $cur->setStrField('link_xfn', Txt::cleanStr($link['rel']));
 
-                $link_id = is_numeric($link_id = (new MetaRecord($this->con->select(
-                    'SELECT MAX(link_id) FROM ' . $this->prefix . Blogroll::LINK_TABLE_NAME
-                )))->f(0)) ? (int) $link_id : 0;
+                $sql     = new SelectStatement();
+                $link_id = $sql
+                    ->column($sql->max('link_id'))
+                    ->from($this->prefix . Blogroll::LINK_TABLE_NAME)
+                    ->select()
+                    ?->cardinal() ?? 0;
                 $link_id++;
 
                 $cur->setIntField('link_id', $link_id);
@@ -1516,10 +1565,11 @@ class ModuleImportWp extends Module
             }
 
             if ($this->post_offset === 0) {
-                $this->con->execute(
-                    'DELETE FROM ' . $this->prefix . App::blog()::POST_TABLE_NAME . ' ' .
-                    "WHERE blog_id = '" . $this->con->escapeStr($this->blog_id) . "' "
-                );
+                $sql = new DeleteStatement();
+                $sql
+                    ->from($this->prefix . App::blog()::POST_TABLE_NAME)
+                    ->where('blog_id = ' . $sql->quote($this->blog_id))
+                    ->delete();
             }
 
             $count = 0;
@@ -1695,9 +1745,12 @@ class ModuleImportWp extends Module
             $cur->strField('post_content_xhtml')
         )));
 
-        $new_post_id = is_numeric($new_post_id = (new MetaRecord($this->con->select(
-            'SELECT MAX(post_id) FROM ' . $this->prefix . App::blog()::POST_TABLE_NAME
-        )))->f(0)) ? (int) $new_post_id : 0;
+        $sql         = new SelectStatement();
+        $new_post_id = $sql
+            ->column($sql->max('post_id'))
+            ->from($this->prefix . App::blog()::POST_TABLE_NAME)
+            ->select()
+            ?->cardinal() ?? 0;
         $new_post_id++;
 
         $cur->setIntField('post_id', $new_post_id);
@@ -1759,9 +1812,12 @@ class ModuleImportWp extends Module
 
             $cur->setStrField('comment_words', implode(' ', Txt::splitWords($cur->strField('comment_content'))));
 
-            $new_comment_id = is_numeric($new_comment_id = (new MetaRecord($this->con->select(
-                'SELECT MAX(comment_id) FROM ' . $this->prefix . App::blog()::COMMENT_TABLE_NAME
-            )))->f(0)) ? (int) $new_comment_id : 0;
+            $sql            = new SelectStatement();
+            $new_comment_id = $sql
+                ->column($sql->max('comment_id'))
+                ->from($this->prefix . App::blog()::COMMENT_TABLE_NAME)
+                ->select()
+                ?->cardinal() ?? 0;
             $new_comment_id++;
 
             $cur->setIntField('comment_id', $new_comment_id);
@@ -1777,12 +1833,15 @@ class ModuleImportWp extends Module
         }
 
         if ($count_t > 0 || $count_c > 0) {
-            $this->con->execute(
-                'UPDATE ' . $this->prefix . App::blog()::POST_TABLE_NAME . ' SET ' .
-                'nb_comment = ' . $count_c . ', ' .
-                'nb_trackback = ' . $count_t . ' ' .
-                'WHERE post_id = ' . $new_post_id . ' '
-            );
+            $sql = new UpdateStatement();
+            $sql
+                ->reference($this->prefix . App::blog()::POST_TABLE_NAME)
+                ->set([
+                    'nb_comment = ' . $count_c,
+                    'nb_trackback = ' . $count_t,
+                ])
+                ->where('post_id = ' . $new_post_id)
+                ->update();
         }
     }
 
