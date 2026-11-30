@@ -18,8 +18,11 @@ use UnhandledMatchError;
 /**
  * @brief   Lexical helper.
  *
- * @since   2.28, lexical features have been grouped in this class
- * @since   2.36, constructor arguments has been replaced by Core instance
+ * @since 2.28 lexical features have been grouped in this class
+ * @since 2.36 constructor arguments has been replaced by Core instance
+ * @since 2.41 use intl if enabled for sorting callback helper
+ *
+ * @todo use Collatar::sort(), Collator::asort() and Collator::sortWithSortKeys() instead of usort(), uasort() and uksort()
  */
 class Lexical implements LexicalInterface
 {
