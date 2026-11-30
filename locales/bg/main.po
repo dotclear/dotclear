@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 23:04+0100\n"
-"PO-Revision-Date: 2026-11-30 06:39\n"
+"POT-Creation-Date: 2026-11-30 09:20+0100\n"
+"PO-Revision-Date: 2026-11-30 08:54\n"
 "Last-Translator: \n"
 "Language-Team: Bulgarian\n"
 "Language: bg_BG\n"
@@ -3851,6 +3851,9 @@ msgstr "Ключът за удостоверяване е регистриран
 msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
 msgstr "Тъй като е активирана двуфакторната автентификация, този парол трябва да бъде отключен с ПИН код или биометрични данни."
 
+msgid "This passkey is not registered on this site. Choose another passkey on your device, or delete this one from it."
+msgstr "Този паролен ключ не е регистриран на този сайт. Изберете друг паролен ключ на вашето устройство или изтрийте този от него."
+
 msgid "This key is not registered."
 msgstr "Този ключ не е регистриран."
 
@@ -4155,8 +4158,11 @@ msgstr "Все още нямате регистриран ключ."
 msgid "Linked to account:"
 msgstr "Свързан с акаунт:"
 
-msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
-msgstr "За да промените методите си за удостоверяване, въведете текущата си парола (или използвайте ключа си за достъп) в полето по-горе."
+msgid "Confirm your identity"
+msgstr "Потвърдете самоличността си"
+
+msgid "Required to change your two factors authentication, authentication keys and applications below."
+msgstr "Необходимо е да промените двуфакторната си автентификация, ключовете за автентификация и приложенията, посочени по-долу."
 
 msgid "My profile"
 msgstr "Моят профил"
