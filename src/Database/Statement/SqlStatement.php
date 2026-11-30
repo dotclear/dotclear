@@ -508,6 +508,31 @@ class SqlStatement
     }
 
     /**
+     * Quote and escape a SQL identifier (table, schema, column, alias).
+     *
+     * Dotted names are quoted segment by segment; trailing wildcard segments are preserved.
+     */
+    public function quoteName(string $name): string
+    {
+        $quote = $this->syntax === 'mysql' ? '`' : '"';
+
+        return implode('.', array_map(
+            fn (string $segment): string => $segment === '*'
+                ? '*'
+                : $quote . str_replace($quote, $quote . $quote, $segment) . $quote,
+            explode('.', $name)
+        ));
+    }
+
+    /**
+     * quoteName() alias
+     */
+    public function quoteIdentifier(string $name): string
+    {
+        return $this->quoteName($name);
+    }
+
+    /**
      * Return a SQL table/column fragment using an alias for a name
      *
      * @param      string  $name   The name (table, field)
@@ -619,6 +644,17 @@ class SqlStatement
     }
 
     /**
+     * Return an SQL NOT IN (...) fragment
+     *
+     * @param null|string|int|array<array-key, int|string|null> $list         The list of values
+     * @param string                                            $cast         Cast given not null values to specified type
+     */
+    public function notIn(null|string|int|array $list, string $cast = ''): string
+    {
+        return ' NOT ' . trim($this->in($list, $cast));
+    }
+
+    /**
      * Return an SQL IN (SELECT ...) fragment
      *
      * @param      string             $field  The field
@@ -627,6 +663,17 @@ class SqlStatement
     public function inSelect(string $field, SelectStatement $sql): string
     {
         return $field . ' IN (' . $sql->statement() . ')';
+    }
+
+    /**
+     * Return an SQL NOT IN (SELECT ...) fragment
+     *
+     * @param      string             $field  The field
+     * @param      SelectStatement    $sql    The sql
+     */
+    public function notInSelect(string $field, SelectStatement $sql): string
+    {
+        return $field . ' NOT IN (' . $sql->statement() . ')';
     }
 
     /**
@@ -665,6 +712,52 @@ class SqlStatement
     public function between(string $field, mixed $min, mixed $max): string
     {
         return $field . ' BETWEEN ' . $this->formatValue($min) . ' AND ' . $this->formatValue($max);
+    }
+
+    /**
+     * Return an SQL BETWEEN clause with SQL expression boundaries
+     *
+     * Unlike between(), boundaries are not quoted or formatted as values.
+     *
+     * @param      string  $field  The field
+     * @param      string  $min    The minimum SQL expression
+     * @param      string  $max    The maximum SQL expression
+     */
+    public function betweenExpression(string $field, string $min, string $max): string
+    {
+        return $field . ' BETWEEN ' . $min . ' AND ' . $max;
+    }
+
+    /**
+     * betweenExpression() alias
+     */
+    public function betweenRaw(string $field, string $min, string $max): string
+    {
+        return $this->betweenExpression($field, $min, $max);
+    }
+
+    /**
+     * Return an SQL NOT BETWEEN clause
+     */
+    public function notBetween(string $field, mixed $min, mixed $max): string
+    {
+        return $field . ' NOT BETWEEN ' . $this->formatValue($min) . ' AND ' . $this->formatValue($max);
+    }
+
+    /**
+     * Return an SQL NOT BETWEEN clause with SQL expression boundaries
+     */
+    public function notBetweenExpression(string $field, string $min, string $max): string
+    {
+        return $field . ' NOT BETWEEN ' . $min . ' AND ' . $max;
+    }
+
+    /**
+     * notBetweenExpression() alias
+     */
+    public function notBetweenRaw(string $field, string $min, string $max): string
+    {
+        return $this->notBetweenExpression($field, $min, $max);
     }
 
     /**
@@ -753,6 +846,22 @@ class SqlStatement
     }
 
     /**
+     * Return an SQL arithmetic expression with a value added.
+     */
+    public function plus(string $expression, int|float|string $value): string
+    {
+        return $expression . ' + ' . $this->formatValue($value);
+    }
+
+    /**
+     * Return an SQL arithmetic expression with a value subtracted.
+     */
+    public function minus(string $expression, int|float|string $value): string
+    {
+        return $expression . ' - ' . $this->formatValue($value);
+    }
+
+    /**
      * Return an SQL CASE WHEN clause
      *
      * @param      array<string, string>  $when  Conditions and result expressions
@@ -800,7 +909,7 @@ class SqlStatement
      *
      * @param  mixed  $value The value to use
      */
-    protected function formatValue(mixed $value, bool $quoted = true): string
+    public function formatValue(mixed $value, bool $quoted = true): string
     {
         return match (gettype($value)) {
             'boolean' => $value ? '1' : '0',    // PostgreSQL, MySQL and SQLite may use 1 or 0 for boolean value

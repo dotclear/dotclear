@@ -97,6 +97,33 @@ class UpdateStatementTest extends TestCase
     }
 
     #[DataProvider('dataProviderTest')]
+    public function testSetValueExpressionAndRaw(string $driver, string $driver_folder, string $syntax): void
+    {
+        $con = $this->getConnection($driver, $driver_folder, $syntax);
+        $sql = new \Dotclear\Database\Statement\UpdateStatement($con, $syntax);
+
+        $sql
+            ->reference('MyTable')
+            ->setValue('name', 'Rébecca')
+            ->setValue('age', 24)
+            ->setExpression('updated_at', 'CURRENT_TIMESTAMP')
+            ->setRaw('cat_lft', $sql->minus($sql->min('cat_lft'), 1))
+            ->setExpression(
+                'cat_rgt',
+                $sql->caseWhen(
+                    [$sql->betweenExpression('cat_rgt', '1', '5') => $sql->plus('cat_rgt', 1)],
+                    'cat_rgt'
+                )
+            )
+        ;
+
+        $this->assertEquals(
+            "UPDATE MyTable SET name = 'Rébecca', age = 24, updated_at = CURRENT_TIMESTAMP, cat_lft = MIN(cat_lft) - 1, cat_rgt = CASE WHEN cat_rgt BETWEEN 1 AND 5 THEN cat_rgt + 1 ELSE cat_rgt END",
+            $sql->statement()
+        );
+    }
+
+    #[DataProvider('dataProviderTest')]
     public function testNoFields(string $driver, string $driver_folder, string $syntax): void
     {
         $con = $this->getConnection($driver, $driver_folder, $syntax);

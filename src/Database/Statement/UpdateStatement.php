@@ -102,6 +102,38 @@ class UpdateStatement extends SqlStatement
     }
 
     /**
+     * Adds an update set (column = value), formatting the value.
+     *
+     * @param      string  $column  The column name
+     * @param      mixed   $value   The value
+     * @param      boolean $reset   reset previous update value(s) first
+     */
+    public function setValue(string $column, mixed $value, bool $reset = false): UpdateStatement
+    {
+        return $this->set($column . ' = ' . $this->formatValue($value), $reset);
+    }
+
+    /**
+     * Adds an update set (column = SQL expression) without quoting the expression.
+     *
+     * @param      string  $column      The column name
+     * @param      string  $expression  The SQL expression
+     * @param      boolean $reset       reset previous update value(s) first
+     */
+    public function setExpression(string $column, string $expression, bool $reset = false): UpdateStatement
+    {
+        return $this->set($column . ' = ' . $expression, $reset);
+    }
+
+    /**
+     * setExpression() alias
+     */
+    public function setRaw(string $column, string $expression, bool $reset = false): UpdateStatement
+    {
+        return $this->setExpression($column, $expression, $reset);
+    }
+
+    /**
      * Adds update value(s) (needs fields/columns)
      *
      * @param mixed|array<mixed>    $c      the udpate values(s)

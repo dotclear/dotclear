@@ -858,6 +858,86 @@ class SqlStatementTest extends TestCase
         );
     }
 
+    #[DataProvider('dataProviderTest')]
+    public function testNotIn(string $driver, string $driver_folder, string $syntax): void
+    {
+        $con = $this->getConnection($driver, $driver_folder, $syntax);
+        $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
+
+        $this->assertEquals(
+            ' NOT IN (1,2,3)',
+            $sql->notIn([1, 2, 3])
+        );
+        $this->assertEquals(
+            " NOT IN ('a','b')",
+            $sql->notIn(['a', 'b'])
+        );
+
+        $select = (new \Dotclear\Database\Statement\SelectStatement($con, $syntax))->from('MySecondTable');
+        $this->assertEquals(
+            'MyField NOT IN (SELECT * FROM MySecondTable)',
+            $sql->notInSelect('MyField', $select)
+        );
+    }
+
+    #[DataProvider('dataProviderTest')]
+    public function testBetweenExpressionAndNotBetween(string $driver, string $driver_folder, string $syntax): void
+    {
+        $con = $this->getConnection($driver, $driver_folder, $syntax);
+        $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
+
+        $this->assertEquals(
+            'C2.cat_lft BETWEEN C1.cat_lft AND C1.cat_rgt',
+            $sql->betweenExpression('C2.cat_lft', 'C1.cat_lft', 'C1.cat_rgt')
+        );
+        $this->assertEquals(
+            'C2.cat_lft BETWEEN C1.cat_lft AND C1.cat_rgt',
+            $sql->betweenRaw('C2.cat_lft', 'C1.cat_lft', 'C1.cat_rgt')
+        );
+        $this->assertEquals(
+            'MyField NOT BETWEEN 1 AND 5',
+            $sql->notBetween('MyField', 1, 5)
+        );
+        $this->assertEquals(
+            'MyField NOT BETWEEN MIN(MyField)-1 AND MAX(MyField)+1',
+            $sql->notBetweenRaw('MyField', 'MIN(MyField)-1', 'MAX(MyField)+1')
+        );
+    }
+
+    #[DataProvider('dataProviderTest')]
+    public function testArithmeticAndFormatValue(string $driver, string $driver_folder, string $syntax): void
+    {
+        $con = $this->getConnection($driver, $driver_folder, $syntax);
+        $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
+
+        $this->assertEquals('MIN(cat_lft) + 1', $sql->plus($sql->min('cat_lft'), 1));
+        $this->assertEquals('MAX(cat_rgt) - 1', $sql->minus($sql->max('cat_rgt'), 1));
+        $this->assertEquals('MIN(cat_lft) - 1', $sql->minus($sql->min('cat_lft'), 1));
+
+        $this->assertSame('1', $sql->formatValue(1));
+        $this->assertSame("'1'", $sql->formatValue('1'));
+        $this->assertSame('1.5', $sql->formatValue(1.5));
+        $this->assertSame('1', $sql->formatValue(true));
+        $this->assertSame('0', $sql->formatValue(false));
+        $this->assertSame('NULL', $sql->formatValue(null));
+        $this->assertSame("'x'", $sql->formatValue('x'));
+        $this->assertSame('C1.cat_lft', $sql->formatValue('C1.cat_lft', false));
+    }
+
+    #[DataProvider('dataProviderTest')]
+    public function testQuoteName(string $driver, string $driver_folder, string $syntax): void
+    {
+        $con = $this->getConnection($driver, $driver_folder, $syntax);
+        $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
+
+        $q = $syntax === 'mysql' ? chr(96) : '"';
+
+        $this->assertEquals($q . 'MyTable' . $q, $sql->quoteName('MyTable'));
+        $this->assertEquals($q . 'C1' . $q . '.' . $q . 'cat_lft' . $q, $sql->quoteName('C1.cat_lft'));
+        $this->assertEquals($q . 'C1' . $q . '.*', $sql->quoteName('C1.*'));
+        $this->assertEquals($sql->quoteName('MyTable'), $sql->quoteIdentifier('MyTable'));
+    }
+
     #[DataProvider('dataProviderTestSanitizeIn')]
     public function testSanitizeIn(mixed $param, string $cast, bool $null_allowed, ?array $result): void
     {
