@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:57\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:40\n"
 "Last-Translator: \n"
 "Language-Team: Lithuanian\n"
 "Language: lt_LT\n"
@@ -319,6 +319,15 @@ msgstr "Keisti šio pasirinkimo kalbą"
 
 msgid "Entry language:"
 msgstr "Įvedimo kalba:"
+
+msgid "Insufficient permissions."
+msgstr "Nepakankamos teisės."
+
+msgid "You have to change your password before you can login."
+msgstr "Jūs turite pakeisti savo slaptažodį kad galėtumėte prisijungti."
+
+msgid "You must confirm your identity to link an application."
+msgstr "Norėdami susieti programą, turite patvirtinti savo tapatybę."
 
 msgid "Most used"
 msgstr "Dažniausiai naudojamas"
@@ -1007,9 +1016,6 @@ msgstr "Nežinomas įskiepio ID."
 
 msgid "This plugin has no configuration file."
 msgstr "Šis įskiepis neturi konfigūracijos failo."
-
-msgid "Insufficient permissions."
-msgstr "Nepakankamos teisės."
 
 msgid "Back"
 msgstr "Atgal"
@@ -2218,6 +2224,9 @@ msgstr "Paskirties aplankas jau egzistuoja."
 msgid "Dotclear has been upgraded."
 msgstr "Dotclear atnaujintas."
 
+msgid "In order to login, you have to change your password now."
+msgstr "Jūs turite pakeisti savo slaptažodį prieš prisijungdami."
+
 msgid "Password reset"
 msgstr "Naujo slaptažodžio nustatymas"
 
@@ -2242,20 +2251,23 @@ msgstr "Jūsų naujas slaptažodis."
 msgid "Your new password is in your mailbox."
 msgstr "Naujas slaptažodis yra jūsų elektroniniame pašte."
 
+msgid "Your login session has expired, please sign in again."
+msgstr "Jūsų prisijungimo sesija pasibaigė, prašome prisijungti iš naujo."
+
 msgid "Passwords don't match"
 msgstr "Slaptažodžiai nesutampa"
 
 msgid "You didn't change your password."
 msgstr "Jūs nepakeitėte savo slaptažodžio."
 
+msgid "Your password has been changed."
+msgstr "Jūsų slaptažodis buvo pakeistas."
+
+msgid "Too many failed attempts, please try again later."
+msgstr "Per daug nesėkmingų bandymų – prašome pabandyti vėliau."
+
 msgid "Code validation failed."
 msgstr "Kodo patvirtinimas nepavyko."
-
-msgid "You have to change your password before you can login."
-msgstr "Jūs turite pakeisti savo slaptažodį kad galėtumėte prisijungti."
-
-msgid "In order to login, you have to change your password now."
-msgstr "Jūs turite pakeisti savo slaptažodį prieš prisijungdami."
 
 msgid "Safe Mode can only be used for super administrators."
 msgstr "Saugiuoju režimu gali naudotis tik vyriausieji administratoriai."
@@ -3904,8 +3916,14 @@ msgstr[3] "%s galima gauti atnaujinimus."
 msgid "List options saved."
 msgstr "Parinktys įrašytos."
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr "Jei norite pakeisti prisijungimo būdus, turite įvesti dabartinį slaptažodį arba naudoti prieigos raktą."
+
 msgid "Authentication key successfully registered."
 msgstr "Autentifikavimo raktas sėkmingai užregistruotas."
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "Kadangi įjungtas dviejų veiksnių autentifikavimas, šį prieigos raktą reikia atrakinti PIN kodu arba biometriniais duomenimis."
 
 msgid "This key is not registered."
 msgstr "Šis raktas nėra užregistruotas."
@@ -4214,6 +4232,9 @@ msgstr "Dar neturite registruoto rakto."
 
 msgid "Linked to account:"
 msgstr "Susietas su paskyra:"
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr "Norėdami pakeisti autentifikavimo būdus, į viršutinį laukelį įveskite savo dabartinį slaptažodį (arba naudokite savo prieigos raktą)."
 
 msgid "My profile"
 msgstr "Mano profilis"

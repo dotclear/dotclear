@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:56\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:40\n"
 "Last-Translator: \n"
 "Language-Team: English\n"
 "Language: en_US\n"
@@ -300,6 +300,15 @@ msgid "Change language for this selection"
 msgstr ""
 
 msgid "Entry language:"
+msgstr ""
+
+msgid "Insufficient permissions."
+msgstr ""
+
+msgid "You have to change your password before you can login."
+msgstr ""
+
+msgid "You must confirm your identity to link an application."
 msgstr ""
 
 msgid "Most used"
@@ -956,9 +965,6 @@ msgid "Unknown plugin ID."
 msgstr ""
 
 msgid "This plugin has no configuration file."
-msgstr ""
-
-msgid "Insufficient permissions."
 msgstr ""
 
 msgid "Back"
@@ -2154,6 +2160,9 @@ msgstr ""
 msgid "Dotclear has been upgraded."
 msgstr ""
 
+msgid "In order to login, you have to change your password now."
+msgstr ""
+
 msgid "Password reset"
 msgstr ""
 
@@ -2178,19 +2187,22 @@ msgstr ""
 msgid "Your new password is in your mailbox."
 msgstr ""
 
+msgid "Your login session has expired, please sign in again."
+msgstr ""
+
 msgid "Passwords don't match"
 msgstr ""
 
 msgid "You didn't change your password."
 msgstr ""
 
+msgid "Your password has been changed."
+msgstr ""
+
+msgid "Too many failed attempts, please try again later."
+msgstr ""
+
 msgid "Code validation failed."
-msgstr ""
-
-msgid "You have to change your password before you can login."
-msgstr ""
-
-msgid "In order to login, you have to change your password now."
 msgstr ""
 
 msgid "Safe Mode can only be used for super administrators."
@@ -3828,7 +3840,13 @@ msgstr[1] ""
 msgid "List options saved."
 msgstr ""
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr ""
+
 msgid "Authentication key successfully registered."
+msgstr ""
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
 msgstr ""
 
 msgid "This key is not registered."
@@ -4133,6 +4151,9 @@ msgid "You have no registered key yet."
 msgstr ""
 
 msgid "Linked to account:"
+msgstr ""
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
 msgstr ""
 
 msgid "My profile"

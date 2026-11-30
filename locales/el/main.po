@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:56\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:40\n"
 "Last-Translator: \n"
 "Language-Team: Greek\n"
 "Language: el_GR\n"
@@ -301,6 +301,15 @@ msgstr "Αλλαγή γλώσσας για αυτήν την επιλογή"
 
 msgid "Entry language:"
 msgstr "Γλώσσα εισόδου:"
+
+msgid "Insufficient permissions."
+msgstr "Ανεπαρκή δικαιώματα."
+
+msgid "You have to change your password before you can login."
+msgstr "Πρέπει να αλλάξετε τον κωδικό πρόσβασής σας για να μπορέσετε να συνδεθείτε."
+
+msgid "You must confirm your identity to link an application."
+msgstr "Πρέπει να επιβεβαιώσετε την ταυτότητά σας για να συνδέσετε μια αίτηση."
 
 msgid "Most used"
 msgstr "Τα περισσότερα χρησιμοποιημένα"
@@ -957,9 +966,6 @@ msgstr "Άγνωστο αναγνωριστικό προσθέτου."
 
 msgid "This plugin has no configuration file."
 msgstr "Αυτό το πρόσθετο δεν έχει αρχείο ρυθμίσεων."
-
-msgid "Insufficient permissions."
-msgstr "Ανεπαρκή δικαιώματα."
 
 msgid "Back"
 msgstr "Πίσω"
@@ -2154,6 +2160,9 @@ msgstr "Ο φάκελος προορισμού υπάρχει ήδη."
 msgid "Dotclear has been upgraded."
 msgstr "Το Dotclear έχει αναβαθμιστεί."
 
+msgid "In order to login, you have to change your password now."
+msgstr "Για να συνδεθείτε, πρέπει να αλλάξετε τον κωδικό πρόσβασής σας τώρα."
+
 msgid "Password reset"
 msgstr "Επαναφορά κωδικού πρόσβασης"
 
@@ -2178,20 +2187,23 @@ msgstr "Ο νέος σας κωδικός πρόσβασης"
 msgid "Your new password is in your mailbox."
 msgstr "Ο νέος κωδικός πρόσβασης βρίσκεται στο γραμματοκιβώτιό σας."
 
+msgid "Your login session has expired, please sign in again."
+msgstr "Η περίοδος σύνδεσής σας έχει λήξει. Παρακαλώ, συνδεθείτε ξανά."
+
 msgid "Passwords don't match"
 msgstr "Οι κωδικοί πρόσβασης δεν ταιριάζουν"
 
 msgid "You didn't change your password."
 msgstr "Δεν τροποποιήσατε τον κωδικό πρόσβασής σας."
 
+msgid "Your password has been changed."
+msgstr "Ο κωδικός πρόσβασής σας έχει αλλάξει."
+
+msgid "Too many failed attempts, please try again later."
+msgstr "Πραγματοποιήθηκαν πάρα πολλές αποτυχημένες προσπάθειες. Παρακαλώ, δοκιμάστε ξανά αργότερα."
+
 msgid "Code validation failed."
 msgstr "Η επικύρωση κώδικα απέτυχε."
-
-msgid "You have to change your password before you can login."
-msgstr "Πρέπει να αλλάξετε τον κωδικό πρόσβασής σας για να μπορέσετε να συνδεθείτε."
-
-msgid "In order to login, you have to change your password now."
-msgstr "Για να συνδεθείτε, πρέπει να αλλάξετε τον κωδικό πρόσβασής σας τώρα."
 
 msgid "Safe Mode can only be used for super administrators."
 msgstr "Η Ασφαλής Λειτουργία μπορεί να χρησιμοποιηθεί μόνο για σούπερ διαχειριστές."
@@ -3830,8 +3842,14 @@ msgstr[1] "%s ενημερώσεις είναι διαθέσιμες."
 msgid "List options saved."
 msgstr "Οι επιλογές της λίστας αποθηκεύτηκαν."
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr "Αν θέλετε να αλλάξετε τις μεθόδους πιστοποίησής σας, πρέπει να εισαγάγετε τον τρέχοντα κωδικό πρόσβασής σας ή να χρησιμοποιήσετε το κλειδί πρόσβασής σας."
+
 msgid "Authentication key successfully registered."
 msgstr "Το κλειδί πιστοποίησης καταχωρήθηκε με επιτυχία."
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "Επειδή έχει ενεργοποιηθεί η επαλήθευση δύο παραγόντων, αυτός ο κωδικός πρόσβασης πρέπει να ξεκλειδωθεί με PIN ή βιομετρικά στοιχεία."
 
 msgid "This key is not registered."
 msgstr "Αυτό το κλειδί δεν έχει καταχωρηθεί."
@@ -4136,6 +4154,9 @@ msgstr "Δεν έχετε καταχωρημένο κλειδί ακόμα."
 
 msgid "Linked to account:"
 msgstr "Συνδέεται με λογαριασμό:"
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr "Για να αλλάξετε τις μεθόδους πιστοποίησής σας, εισάγετε τον τρέχοντα κωδικό πρόσβασής σας (ή χρησιμοποιήστε το κλειδί πρόσβασής σας) στο παραπάνω πεδίο."
 
 msgid "My profile"
 msgstr "Το προφίλ μου"

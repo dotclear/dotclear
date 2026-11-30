@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:58\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:42\n"
 "Last-Translator: \n"
 "Language-Team: Ukrainian\n"
 "Language: uk_UA\n"
@@ -319,6 +319,15 @@ msgstr "Змінити мову для цього вибору"
 
 msgid "Entry language:"
 msgstr "Мова входу:"
+
+msgid "Insufficient permissions."
+msgstr "Недостатні права доступу."
+
+msgid "You have to change your password before you can login."
+msgstr "Вам потрібно змінити пароль, перш ніж ви зможете увійти в систему."
+
+msgid "You must confirm your identity to link an application."
+msgstr "Щоб прив’язати додаток, вам необхідно підтвердити свою особу."
 
 msgid "Most used"
 msgstr "Найбільш вживані"
@@ -1007,9 +1016,6 @@ msgstr "Невідомий ідентифікатор плагіна."
 
 msgid "This plugin has no configuration file."
 msgstr "Цей плагін не має конфігураційного файлу."
-
-msgid "Insufficient permissions."
-msgstr "Недостатні права доступу."
 
 msgid "Back"
 msgstr "Назад"
@@ -2218,6 +2224,9 @@ msgstr "Папка призначення вже існує."
 msgid "Dotclear has been upgraded."
 msgstr "Dotclear було оновлено."
 
+msgid "In order to login, you have to change your password now."
+msgstr "Для того, щоб увійти в систему, вам потрібно змінити пароль."
+
 msgid "Password reset"
 msgstr "Скидання пароля"
 
@@ -2242,20 +2251,23 @@ msgstr "Ваш новий пароль"
 msgid "Your new password is in your mailbox."
 msgstr "Ваш новий пароль знаходиться у вашій поштовій скриньці."
 
+msgid "Your login session has expired, please sign in again."
+msgstr "Термін дії вашого сеансу входу закінчився. Будь ласка, увійдіть знову."
+
 msgid "Passwords don't match"
 msgstr "Паролі не збігаються"
 
 msgid "You didn't change your password."
 msgstr "Ви не змінили пароль."
 
+msgid "Your password has been changed."
+msgstr "Ваш пароль було змінено."
+
+msgid "Too many failed attempts, please try again later."
+msgstr "Занадто багато невдалих спроб. Спробуйте ще раз пізніше."
+
 msgid "Code validation failed."
 msgstr "Валідація коду не пройшла."
-
-msgid "You have to change your password before you can login."
-msgstr "Вам потрібно змінити пароль, перш ніж ви зможете увійти в систему."
-
-msgid "In order to login, you have to change your password now."
-msgstr "Для того, щоб увійти в систему, вам потрібно змінити пароль."
 
 msgid "Safe Mode can only be used for super administrators."
 msgstr "Безпечний режим можна використовувати лише для супер адміністраторів."
@@ -3904,8 +3916,14 @@ msgstr[3] "%s доступні оновлення."
 msgid "List options saved."
 msgstr "Параметри списку збережено."
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr "Якщо ви хочете змінити методи автентифікації, вам необхідно ввести свій поточний пароль або скористатися ключем доступу."
+
 msgid "Authentication key successfully registered."
 msgstr "Ключ автентифікації успішно зареєстровано."
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "Оскільки увімкнено двофакторну автентифікацію, цей пароль потрібно розблокувати за допомогою PIN-коду або біометричних даних."
 
 msgid "This key is not registered."
 msgstr "Цей ключ не зареєстрований."
@@ -4214,6 +4232,9 @@ msgstr "Ви ще не маєте зареєстрованого ключа."
 
 msgid "Linked to account:"
 msgstr "Прив'язано до облікового запису:"
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr "Щоб змінити методи автентифікації, введіть свій поточний пароль (або скористайтеся ключем доступу) у поле вище."
 
 msgid "My profile"
 msgstr "Мій профіль"

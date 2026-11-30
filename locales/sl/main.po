@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:58\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:41\n"
 "Last-Translator: \n"
 "Language-Team: Slovenian\n"
 "Language: sl_SI\n"
@@ -319,6 +319,15 @@ msgstr "Spremenite jezik za to izbiro"
 
 msgid "Entry language:"
 msgstr "Jezik vnosa:"
+
+msgid "Insufficient permissions."
+msgstr "Premajhna pooblastila."
+
+msgid "You have to change your password before you can login."
+msgstr "Preden se lahko prijavite, morate spremeniti geslo."
+
+msgid "You must confirm your identity to link an application."
+msgstr "Za povezavo aplikacije morate potrditi svojo identiteto."
 
 msgid "Most used"
 msgstr "Najbolj uporabljen"
@@ -1007,9 +1016,6 @@ msgstr "Neznana identifikacijska številka vtičnika."
 
 msgid "This plugin has no configuration file."
 msgstr "Ta vtičnik nima konfiguracijske datoteke."
-
-msgid "Insufficient permissions."
-msgstr "Premajhna pooblastila."
 
 msgid "Back"
 msgstr "Nazaj"
@@ -2218,6 +2224,9 @@ msgstr "Ciljna mapa že obstaja."
 msgid "Dotclear has been upgraded."
 msgstr "Dotclear je bil nadgrajen."
 
+msgid "In order to login, you have to change your password now."
+msgstr "Če se želite prijaviti, morate zdaj spremeniti geslo."
+
 msgid "Password reset"
 msgstr "Resetiranje gesla"
 
@@ -2242,20 +2251,23 @@ msgstr "Vaše novo geslo"
 msgid "Your new password is in your mailbox."
 msgstr "Vaše novo geslo je v vašem nabiralniku."
 
+msgid "Your login session has expired, please sign in again."
+msgstr "Vaša prijava je potekla, prosimo, se ponovno prijavite."
+
 msgid "Passwords don't match"
 msgstr "Gesli se ne ujemata"
 
 msgid "You didn't change your password."
 msgstr "Niste spremenili gesla."
 
+msgid "Your password has been changed."
+msgstr "Vaše geslo je bilo spremenjeno."
+
+msgid "Too many failed attempts, please try again later."
+msgstr "Preveč neuspešnih poskusov, prosimo, poskusite kasneje."
+
 msgid "Code validation failed."
 msgstr "Potrditev kode ni bila uspešna."
-
-msgid "You have to change your password before you can login."
-msgstr "Preden se lahko prijavite, morate spremeniti geslo."
-
-msgid "In order to login, you have to change your password now."
-msgstr "Če se želite prijaviti, morate zdaj spremeniti geslo."
 
 msgid "Safe Mode can only be used for super administrators."
 msgstr "Varni način lahko uporabljajo samo superskrbniki."
@@ -3904,8 +3916,14 @@ msgstr[3] "%s posodobitve so na voljo."
 msgid "List options saved."
 msgstr "Možnosti seznama so shranjene."
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr "Če želite spremeniti načine avtentifikacije, morate vnesti svoje trenutno geslo ali uporabiti svoj ključ za dostop."
+
 msgid "Authentication key successfully registered."
 msgstr "Avtentifikacijski ključ je bil uspešno registriran."
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "Ker je omogočena dvofaktorska avtentifikacija, je treba to geslo odkleniti s PIN-kodo ali biometričnimi podatki."
 
 msgid "This key is not registered."
 msgstr "Ta ključ ni registriran."
@@ -4214,6 +4232,9 @@ msgstr "Nimate še nobenega registriranega ključa."
 
 msgid "Linked to account:"
 msgstr "Povezano z računom:"
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr "Če želite spremeniti načine avtentifikacije, v zgornje polje vnesite svoje trenutno geslo (ali uporabite svoj ključ za dostop)."
 
 msgid "My profile"
 msgstr "Moj profil"

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:56\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:39\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh_CN\n"
@@ -292,6 +292,15 @@ msgstr "改变该选择的语言"
 
 msgid "Entry language:"
 msgstr "入境语言："
+
+msgid "Insufficient permissions."
+msgstr "权限不足。"
+
+msgid "You have to change your password before you can login."
+msgstr "在您能登录前，您必须改变您的密码。"
+
+msgid "You must confirm your identity to link an application."
+msgstr "您必须验证身份才能关联该应用程序。"
 
 msgid "Most used"
 msgstr "最多使用"
@@ -932,9 +941,6 @@ msgstr "未知插件 ID。"
 
 msgid "This plugin has no configuration file."
 msgstr "这个插件没有配置文件。"
-
-msgid "Insufficient permissions."
-msgstr "权限不足。"
 
 msgid "Back"
 msgstr "溯源"
@@ -2122,6 +2128,9 @@ msgstr "目标文件夹已存在。"
 msgid "Dotclear has been upgraded."
 msgstr "Dotclear 己被升级。"
 
+msgid "In order to login, you have to change your password now."
+msgstr "您必须现在更改密码以便登录。"
+
 msgid "Password reset"
 msgstr "密码重置"
 
@@ -2146,20 +2155,23 @@ msgstr "您的新密码"
 msgid "Your new password is in your mailbox."
 msgstr "您的新密码在您的邮箱里。"
 
+msgid "Your login session has expired, please sign in again."
+msgstr "您的登录会话已过期，请重新登录。"
+
 msgid "Passwords don't match"
 msgstr "密码不匹配"
 
 msgid "You didn't change your password."
 msgstr "您没有改变您的密码。"
 
+msgid "Your password has been changed."
+msgstr "您的密码已更改。"
+
+msgid "Too many failed attempts, please try again later."
+msgstr "尝试次数过多，请稍后再试。"
+
 msgid "Code validation failed."
 msgstr "代码验证失败。"
-
-msgid "You have to change your password before you can login."
-msgstr "在您能登录前，您必须改变您的密码。"
-
-msgid "In order to login, you have to change your password now."
-msgstr "您必须现在更改密码以便登录。"
 
 msgid "Safe Mode can only be used for super administrators."
 msgstr "安全模式只能用于超级管理员。"
@@ -3793,8 +3805,14 @@ msgstr[0] "%s 可进行更新。"
 msgid "List options saved."
 msgstr "列表选项已保存。"
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr "如果您想更改身份验证方式，必须提供当前密码或使用密钥。"
+
 msgid "Authentication key successfully registered."
 msgstr "认证密钥已成功注册。"
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "由于已启用双因素认证，必须使用 PIN 码或生物识别信息解锁此密钥。"
 
 msgid "This key is not registered."
 msgstr "该密钥尚未注册。"
@@ -4097,6 +4115,9 @@ msgstr "您还没有注册密钥。"
 
 msgid "Linked to account:"
 msgstr "与账户关联："
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr "若要更改身份验证方式，请在上方字段中输入您的当前密码（或使用您的密钥）。"
 
 msgid "My profile"
 msgstr "我的简介"

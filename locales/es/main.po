@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:58\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:41\n"
 "Last-Translator: \n"
 "Language-Team: Spanish\n"
 "Language: es_ES\n"
@@ -301,6 +301,15 @@ msgstr "Cambiar el idioma de esta selección"
 
 msgid "Entry language:"
 msgstr "Idioma de entrada:"
+
+msgid "Insufficient permissions."
+msgstr "Permisos insuficientes."
+
+msgid "You have to change your password before you can login."
+msgstr "Tiene que cambiar su contraseña para poder iniciar una sesión."
+
+msgid "You must confirm your identity to link an application."
+msgstr "Debes confirmar tu identidad para vincular una solicitud."
 
 msgid "Most used"
 msgstr "Los más usados"
@@ -957,9 +966,6 @@ msgstr "ID de plugin desconocido."
 
 msgid "This plugin has no configuration file."
 msgstr "Este plugin no tiene archivo de configuración."
-
-msgid "Insufficient permissions."
-msgstr "Permisos insuficientes."
 
 msgid "Back"
 msgstr "Volver"
@@ -2154,6 +2160,9 @@ msgstr "La carpeta de destino ya existe."
 msgid "Dotclear has been upgraded."
 msgstr "Dotclear ha sido actualizado."
 
+msgid "In order to login, you have to change your password now."
+msgstr "Para iniciar una sesión, tiene que cambiar su contraseña ahora."
+
 msgid "Password reset"
 msgstr "Restablecer la contraseña"
 
@@ -2178,20 +2187,23 @@ msgstr "Su nueva contraseña"
 msgid "Your new password is in your mailbox."
 msgstr "Su nueva contraseña está en la bandeja de entrada."
 
+msgid "Your login session has expired, please sign in again."
+msgstr "Tu sesión ha caducado. Por favor, vuelve a iniciar sesión."
+
 msgid "Passwords don't match"
 msgstr "Las contraseñas no coinciden"
 
 msgid "You didn't change your password."
 msgstr "No ha cambiado su contraseña."
 
+msgid "Your password has been changed."
+msgstr "Se ha cambiado tu contraseña."
+
+msgid "Too many failed attempts, please try again later."
+msgstr "Se han producido demasiados intentos fallidos. Inténtalo de nuevo más tarde."
+
 msgid "Code validation failed."
 msgstr "Fallo en la validación del código."
-
-msgid "You have to change your password before you can login."
-msgstr "Tiene que cambiar su contraseña para poder iniciar una sesión."
-
-msgid "In order to login, you have to change your password now."
-msgstr "Para iniciar una sesión, tiene que cambiar su contraseña ahora."
 
 msgid "Safe Mode can only be used for super administrators."
 msgstr "El Modo Seguro sólo puede ser utilizado por superadministradores."
@@ -3830,8 +3842,14 @@ msgstr[1] "%s actualizaciones disponibles."
 msgid "List options saved."
 msgstr "Opciones de la lista guardadas."
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr "Si deseas cambiar tus métodos de autenticación, debes introducir tu contraseña actual o utilizar tu clave de acceso."
+
 msgid "Authentication key successfully registered."
 msgstr "La clave de autenticación se ha registrado correctamente."
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "Dado que la autenticación de dos factores está activada, esta clave de acceso debe desbloquearse mediante un PIN o datos biométricos."
 
 msgid "This key is not registered."
 msgstr "Esta clave no está registrada."
@@ -4136,6 +4154,9 @@ msgstr "Aún no tienes ninguna llave registrada."
 
 msgid "Linked to account:"
 msgstr "Vinculado a la cuenta:"
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr "Para cambiar tus métodos de autenticación, introduce tu contraseña actual (o utiliza tu clave de acceso) en el campo de arriba."
 
 msgid "My profile"
 msgstr "Mi perfil"

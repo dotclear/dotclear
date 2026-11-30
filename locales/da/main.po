@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:56\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:40\n"
 "Last-Translator: \n"
 "Language-Team: Danish\n"
 "Language: da_DK\n"
@@ -301,6 +301,15 @@ msgstr "Skift sprog for dette valg"
 
 msgid "Entry language:"
 msgstr "Indtastnings sprog:"
+
+msgid "Insufficient permissions."
+msgstr "Utilstrækkelige rettigheder."
+
+msgid "You have to change your password before you can login."
+msgstr "Du skal skifte dit kodeord før du kan logge ind."
+
+msgid "You must confirm your identity to link an application."
+msgstr "Du skal bekræfte din identitet for at kunne knytte en ansøgning."
 
 msgid "Most used"
 msgstr "Mest anvendte"
@@ -957,9 +966,6 @@ msgstr "Ukendt plugin-ID."
 
 msgid "This plugin has no configuration file."
 msgstr "Dette plugin har ingen konfigurationsfil."
-
-msgid "Insufficient permissions."
-msgstr "Utilstrækkelige rettigheder."
 
 msgid "Back"
 msgstr "Tilbage"
@@ -2154,6 +2160,9 @@ msgstr "Målmappen findes allerede."
 msgid "Dotclear has been upgraded."
 msgstr "Dotclear er blevet opgraderet."
 
+msgid "In order to login, you have to change your password now."
+msgstr "For at logge ind, skal du nu skifte dit kodeord."
+
 msgid "Password reset"
 msgstr "Kodeordet er nulstillet"
 
@@ -2178,20 +2187,23 @@ msgstr "Dit nye kodeord"
 msgid "Your new password is in your mailbox."
 msgstr "Dit nye kodeord er i din postkasse."
 
+msgid "Your login session has expired, please sign in again."
+msgstr "Din loginsession er udløbet. Log venligst ind igen."
+
 msgid "Passwords don't match"
 msgstr "Kodeordene stemmer ikke overens"
 
 msgid "You didn't change your password."
 msgstr "Du har ikke skiftet dit kodeord."
 
+msgid "Your password has been changed."
+msgstr "Din adgangskode er blevet ændret."
+
+msgid "Too many failed attempts, please try again later."
+msgstr "Der har været for mange mislykkede forsøg. Prøv venligst igen senere."
+
 msgid "Code validation failed."
 msgstr "Kodevalidering mislykkedes."
-
-msgid "You have to change your password before you can login."
-msgstr "Du skal skifte dit kodeord før du kan logge ind."
-
-msgid "In order to login, you have to change your password now."
-msgstr "For at logge ind, skal du nu skifte dit kodeord."
 
 msgid "Safe Mode can only be used for super administrators."
 msgstr "Fejlsikret tilstand kan kun bruges til superadministratorer."
@@ -3830,8 +3842,14 @@ msgstr[1] "%s opdateringer er tilgængelige."
 msgid "List options saved."
 msgstr "Listeindstillingerne er gemt."
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr "Hvis du ønsker at ændre dine godkendelsesmetoder, skal du indtaste din nuværende adgangskode eller bruge din adgangsnøgle."
+
 msgid "Authentication key successfully registered."
 msgstr "Godkendelsesnøglen er registreret."
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "Da tofaktorautentificering er aktiveret, skal denne adgangskode låses op med en PIN-kode eller biometriske oplysninger."
 
 msgid "This key is not registered."
 msgstr "Denne nøgle er ikke registreret."
@@ -4136,6 +4154,9 @@ msgstr "Du har ingen registreret nøgle endnu."
 
 msgid "Linked to account:"
 msgstr "Koblet til konto:"
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr "For at ændre dine godkendelsesmetoder skal du indtaste din nuværende adgangskode (eller bruge din adgangsnøgle) i feltet ovenfor."
 
 msgid "My profile"
 msgstr "Min profil"

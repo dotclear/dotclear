@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:22+0100\n"
-"PO-Revision-Date: 2026-11-29 16:56\n"
+"POT-Creation-Date: 2026-11-29 23:04+0100\n"
+"PO-Revision-Date: 2026-11-30 06:39\n"
 "Last-Translator: \n"
 "Language-Team: Bulgarian\n"
 "Language: bg_BG\n"
@@ -301,6 +301,15 @@ msgstr "Промяна на езика за този избор"
 
 msgid "Entry language:"
 msgstr "Език на въвеждане:"
+
+msgid "Insufficient permissions."
+msgstr "Недостатъчни права за достъп."
+
+msgid "You have to change your password before you can login."
+msgstr "Преди да влезете в системата, трябва да промените паролата си."
+
+msgid "You must confirm your identity to link an application."
+msgstr "Трябва да потвърдите самоличността си, за да свържете дадено заявление."
 
 msgid "Most used"
 msgstr "Най-използвани"
@@ -957,9 +966,6 @@ msgstr "Неизвестен идентификатор на плъгина."
 
 msgid "This plugin has no configuration file."
 msgstr "Тази приставка няма конфигурационен файл."
-
-msgid "Insufficient permissions."
-msgstr "Недостатъчни права за достъп."
 
 msgid "Back"
 msgstr "Обратно"
@@ -2154,6 +2160,9 @@ msgstr "Папката „Destination“ вече съществува."
 msgid "Dotclear has been upgraded."
 msgstr "Dotclear е обновен."
 
+msgid "In order to login, you have to change your password now."
+msgstr "За да влезете в системата, трябва да промените паролата си."
+
 msgid "Password reset"
 msgstr "Възстановяване на паролата"
 
@@ -2178,20 +2187,23 @@ msgstr "Вашата нова парола"
 msgid "Your new password is in your mailbox."
 msgstr "Новата ви парола е в пощенската ви кутия."
 
+msgid "Your login session has expired, please sign in again."
+msgstr "Вашата сесия е изтекла, моля, влезте отново."
+
 msgid "Passwords don't match"
 msgstr "Паролите не съвпадат"
 
 msgid "You didn't change your password."
 msgstr "Не сте променили паролата си."
 
+msgid "Your password has been changed."
+msgstr "Паролата Ви е променена."
+
+msgid "Too many failed attempts, please try again later."
+msgstr "Прекалено много неуспешни опити – моля, опитайте отново по-късно."
+
 msgid "Code validation failed."
 msgstr "Валидирането на кода е неуспешно."
-
-msgid "You have to change your password before you can login."
-msgstr "Преди да влезете в системата, трябва да промените паролата си."
-
-msgid "In order to login, you have to change your password now."
-msgstr "За да влезете в системата, трябва да промените паролата си."
 
 msgid "Safe Mode can only be used for super administrators."
 msgstr "Безопасният режим може да се използва само от супер администратори."
@@ -3830,8 +3842,14 @@ msgstr[1] "%s налични са актуализации."
 msgid "List options saved."
 msgstr "Опциите от списъка са запазени."
 
+msgid "If you want to change your authentication methods you must provide your current password or use your passkey."
+msgstr "Ако искате да промените методите си за удостоверяване, трябва да въведете текущата си парола или да използвате ключа си за достъп."
+
 msgid "Authentication key successfully registered."
 msgstr "Ключът за удостоверяване е регистриран успешно."
+
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "Тъй като е активирана двуфакторната автентификация, този парол трябва да бъде отключен с ПИН код или биометрични данни."
 
 msgid "This key is not registered."
 msgstr "Този ключ не е регистриран."
@@ -4136,6 +4154,9 @@ msgstr "Все още нямате регистриран ключ."
 
 msgid "Linked to account:"
 msgstr "Свързан с акаунт:"
+
+msgid "To change your authentication methods, provide your current password (or use your passkey) in the field above."
+msgstr "За да промените методите си за удостоверяване, въведете текущата си парола (или използвайте ключа си за достъп) в полето по-горе."
 
 msgid "My profile"
 msgstr "Моят профил"
