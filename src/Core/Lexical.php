@@ -22,7 +22,7 @@ use UnhandledMatchError;
  * @since 2.36 constructor arguments has been replaced by Core instance
  * @since 2.41 use intl if enabled for sorting callback helper
  *
- * @todo use Collatar::sort(), Collator::asort() and Collator::sortWithSortKeys() instead of usort(), uasort() and uksort() (lowercase ?)
+ * @todo use Collator::sort(), Collator::asort() and Collator::sortWithSortKeys() instead of usort(), uasort() and uksort() (lowercase ?)
  */
 class Lexical implements LexicalInterface
 {
