@@ -319,7 +319,7 @@ class LexicalTest extends TestCase
 
     /**
      * With an empty locale, Lexical does not use intl Collator but strcoll()
-     * on lowercased strings without diacritics.
+     * on lowercased strings.
      */
     #[IgnoreDeprecations]   // strcoll() is deprecated since PHP 8.6
     public function testEmptyCustomLocale(): void
@@ -328,7 +328,7 @@ class LexicalTest extends TestCase
 
         $this->assertSame(
             0,
-            $lexical->lexicalCompare('Été', 'ete', LexicalInterface::CUSTOM_LOCALE, '')
+            $lexical->lexicalCompare('Été', 'été', LexicalInterface::CUSTOM_LOCALE, '')
         );
 
         $data = ['zèbre', 'Été', 'abricot'];

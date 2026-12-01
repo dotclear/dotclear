@@ -11,7 +11,6 @@ declare(strict_types=1);
 
 namespace Dotclear\Core;
 
-use Dotclear\Helper\Text;
 use Dotclear\Interface\Core\LexicalInterface;
 use UnhandledMatchError;
 
@@ -73,7 +72,7 @@ class Lexical implements LexicalInterface
             // Switch to appropriate locale depending on $ns
             $set_lang = match ($namespace) {
                 // Set locale with user prefs
-                self::ADMIN_LOCALE => is_string($user_lang = $this->core->auth()->getInfo('user_lang')) ? $user_lang : '',
+                self::ADMIN_LOCALE => is_string($user_lang = $this->core->auth()->getInfo('user_lang')) ? $user_lang : $lang,
 
                 // Set locale with blog params
                 self::PUBLIC_LOCALE => is_string($blog_lang = $this->core->blog()->settings()->get('system')->get('lang')) ? $blog_lang : $lang,
@@ -86,7 +85,7 @@ class Lexical implements LexicalInterface
             $set_lang = $lang;
         }
 
-        self::$locale = $set_lang;
+        self::$locale = $set_lang !== '' ? $set_lang : 'en_US';
         setlocale(LC_COLLATE, $set_lang);
     }
 
@@ -109,6 +108,6 @@ class Lexical implements LexicalInterface
         }
 
         // Will throw a deprecated notice on PHP 8.6 because of using strcoll
-        return strcoll(mb_strtolower(Text::removeDiacritics($a)), mb_strtolower(Text::removeDiacritics($b)));
+        return strcoll(mb_strtolower($a), mb_strtolower($b));
     }
 }

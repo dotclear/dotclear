@@ -10,8 +10,6 @@ declare(strict_types=1);
 
 namespace Dotclear\Database;
 
-use Dotclear\Helper\Text;
-
 /**
  * @class StaticRecord
  *
@@ -37,6 +35,16 @@ class StaticRecord extends Record
      * Sort order (1 or -1)
      */
     private ?int $__sortsign = null;
+
+    /**
+     * Current locale set for comparison (sorting methods)
+     */
+    private static string $locale;
+
+    /**
+     * @var array<array-key, \Collator> $collators
+     */
+    private static array $collators;
 
     /**
      * Constructs a new instance.
@@ -243,6 +251,8 @@ class StaticRecord extends Record
         $this->__sortfield = $field;
         $this->__sortsign  = strtolower($order) === 'asc' ? 1 : -1;
 
+        self::$locale = setlocale(LC_COLLATE, '0') ?: 'C';
+
         usort($this->__data, $this->lexicalSortCallback(...));
 
         $this->__sortfield = null;
@@ -281,20 +291,19 @@ class StaticRecord extends Record
         }
 
         if (is_string($first_value) && is_string($second_value)) {
-            if (class_exists(\Collator::class)) {
-                $locale   = setlocale(LC_COLLATE, '0') ?: 'C';
-                $collator = new \Collator($locale);
+            if (class_exists(\Collator::class) && !empty(self::$locale)) {
+                self::$collators[self::$locale] ??= new \Collator(self::$locale);
 
-                return (int) $collator->compare(
-                    mb_strtolower(Text::removeDiacritics($first_value)),
-                    mb_strtolower(Text::removeDiacritics($second_value))
+                return (int) self::$collators[self::$locale]->compare(
+                    mb_strtolower($first_value),
+                    mb_strtolower($second_value)
                 ) * (int) $this->__sortsign;
             }
 
             // Will throw a deprecated notice on PHP 8.6 because of using strcoll
             return strcoll(
-                mb_strtolower(Text::removeDiacritics($first_value)),
-                mb_strtolower(Text::removeDiacritics($second_value))
+                mb_strtolower($first_value),
+                mb_strtolower($second_value)
             ) * (int) $this->__sortsign;
         }
 

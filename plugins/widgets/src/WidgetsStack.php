@@ -10,8 +10,6 @@ declare(strict_types=1);
 
 namespace Dotclear\Plugin\widgets;
 
-use Dotclear\Helper\Text;
-
 /**
  * @brief   The widgets stack handler.
  * @ingroup widgets
@@ -130,8 +128,8 @@ class WidgetsStack
     {
         if ($sorted) {
             uasort($this->widgets, function ($a, $b): int {
-                $c = Text::removeDiacritics(mb_strtolower($a->name()));
-                $d = Text::removeDiacritics(mb_strtolower($b->name()));
+                $c = mb_strtolower($a->name());
+                $d = mb_strtolower($b->name());
 
                 return $c <=> $d;
             });

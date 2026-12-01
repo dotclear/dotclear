@@ -11,7 +11,6 @@ declare(strict_types=1);
 namespace Dotclear\Plugin\Uninstaller;
 
 use Dotclear\App;
-use Dotclear\Helper\Text;
 use Dotclear\Module\ModuleDefine;
 use Exception;
 
@@ -137,7 +136,7 @@ class Uninstaller
 
         uasort(
             $this->modules,
-            fn ($a, $b): int => Text::removeDiacritics(mb_strtolower(is_string($a->get('name')) ? $a->get('name') : $a->getId())) <=> Text::removeDiacritics(mb_strtolower(is_string($b->get('name')) ? $b->get('name') : $b->getId()))
+            fn ($a, $b): int => mb_strtolower(is_string($a->get('name')) ? $a->get('name') : $a->getId()) <=> mb_strtolower(is_string($b->get('name')) ? $b->get('name') : $b->getId())
         );
 
         return $this;

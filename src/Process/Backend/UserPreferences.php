@@ -53,7 +53,6 @@ use Dotclear\Helper\Html\Form\Url;
 use Dotclear\Helper\Html\Html;
 use Dotclear\Helper\Network\Http;
 use Dotclear\Helper\Process\TraitProcess;
-use Dotclear\Helper\Text as Txt;
 use Exception;
 
 /**
@@ -1695,14 +1694,14 @@ class UserPreferences
             $user_lang = is_string($user_lang = App::auth()->getInfo('user_lang')) ? $user_lang : 'en_US';
             $collator  = new \Collator($user_lang);
             uasort($avail_fav, fn ($a, $b): int => (int) $collator->compare(
-                mb_strtolower(Txt::removeDiacritics((string) $a->title())),
-                mb_strtolower(Txt::removeDiacritics((string) $b->title()))
+                mb_strtolower((string) $a->title()),
+                mb_strtolower((string) $b->title())
             ));
         } else {
             // Will throw a deprecated notice on PHP 8.6 because of using strcoll
             uasort($avail_fav, fn ($a, $b): int => strcoll(
-                mb_strtolower(Txt::removeDiacritics((string) $a->title())),
-                mb_strtolower(Txt::removeDiacritics((string) $b->title()))
+                mb_strtolower((string) $a->title()),
+                mb_strtolower((string) $b->title())
             ));
         }
 
