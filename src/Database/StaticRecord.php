@@ -281,7 +281,21 @@ class StaticRecord extends Record
         }
 
         if (is_string($first_value) && is_string($second_value)) {
-            return strcoll(strtolower(Text::removeDiacritics($first_value)), strtolower(Text::removeDiacritics($second_value))) * (int) $this->__sortsign;
+            if (class_exists(\Collator::class)) {
+                $locale   = setlocale(LC_COLLATE, '0') ?: 'C';
+                $collator = new \Collator($locale);
+
+                return (int) $collator->compare(
+                    mb_strtolower(Text::removeDiacritics($first_value)),
+                    mb_strtolower(Text::removeDiacritics($second_value))
+                ) * (int) $this->__sortsign;
+            }
+
+            // Will throw a deprecated notice on PHP 8.6 because of using strcoll
+            return strcoll(
+                mb_strtolower(Text::removeDiacritics($first_value)),
+                mb_strtolower(Text::removeDiacritics($second_value))
+            ) * (int) $this->__sortsign;
         }
 
         return 0;

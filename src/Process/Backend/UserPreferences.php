@@ -1691,10 +1691,21 @@ class UserPreferences
         }
 
         $count = 0;
-        uasort($avail_fav, fn ($a, $b): int => strcoll(
-            strtolower(Txt::removeDiacritics((string) $a->title())),
-            strtolower(Txt::removeDiacritics((string) $b->title()))
-        ));
+        if (class_exists(\Collator::class)) {
+            $user_lang = is_string($user_lang = App::auth()->getInfo('user_lang')) ? $user_lang : 'en_US';
+            $collator  = new \Collator($user_lang);
+            uasort($avail_fav, fn ($a, $b): int => (int) $collator->compare(
+                mb_strtolower(Txt::removeDiacritics((string) $a->title())),
+                mb_strtolower(Txt::removeDiacritics((string) $b->title()))
+            ));
+        } else {
+            // Will throw a deprecated notice on PHP 8.6 because of using strcoll
+            uasort($avail_fav, fn ($a, $b): int => strcoll(
+                mb_strtolower(Txt::removeDiacritics((string) $a->title())),
+                mb_strtolower(Txt::removeDiacritics((string) $b->title()))
+            ));
+        }
+
         foreach (array_keys($avail_fav) as $k) {
             if (in_array($k, $user_fav, true)) {
                 unset($avail_fav[$k]);

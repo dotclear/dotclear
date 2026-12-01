@@ -108,6 +108,7 @@ class Lexical implements LexicalInterface
             return (int) self::$collators[self::$locale]->compare(mb_strtolower($a), mb_strtolower($b));
         }
 
+        // Will throw a deprecated notice on PHP 8.6 because of using strcoll
         return strcoll(mb_strtolower(Text::removeDiacritics($a)), mb_strtolower(Text::removeDiacritics($b)));
     }
 }
