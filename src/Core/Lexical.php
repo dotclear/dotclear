@@ -81,11 +81,13 @@ class Lexical implements LexicalInterface
                 // Set locale with arg
                 self::CUSTOM_LOCALE => $lang,
             };
-
-            self::$locale = $set_lang;
-            setlocale(LC_COLLATE, $set_lang);
         } catch (UnhandledMatchError) {
+            // Default or unknown namespace, use only given language
+            $set_lang = $lang;
         }
+
+        self::$locale = $set_lang;
+        setlocale(LC_COLLATE, $set_lang);
     }
 
     public function lexicalCompare(string $a, string $b, string $namespace = '', string $lang = 'en_US'): int

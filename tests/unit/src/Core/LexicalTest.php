@@ -219,15 +219,15 @@ class LexicalTest extends TestCase
     public static function dataProviderLexicalCompare(): array
     {
         return [
-            'lower'                 => ['apple', 'banana', -1],
-            'greater'               => ['banana', 'apple', 1],
-            'equal'                 => ['apple', 'apple', 0],
-            'equal, case'           => ['Apple', 'aPPLE', 0],
-            'case does not matter'  => ['Banana', 'apple', 1],
-            'prefix'                => ['ab', 'abc', -1],
-            'empty strings'         => ['', '', 0],
-            'empty string first'    => ['', 'a', -1],
-            'empty string last'     => ['a', '', 1],
+            'lower'                => ['apple', 'banana', -1],
+            'greater'              => ['banana', 'apple', 1],
+            'equal'                => ['apple', 'apple', 0],
+            'equal, case'          => ['Apple', 'aPPLE', 0],
+            'case does not matter' => ['Banana', 'apple', 1],
+            'prefix'               => ['ab', 'abc', -1],
+            'empty strings'        => ['', '', 0],
+            'empty string first'   => ['', 'a', -1],
+            'empty string last'    => ['a', '', 1],
         ];
     }
 
@@ -373,7 +373,7 @@ class LexicalTest extends TestCase
         $this->lexical()->setLexicalLang($namespace, 'fr_FR');
 
         $this->assertSame(
-            'C',
+            'fr_FR',
             setlocale(LC_COLLATE, '0')
         );
     }
