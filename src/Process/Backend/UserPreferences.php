@@ -144,6 +144,8 @@ class UserPreferences
 
     protected static bool $user_ui_enhanceduploader;
 
+    protected static string $user_ui_media_icon_size;
+
     protected static bool $user_ui_blank_preview;
 
     protected static bool $user_ui_hidemoreinfo;
@@ -245,6 +247,7 @@ class UserPreferences
 
         self::$user_ui_theme                    = App::auth()->prefs()->get('interface')->getStr('theme', false);
         self::$user_ui_enhanceduploader         = App::auth()->prefs()->get('interface')->getBool('enhanceduploader', false);
+        self::$user_ui_media_icon_size          = App::auth()->prefs()->get('interface')->getStr('media_icon_size', false);
         self::$user_ui_blank_preview            = App::auth()->prefs()->get('interface')->getBool('blank_preview', false);
         self::$user_ui_hidemoreinfo             = App::auth()->prefs()->get('interface')->getBool('hidemoreinfo', false);
         self::$user_ui_hidehelpbutton           = App::auth()->prefs()->get('interface')->getBool('hidehelpbutton', false);
@@ -265,6 +268,12 @@ class UserPreferences
         self::$user_ui_dont_clear_entry_url     = App::auth()->prefs()->get('interface')->getBool('dont_clear_entry_url', false);
         self::$user_ui_nonavkeys                = App::auth()->prefs()->get('interface')->getBool('nonavkeys', false);
         self::$user_ui_no_notification_in_title = App::auth()->prefs()->get('interface')->getBool('no_notification_in_title', false);
+
+        // Verify media icon size setting
+        if (self::$user_ui_media_icon_size === '') {
+            // Use square as default size
+            self::$user_ui_media_icon_size = 'sq';
+        }
 
         $list   = [];
         $editor = is_array($editor = App::auth()->prefs()->get('interface')->get('editor')) ? $editor : [];
@@ -556,6 +565,7 @@ class UserPreferences
                 App::auth()->prefs()->get('accessibility')->put('nodragdrop', $_Bool('user_acc_nodragdrop'), App::userWorkspace()::WS_BOOL);
                 App::auth()->prefs()->get('interface')->put('theme', $_Str('user_ui_theme'), App::userWorkspace()::WS_STRING);
                 App::auth()->prefs()->get('interface')->put('enhanceduploader', $_Bool('user_ui_enhanceduploader'), App::userWorkspace()::WS_BOOL);
+                App::auth()->prefs()->get('interface')->put('media_icon_size', $_Str('user_ui_media_icon_size'), App::userWorkspace()::WS_STRING);
                 App::auth()->prefs()->get('interface')->put('blank_preview', $_Bool('user_ui_blank_preview'), App::userWorkspace()::WS_BOOL);
                 App::auth()->prefs()->get('interface')->put('hidemoreinfo', $_Bool('user_ui_hidemoreinfo'), App::userWorkspace()::WS_BOOL);
                 App::auth()->prefs()->get('interface')->put('hidehelpbutton', $_Bool('user_ui_hidehelpbutton'), App::userWorkspace()::WS_BOOL);
@@ -1274,6 +1284,12 @@ class UserPreferences
             new Option(__('Ascending'), 'asc'),
         ];
 
+        $media_icon_size_combo = [
+            new Option(__('Icon'), 'sq'),
+            new Option(__('Thumbnail'), 't'),
+            new Option(__('Small'), 's'),
+        ];
+
         $filters = [];
         foreach (self::$filters as $filter) {
             $type = $filter->getType();
@@ -1381,6 +1397,13 @@ class UserPreferences
                                                 (new Checkbox('user_ui_enhanceduploader', self::$user_ui_enhanceduploader))
                                                     ->value(1)
                                                     ->label(new Label(__('Activate enhanced uploader in media manager'), Label::IL_FT)),
+                                            ]),
+                                        (new Para())
+                                            ->items([
+                                                (new Select('user_ui_media_icon_size'))
+                                                    ->items($media_icon_size_combo)
+                                                    ->default(self::$user_ui_media_icon_size)
+                                                    ->label(new Label(__('Display size of media icons:'), Label::IL_TF)),
                                             ]),
                                         (new Para())
                                             ->items([

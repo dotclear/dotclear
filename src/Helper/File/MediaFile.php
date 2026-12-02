@@ -70,6 +70,11 @@ class MediaFile extends File
 
     public string $media_icon;
 
+    /**
+     * Could be crop or ratio
+     */
+    public string $media_icon_mode;
+
     public bool $editable;
 
     /**
@@ -80,4 +85,13 @@ class MediaFile extends File
      * @var array<string, string>
      */
     public array $media_thumb;
+
+    /**
+     * List of thumbnails mode
+     * Key is thunbnail size code
+     * Value is mode (crop or ratio)
+     *
+     * @var array<string, string>
+     */
+    public array $media_thumb_mode;
 }

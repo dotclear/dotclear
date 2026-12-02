@@ -249,6 +249,8 @@ class ListingMedia extends Listing
             } else {
                 $classes[] = 'media-folder';
             }
+
+            $media_icon_mode = 'crop';
         } else {
             // Item
             $params = new ArrayObject([...$filters->values(), 'id' => $file->media_id]);
@@ -269,7 +271,11 @@ class ListingMedia extends Listing
             if ((bool) $file->media_priv) {
                 $classes[] = 'media-private';
             }
+
+            $media_icon_mode = is_string($media_icon_mode = $file->media_icon_mode) ? $media_icon_mode : 'crop';
         }
+
+        $icon_class = $media_icon_mode === 'crop' ? 'media-icon-square' : 'media-icon';
 
         $maxchars = 34; // cope with design
         if (strlen($display_name) > $maxchars) {
@@ -469,7 +475,7 @@ class ListingMedia extends Listing
                             ->href(rawurldecode($link))
                             ->items([
                                 (new Img($media_icon))
-                                    ->class('media-icon-square')
+                                    ->class($icon_class)
                                     ->alt(''),
                                 (new Text(null, $query ? $filename : $display_name)),
                             ]),

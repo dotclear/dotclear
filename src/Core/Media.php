@@ -156,6 +156,11 @@ class Media extends MediaManager implements MediaInterface
     protected bool $root_missing = false;
 
     /**
+     * Media icon size (in grid mode), using square as default
+     */
+    protected string $media_icon_size = 'sq';
+
+    /**
      * Constructs a new instance.
      *
      * @param   Core    $core   The core container
@@ -285,6 +290,11 @@ class Media extends MediaManager implements MediaInterface
                 $this->thumb_sizes[$code][3] = $label;
                 $this->thumb_sizes[$code][2] = __($label);
             }
+        }
+
+        $media_icon_size = App::auth()->prefs()->get('interface')->getStr('media_icon_size', false);
+        if (array_key_exists($media_icon_size, $this->thumb_sizes)) {
+            $this->media_icon_size = $media_icon_size;
         }
     }
 
@@ -578,12 +588,15 @@ class Media extends MediaManager implements MediaInterface
                     break;
             }
 
-            $fi->media_type = $fi->media_icon;
-            $fi->media_icon = sprintf($this->icon_img, $fi->media_icon);
+            $fi->media_type      = $fi->media_icon;
+            $fi->media_icon      = sprintf($this->icon_img, $fi->media_icon);
+            $fi->media_icon_mode = 'crop';
 
             # Thumbnails
-            $fi->media_thumb = [];
-            $p               = Path::info($fi->relname);
+            $fi->media_thumb      = [];
+            $fi->media_thumb_mode = [];
+
+            $p = Path::info($fi->relname);
 
             $alpha   = $this->hasMediaAlphaLayer($p['extension']);
             $pattern = $this->getThumbnailFilePattern($p['extension']);
@@ -618,18 +631,42 @@ class Media extends MediaManager implements MediaInterface
 
             foreach (array_keys($this->thumb_sizes) as $suffix) {
                 if (file_exists(sprintf($thumb, $suffix))) {
-                    $fi->media_thumb[$suffix] = sprintf($thumb_url, $suffix);
+                    $fi->media_thumb[$suffix]      = sprintf($thumb_url, $suffix);
+                    $fi->media_thumb_mode[$suffix] = $this->thumb_sizes[$suffix][1];
                 } elseif (($alpha) && file_exists(sprintf($thumb_alt, $suffix))) {
-                    $fi->media_thumb[$suffix] = sprintf($thumb_url_alt, $suffix);
+                    $fi->media_thumb[$suffix]      = sprintf($thumb_url_alt, $suffix);
+                    $fi->media_thumb_mode[$suffix] = $this->thumb_sizes[$suffix][1];
                 }
             }
 
             if ($fi->media_type === 'image') {
                 $fi->media_preview = true;
-                if (isset($fi->media_thumb['sq'])) {
-                    $fi->media_icon = $fi->media_thumb['sq'];
-                } elseif (strtolower($p['extension']) === 'svg') {
-                    $fi->media_icon = $this->root_url . $p['dirname'] . '/' . $p['base'] . '.' . $p['extension'];
+                if (strtolower($p['extension']) === 'svg') {
+                    $fi->media_icon      = $this->root_url . $p['dirname'] . '/' . $p['base'] . '.' . $p['extension'];
+                    $fi->media_icon_mode = 'crop';
+                } else {
+                    if (isset($fi->media_thumb[$this->media_icon_size])) {
+                        // User pref size is available, use it
+                        $fi->media_icon      = $fi->media_thumb[$this->media_icon_size];
+                        $fi->media_icon_mode = $fi->media_thumb_mode[$this->media_icon_size];
+                    } else {
+                        // Check smaller sizes up to sq
+                        $sizes_order = ['s', 't', 'sq'];
+
+                        $index = array_search($this->media_icon_size, $sizes_order, true);
+                        $index = $index === false || $index === count($sizes_order) - 1 ? 2 : $index + 1;
+
+                        for (; $index < count($sizes_order); $index++) {
+                            $code = $sizes_order[$index];
+                            if (isset($fi->media_thumb[$code])) {
+                                $fi->media_icon      = $fi->media_thumb[$code];
+                                $fi->media_icon_mode = $fi->media_thumb_mode[$code];
+
+                                // Found
+                                break;
+                            }
+                        }
+                    }
                 }
             }
 

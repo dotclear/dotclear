@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dotclear 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:41+0100\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1942,7 +1942,7 @@ msgstr ""
 
 #: plugins/importExport/src/FlatExport.php:50
 #: plugins/importExport/src/ModuleExportFlat.php:51
-#: plugins/importExport/src/ModuleExportFlat.php:134
+#: plugins/importExport/src/ModuleExportFlat.php:190
 msgid "Unable to create output file."
 msgstr ""
 
@@ -1962,17 +1962,17 @@ msgstr ""
 msgid "File is not a single blog export."
 msgstr ""
 
-#: plugins/importExport/src/FlatImportV2.php:328
-#: plugins/importExport/src/FlatImportV2.php:394
+#: plugins/importExport/src/FlatImportV2.php:361
+#: plugins/importExport/src/FlatImportV2.php:447
 #, php-format
 msgid "Error raised at line %s"
 msgstr ""
 
-#: plugins/importExport/src/FlatImportV2.php:343
+#: plugins/importExport/src/FlatImportV2.php:376
 msgid "File is not a full export."
 msgstr ""
 
-#: plugins/importExport/src/FlatImportV2.php:839
+#: plugins/importExport/src/FlatImportV2.php:892
 #, php-format
 msgid "ID of \"%3$s\" does not match on record \"%1$s\" at line %2$s of backup file."
 msgstr ""
@@ -2013,19 +2013,19 @@ msgstr ""
 msgid "visit your dashboard"
 msgstr ""
 
-#: plugins/importExport/src/ModuleExportFlat.php:30
+#: plugins/importExport/src/ModuleExportFlat.php:29
 msgid "Flat file export"
 msgstr ""
 
-#: plugins/importExport/src/ModuleExportFlat.php:31
+#: plugins/importExport/src/ModuleExportFlat.php:30
 msgid "Exports a blog or a full Dotclear installation to flat file."
 msgstr ""
 
-#: plugins/importExport/src/ModuleExportFlat.php:173
+#: plugins/importExport/src/ModuleExportFlat.php:229
 msgid "Export file not found."
 msgstr ""
 
-#: plugins/importExport/src/ModuleExportFlat.php:214
+#: plugins/importExport/src/ModuleExportFlat.php:270
 msgid "Failed to compress export file."
 msgstr ""
 
@@ -2043,7 +2043,7 @@ msgid "Import the content of a Dotclear 1.2's blog in the current blog: %s."
 msgstr ""
 
 #: plugins/importExport/src/ModuleImportDc1.php:265
-#: plugins/importExport/src/ModuleImportWp.php:433
+#: plugins/importExport/src/ModuleImportWp.php:434
 msgid "Please note that this process will empty your categories, blogroll, entries and comments on the current blog."
 msgstr ""
 
@@ -2056,37 +2056,37 @@ msgid "Database driver:"
 msgstr ""
 
 #: plugins/importExport/src/ModuleImportDc1.php:321
-#: plugins/importExport/src/ModuleImportWp.php:531
+#: plugins/importExport/src/ModuleImportWp.php:532
 msgid "Entries import options"
 msgstr ""
 
 #: plugins/importExport/src/ModuleImportDc1.php:326
-#: plugins/importExport/src/ModuleImportWp.php:576
+#: plugins/importExport/src/ModuleImportWp.php:577
 msgid "Number of entries to import at once:"
 msgstr ""
 
 #: plugins/importExport/src/ModuleImportDc1.php:332
-#: plugins/importExport/src/ModuleImportWp.php:601
+#: plugins/importExport/src/ModuleImportWp.php:602
 msgid "General information"
 msgstr ""
 
 #: plugins/importExport/src/ModuleImportDc1.php:332
-#: plugins/importExport/src/ModuleImportWp.php:601
+#: plugins/importExport/src/ModuleImportWp.php:602
 msgid "Import my blog now"
 msgstr ""
 
 #: plugins/importExport/src/ModuleImportDc1.php:339
-#: plugins/importExport/src/ModuleImportWp.php:608
+#: plugins/importExport/src/ModuleImportWp.php:609
 msgid "Importing users"
 msgstr ""
 
 #: plugins/importExport/src/ModuleImportDc1.php:346
-#: plugins/importExport/src/ModuleImportWp.php:615
+#: plugins/importExport/src/ModuleImportWp.php:616
 msgid "Importing categories"
 msgstr ""
 
 #: plugins/importExport/src/ModuleImportDc1.php:353
-#: plugins/importExport/src/ModuleImportWp.php:622
+#: plugins/importExport/src/ModuleImportWp.php:623
 msgid "Importing blogroll"
 msgstr ""
 
@@ -2096,12 +2096,12 @@ msgid "Importing entries from %d to %d / %d"
 msgstr ""
 
 #: plugins/importExport/src/ModuleImportDc1.php:375
-#: plugins/importExport/src/ModuleImportWp.php:644
+#: plugins/importExport/src/ModuleImportWp.php:645
 msgid "Please read carefully"
 msgstr ""
 
 #: plugins/importExport/src/ModuleImportDc1.php:377
-#: plugins/importExport/src/ModuleImportWp.php:647
+#: plugins/importExport/src/ModuleImportWp.php:648
 msgid "Every newly imported user has received a random password and will need to ask for a new one by following the \"I forgot my password\" link on the login page (Their registered email address has to be valid.)"
 msgstr ""
 
@@ -2111,17 +2111,27 @@ msgid "Please note that Dotclear 2 has a new URL layout. You can avoid broken li
 msgstr ""
 
 #: plugins/importExport/src/ModuleImportDc1.php:402
-#: plugins/importExport/src/ModuleImportWp.php:673
+#: plugins/importExport/src/ModuleImportWp.php:674
 msgid "next step"
 msgstr ""
 
 #: plugins/importExport/src/ModuleImportDc1.php:420
-#: plugins/importExport/src/ModuleImportWp.php:697
+#: plugins/importExport/src/ModuleImportWp.php:698
 msgid "Depending on the size of your blog, it could take a few minutes."
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportDc1.php:446
+#: plugins/importExport/src/ModuleImportDc1.php:452
 msgid "Dotclear tables not found."
+msgstr ""
+
+#: plugins/importExport/src/ModuleImportDc1.php:495
+#: plugins/importExport/src/ModuleImportDc1.php:577
+#: plugins/importExport/src/ModuleImportDc1.php:635
+#: plugins/importExport/src/ModuleImportDc1.php:696
+#: plugins/importExport/src/ModuleImportDc1.php:833
+#: plugins/importExport/src/ModuleImportDc1.php:917
+#: plugins/importExport/src/ModuleImportDc1.php:955
+msgid "Unable to read Dotclear 1.2 source database."
 msgstr ""
 
 #: plugins/importExport/src/ModuleImportFeed.php:134
@@ -2192,14 +2202,14 @@ msgstr ""
 
 #: plugins/importExport/src/ModuleImportFlat.php:247
 #: plugins/importExport/src/ModuleImportFlat.php:294
-#: plugins/importExport/src/ModuleImportWp.php:459
+#: plugins/importExport/src/ModuleImportWp.php:460
 #, php-format
 msgid "maximum size %s"
 msgstr ""
 
 #: plugins/importExport/src/ModuleImportFlat.php:259
 #: plugins/importExport/src/ModuleImportFlat.php:306
-#: plugins/importExport/src/ModuleImportWp.php:471
+#: plugins/importExport/src/ModuleImportWp.php:472
 msgid "or pick up a local file in your public directory"
 msgstr ""
 
@@ -2223,104 +2233,132 @@ msgstr ""
 msgid "No backup in compressed file."
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:248
+#: plugins/importExport/src/ModuleImportWp.php:249
 msgid "WordPress import"
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:249
+#: plugins/importExport/src/ModuleImportWp.php:250
 msgid "Import a WordPress installation or a WordPress export file (XML) into your current blog."
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:425
+#: plugins/importExport/src/ModuleImportWp.php:426
 #, php-format
 msgid "This will import your WordPress content as new content in the current blog: %s."
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:446
+#: plugins/importExport/src/ModuleImportWp.php:447
 msgid "Import from a WordPress export file (XML)"
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:452
+#: plugins/importExport/src/ModuleImportWp.php:453
 msgid "In WordPress, use the Tools > Export menu and choose to export all content."
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:458
+#: plugins/importExport/src/ModuleImportWp.php:459
 msgid "Upload a WordPress export file"
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:476
+#: plugins/importExport/src/ModuleImportWp.php:477
 msgid "Media files are not imported, links to them in entries are kept as is."
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:482
+#: plugins/importExport/src/ModuleImportWp.php:483
 msgid "Import from a WordPress database"
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:488
+#: plugins/importExport/src/ModuleImportWp.php:489
 msgid "We first need some information about your old WordPress installation."
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:539
+#: plugins/importExport/src/ModuleImportWp.php:540
 msgid "WordPress and Dotclear's handling of categories are quite different. You can assign several categories to a single post in WordPress. In the Dotclear world, we see it more like \"One category, several tags.\" Therefore Dotclear can only import one category per post and will chose the lowest numbered one. If you want to keep a trace of every category, you can import them as tags, with an optional prefix."
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:541
+#: plugins/importExport/src/ModuleImportWp.php:542
 msgid "On the other hand, in WordPress, a post can not be uncategorized, and a default installation has a first category labelised <i>\"Uncategorized\"</i>. If you did not change that category, you can just ignore it while importing your blog, as Dotclear allows you to actually keep your posts uncategorized."
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:550
+#: plugins/importExport/src/ModuleImportWp.php:551
 msgid "Ignore the first category:"
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:556
+#: plugins/importExport/src/ModuleImportWp.php:557
 msgid "Import lowest numbered category on posts:"
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:562
+#: plugins/importExport/src/ModuleImportWp.php:563
 msgid "Import all categories as tags:"
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:570
+#: plugins/importExport/src/ModuleImportWp.php:571
 msgid "Prefix such tags with:"
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:580
+#: plugins/importExport/src/ModuleImportWp.php:581
 msgid "Content filters"
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:582
+#: plugins/importExport/src/ModuleImportWp.php:583
 msgid "You may want to process your post and/or comment content with the following filters."
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:588
+#: plugins/importExport/src/ModuleImportWp.php:589
 msgid "Post content formatter:"
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:595
+#: plugins/importExport/src/ModuleImportWp.php:596
 msgid "Comment content formatter:"
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:629
+#: plugins/importExport/src/ModuleImportWp.php:630
 #, php-format
 msgid "Importing entries from %1$d to %2$d / %3$d"
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:652
+#: plugins/importExport/src/ModuleImportWp.php:653
 msgid "Users imported from a WordPress export file have limited permissions on the blog (the file does not contain their roles), you may change them in users management."
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:763
+#: plugins/importExport/src/ModuleImportWp.php:764
 #: plugins/importExport/src/WpXmlReader.php:274
 #: plugins/importExport/src/WpXmlReader.php:316
 msgid "This file is not a WordPress export file."
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:774
+#: plugins/importExport/src/ModuleImportWp.php:775
 msgid "Please choose a WordPress export file."
 msgstr ""
 
-#: plugins/importExport/src/ModuleImportWp.php:817
+#: plugins/importExport/src/ModuleImportWp.php:818
 msgid "WordPress tables not found."
+msgstr ""
+
+#: plugins/importExport/src/ModuleImportWp.php:936
+msgid "Unable to read WordPress users."
+msgstr ""
+
+#: plugins/importExport/src/ModuleImportWp.php:961
+msgid "Unable to read WordPress user metadata."
+msgstr ""
+
+#: plugins/importExport/src/ModuleImportWp.php:1042
+msgid "Unable to read WordPress categories."
+msgstr ""
+
+#: plugins/importExport/src/ModuleImportWp.php:1122
+msgid "Unable to read WordPress links."
+msgstr ""
+
+#: plugins/importExport/src/ModuleImportWp.php:1161
+msgid "Unable to read WordPress posts."
+msgstr ""
+
+#: plugins/importExport/src/ModuleImportWp.php:1185
+msgid "Unable to read WordPress terms."
+msgstr ""
+
+#: plugins/importExport/src/ModuleImportWp.php:1205
+msgid "Unable to read WordPress comments."
 msgstr ""
 
 #: plugins/importExport/src/WpXmlReader.php:91
@@ -3467,10 +3505,6 @@ msgstr ""
 
 #: plugins/widgets/src/Backend.php:54
 msgid "Widget's textareas"
-msgstr ""
-
-#: plugins/widgets/src/Install.php:39
-msgid "Unable to initialize default widgets."
 msgstr ""
 
 #: plugins/widgets/src/Manage.php:264
