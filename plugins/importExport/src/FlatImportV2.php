@@ -981,16 +981,14 @@ class FlatImportV2 extends FlatBackup
 
     private function mediaExists(): bool
     {
-        $media_path = $this->cur_media->strField('media_path');
-        $media_file = $this->cur_media->strField('media_file');
+        $media_id = $this->cur_media->intField('media_id');
 
         $sql = new SelectStatement();
 
         return $sql
             ->column('media_id')
             ->from($this->prefix . App::postMedia()::MEDIA_TABLE_NAME)
-            ->where('media_path = ' . $sql->quote($media_path))
-            ->and('media_file = ' . $sql->quote($media_file))
+            ->where('media_id = ' . $media_id)
             ->select()
             ?->isEmpty() === false;
     }
