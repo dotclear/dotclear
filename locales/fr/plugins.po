@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:32\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "Language: fr_FR\n"
@@ -1465,6 +1465,9 @@ msgstr "Cela peut prendre plusieurs minutes en fonction de la taille de votre bl
 msgid "Dotclear tables not found."
 msgstr "Les tables Dotclear sont introuvables."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Impossible de lire la base de données source de Dotclear 1.2."
+
 msgid "RSS or Atom feed import"
 msgstr "Importation d'un flux RSS ou Atom"
 
@@ -1599,6 +1602,27 @@ msgstr "Veuillez choisir un fichier d'exportation WordPress."
 
 msgid "WordPress tables not found."
 msgstr "Tables WordPress introuvables."
+
+msgid "Unable to read WordPress users."
+msgstr "Impossible de lire les utilisateurs WordPress."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "Impossible de lire les métadonnées des utilisateurs WordPress."
+
+msgid "Unable to read WordPress categories."
+msgstr "Impossible de lire les catégories WordPress."
+
+msgid "Unable to read WordPress links."
+msgstr "Impossible de lire les liens WordPress."
+
+msgid "Unable to read WordPress posts."
+msgstr "Impossible de lire les articles WordPress."
+
+msgid "Unable to read WordPress terms."
+msgstr "Impossible de lire les termes de WordPress."
+
+msgid "Unable to read WordPress comments."
+msgstr "Impossible de lire les commentaires WordPress."
 
 msgid "Unable to read the WordPress export file."
 msgstr "Impossible de lire le fichier d'exportation WordPress."
@@ -2424,9 +2448,6 @@ msgstr "Préférences globales"
 
 msgid "Widget's textareas"
 msgstr "Les zones de texte multilignes des widgets"
-
-msgid "Unable to initialize default widgets."
-msgstr "Impossible d'initialiser les widgets par défaut."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Les volets et leurs widgets ont été enregistrés."

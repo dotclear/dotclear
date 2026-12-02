@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:55\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:33\n"
 "Last-Translator: \n"
 "Language-Team: Russian\n"
 "Language: ru_RU\n"
@@ -1479,6 +1479,9 @@ msgstr "В зависимости от размера вашего блога, �
 msgid "Dotclear tables not found."
 msgstr "Таблицы Dotclear не найдены."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Не удалось прочитать исходную базу данных Dotclear 1.2."
+
 msgid "RSS or Atom feed import"
 msgstr "Импорт RSS или Atom feed"
 
@@ -1613,6 +1616,27 @@ msgstr "Пожалуйста, выберите файл экспорта WordPre
 
 msgid "WordPress tables not found."
 msgstr "Таблицы WordPress не найдены."
+
+msgid "Unable to read WordPress users."
+msgstr "Не удается прочитать данные о пользователях WordPress."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "Не удалось прочитать метаданные пользователя WordPress."
+
+msgid "Unable to read WordPress categories."
+msgstr "Не удается прочитать категории WordPress."
+
+msgid "Unable to read WordPress links."
+msgstr "Не удается прочитать ссылки WordPress."
+
+msgid "Unable to read WordPress posts."
+msgstr "Не удается прочитать записи WordPress."
+
+msgid "Unable to read WordPress terms."
+msgstr "Не удалось прочитать условия использования WordPress."
+
+msgid "Unable to read WordPress comments."
+msgstr "Не удается прочитать комментарии WordPress."
 
 msgid "Unable to read the WordPress export file."
 msgstr "Не удалось прочитать файл экспорта WordPress."
@@ -2450,9 +2474,6 @@ msgstr "Глобальные настройки"
 
 msgid "Widget's textareas"
 msgstr "Тексты виджета"
-
-msgid "Unable to initialize default widgets."
-msgstr "Невозможно инициализировать виджеты по умолчанию."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Боковые панели и их виджеты были сохранены."

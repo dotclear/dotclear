@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:31\n"
 "Last-Translator: \n"
 "Language-Team: Danish\n"
 "Language: da_DK\n"
@@ -1465,6 +1465,9 @@ msgstr "Afhængigt af størrelsen på din blog, kan det tage et par minutter."
 msgid "Dotclear tables not found."
 msgstr "Dotclear-tabellerne blev ikke fundet."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Det er ikke muligt at læse kildedatabasen til Dotclear 1.2."
+
 msgid "RSS or Atom feed import"
 msgstr "RSS - eller Atom- feed import"
 
@@ -1599,6 +1602,27 @@ msgstr "Vælg venligst en WordPress-eksportfil."
 
 msgid "WordPress tables not found."
 msgstr "WordPress-tabellerne blev ikke fundet."
+
+msgid "Unable to read WordPress users."
+msgstr "Det er ikke muligt at læse WordPress-brugere."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "Det er ikke muligt at læse WordPress-brugerens metadata."
+
+msgid "Unable to read WordPress categories."
+msgstr "Det er ikke muligt at læse WordPress-kategorier."
+
+msgid "Unable to read WordPress links."
+msgstr "Det er ikke muligt at læse WordPress-links."
+
+msgid "Unable to read WordPress posts."
+msgstr "Det er ikke muligt at læse WordPress-indlæg."
+
+msgid "Unable to read WordPress terms."
+msgstr "Det er ikke muligt at læse WordPress-vilkårene."
+
+msgid "Unable to read WordPress comments."
+msgstr "Det er ikke muligt at læse WordPress-kommentarer."
 
 msgid "Unable to read the WordPress export file."
 msgstr "Det er ikke muligt at læse WordPress-eksportfilen."
@@ -2424,9 +2448,6 @@ msgstr "Globale præferencer"
 
 msgid "Widget's textareas"
 msgstr "Widget's textareas"
-
-msgid "Unable to initialize default widgets."
-msgstr "Kan ikke initialisere standardwidgets."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Sidebars og deres widgets er blevet gemt."

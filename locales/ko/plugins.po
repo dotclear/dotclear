@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:32\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "Language: ko_KR\n"
@@ -1458,6 +1458,9 @@ msgstr "블로그 크기에 따라, 작업이 몇 분 걸릴 수도 있습니다
 msgid "Dotclear tables not found."
 msgstr "Dotclear 테이블을 찾을 수 없습니다."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Dotclear 1.2 소스 데이터베이스를 읽을 수 없습니다."
+
 msgid "RSS or Atom feed import"
 msgstr "RSS 또는 Atom 피드 가져오기"
 
@@ -1592,6 +1595,27 @@ msgstr "워드프레스 내보내기 파일을 선택해 주세요."
 
 msgid "WordPress tables not found."
 msgstr "워드프레스 테이블을 찾을 수 없습니다."
+
+msgid "Unable to read WordPress users."
+msgstr "워드프레스 사용자를 읽을 수 없습니다."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "워드프레스 사용자 메타데이터를 읽을 수 없습니다."
+
+msgid "Unable to read WordPress categories."
+msgstr "워드프레스 카테고리를 읽을 수 없습니다."
+
+msgid "Unable to read WordPress links."
+msgstr "워드프레스 링크를 읽을 수 없습니다."
+
+msgid "Unable to read WordPress posts."
+msgstr "워드프레스 게시물을 읽을 수 없습니다."
+
+msgid "Unable to read WordPress terms."
+msgstr "워드프레스 이용 약관을 읽을 수 없습니다."
+
+msgid "Unable to read WordPress comments."
+msgstr "워드프레스 댓글을 읽을 수 없습니다."
 
 msgid "Unable to read the WordPress export file."
 msgstr "워드프레스 내보내기 파일을 읽을 수 없습니다."
@@ -2411,9 +2435,6 @@ msgstr "글로벌 환경 설정"
 
 msgid "Widget's textareas"
 msgstr "위젯의 텍스트 영역"
-
-msgid "Unable to initialize default widgets."
-msgstr "기본 위젯을 초기화할 수 없습니다."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "사이드바 및 해당 위젯이 저장되었습니다."

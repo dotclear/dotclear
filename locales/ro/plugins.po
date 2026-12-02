@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:55\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:32\n"
 "Last-Translator: \n"
 "Language-Team: Romanian\n"
 "Language: ro_RO\n"
@@ -1472,6 +1472,9 @@ msgstr "În funcție de dimensiunea blogului tău, ar putea dura câteva minute.
 msgid "Dotclear tables not found."
 msgstr "Nu s-au găsit tabele Dotclear."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Nu se poate citi baza de date sursă Dotclear 1.2."
+
 msgid "RSS or Atom feed import"
 msgstr "Import feed RSS sau Atom"
 
@@ -1606,6 +1609,27 @@ msgstr "Vă rugăm să alegeți un fișier de export WordPress."
 
 msgid "WordPress tables not found."
 msgstr "Nu s-au găsit tabelele WordPress."
+
+msgid "Unable to read WordPress users."
+msgstr "Nu se pot citi utilizatorii WordPress."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "Nu se pot citi metadatele utilizatorului WordPress."
+
+msgid "Unable to read WordPress categories."
+msgstr "Nu se pot citi categoriile WordPress."
+
+msgid "Unable to read WordPress links."
+msgstr "Nu se pot citi linkurile WordPress."
+
+msgid "Unable to read WordPress posts."
+msgstr "Nu se pot citi postările de pe WordPress."
+
+msgid "Unable to read WordPress terms."
+msgstr "Nu se pot citi termenii și condițiile WordPress."
+
+msgid "Unable to read WordPress comments."
+msgstr "Nu se pot citi comentariile de pe WordPress."
 
 msgid "Unable to read the WordPress export file."
 msgstr "Nu se poate citi fișierul de export WordPress."
@@ -2437,9 +2461,6 @@ msgstr "Preferințe globale"
 
 msgid "Widget's textareas"
 msgstr "Zonele de text widget"
-
-msgid "Unable to initialize default widgets."
-msgstr "Imposibil de inițializat widget-urile implicite."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Sidebar-urile și widget-urile lor au fost salvate."

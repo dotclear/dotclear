@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:56\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:33\n"
 "Last-Translator: \n"
 "Language-Team: Swedish\n"
 "Language: sv_SE\n"
@@ -1465,6 +1465,9 @@ msgstr "Beroende på storleken på din blogg, kan det ta några minuter."
 msgid "Dotclear tables not found."
 msgstr "Dotclear-tabeller hittades inte."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Det går inte att läsa källdatabasen för Dotclear 1.2."
+
 msgid "RSS or Atom feed import"
 msgstr "Import av RSS eller Atom-flöde"
 
@@ -1599,6 +1602,27 @@ msgstr "Välj en WordPress-exportfil."
 
 msgid "WordPress tables not found."
 msgstr "WordPress-tabellerna hittades inte."
+
+msgid "Unable to read WordPress users."
+msgstr "Det går inte att läsa WordPress-användare."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "Det går inte att läsa WordPress-användarens metadata."
+
+msgid "Unable to read WordPress categories."
+msgstr "Det går inte att läsa in WordPress-kategorier."
+
+msgid "Unable to read WordPress links."
+msgstr "Det går inte att läsa WordPress-länkar."
+
+msgid "Unable to read WordPress posts."
+msgstr "Det går inte att läsa WordPress-inlägg."
+
+msgid "Unable to read WordPress terms."
+msgstr "Det går inte att läsa WordPress-villkoren."
+
+msgid "Unable to read WordPress comments."
+msgstr "Det går inte att läsa kommentarer i WordPress."
 
 msgid "Unable to read the WordPress export file."
 msgstr "Det går inte att läsa WordPress-exportfilen."
@@ -2424,9 +2448,6 @@ msgstr "Globala inställningar"
 
 msgid "Widget's textareas"
 msgstr "Widgetens textområden"
-
-msgid "Unable to initialize default widgets."
-msgstr "Det går inte att initiera standardwidgets."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Sidofält och deras widgetar har sparats."

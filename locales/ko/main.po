@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:20+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:14+0100\n"
+"PO-Revision-Date: 2026-12-02 10:32\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "Language: ko_KR\n"
@@ -4170,6 +4170,9 @@ msgstr "더 크게"
 msgid "Largest"
 msgstr "가장 큰"
 
+msgid "Icon"
+msgstr "아이콘"
+
 msgid "List"
 msgstr "목록"
 
@@ -4196,6 +4199,9 @@ msgstr "테마:"
 
 msgid "Activate enhanced uploader in media manager"
 msgstr "미디어 관리자에서 향상된 업로더 활성화"
+
+msgid "Display size of media icons:"
+msgstr "미디어 아이콘의 표시 크기:"
 
 msgid "Hide all secondary information and notes"
 msgstr "모든 보조 정보 및 메모 숨기기"

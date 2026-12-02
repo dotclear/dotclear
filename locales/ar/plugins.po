@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:31\n"
 "Last-Translator: \n"
 "Language-Team: Arabic\n"
 "Language: ar_SA\n"
@@ -1493,6 +1493,9 @@ msgstr "تبعاً لحجم مدونتك، قد يستغرق الأمر بضع �
 msgid "Dotclear tables not found."
 msgstr "لم يتم العثور على جداول Dotclear."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "تعذر قراءة قاعدة بيانات Dotclear 1.2 المصدرية."
+
 msgid "RSS or Atom feed import"
 msgstr "استيراد تغذية RSS أو Atom"
 
@@ -1627,6 +1630,27 @@ msgstr "يرجى اختيار ملف تصدير من ووردبريس."
 
 msgid "WordPress tables not found."
 msgstr "لم يتم العثور على جداول ووردبريس."
+
+msgid "Unable to read WordPress users."
+msgstr "يتعذر قراءة مستخدمي ووردبريس."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "تعذر قراءة البيانات الوصفية لمستخدم ووردبريس."
+
+msgid "Unable to read WordPress categories."
+msgstr "تعذر قراءة فئات ووردبريس."
+
+msgid "Unable to read WordPress links."
+msgstr "يتعذر قراءة روابط ووردبريس."
+
+msgid "Unable to read WordPress posts."
+msgstr "يتعذر قراءة منشورات ووردبريس."
+
+msgid "Unable to read WordPress terms."
+msgstr "تعذر قراءة شروط استخدام ووردبريس."
+
+msgid "Unable to read WordPress comments."
+msgstr "يتعذر قراءة تعليقات ووردبريس."
 
 msgid "Unable to read the WordPress export file."
 msgstr "تعذر قراءة ملف التصدير من ووردبريس."
@@ -2476,9 +2500,6 @@ msgstr "التفضيلات العالمية"
 
 msgid "Widget's textareas"
 msgstr "نص الأداة"
-
-msgid "Unable to initialize default widgets."
-msgstr "غير قادر على تهيئة الأدوات الافتراضية."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "تم حفظ الشريط الجانبي و الشريط الخاص به."

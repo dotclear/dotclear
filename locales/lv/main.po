@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:20+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:14+0100\n"
+"PO-Revision-Date: 2026-12-02 10:32\n"
 "Last-Translator: \n"
 "Language-Team: Latvian\n"
 "Language: lv_LV\n"
@@ -4248,6 +4248,9 @@ msgstr "Lielāks"
 msgid "Largest"
 msgstr "Lielākais"
 
+msgid "Icon"
+msgstr "Ikona"
+
 msgid "List"
 msgstr "Saraksts"
 
@@ -4274,6 +4277,9 @@ msgstr "Tēma:"
 
 msgid "Activate enhanced uploader in media manager"
 msgstr "Multivides pārvaldniekā aktivizējiet uzlaboto augšupielādētāju"
+
+msgid "Display size of media icons:"
+msgstr "Multivides ikonu attēlojuma izmērs:"
 
 msgid "Hide all secondary information and notes"
 msgstr "Slēpt visu sekundāro informāciju un piezīmes"

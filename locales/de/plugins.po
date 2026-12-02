@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:32\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -1465,6 +1465,9 @@ msgstr "Es kann je nach Größe deines Blogs einige Minuten dauern."
 msgid "Dotclear tables not found."
 msgstr "Dotclear-Tabellen wurden nicht gefunden."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Die Quelldatenbank von Dotclear 1.2 kann nicht gelesen werden."
+
 msgid "RSS or Atom feed import"
 msgstr "Import aus RSS oder Atom Feed"
 
@@ -1599,6 +1602,27 @@ msgstr "Bitte wählen Sie eine WordPress-Exportdatei aus."
 
 msgid "WordPress tables not found."
 msgstr "WordPress-Tabellen wurden nicht gefunden."
+
+msgid "Unable to read WordPress users."
+msgstr "WordPress-Benutzer können nicht gelesen werden."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "Die WordPress-Benutzermetadaten können nicht gelesen werden."
+
+msgid "Unable to read WordPress categories."
+msgstr "WordPress-Kategorien können nicht gelesen werden."
+
+msgid "Unable to read WordPress links."
+msgstr "WordPress-Links können nicht gelesen werden."
+
+msgid "Unable to read WordPress posts."
+msgstr "WordPress-Beiträge können nicht gelesen werden."
+
+msgid "Unable to read WordPress terms."
+msgstr "Die WordPress-Nutzungsbedingungen können nicht gelesen werden."
+
+msgid "Unable to read WordPress comments."
+msgstr "WordPress-Kommentare können nicht gelesen werden."
 
 msgid "Unable to read the WordPress export file."
 msgstr "Die WordPress-Exportdatei kann nicht gelesen werden."
@@ -2424,9 +2448,6 @@ msgstr "Globale Einstellungen"
 
 msgid "Widget's textareas"
 msgstr "Textbereich für Widgets"
-
-msgid "Unable to initialize default widgets."
-msgstr "Standard-Widgets können nicht initialisiert werden."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Sidebar mit Widgets wurden gespeichert."

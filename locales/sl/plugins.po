@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:56\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:33\n"
 "Last-Translator: \n"
 "Language-Team: Slovenian\n"
 "Language: sl_SI\n"
@@ -1479,6 +1479,9 @@ msgstr "Odvisno od velikosti vašega spletnega dnevnika lahko traja nekaj minut.
 msgid "Dotclear tables not found."
 msgstr "Tabele Dotclear niso bile najdene."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Ni mogoče prebrati izvorne zbirke podatkov Dotclear 1.2."
+
 msgid "RSS or Atom feed import"
 msgstr "Uvoz vira RSS ali Atom"
 
@@ -1613,6 +1616,27 @@ msgstr "Izberite datoteko za izvoz iz WordPressa."
 
 msgid "WordPress tables not found."
 msgstr "Tabele WordPressa niso bile najdene."
+
+msgid "Unable to read WordPress users."
+msgstr "Ne morem prebrati uporabnikov WordPressa."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "Ni mogoče prebrati metapodatkov uporabnika WordPressa."
+
+msgid "Unable to read WordPress categories."
+msgstr "Kategorij v WordPressu ni mogoče prebrati."
+
+msgid "Unable to read WordPress links."
+msgstr "Povezave WordPressa ni mogoče prebrati."
+
+msgid "Unable to read WordPress posts."
+msgstr "Ne morem prebrati objav v WordPressu."
+
+msgid "Unable to read WordPress terms."
+msgstr "Pogoji uporabe WordPressa se ne morejo prebrati."
+
+msgid "Unable to read WordPress comments."
+msgstr "Komentarjev v WordPressu ni mogoče prebrati."
 
 msgid "Unable to read the WordPress export file."
 msgstr "Datoteke za izvoz iz WordPressa ni mogoče prebrati."
@@ -2450,9 +2474,6 @@ msgstr "Globalne nastavitve"
 
 msgid "Widget's textareas"
 msgstr "Besedilna področja pripomočka"
-
-msgid "Unable to initialize default widgets."
-msgstr "Ni mogoče inicializirati privzetih pripomočkov."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Stranske vrstice in njihovi pripomočki so bili shranjeni."

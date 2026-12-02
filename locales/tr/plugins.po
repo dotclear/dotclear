@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:57\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:33\n"
 "Last-Translator: \n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
@@ -1465,6 +1465,9 @@ msgstr "Blogunuzun boyutuna bağlı olarak bu işlem birkaç dakika sürebilir."
 msgid "Dotclear tables not found."
 msgstr "Dotclear tabloları bulunamadı."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Dotclear 1.2 kaynak veritabanı okunamıyor."
+
 msgid "RSS or Atom feed import"
 msgstr "RSS veya Atom beslemesi içe aktarma"
 
@@ -1599,6 +1602,27 @@ msgstr "Lütfen bir WordPress dışa aktarma dosyası seçin."
 
 msgid "WordPress tables not found."
 msgstr "WordPress tabloları bulunamadı."
+
+msgid "Unable to read WordPress users."
+msgstr "WordPress kullanıcıları okunamıyor."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "WordPress kullanıcı meta verileri okunamıyor."
+
+msgid "Unable to read WordPress categories."
+msgstr "WordPress kategorileri okunamıyor."
+
+msgid "Unable to read WordPress links."
+msgstr "WordPress bağlantıları okunamıyor."
+
+msgid "Unable to read WordPress posts."
+msgstr "WordPress gönderileri okunamıyor."
+
+msgid "Unable to read WordPress terms."
+msgstr "WordPress kullanım koşulları okunamıyor."
+
+msgid "Unable to read WordPress comments."
+msgstr "WordPress yorumları okunamıyor."
 
 msgid "Unable to read the WordPress export file."
 msgstr "WordPress dışa aktarma dosyası okunamıyor."
@@ -2424,9 +2448,6 @@ msgstr "Küresel tercihler"
 
 msgid "Widget's textareas"
 msgstr "Widget'ın metin alanları"
-
-msgid "Unable to initialize default widgets."
-msgstr "Varsayılan widget'lar başlatılamıyor."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Kenar çubukları ve widget'ları kaydedildi."

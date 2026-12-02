@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:32\n"
 "Last-Translator: \n"
 "Language-Team: Lithuanian\n"
 "Language: lt_LT\n"
@@ -1479,6 +1479,9 @@ msgstr "Tai gali užtrukti iki kelių minučių priklausomai nuo jūsų blogo dy
 msgid "Dotclear tables not found."
 msgstr "Nerasta „Dotclear“ lentelių."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Nepavyko perskaityti „Dotclear 1.2“ šaltinio duomenų bazės."
+
 msgid "RSS or Atom feed import"
 msgstr "RSS arba \"Atom\" kanalo importas"
 
@@ -1613,6 +1616,27 @@ msgstr "Prašome pasirinkti „WordPress“ eksporto failą."
 
 msgid "WordPress tables not found."
 msgstr "WordPress lentelių nerasta."
+
+msgid "Unable to read WordPress users."
+msgstr "Nepavyksta nuskaityti „WordPress“ vartotojų."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "Nepavyko perskaityti „WordPress“ vartotojo metaduomenų."
+
+msgid "Unable to read WordPress categories."
+msgstr "Nepavyko perskaityti „WordPress“ kategorijų."
+
+msgid "Unable to read WordPress links."
+msgstr "Nepavyksta atidaryti „WordPress“ nuorodų."
+
+msgid "Unable to read WordPress posts."
+msgstr "Nepavyksta perskaityti „WordPress“ įrašų."
+
+msgid "Unable to read WordPress terms."
+msgstr "Nepavyko perskaityti „WordPress“ sąlygų."
+
+msgid "Unable to read WordPress comments."
+msgstr "Nepavyksta perskaityti „WordPress“ komentarų."
 
 msgid "Unable to read the WordPress export file."
 msgstr "Nepavyko atidaryti „WordPress“ eksporto failo."
@@ -2450,9 +2474,6 @@ msgstr "Visuotinės nuostatos"
 
 msgid "Widget's textareas"
 msgstr "Valdiklio tekstinės sritys"
-
-msgid "Unable to initialize default widgets."
-msgstr "Nepavyksta inicializuoti numatytųjų valdiklių."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Išsaugotos šoninės juostos ir jų valdikliai."
