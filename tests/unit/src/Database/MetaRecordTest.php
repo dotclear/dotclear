@@ -1199,6 +1199,7 @@ class MetaRecordTest extends TestCase
                 'true'     => true,
                 'false'    => false,
                 'unknown'  => null,
+                'float'    => 13.43,
             ],
         ];
 
@@ -1222,6 +1223,7 @@ class MetaRecordTest extends TestCase
                     'true',
                     'false',
                     'unknown',
+                    'float',
                 ],
                 'type' => [
                     'int',
@@ -1234,6 +1236,7 @@ class MetaRecordTest extends TestCase
                     'int',
                     'int',
                     'int',
+                    'float',
                 ],
             ],
         ];
@@ -1324,6 +1327,22 @@ class MetaRecordTest extends TestCase
         $this->assertSame(
             null,
             $record->boolField('unknown', true)
+        );
+        $this->assertSame(
+            13.43,
+            $record->floatField('float')
+        );
+        $this->assertSame(
+            13.43,
+            $record->floatField('float', true)
+        );
+        $this->assertSame(
+            0.0,
+            $record->floatField('null')
+        );
+        $this->assertSame(
+            null,
+            $record->floatField('null', true)
         );
     }
 

@@ -502,6 +502,25 @@ class MetaRecord implements Iterator, Countable
         return $null_allowed ? null : false;
     }
 
+    /**
+     * Get field value as float (or null if not float and $null_allowed is true)
+     *
+     * @since 2.41
+     *
+     * @param  string|int   $n              Field name|position
+     * @param  bool         $null_allowed   If true then return null if field has no value
+     *
+     * @return ($null_allowed is true ? null|float : float)
+     */
+    public function floatField(string|int $n, bool $null_allowed = false): ?float
+    {
+        if (is_numeric($value = $this->field($n))) {
+            return (float) $value;
+        }
+
+        return $null_allowed ? null : 0.0;
+    }
+
     // Methods valid on StaticRecord instance only
     // -------------------------------------------
 
