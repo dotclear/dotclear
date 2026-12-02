@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:20+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:14+0100\n"
+"PO-Revision-Date: 2026-12-02 10:31\n"
 "Last-Translator: \n"
 "Language-Team: Dutch\n"
 "Language: nl_NL\n"
@@ -4209,6 +4209,9 @@ msgstr "Groter"
 msgid "Largest"
 msgstr "Grootste"
 
+msgid "Icon"
+msgstr "Pictogram"
+
 msgid "List"
 msgstr "Lijst"
 
@@ -4235,6 +4238,9 @@ msgstr "Thema:"
 
 msgid "Activate enhanced uploader in media manager"
 msgstr "Verbeterde uploader activeren in mediabeheerder"
+
+msgid "Display size of media icons:"
+msgstr "Weergavegrootte van media-pictogrammen:"
 
 msgid "Hide all secondary information and notes"
 msgstr "Verberg alle secundaire informatie en notities"

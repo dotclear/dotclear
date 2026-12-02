@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:32\n"
 "Last-Translator: \n"
 "Language-Team: Latvian\n"
 "Language: lv_LV\n"
@@ -1472,6 +1472,9 @@ msgstr "Atkarībā no jūsu emuāra lieluma tas var ilgt dažas minūtes."
 msgid "Dotclear tables not found."
 msgstr "Dotclear tabulas nav atrastas."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Nav iespējams nolasīt Dotclear 1.2 avota datubāzi."
+
 msgid "RSS or Atom feed import"
 msgstr "RSS vai Atom plūsmas importēšana"
 
@@ -1606,6 +1609,27 @@ msgstr "Lūdzu, izvēlieties WordPress eksporta failu."
 
 msgid "WordPress tables not found."
 msgstr "WordPress tabulas nav atrastas."
+
+msgid "Unable to read WordPress users."
+msgstr "Nav iespējams nolasīt WordPress lietotājus."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "Nav iespējams nolasīt WordPress lietotāja metadatus."
+
+msgid "Unable to read WordPress categories."
+msgstr "Nav iespējams nolasīt WordPress kategorijas."
+
+msgid "Unable to read WordPress links."
+msgstr "Nav iespējams atvērt WordPress saites."
+
+msgid "Unable to read WordPress posts."
+msgstr "Nav iespējams lasīt WordPress ierakstus."
+
+msgid "Unable to read WordPress terms."
+msgstr "Nav iespējams nolasīt WordPress lietošanas noteikumus."
+
+msgid "Unable to read WordPress comments."
+msgstr "Nav iespējams lasīt WordPress komentārus."
 
 msgid "Unable to read the WordPress export file."
 msgstr "Nav iespējams atvērt WordPress eksporta failu."
@@ -2437,9 +2461,6 @@ msgstr "Globālās preferences"
 
 msgid "Widget's textareas"
 msgstr "Logrīka teksta apgabali"
-
-msgid "Unable to initialize default widgets."
-msgstr "Nevar inicializēt noklusējuma logrīkus."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Sānjoslas un to logrīki ir saglabāti."

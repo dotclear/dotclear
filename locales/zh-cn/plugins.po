@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:31\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh_CN\n"
@@ -1458,6 +1458,9 @@ msgstr "根据您博客的大小而不同，这将会花费一些时间。"
 msgid "Dotclear tables not found."
 msgstr "未找到 Dotclear 表格。"
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "无法读取 Dotclear 1.2 的源数据库。"
+
 msgid "RSS or Atom feed import"
 msgstr "RSS或Atom feed导入"
 
@@ -1592,6 +1595,27 @@ msgstr "请选择一个 WordPress 导出文件。"
 
 msgid "WordPress tables not found."
 msgstr "找不到 WordPress 表格。"
+
+msgid "Unable to read WordPress users."
+msgstr "无法读取 WordPress 用户信息。"
+
+msgid "Unable to read WordPress user metadata."
+msgstr "无法读取 WordPress 用户元数据。"
+
+msgid "Unable to read WordPress categories."
+msgstr "无法读取 WordPress 分类。"
+
+msgid "Unable to read WordPress links."
+msgstr "无法读取 WordPress 链接。"
+
+msgid "Unable to read WordPress posts."
+msgstr "无法读取 WordPress 文章。"
+
+msgid "Unable to read WordPress terms."
+msgstr "无法读取 WordPress 条款。"
+
+msgid "Unable to read WordPress comments."
+msgstr "无法读取 WordPress 评论。"
 
 msgid "Unable to read the WordPress export file."
 msgstr "无法读取 WordPress 导出文件。"
@@ -2411,9 +2435,6 @@ msgstr "全球偏好"
 
 msgid "Widget's textareas"
 msgstr "小工具的文本区域"
-
-msgid "Unable to initialize default widgets."
-msgstr "无法初始化默认部件。"
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "侧边栏和它们的小工具已经被保存。"

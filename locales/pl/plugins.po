@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:55\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:32\n"
 "Last-Translator: \n"
 "Language-Team: Polish\n"
 "Language: pl_PL\n"
@@ -1479,6 +1479,9 @@ msgstr "Zależnie od wielkości bloga, może to zająć nawet do kilku minut."
 msgid "Dotclear tables not found."
 msgstr "Nie znaleziono tabel Dotclear."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Nie można odczytać bazy danych źródłowej Dotclear 1.2."
+
 msgid "RSS or Atom feed import"
 msgstr "Import kanału RSS lub Atom"
 
@@ -1613,6 +1616,27 @@ msgstr "Proszę wybrać plik eksportu z WordPressa."
 
 msgid "WordPress tables not found."
 msgstr "Nie znaleziono tabel WordPressa."
+
+msgid "Unable to read WordPress users."
+msgstr "Nie można odczytać użytkowników WordPressa."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "Nie można odczytać metadanych użytkownika WordPressa."
+
+msgid "Unable to read WordPress categories."
+msgstr "Nie można odczytać kategorii WordPressa."
+
+msgid "Unable to read WordPress links."
+msgstr "Nie można odczytać linków WordPressa."
+
+msgid "Unable to read WordPress posts."
+msgstr "Nie można odczytać wpisów z WordPressa."
+
+msgid "Unable to read WordPress terms."
+msgstr "Nie można odczytać warunków korzystania z serwisu WordPress."
+
+msgid "Unable to read WordPress comments."
+msgstr "Nie można odczytać komentarzy z WordPressa."
 
 msgid "Unable to read the WordPress export file."
 msgstr "Nie można odczytać pliku eksportu z WordPressa."
@@ -2450,9 +2474,6 @@ msgstr "Ustawienia globalne"
 
 msgid "Widget's textareas"
 msgstr "Tekst widżetu"
-
-msgid "Unable to initialize default widgets."
-msgstr "Nie można zainicjować domyślnych widżetów."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Paski boczne i ich widżety zostały zapisane."

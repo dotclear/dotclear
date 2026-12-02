@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:31\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
 "Language: cs_CZ\n"
@@ -1479,6 +1479,9 @@ msgstr "V závislosti na velikosti vašeho blogu může tato operace zabrat pár
 msgid "Dotclear tables not found."
 msgstr "Tabulky Dotclear nebyly nalezeny."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Nelze načíst zdrojovou databázi Dotclear 1.2."
+
 msgid "RSS or Atom feed import"
 msgstr "RSS nebo Atom feed import"
 
@@ -1613,6 +1616,27 @@ msgstr "Vyberte prosím soubor pro export z WordPressu."
 
 msgid "WordPress tables not found."
 msgstr "Tabulky WordPressu nebyly nalezeny."
+
+msgid "Unable to read WordPress users."
+msgstr "Nelze načíst uživatele WordPressu."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "Nelze načíst metadata uživatele WordPressu."
+
+msgid "Unable to read WordPress categories."
+msgstr "Nelze načíst kategorie WordPressu."
+
+msgid "Unable to read WordPress links."
+msgstr "Nelze načíst odkazy WordPressu."
+
+msgid "Unable to read WordPress posts."
+msgstr "Nelze načíst příspěvky z WordPressu."
+
+msgid "Unable to read WordPress terms."
+msgstr "Nelze načíst podmínky používání WordPressu."
+
+msgid "Unable to read WordPress comments."
+msgstr "Nelze načíst komentáře z WordPressu."
 
 msgid "Unable to read the WordPress export file."
 msgstr "Nelze načíst exportní soubor z WordPressu."
@@ -2450,9 +2474,6 @@ msgstr "Globální nastavení"
 
 msgid "Widget's textareas"
 msgstr "Textová pole widgetu"
-
-msgid "Unable to initialize default widgets."
-msgstr "Nelze inicializovat výchozí widgety."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Boční panely a jejich widgety byly uloženy."

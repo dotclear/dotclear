@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:20+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:14+0100\n"
+"PO-Revision-Date: 2026-12-02 10:32\n"
 "Last-Translator: \n"
 "Language-Team: Hungarian\n"
 "Language: hu_HU\n"
@@ -4209,6 +4209,9 @@ msgstr "Nagyobb"
 msgid "Largest"
 msgstr "Legnagyobb"
 
+msgid "Icon"
+msgstr "Ikon"
+
 msgid "List"
 msgstr "Lista"
 
@@ -4235,6 +4238,9 @@ msgstr "Téma:"
 
 msgid "Activate enhanced uploader in media manager"
 msgstr "Fokozott feltöltő aktiválása a médiakezelőben"
+
+msgid "Display size of media icons:"
+msgstr "A médiaikonok megjelenítési mérete:"
 
 msgid "Hide all secondary information and notes"
 msgstr "Minden másodlagos információ és jegyzet elrejtése"

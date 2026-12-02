@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:32\n"
 "Last-Translator: \n"
 "Language-Team: Hungarian\n"
 "Language: hu_HU\n"
@@ -1465,6 +1465,9 @@ msgstr "A blogod méretétől függően ez akár pár percig is eltarthat."
 msgid "Dotclear tables not found."
 msgstr "A Dotclear táblák nem találhatók."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "A Dotclear 1.2 forrásadatbázis nem olvasható be."
+
 msgid "RSS or Atom feed import"
 msgstr "RSS vagy Atom feed importálása"
 
@@ -1599,6 +1602,27 @@ msgstr "Kérjük, válasszon ki egy WordPress-exportfájlt."
 
 msgid "WordPress tables not found."
 msgstr "A WordPress táblázatai nem találhatók."
+
+msgid "Unable to read WordPress users."
+msgstr "A WordPress-felhasználók adatai nem olvashatók."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "A WordPress-felhasználói metaadatok nem olvashatók be."
+
+msgid "Unable to read WordPress categories."
+msgstr "A WordPress-kategóriák nem olvashatók be."
+
+msgid "Unable to read WordPress links."
+msgstr "A WordPress-linkek nem olvashatók."
+
+msgid "Unable to read WordPress posts."
+msgstr "A WordPress-bejegyzések nem olvashatók."
+
+msgid "Unable to read WordPress terms."
+msgstr "A WordPress felhasználási feltételei nem olvashatók."
+
+msgid "Unable to read WordPress comments."
+msgstr "A WordPress-hozzászólások nem olvashatók."
 
 msgid "Unable to read the WordPress export file."
 msgstr "A WordPress-exportfájl nem olvasható."
@@ -2424,9 +2448,6 @@ msgstr "Globális preferenciák"
 
 msgid "Widget's textareas"
 msgstr "Widget szövegterületek"
-
-msgid "Unable to initialize default widgets."
-msgstr "Nem sikerült inicializálni az alapértelmezett widgeteket."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Az oldalsávok és widgetjeik mentésre kerültek."

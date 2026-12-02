@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:20+0100\n"
-"PO-Revision-Date: 2026-11-30 08:56\n"
+"POT-Creation-Date: 2026-12-02 11:14+0100\n"
+"PO-Revision-Date: 2026-12-02 10:33\n"
 "Last-Translator: \n"
 "Language-Team: Thai\n"
 "Language: th_TH\n"
@@ -4170,6 +4170,9 @@ msgstr "ใหญ่กว่า"
 msgid "Largest"
 msgstr "ใหญ่ที่สุด"
 
+msgid "Icon"
+msgstr "ไอคอน"
+
 msgid "List"
 msgstr "รายการ"
 
@@ -4196,6 +4199,9 @@ msgstr "ธีม:"
 
 msgid "Activate enhanced uploader in media manager"
 msgstr "เปิดใช้งานอัปโหลดเวอร์ชันปรับปรุงในตัวจัดการสื่อ"
+
+msgid "Display size of media icons:"
+msgstr "ขนาดการแสดงของไอคอนสื่อ:"
 
 msgid "Hide all secondary information and notes"
 msgstr "ซ่อนข้อมูลรองและบันทึกทั้งหมด"

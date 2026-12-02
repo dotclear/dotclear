@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:31\n"
 "Last-Translator: \n"
 "Language-Team: Dutch\n"
 "Language: nl_NL\n"
@@ -1465,6 +1465,9 @@ msgstr "Afhankelijk van de grootte van je blog kan dit enkele minuten duren."
 msgid "Dotclear tables not found."
 msgstr "Dotclear-tabellen niet gevonden."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "De brondatabase van Dotclear 1.2 kan niet worden gelezen."
+
 msgid "RSS or Atom feed import"
 msgstr "RSS of Atom feed importeren"
 
@@ -1599,6 +1602,27 @@ msgstr "Kies een WordPress-exportbestand."
 
 msgid "WordPress tables not found."
 msgstr "WordPress-tabellen niet gevonden."
+
+msgid "Unable to read WordPress users."
+msgstr "WordPress-gebruikers kunnen niet worden gelezen."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "De metagegevens van de WordPress-gebruiker kunnen niet worden gelezen."
+
+msgid "Unable to read WordPress categories."
+msgstr "WordPress-categorieën kunnen niet worden gelezen."
+
+msgid "Unable to read WordPress links."
+msgstr "WordPress-links kunnen niet worden gelezen."
+
+msgid "Unable to read WordPress posts."
+msgstr "WordPress-berichten kunnen niet worden gelezen."
+
+msgid "Unable to read WordPress terms."
+msgstr "De WordPress-voorwaarden kunnen niet worden gelezen."
+
+msgid "Unable to read WordPress comments."
+msgstr "WordPress-reacties kunnen niet worden gelezen."
 
 msgid "Unable to read the WordPress export file."
 msgstr "Het WordPress-exportbestand kan niet worden gelezen."
@@ -2424,9 +2448,6 @@ msgstr "Wereldwijde voorkeuren"
 
 msgid "Widget's textareas"
 msgstr "Tekstvelden van widgets"
-
-msgid "Unable to initialize default widgets."
-msgstr "Kan standaardwidgets niet initialiseren."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Zijbalken en hun widgets zijn opgeslagen."

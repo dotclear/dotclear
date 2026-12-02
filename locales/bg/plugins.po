@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:31\n"
 "Last-Translator: \n"
 "Language-Team: Bulgarian\n"
 "Language: bg_BG\n"
@@ -1465,6 +1465,9 @@ msgstr "В зависимост от размера на блога ви тов�
 msgid "Dotclear tables not found."
 msgstr "Не бяха открити таблици на Dotclear."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Не е възможно да се прочете изходната база данни на Dotclear 1.2."
+
 msgid "RSS or Atom feed import"
 msgstr "Импортиране на RSS или Atom емисии"
 
@@ -1599,6 +1602,27 @@ msgstr "Моля, изберете файл за експортиране от W
 
 msgid "WordPress tables not found."
 msgstr "Не бяха открити таблици на WordPress."
+
+msgid "Unable to read WordPress users."
+msgstr "Не е възможно да се прочетат потребителите на WordPress."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "Не е възможно да се прочетат метаданните на потребителя в WordPress."
+
+msgid "Unable to read WordPress categories."
+msgstr "Не е възможно да се прочетат категориите на WordPress."
+
+msgid "Unable to read WordPress links."
+msgstr "Не е възможно да се прочетат връзките към WordPress."
+
+msgid "Unable to read WordPress posts."
+msgstr "Не е възможно да се прочетат публикациите в WordPress."
+
+msgid "Unable to read WordPress terms."
+msgstr "Не е възможно да се прочетат условията на WordPress."
+
+msgid "Unable to read WordPress comments."
+msgstr "Не е възможно да се прочетат коментарите в WordPress."
 
 msgid "Unable to read the WordPress export file."
 msgstr "Не е възможно да се прочете файлът за експортиране от WordPress."
@@ -2424,9 +2448,6 @@ msgstr "Глобални предпочитания"
 
 msgid "Widget's textareas"
 msgstr "Текстови области на уиджета"
-
-msgid "Unable to initialize default widgets."
-msgstr "Не е възможно да се инициализират уиджетите по подразбиране."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Страничните ленти и техните уиджети са запазени."

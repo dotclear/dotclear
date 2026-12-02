@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:56\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:33\n"
 "Last-Translator: \n"
 "Language-Team: Spanish\n"
 "Language: es_ES\n"
@@ -1465,6 +1465,9 @@ msgstr "Según el tamaño de su blog, esta operación puede tardar unos minutos.
 msgid "Dotclear tables not found."
 msgstr "No se han encontrado las tablas de Dotclear."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "No se puede leer la base de datos de origen de Dotclear 1.2."
+
 msgid "RSS or Atom feed import"
 msgstr "Importación de fuentes RSS o Atom"
 
@@ -1599,6 +1602,27 @@ msgstr "Elige un archivo de exportación de WordPress."
 
 msgid "WordPress tables not found."
 msgstr "No se han encontrado las tablas de WordPress."
+
+msgid "Unable to read WordPress users."
+msgstr "No se pueden leer los usuarios de WordPress."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "No se pueden leer los metadatos de los usuarios de WordPress."
+
+msgid "Unable to read WordPress categories."
+msgstr "No se pueden leer las categorías de WordPress."
+
+msgid "Unable to read WordPress links."
+msgstr "No se pueden leer los enlaces de WordPress."
+
+msgid "Unable to read WordPress posts."
+msgstr "No se pueden leer las entradas de WordPress."
+
+msgid "Unable to read WordPress terms."
+msgstr "No se pueden leer los términos de WordPress."
+
+msgid "Unable to read WordPress comments."
+msgstr "No se pueden leer los comentarios de WordPress."
 
 msgid "Unable to read the WordPress export file."
 msgstr "No se puede leer el archivo de exportación de WordPress."
@@ -2424,9 +2448,6 @@ msgstr "Preferencias globales"
 
 msgid "Widget's textareas"
 msgstr "Áreas de texto del widget"
-
-msgid "Unable to initialize default widgets."
-msgstr "No se pueden inicializar los widgets por defecto."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Se han guardado las barras laterales y sus widgets."

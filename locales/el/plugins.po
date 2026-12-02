@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:32\n"
 "Last-Translator: \n"
 "Language-Team: Greek\n"
 "Language: el_GR\n"
@@ -1465,6 +1465,9 @@ msgstr "Ανάλογα με το μέγεθος του ιστολογίου σα
 msgid "Dotclear tables not found."
 msgstr "Δεν εντοπίστηκαν πίνακες Dotclear."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Δεν είναι δυνατή η ανάγνωση της βάσης δεδομένων πηγής του Dotclear 1.2."
+
 msgid "RSS or Atom feed import"
 msgstr "Εισαγωγή ροής RSS ή Atom"
 
@@ -1599,6 +1602,27 @@ msgstr "Παρακαλώ επιλέξτε ένα αρχείο εξαγωγής W
 
 msgid "WordPress tables not found."
 msgstr "Δεν εντοπίστηκαν πίνακες WordPress."
+
+msgid "Unable to read WordPress users."
+msgstr "Δεν είναι δυνατή η ανάγνωση των χρηστών του WordPress."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "Δεν είναι δυνατή η ανάγνωση των μεταδεδομένων χρήστη του WordPress."
+
+msgid "Unable to read WordPress categories."
+msgstr "Δεν είναι δυνατή η ανάγνωση των κατηγοριών του WordPress."
+
+msgid "Unable to read WordPress links."
+msgstr "Δεν είναι δυνατή η ανάγνωση των συνδέσμων του WordPress."
+
+msgid "Unable to read WordPress posts."
+msgstr "Δεν είναι δυνατή η ανάγνωση των αναρτήσεων του WordPress."
+
+msgid "Unable to read WordPress terms."
+msgstr "Δεν είναι δυνατή η ανάγνωση των όρων χρήσης του WordPress."
+
+msgid "Unable to read WordPress comments."
+msgstr "Δεν είναι δυνατή η ανάγνωση των σχολίων του WordPress."
 
 msgid "Unable to read the WordPress export file."
 msgstr "Δεν είναι δυνατή η ανάγνωση του αρχείου εξαγωγής του WordPress."
@@ -2424,9 +2448,6 @@ msgstr "Γενικές προτιμήσεις"
 
 msgid "Widget's textareas"
 msgstr "textareas του widget"
-
-msgid "Unable to initialize default widgets."
-msgstr "Αδυναμία αρχικοποίησης προεπιλεγμένων γραφικών συστατικών."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Οι πλαϊνές μπάρες και τα widget τους έχουν αποθηκευτεί."

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:07+0100\n"
-"PO-Revision-Date: 2026-11-30 08:54\n"
+"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"PO-Revision-Date: 2026-12-02 10:31\n"
 "Last-Translator: \n"
 "Language-Team: Estonian\n"
 "Language: et_EE\n"
@@ -1465,6 +1465,9 @@ msgstr "Sõltuvalt teie blogi suurusest võib see võtta paar minutit."
 msgid "Dotclear tables not found."
 msgstr "Dotclear-tabelid puuduvad."
 
+msgid "Unable to read Dotclear 1.2 source database."
+msgstr "Dotclear 1.2 lähtekoodi andmebaasi ei õnnestunud lugeda."
+
 msgid "RSS or Atom feed import"
 msgstr "RSS- või Atom-voo importimine"
 
@@ -1599,6 +1602,27 @@ msgstr "Palun valige WordPressi ekspordifail."
 
 msgid "WordPress tables not found."
 msgstr "WordPressi tabeleid ei leitud."
+
+msgid "Unable to read WordPress users."
+msgstr "WordPressi kasutajaid ei õnnestu lugeda."
+
+msgid "Unable to read WordPress user metadata."
+msgstr "WordPressi kasutaja metaandmeid ei õnnestunud lugeda."
+
+msgid "Unable to read WordPress categories."
+msgstr "WordPressi kategooriaid ei õnnestu lugeda."
+
+msgid "Unable to read WordPress links."
+msgstr "WordPressi linke ei õnnestu lugeda."
+
+msgid "Unable to read WordPress posts."
+msgstr "WordPressi postitusi ei õnnestu lugeda."
+
+msgid "Unable to read WordPress terms."
+msgstr "WordPressi kasutustingimusi ei õnnestu lugeda."
+
+msgid "Unable to read WordPress comments."
+msgstr "WordPressi kommentaare ei õnnestu lugeda."
 
 msgid "Unable to read the WordPress export file."
 msgstr "WordPressi ekspordifaili ei õnnestunud lugeda."
@@ -2424,9 +2448,6 @@ msgstr "Globaalsed eelistused"
 
 msgid "Widget's textareas"
 msgstr "Vidinate tekstialad"
-
-msgid "Unable to initialize default widgets."
-msgstr "Ei ole võimalik vaikimisi vidinaid initsialiseerida."
 
 msgid "Sidebars and their widgets have been saved."
 msgstr "Külgribad ja nende vidinad on salvestatud."
