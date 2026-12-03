@@ -652,9 +652,11 @@ class FlatImportV2 extends FlatBackup
 
     private function insertMedia(FlatBackupItem $media): void
     {
+        $media_id = is_numeric($media_id = $media->media_id) ? (int) $media_id : 0;
+
         $this->cur_media->clean();
 
-        $this->cur_media->setIntField('media_id', is_numeric($media->media_id) ? (int) $media->media_id : 0);
+        $this->cur_media->setIntField('media_id', $media_id);
         $this->cur_media->setStrField('user_id', is_string($media->user_id) ? $media->user_id : '');
         $this->cur_media->setStrField('media_path', is_string($media->media_path) ? $media->media_path : '');
         $this->cur_media->setStrField('media_title', is_string($media->media_title) ? $media->media_title : '');
@@ -673,17 +675,28 @@ class FlatImportV2 extends FlatBackup
 
         $this->cur_media->setStrField('media_dir', $media_dir);
 
-        if (!$this->mediaExists()) {
+        if (!$this->mediaFileExists() && !$this->mediaIdExists($media_id)) {
             $this->cur_media->insert();
         }
     }
 
     private function insertPostMedia(FlatBackupItem $post_media): void
     {
+        $post_id  = is_numeric($post_id = $post_media->post_id) ? (int) $post_id : 0;
+        $media_id = is_numeric($media_id = $post_media->media_id) ? (int) $media_id : 0;
+
+        if ($media_id === 0 || $post_id === 0) {
+            return;
+        }
+
+        if (!$this->mediaIdExists($media_id) || !$this->postExists($post_id)) {
+            return;
+        }
+
         $this->cur_post_media->clean();
 
-        $this->cur_post_media->setIntField('media_id', is_numeric($post_media->media_id) ? (int) $post_media->media_id : 0);
-        $this->cur_post_media->setIntField('post_id', is_numeric($post_media->post_id) ? (int) $post_media->post_id : 0);
+        $this->cur_post_media->setIntField('media_id', $media_id);
+        $this->cur_post_media->setIntField('post_id', $post_id);
 
         $this->cur_post_media->insert();
     }
@@ -979,16 +992,42 @@ class FlatImportV2 extends FlatBackup
         return $sql->select()?->isEmpty() === false;
     }
 
-    private function mediaExists(): bool
+    private function mediaFileExists(): bool
     {
-        $media_id = $this->cur_media->intField('media_id');
+        $media_path = $this->cur_media->strField('media_path');
+        $media_file = $this->cur_media->strField('media_file');
 
         $sql = new SelectStatement();
 
         return $sql
             ->column('media_id')
             ->from($this->prefix . App::postMedia()::MEDIA_TABLE_NAME)
+            ->where('media_path = ' . $sql->quote($media_path))
+            ->and('media_file = ' . $sql->quote($media_file))
+            ->select()
+            ?->isEmpty() === false;
+    }
+
+    private function mediaIdExists(int $media_id): bool
+    {
+        $sql = new SelectStatement();
+
+        return $sql
+            ->column('media_id')
+            ->from($this->prefix . App::postMedia()::MEDIA_TABLE_NAME)
             ->where('media_id = ' . $media_id)
+            ->select()
+            ?->isEmpty() === false;
+    }
+
+    private function postExists(int $post_id): bool
+    {
+        $sql = new SelectStatement();
+
+        return $sql
+            ->column('post_id')
+            ->from($this->prefix . App::blog()::POST_TABLE_NAME)
+            ->where('post_id = ' . $post_id)
             ->select()
             ?->isEmpty() === false;
     }
