@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dotclear 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 08:33+0100\n"
+"POT-Creation-Date: 2026-12-04 18:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -885,7 +885,7 @@ msgstr ""
 msgid "Display options"
 msgstr ""
 
-#: src/Core/Backend/Filter/Filters.php:498 src/Core/Backend/Page.php:1756
+#: src/Core/Backend/Filter/Filters.php:498 src/Core/Backend/Page.php:1757
 msgid "Show filters and display options"
 msgstr ""
 
@@ -1530,7 +1530,7 @@ msgstr ""
 msgid "Your password:"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1989 src/Core/Backend/Page.php:1712
+#: src/Core/Backend/ModulesList.php:1989 src/Core/Backend/Page.php:1713
 #: src/Process/Backend/Media.php:887
 msgid "Upload"
 msgstr ""
@@ -1568,7 +1568,7 @@ msgid "Back"
 msgstr ""
 
 #: src/Core/Backend/Notices.php:126 src/Core/Backend/Page.php:1507
-#: src/Core/Backend/Page.php:1707 src/Core/Upgrade/Notices.php:50
+#: src/Core/Backend/Page.php:1708 src/Core/Upgrade/Notices.php:50
 #: src/Process/Backend/Home.php:342
 msgid "Error:"
 msgstr ""
@@ -1579,15 +1579,20 @@ msgstr ""
 msgid "Errors:"
 msgstr ""
 
-#: src/Core/Backend/Notices.php:423 src/Core/Backend/Notices.php:464
+#: src/Core/Backend/Notices.php:423 src/Core/Backend/Notices.php:465
 msgid "%H:%M:%S"
 msgstr ""
 
-#: src/Core/Backend/Notices.php:434 src/Core/Backend/Notices.php:478
-#: src/Core/Backend/Notices.php:488 src/Core/Backend/Page.php:1553
+#: src/Core/Backend/Notices.php:434 src/Core/Backend/Notices.php:479
+#: src/Core/Backend/Notices.php:490 src/Core/Backend/Page.php:1553
 #: src/Process/Backend/Categories.php:414 src/Process/Backend/Post.php:1181
 #: src/Process/Backend/Post.php:1318 src/Process/Backend/PostsPopup.php:151
 msgid "Ok"
+msgstr ""
+
+#: src/Core/Backend/Notices.php:436 src/Core/Backend/Notices.php:481
+#: src/Core/Backend/Notices.php:492 src/Core/Backend/Page.php:1554
+msgid "Close the notice"
 msgstr ""
 
 #: src/Core/Backend/Page.php:168 src/Process/Backend/User.php:682
@@ -1912,131 +1917,131 @@ msgstr ""
 msgid "Help:"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1555
+#: src/Core/Backend/Page.php:1556
 msgid "Show password"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1556
+#: src/Core/Backend/Page.php:1557
 msgid "Hide password"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1558
+#: src/Core/Backend/Page.php:1559
 msgid "Reset to now"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1559
+#: src/Core/Backend/Page.php:1560
 msgid "The publication date has changed. Reset the base name of the entry URL?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1560
+#: src/Core/Backend/Page.php:1561
 msgid "The publication title has changed. Reset the base name of the entry URL?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1562
+#: src/Core/Backend/Page.php:1563
 msgid "An ad blocker has been detected on this Dotclear dashboard (Ghostery, Adblock plus, uBlock origin, …) and it may interfere with some features. In this case you should disable it. Note that this detection may be disabled in your preferences."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1566
+#: src/Core/Backend/Page.php:1567
 msgid "Dotclear update available"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1622
+#: src/Core/Backend/Page.php:1623
 msgid "You have unsaved changes."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1623
+#: src/Core/Backend/Page.php:1624
 msgid "your battery charge seems low (%d%) and you have unsaved changes, you should save them."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1654
+#: src/Core/Backend/Page.php:1655
 msgid "Use my passkey"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1655
+#: src/Core/Backend/Page.php:1656
 msgid "You can also use your passkey instead."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1656
+#: src/Core/Backend/Page.php:1657
 msgid "Passkey verified, password is not needed."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1657 src/Process/Backend/Auth.php:518
+#: src/Core/Backend/Page.php:1658 src/Process/Backend/Auth.php:518
 msgid "Failed to authenticate with passkey."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1658 src/Process/Backend/Auth.php:519
+#: src/Core/Backend/Page.php:1659 src/Process/Backend/Auth.php:519
 msgid "Passkey authentication was cancelled or has timed out."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1697
+#: src/Core/Backend/Page.php:1698
 msgid "Temporarily activate enhanced uploader"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1698
+#: src/Core/Backend/Page.php:1699
 msgid "Temporarily disable enhanced uploader"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1703
+#: src/Core/Backend/Page.php:1704
 msgid "Limit exceeded."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1704
+#: src/Core/Backend/Page.php:1705
 msgid "File size exceeds allowed limit."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1705
+#: src/Core/Backend/Page.php:1706
 msgid "Canceled."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1706
+#: src/Core/Backend/Page.php:1707
 msgid "HTTP Error:"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1708 src/Process/Backend/Media.php:830
+#: src/Core/Backend/Page.php:1709 src/Process/Backend/Media.php:830
 msgid "Choose file"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1709 src/Process/Backend/Media.php:836
+#: src/Core/Backend/Page.php:1710 src/Process/Backend/Media.php:836
 msgid "Choose files"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1710 src/Process/Backend/LinkPopup.php:125
+#: src/Core/Backend/Page.php:1711 src/Process/Backend/LinkPopup.php:125
 #: src/Process/Backend/Media.php:360 src/Process/Backend/MediaItem.php:629
 #: src/Process/Backend/MediaItem.php:884 src/Process/Backend/Post.php:1081
 #: src/Process/Backend/PostMedia.php:136
 msgid "Cancel"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1711
+#: src/Core/Backend/Page.php:1712
 msgid "Clean"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1713
+#: src/Core/Backend/Page.php:1714
 msgid "Send"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1714
+#: src/Core/Backend/Page.php:1715
 msgid "File successfully uploaded."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1715
+#: src/Core/Backend/Page.php:1716
 msgid "No file in queue."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1716
+#: src/Core/Backend/Page.php:1717
 msgid "1 file in queue."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1717
+#: src/Core/Backend/Page.php:1718
 #, php-format
 msgid "%d files in queue."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1718
+#: src/Core/Backend/Page.php:1719
 msgid "Queue error:"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1757
+#: src/Core/Backend/Page.php:1758
 msgid "Cancel filters and display options"
 msgstr ""
 

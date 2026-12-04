@@ -1550,7 +1550,8 @@ class Page
             'module_section' => __('Section:'),
             'module_tags'    => __('Tags:'),
 
-            'close_notice' => __('Ok'),
+            'close_notice'       => __('Ok'),
+            'close_notice_label' => __('Close the notice'),
 
             'show_password' => __('Show password'),
             'hide_password' => __('Hide password'),

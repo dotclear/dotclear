@@ -104,7 +104,7 @@ dotclear.ready(() => {
         (error) => {
           formQuickEntry.append(
             dotclear.htmlToNode(
-              `<p class="error"><strong>${dotclear.msg.error}</strong> ${error}<button class="close-notice">${dotclear.msg.close_notice}</button></p>`,
+              `<p class="error"><strong>${dotclear.msg.error}</strong> ${error}<button class="close-notice" aria-label="${dotclear.msg.close_notice_label}">${dotclear.msg.close_notice}</button></p>`,
             ),
           );
         },

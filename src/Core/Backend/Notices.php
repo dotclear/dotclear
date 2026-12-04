@@ -432,7 +432,8 @@ class Notices
                 $timestamp,
                 (new Text(null, $text)),
                 (new Btn(null, __('Ok')))
-                    ->class('close-notice'),
+                    ->class('close-notice')
+                    ->ariaLabel(__('Close the notice')),
             ])
         ->render();
     }
@@ -476,7 +477,8 @@ class Notices
                                 (new Text(null, $msg)),
                             ]),
                         (new Btn(null, __('Ok')))
-                            ->class('close-notice'),
+                            ->class('close-notice')
+                            ->ariaLabel(__('Close the notice')),
                     ]) :
                 (new Set())
                     ->items([
@@ -486,7 +488,8 @@ class Notices
                                 $ts,
                                 (new Text(null, $msg)),
                                 (new Btn(null, __('Ok')))
-                                    ->class('close-notice'),
+                                    ->class('close-notice')
+                                    ->ariaLabel(__('Close the notice')),
                             ]),
                     ]);
 
