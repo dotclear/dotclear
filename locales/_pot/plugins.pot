@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dotclear 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:18+0100\n"
+"POT-Creation-Date: 2026-12-04 11:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1972,7 +1972,7 @@ msgstr ""
 msgid "File is not a full export."
 msgstr ""
 
-#: plugins/importExport/src/FlatImportV2.php:892
+#: plugins/importExport/src/FlatImportV2.php:906
 #, php-format
 msgid "ID of \"%3$s\" does not match on record \"%1$s\" at line %2$s of backup file."
 msgstr ""
@@ -1993,7 +1993,7 @@ msgstr ""
 
 #: plugins/importExport/src/Manage.php:168
 #: plugins/maintenance/src/Backend.php:27
-#: plugins/maintenance/src/BackendBehaviors.php:230
+#: plugins/maintenance/src/BackendBehaviors.php:231
 msgid "Maintenance"
 msgstr ""
 
@@ -2423,14 +2423,14 @@ msgstr ""
 msgid "Translations"
 msgstr ""
 
-#: plugins/maintenance/src/BackendBehaviors.php:96
+#: plugins/maintenance/src/BackendBehaviors.php:97
 #, php-format
 msgid "One <a href=\"%2$s\">maintenance task</a> to execute."
 msgid_plural "%1$s <a href=\"%2$s\">maintenance tasks</a> to execute."
 msgstr[0] ""
 msgstr[1] ""
 
-#: plugins/maintenance/src/BackendBehaviors.php:173
+#: plugins/maintenance/src/BackendBehaviors.php:174
 #: plugins/maintenance/src/Rest.php:88
 #, php-format
 msgid "One task to execute"
@@ -2438,33 +2438,33 @@ msgid_plural "%s tasks to execute"
 msgstr[0] ""
 msgstr[1] ""
 
-#: plugins/maintenance/src/BackendBehaviors.php:212
+#: plugins/maintenance/src/BackendBehaviors.php:213
 #: plugins/maintenance/src/Manage.php:387
 msgid "This task has never been executed."
 msgstr ""
 
-#: plugins/maintenance/src/BackendBehaviors.php:215
+#: plugins/maintenance/src/BackendBehaviors.php:216
 #: plugins/maintenance/src/Manage.php:391
 #, php-format
 msgid "Last execution of this task was on %s."
 msgstr ""
 
-#: plugins/maintenance/src/BackendBehaviors.php:233
+#: plugins/maintenance/src/BackendBehaviors.php:234
 #, php-format
 msgid "There is a task to execute."
 msgid_plural "There are %s tasks to execute."
 msgstr[0] ""
 msgstr[1] ""
 
-#: plugins/maintenance/src/BackendBehaviors.php:240
+#: plugins/maintenance/src/BackendBehaviors.php:241
 msgid "Manage tasks"
 msgstr ""
 
-#: plugins/maintenance/src/BackendBehaviors.php:264
+#: plugins/maintenance/src/BackendBehaviors.php:265
 msgid "Display overdue tasks counter on maintenance dashboard icon"
 msgstr ""
 
-#: plugins/maintenance/src/BackendBehaviors.php:270
+#: plugins/maintenance/src/BackendBehaviors.php:271
 msgid "Display overdue tasks list on dashboard items"
 msgstr ""
 
@@ -2709,6 +2709,22 @@ msgstr ""
 
 #: plugins/maintenance/src/Task/Logs.php:47
 msgid "Logs record all activity and connection to your blog history. Unless you need to keep this history, consider deleting these logs from time to time."
+msgstr ""
+
+#: plugins/maintenance/src/Task/NullPasswords.php:38
+msgid "Verify empty passwords in entries"
+msgstr ""
+
+#: plugins/maintenance/src/Task/NullPasswords.php:39
+msgid "Empty passwords in entries have been verified."
+msgstr ""
+
+#: plugins/maintenance/src/Task/NullPasswords.php:40
+msgid "Failed to verify empty passwords in entries."
+msgstr ""
+
+#: plugins/maintenance/src/Task/NullPasswords.php:42
+msgid "Verify that empty passwords are stored in correct format. This operation can be useful when importing from another blog platform (or when migrating from Dotclear 1 to Dotclear 2, or from an older version of Dotclear)."
 msgstr ""
 
 #: plugins/maintenance/src/Task/SynchPostMeta.php:55

@@ -65,6 +65,7 @@ class BackendBehaviors
             ->addTask(Task\IndexComments::class)
             ->addTask(Task\CountComments::class)
             ->addTask(Task\SynchPostMeta::class)
+            ->addTask(Task\NullPasswords::class)
             ->addTask(Task\Logs::class)
             ->addTask(Task\Vacuum::class)
             ->addTask(Task\ZipMedia::class)

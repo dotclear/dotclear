@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dotclear 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:14+0100\n"
+"POT-Creation-Date: 2026-12-04 08:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2333,35 +2333,35 @@ msgstr ""
 msgid "Empty entry URL"
 msgstr ""
 
-#: src/Core/Blog.php:2705
+#: src/Core/Blog.php:2706
 msgid "You are not allowed to update comments."
 msgstr ""
 
-#: src/Core/Blog.php:2709 src/Core/Blog.php:2715 src/Core/Blog.php:2832
+#: src/Core/Blog.php:2710 src/Core/Blog.php:2716 src/Core/Blog.php:2833
 msgid "No such comment ID."
 msgstr ""
 
-#: src/Core/Blog.php:2722
+#: src/Core/Blog.php:2723
 msgid "You are not allowed to update this comment."
 msgstr ""
 
-#: src/Core/Blog.php:2785
+#: src/Core/Blog.php:2786
 msgid "You are not allowed to change this comment's status."
 msgstr ""
 
-#: src/Core/Blog.php:2826 src/Core/Blog.php:2880
+#: src/Core/Blog.php:2827 src/Core/Blog.php:2881
 msgid "You are not allowed to delete comments."
 msgstr ""
 
-#: src/Core/Blog.php:2915
+#: src/Core/Blog.php:2916
 msgid "You must provide a comment."
 msgstr ""
 
-#: src/Core/Blog.php:2919
+#: src/Core/Blog.php:2920
 msgid "You must provide an author name."
 msgstr ""
 
-#: src/Core/Blog.php:2923
+#: src/Core/Blog.php:2924
 msgid "Email address is not valid."
 msgstr ""
 
