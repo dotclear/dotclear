@@ -2404,7 +2404,8 @@ class Blog implements BlogInterface
             }
 
             if ($this->without_password) {
-                $and[] = 'post_password IS NULL';
+                // Treat an empty password as no password (legacy imports may store '' instead of NULL).
+                $and[] = $sql->orGroup(['post_password IS NULL', 'post_password = ' . $sql->quote('')]);
             }
 
             $or = [$sql->andGroup($and)];

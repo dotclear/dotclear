@@ -603,7 +603,8 @@ class FlatImportV2 extends FlatBackup
             $cat_id = null;
         }
 
-        $post_password = is_string($post->post_password) ? $post->post_password : null;
+        // A flat export stores SQL NULL as an empty string; restore NULL for nullable fields.
+        $post_password = is_string($post->post_password) && $post->post_password !== '' ? $post->post_password : null;
 
         $this->cur_post->setIntField('post_id', is_numeric($post->post_id) ? (int) $post->post_id : 0);
         $this->cur_post->setStrField('blog_id', is_string($post->blog_id) ? $post->blog_id : '');
@@ -616,7 +617,7 @@ class FlatImportV2 extends FlatBackup
         $this->cur_post->setStrField('post_type', is_string($post->post_type) ? $post->post_type : '');
         $this->cur_post->setStrField('post_format', is_string($post->post_format) ? $post->post_format : '');
         $this->cur_post->setStrField('post_url', is_string($post->post_url) ? $post->post_url : '');
-        $this->cur_post->setStrField('post_lang', is_string($post->post_lang) ? $post->post_lang : '');
+        $this->cur_post->setStrField('post_lang', is_string($post->post_lang) && $post->post_lang !== '' ? $post->post_lang : null);
         $this->cur_post->setStrField('post_title', is_string($post->post_title) ? $post->post_title : '');
         $this->cur_post->setStrField('post_excerpt', is_string($post->post_excerpt) ? $post->post_excerpt : '');
         $this->cur_post->setStrField('post_excerpt_xhtml', is_string($post->post_excerpt_xhtml) ? $post->post_excerpt_xhtml : '');

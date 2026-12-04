@@ -786,7 +786,7 @@ class ModuleImportDc1 extends Module
         $cur->setBoolField('post_selected', $post_selected);
         $cur->setBoolField('post_open_comment', $post_open_comment);
         $cur->setBoolField('post_open_tb', $post_open_tb);
-        $cur->setStrField('post_lang', $post_lang);
+        $cur->setStrField('post_lang', $post_lang !== '' ? $post_lang : null);
 
         $cur->setStrField('post_words', implode(' ', Txt::splitWords(
             $cur->strField('post_title') . ' ' .
