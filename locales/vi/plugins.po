@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:18+0100\n"
-"PO-Revision-Date: 2026-12-02 10:34\n"
+"POT-Creation-Date: 2026-12-04 11:39+0100\n"
+"PO-Revision-Date: 2026-12-04 10:56\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "Language: vi_VN\n"
@@ -1862,6 +1862,18 @@ msgstr "Không thể xóa nhật ký."
 
 msgid "Logs record all activity and connection to your blog history. Unless you need to keep this history, consider deleting these logs from time to time."
 msgstr "Nhật ký ghi lại tất cả hoạt động và kết nối đến lịch sử blog của bạn. Trừ khi bạn cần giữ lại lịch sử này, hãy cân nhắc xóa các nhật ký này định kỳ."
+
+msgid "Verify empty passwords in entries"
+msgstr "Kiểm tra xem các mục có mật khẩu trống hay không"
+
+msgid "Empty passwords in entries have been verified."
+msgstr "Các mục có mật khẩu trống đã được xác minh."
+
+msgid "Failed to verify empty passwords in entries."
+msgstr "Không thể xác minh các mật khẩu trống trong các mục nhập."
+
+msgid "Verify that empty passwords are stored in correct format. This operation can be useful when importing from another blog platform (or when migrating from Dotclear 1 to Dotclear 2, or from an older version of Dotclear)."
+msgstr "Hãy kiểm tra xem các mật khẩu trống có được lưu trữ theo định dạng chính xác hay không. Thao tác này có thể hữu ích khi nhập dữ liệu từ một nền tảng blog khác (hoặc khi chuyển đổi từ Dotclear 1 sang Dotclear 2, hoặc từ một phiên bản cũ hơn của Dotclear)."
 
 msgid "Entries metadata"
 msgstr "Thông tin metadata của các mục nhập"

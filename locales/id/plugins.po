@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:18+0100\n"
-"PO-Revision-Date: 2026-12-02 10:32\n"
+"POT-Creation-Date: 2026-12-04 11:39+0100\n"
+"PO-Revision-Date: 2026-12-04 10:54\n"
 "Last-Translator: \n"
 "Language-Team: Indonesian\n"
 "Language: id_ID\n"
@@ -1862,6 +1862,18 @@ msgstr "Gagal menghapus log."
 
 msgid "Logs record all activity and connection to your blog history. Unless you need to keep this history, consider deleting these logs from time to time."
 msgstr "Log mencatat semua aktivitas dan koneksi ke riwayat blog Anda. Kecuali jika Anda perlu menyimpan riwayat ini, pertimbangkan untuk menghapus log ini dari waktu ke waktu."
+
+msgid "Verify empty passwords in entries"
+msgstr "Periksa apakah ada kata sandi kosong dalam entri"
+
+msgid "Empty passwords in entries have been verified."
+msgstr "Kata sandi kosong dalam entri telah diverifikasi."
+
+msgid "Failed to verify empty passwords in entries."
+msgstr "Gagal memverifikasi kata sandi kosong dalam entri."
+
+msgid "Verify that empty passwords are stored in correct format. This operation can be useful when importing from another blog platform (or when migrating from Dotclear 1 to Dotclear 2, or from an older version of Dotclear)."
+msgstr "Pastikan kata sandi kosong disimpan dalam format yang benar. Langkah ini dapat berguna saat mengimpor dari platform blog lain (atau saat melakukan migrasi dari Dotclear 1 ke Dotclear 2, atau dari versi Dotclear yang lebih lama)."
 
 msgid "Entries metadata"
 msgstr "Metadata entri"

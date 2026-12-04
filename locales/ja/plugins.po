@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:18+0100\n"
-"PO-Revision-Date: 2026-12-02 10:32\n"
+"POT-Creation-Date: 2026-12-04 11:39+0100\n"
+"PO-Revision-Date: 2026-12-04 10:54\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
 "Language: ja_JP\n"
@@ -1862,6 +1862,18 @@ msgstr "ログを削除できませんでした。"
 
 msgid "Logs record all activity and connection to your blog history. Unless you need to keep this history, consider deleting these logs from time to time."
 msgstr "ログは、すべてのアクティビティとあなたのブログの履歴への接続を記録します。この履歴を保持する必要がない限り、時々これらのログを削除することを検討してください。"
+
+msgid "Verify empty passwords in entries"
+msgstr "エントリ内の空のパスワードを確認する"
+
+msgid "Empty passwords in entries have been verified."
+msgstr "エントリ内の空のパスワードが確認されました。"
+
+msgid "Failed to verify empty passwords in entries."
+msgstr "エントリ内の空のパスワードの検証に失敗しました。"
+
+msgid "Verify that empty passwords are stored in correct format. This operation can be useful when importing from another blog platform (or when migrating from Dotclear 1 to Dotclear 2, or from an older version of Dotclear)."
+msgstr "空のパスワードが正しい形式で保存されていることを確認してください。この操作は、他のブログプラットフォームからインポートする場合（あるいは、Dotclear 1 から Dotclear 2 へ、または Dotclear の旧バージョンから移行する場合）に役立ちます。"
 
 msgid "Entries metadata"
 msgstr "エントリメタデータ"

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:18+0100\n"
-"PO-Revision-Date: 2026-12-02 10:31\n"
+"POT-Creation-Date: 2026-12-04 11:39+0100\n"
+"PO-Revision-Date: 2026-12-04 10:53\n"
 "Last-Translator: \n"
 "Language-Team: Bulgarian\n"
 "Language: bg_BG\n"
@@ -1872,6 +1872,18 @@ msgstr "Неуспешно изтриване на дневници."
 
 msgid "Logs record all activity and connection to your blog history. Unless you need to keep this history, consider deleting these logs from time to time."
 msgstr "В дневниците се записват всички дейности и връзки с историята на блога ви. Освен ако не е необходимо да съхранявате тази история, помислете за изтриване на тези логове от време на време."
+
+msgid "Verify empty passwords in entries"
+msgstr "Проверка за празни пароли в записите"
+
+msgid "Empty passwords in entries have been verified."
+msgstr "Проверени са записите с празни пароли."
+
+msgid "Failed to verify empty passwords in entries."
+msgstr "Не успяхме да проверим дали паролите в записите са празни."
+
+msgid "Verify that empty passwords are stored in correct format. This operation can be useful when importing from another blog platform (or when migrating from Dotclear 1 to Dotclear 2, or from an older version of Dotclear)."
+msgstr "Уверете се, че празните пароли се съхраняват в правилния формат. Тази операция може да бъде полезна при импортиране от друга платформа за блогове (или при миграция от Dotclear 1 към Dotclear 2, или от по-стара версия на Dotclear)."
 
 msgid "Entries metadata"
 msgstr "Метаданни на вписванията"
