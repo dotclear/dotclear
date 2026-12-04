@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:18+0100\n"
-"PO-Revision-Date: 2026-12-02 10:33\n"
+"POT-Creation-Date: 2026-12-04 11:39+0100\n"
+"PO-Revision-Date: 2026-12-04 10:55\n"
 "Last-Translator: \n"
 "Language-Team: Spanish\n"
 "Language: es_ES\n"
@@ -1872,6 +1872,18 @@ msgstr "Error al borrar registros."
 
 msgid "Logs record all activity and connection to your blog history. Unless you need to keep this history, consider deleting these logs from time to time."
 msgstr "Los logs registran toda la actividad y conexión con el historial de tu blog. A menos que necesites conservar este historial, considera borrar estos registros de vez en cuando."
+
+msgid "Verify empty passwords in entries"
+msgstr "Comprobar si hay contraseñas vacías en las entradas"
+
+msgid "Empty passwords in entries have been verified."
+msgstr "Se han comprobado las contraseñas vacías en las entradas."
+
+msgid "Failed to verify empty passwords in entries."
+msgstr "No se han podido verificar las contraseñas vacías de las entradas."
+
+msgid "Verify that empty passwords are stored in correct format. This operation can be useful when importing from another blog platform (or when migrating from Dotclear 1 to Dotclear 2, or from an older version of Dotclear)."
+msgstr "Comprueba que las contraseñas vacías se almacenen en el formato correcto. Esta operación puede resultar útil al importar datos desde otra plataforma de blogs (o al migrar de Dotclear 1 a Dotclear 2, o desde una versión anterior de Dotclear)."
 
 msgid "Entries metadata"
 msgstr "Metadatos de las entradas"

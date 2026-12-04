@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:18+0100\n"
-"PO-Revision-Date: 2026-12-02 10:33\n"
+"POT-Creation-Date: 2026-12-04 11:39+0100\n"
+"PO-Revision-Date: 2026-12-04 10:56\n"
 "Last-Translator: \n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
@@ -1872,6 +1872,18 @@ msgstr "Günlükler silinemedi."
 
 msgid "Logs record all activity and connection to your blog history. Unless you need to keep this history, consider deleting these logs from time to time."
 msgstr "Günlükler, blog geçmişinizdeki tüm etkinlikleri ve bağlantıları kaydeder. Bu geçmişi saklamanız gerekmediği sürece, zaman zaman bu günlükleri silmeyi düşünün."
+
+msgid "Verify empty passwords in entries"
+msgstr "Kayıtlardaki boş şifreleri kontrol et"
+
+msgid "Empty passwords in entries have been verified."
+msgstr "Kayıtlardaki boş şifreler doğrulanmıştır."
+
+msgid "Failed to verify empty passwords in entries."
+msgstr "Kayıtlardaki boş şifrelerin doğrulanması başarısız oldu."
+
+msgid "Verify that empty passwords are stored in correct format. This operation can be useful when importing from another blog platform (or when migrating from Dotclear 1 to Dotclear 2, or from an older version of Dotclear)."
+msgstr "Boş şifrelerin doğru biçimde kaydedildiğini kontrol edin. Bu işlem, başka bir blog platformundan veri aktarırken (ya da Dotclear 1'den Dotclear 2'ye veya Dotclear'ın daha eski bir sürümünden geçiş yaparken) faydalı olabilir."
 
 msgid "Entries metadata"
 msgstr "Girişler meta verileri"

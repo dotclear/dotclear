@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:18+0100\n"
-"PO-Revision-Date: 2026-12-02 10:33\n"
+"POT-Creation-Date: 2026-12-04 11:39+0100\n"
+"PO-Revision-Date: 2026-12-04 10:55\n"
 "Last-Translator: \n"
 "Language-Team: Slovenian\n"
 "Language: sl_SI\n"
@@ -1892,6 +1892,18 @@ msgstr "Dnevnikov ni bilo mogoče izbrisati."
 
 msgid "Logs record all activity and connection to your blog history. Unless you need to keep this history, consider deleting these logs from time to time."
 msgstr "Dnevniki beležijo vse dejavnosti in povezave z zgodovino vašega spletnega dnevnika. Razen če morate hraniti to zgodovino, razmislite o občasnem brisanju teh dnevnikov."
+
+msgid "Verify empty passwords in entries"
+msgstr "Preveri, ali so gesla v vnosih prazna"
+
+msgid "Empty passwords in entries have been verified."
+msgstr "Preverjena so bila prazna gesla v vnosih."
+
+msgid "Failed to verify empty passwords in entries."
+msgstr "Preverjanje praznih gesel v vnosih ni uspelo."
+
+msgid "Verify that empty passwords are stored in correct format. This operation can be useful when importing from another blog platform (or when migrating from Dotclear 1 to Dotclear 2, or from an older version of Dotclear)."
+msgstr "Preverite, ali so prazna gesla shranjena v pravilnem formatu. Ta postopek je lahko koristen pri uvozu iz druge platforme za bloge (ali pri prehodu z Dotclear 1 na Dotclear 2 oziroma iz starejše različice Dotclearja)."
 
 msgid "Entries metadata"
 msgstr "Metapodatki o vnosih"

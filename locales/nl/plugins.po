@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:18+0100\n"
-"PO-Revision-Date: 2026-12-02 10:31\n"
+"POT-Creation-Date: 2026-12-04 11:39+0100\n"
+"PO-Revision-Date: 2026-12-04 10:54\n"
 "Last-Translator: \n"
 "Language-Team: Dutch\n"
 "Language: nl_NL\n"
@@ -1872,6 +1872,18 @@ msgstr "Het verwijderen van logs is mislukt."
 
 msgid "Logs record all activity and connection to your blog history. Unless you need to keep this history, consider deleting these logs from time to time."
 msgstr "Logs registreren alle activiteit en verbindingen met je bloggeschiedenis. Tenzij je deze geschiedenis moet bewaren, kun je overwegen om deze logs van tijd tot tijd te verwijderen."
+
+msgid "Verify empty passwords in entries"
+msgstr "Controleer of er geen lege wachtwoorden in de records staan"
+
+msgid "Empty passwords in entries have been verified."
+msgstr "Er is gecontroleerd of er geen wachtwoorden in de vermeldingen staan."
+
+msgid "Failed to verify empty passwords in entries."
+msgstr "Het is niet gelukt om lege wachtwoorden in de records te verifiëren."
+
+msgid "Verify that empty passwords are stored in correct format. This operation can be useful when importing from another blog platform (or when migrating from Dotclear 1 to Dotclear 2, or from an older version of Dotclear)."
+msgstr "Controleer of lege wachtwoorden in de juiste indeling worden opgeslagen. Dit kan handig zijn bij het importeren vanuit een ander blogplatform (of bij het migreren van Dotclear 1 naar Dotclear 2, of vanuit een oudere versie van Dotclear)."
 
 msgid "Entries metadata"
 msgstr "Metagegevens invoer"

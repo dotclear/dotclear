@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:18+0100\n"
-"PO-Revision-Date: 2026-12-02 10:32\n"
+"POT-Creation-Date: 2026-12-04 11:39+0100\n"
+"PO-Revision-Date: 2026-12-04 10:54\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "Language: ko_KR\n"
@@ -1862,6 +1862,18 @@ msgstr "로그를 삭제하지 못했습니다."
 
 msgid "Logs record all activity and connection to your blog history. Unless you need to keep this history, consider deleting these logs from time to time."
 msgstr "로그에는 블로그 기록에 대한 모든 활동과 연결이 기록됩니다. 이 기록을 보관할 필요가 없다면 이 로그를 가끔씩 삭제하는 것이 좋습니다."
+
+msgid "Verify empty passwords in entries"
+msgstr "항목 내의 빈 비밀번호 확인"
+
+msgid "Empty passwords in entries have been verified."
+msgstr "항목에 포함된 빈 비밀번호가 확인되었습니다."
+
+msgid "Failed to verify empty passwords in entries."
+msgstr "항목에 포함된 빈 비밀번호를 확인하지 못했습니다."
+
+msgid "Verify that empty passwords are stored in correct format. This operation can be useful when importing from another blog platform (or when migrating from Dotclear 1 to Dotclear 2, or from an older version of Dotclear)."
+msgstr "빈 비밀번호가 올바른 형식으로 저장되었는지 확인하십시오. 이 작업은 다른 블로그 플랫폼에서 데이터를 가져올 때(또는 Dotclear 1에서 Dotclear 2로, 혹은 이전 버전의 Dotclear에서 마이그레이션할 때) 유용할 수 있습니다."
 
 msgid "Entries metadata"
 msgstr "항목 메타데이터"

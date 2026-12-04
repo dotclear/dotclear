@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:18+0100\n"
-"PO-Revision-Date: 2026-12-02 10:32\n"
+"POT-Creation-Date: 2026-12-04 11:39+0100\n"
+"PO-Revision-Date: 2026-12-04 10:54\n"
 "Last-Translator: \n"
 "Language-Team: Latvian\n"
 "Language: lv_LV\n"
@@ -1882,6 +1882,18 @@ msgstr "Neizdevās izdzēst žurnālus."
 
 msgid "Logs record all activity and connection to your blog history. Unless you need to keep this history, consider deleting these logs from time to time."
 msgstr "Žurnāli reģistrē visas darbības un savienojumus ar jūsu emuāra vēsturi. Ja vien jums nav jāsaglabā šī vēsture, apsveriet iespēju ik pa laikam dzēst šos žurnālus."
+
+msgid "Verify empty passwords in entries"
+msgstr "Pārbaudīt, vai ierakstos nav tukšu paroli"
+
+msgid "Empty passwords in entries have been verified."
+msgstr "Ir pārbaudītas ierakstos esošās tukšās paroles."
+
+msgid "Failed to verify empty passwords in entries."
+msgstr "Neizdevās pārbaudīt, vai ierakstos nav tukšu paroli."
+
+msgid "Verify that empty passwords are stored in correct format. This operation can be useful when importing from another blog platform (or when migrating from Dotclear 1 to Dotclear 2, or from an older version of Dotclear)."
+msgstr "Pārliecinieties, ka tukšās paroles tiek saglabātas pareizā formātā. Šī darbība var būt noderīga, importējot datus no citas blogu platformas (vai pārejot no Dotclear 1 uz Dotclear 2, vai no vecākas Dotclear versijas)."
 
 msgid "Entries metadata"
 msgstr "Ierakstu metadati"

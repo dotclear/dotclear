@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:18+0100\n"
-"PO-Revision-Date: 2026-12-02 10:32\n"
+"POT-Creation-Date: 2026-12-04 11:39+0100\n"
+"PO-Revision-Date: 2026-12-04 10:54\n"
 "Last-Translator: \n"
 "Language-Team: Greek\n"
 "Language: el_GR\n"
@@ -1872,6 +1872,18 @@ msgstr "Αποτυχία διαγραφής αρχείων καταγραφής.
 
 msgid "Logs record all activity and connection to your blog history. Unless you need to keep this history, consider deleting these logs from time to time."
 msgstr "Καταγράφει όλη τη δραστηριότητα και τη σύνδεση με το ιστορικό του ιστολογίου σας. Εκτός αν χρειάζεστε να διατηρήσετε αυτό το ιστορικό, σκεφτείτε να διαγράψετε αυτά τα αρχεία καταγραφής από καιρό σε καιρό."
+
+msgid "Verify empty passwords in entries"
+msgstr "Έλεγχος για κενά κωδικά πρόσβασης στις εγγραφές"
+
+msgid "Empty passwords in entries have been verified."
+msgstr "Έχουν ελεγχθεί οι κενές θέσεις κωδικών πρόσβασης στις εγγραφές."
+
+msgid "Failed to verify empty passwords in entries."
+msgstr "Δεν κατέστη δυνατή η επαλήθευση των κενών κωδικών πρόσβασης στις εγγραφές."
+
+msgid "Verify that empty passwords are stored in correct format. This operation can be useful when importing from another blog platform (or when migrating from Dotclear 1 to Dotclear 2, or from an older version of Dotclear)."
+msgstr "Βεβαιωθείτε ότι οι κενές κωδικοί πρόσβασης αποθηκεύονται στη σωστή μορφή. Αυτή η διαδικασία μπορεί να είναι χρήσιμη κατά την εισαγωγή δεδομένων από άλλη πλατφόρμα ιστολογίου (ή κατά τη μετάβαση από το Dotclear 1 στο Dotclear 2, ή από παλαιότερη έκδοση του Dotclear)."
 
 msgid "Entries metadata"
 msgstr "Μεταδεδομένα καταχωρήσεων"
