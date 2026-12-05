@@ -257,6 +257,7 @@ dotclear.expandContent = (opts) => {
  * @param      {Object}            options     The options
  */
 dotclear.toggleWithLegend = (target, childs, options) => {
+  if (!target) return;
   const defaults = {
     img_on_txt: dotclear.img_plus_txt,
     img_on_alt: dotclear.img_plus_alt,
@@ -337,6 +338,7 @@ dotclear.toggleWithLegend = (target, childs, options) => {
  * @param      {Object}            options     The options
  */
 dotclear.toggleWithDetails = (target, options) => {
+  if (!target) return;
   const defaults = {
     unfolded_sections: dotclear.unfolded_sections,
     hide: true, // Is section unfolded?
