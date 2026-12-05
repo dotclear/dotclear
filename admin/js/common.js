@@ -838,30 +838,48 @@ dotclear.outgoingLinks = (target) => {
  * @param      {boolean}   [thead=false] True if titles are in thead rather than in the first tr of the body
  */
 dotclear.responsiveCellHeaders = (table, selector, offset = 0, thead = false) => {
-  if (table) {
-    try {
-      const THarray = [];
-      const ths = table.getElementsByTagName('th');
-      for (const th of ths) {
-        for (let colspan = th.colSpan; colspan > 0; colspan--) {
-          THarray.push(th.innerText.replace('▶', ''));
-        }
+  if (!table || !selector) {
+    return;
+  }
+
+  try {
+    const THarray = [];
+    const ths = table.getElementsByTagName('th');
+    for (const th of ths) {
+      // textContent avoids layout reflow unlike innerText
+      const label = (th.textContent || '').replaceAll('▶', '').trim();
+      for (let colspan = th.colSpan; colspan > 0; colspan--) {
+        THarray.push(label);
       }
-      const styleElm = document.createElement('style');
-      let styleSheet;
-      document.head.appendChild(styleElm);
-      styleSheet = styleElm.sheet;
-      for (let i = offset; i < THarray.length; i++) {
-        if (THarray[i].trim().length)
-          styleSheet.insertRule(
-            `${selector} td:nth-child(${i + 1})::before {content:"${THarray[i]} ";}`,
-            styleSheet.cssRules.length,
-          );
-      }
-      table.className += `${table.className === '' ? '' : ' '}rch${thead ? ' rch-thead' : ''}`;
-    } catch (e) {
-      if (dotclear.debug) console.log(`responsiveCellHeaders(): ${e}`);
     }
+
+    const rules = [];
+    for (let i = offset; i < THarray.length; i++) {
+      if (THarray[i].length) {
+        // Escape double quotes and backslashes to prevent CSS injection / broken syntax
+        const safeContent = THarray[i].replaceAll('\\', '\\\\').replaceAll('"', '\\"');
+        rules.push(`${selector} td:nth-child(${i + 1})::before { content: "${safeContent} "; }`);
+      }
+    }
+
+    if (rules.length) {
+      // Reuse or create a single style element per responsiveCellHeaders call/table
+      const styleId = `dc-rch-${table.id || selector.replaceAll(/[^a-zA-Z0-9_-]/g, '_')}`;
+      let styleElm = document.getElementById(styleId);
+      if (!styleElm) {
+        styleElm = document.createElement('style');
+        styleElm.id = styleId;
+        document.head.appendChild(styleElm);
+      }
+      styleElm.textContent = rules.join('\n');
+    }
+
+    const rchClass = `rch${thead ? ' rch-thead' : ''}`;
+    for (const cls of rchClass.split(' ')) {
+      if (cls) table.classList.add(cls);
+    }
+  } catch (e) {
+    if (dotclear.debug) console.log(`responsiveCellHeaders(): ${e}`);
   }
 };
 
