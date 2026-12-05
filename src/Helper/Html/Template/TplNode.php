@@ -16,16 +16,14 @@ use ArrayObject;
  * @class TplNode
  *
  * Template nodes, for parsing purposes
- * Generic list node, this one may only be instanciated once for root element
+ * Generic list node, this one may only be instantiated once for root element
  */
 class TplNode
 {
     /**
-     * Basic tree structure : links to parent, children forrest
-     *
-     * @var null|TplNode|TplNodeBlock|TplNodeBlockDefinition|TplNodeText|TplNodeValue|TplNodeValueParent    $parentNode
+     * Basic tree structure : links to parent, children forest
      */
-    protected $parentNode;
+    protected ?TplNode $parentNode = null;
 
     /**
      * Node children
@@ -66,11 +64,11 @@ class TplNode
     }
 
     /**
-     * Add a children to current node.
+     * Add a child to current node.
      *
      * @param      TplNode|TplNodeBlock|TplNodeBlockDefinition|TplNodeText|TplNodeValue|TplNodeValueParent  $child  The child
      */
-    public function addChild($child): void
+    public function addChild(TplNode $child): void
     {
         $this->children->append($child);
         $child->setParent($this);
@@ -96,7 +94,7 @@ class TplNode
      *
      * @param      null|TplNode|TplNodeBlock|TplNodeBlockDefinition|TplNodeValue|TplNodeValueParent  $parent  The parent
      */
-    protected function setParent($parent): void
+    protected function setParent(?TplNode $parent): void
     {
         $this->parentNode = $parent;
     }
@@ -104,11 +102,11 @@ class TplNode
     /**
      * Retrieves current node parent.
      *
-     * If parent is root node, null is returned
+     * If current node is root node, null is returned
      *
      * @return     null|TplNode|TplNodeBlock|TplNodeBlockDefinition|TplNodeValue|TplNodeValueParent  The parent.
      */
-    public function getParent()
+    public function getParent(): ?TplNode
     {
         return $this->parentNode;
     }

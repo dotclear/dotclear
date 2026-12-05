@@ -15,6 +15,7 @@ use ArrayObject;
 use Dotclear\App;
 use Dotclear\Helper\Date;
 use Dotclear\Helper\Html\Template\Template;
+use Exception;
 
 class Tpl extends Template
 {
@@ -43,6 +44,8 @@ class Tpl extends Template
      *
      * @param      string  $cache_dir  The cache dir
      * @param      string  $self_name  The self name (used in compiled template code)
+     *
+     * @throws     Exception
      */
     public function __construct(string $cache_dir, string $self_name)
     {
@@ -273,6 +276,8 @@ class Tpl extends Template
      * @param      bool    $globals     Declare non superglobals in $GLOBALS as global PHP variables?
      *
      * Note that if App::config()->modern() is true, non superglobals in $GLOBALS will not be declared as global PHP variables
+     *
+     * @throws     Exception
      *
      * @return     string  The data.
      */

@@ -18,13 +18,20 @@ use Exception;
 
 /**
  * @class Template
+ *
+ * @phpstan-type TBlockCallable callable(array<string, mixed>, string): string|callable(ArrayObject<string, mixed>, string): string
+ * @phpstan-type TValueCallable callable(array<string, mixed>, string): string|callable(ArrayObject<string, mixed>, string): string
+ * @phpstan-type TUnknownBlockCallable callable(string, array<string, mixed>, string): string|callable(string, ArrayObject<string, mixed>, string): string
+ * @phpstan-type TUnknownValueCallable callable(string, array<string, mixed>, string): string|callable(string, ArrayObject<string, mixed>, string): string
  */
 class Template
 {
     // Constants
 
     /**
-     * @var string DEFAULT_ELEMENT
+     * Cache folder name
+     *
+     * @var string
      */
     public const CACHE_FOLDER = 'cbtpl';
 
@@ -36,14 +43,14 @@ class Template
     /**
      * Stack of node blocks callbacks
      *
-     * @var        array<string, callable>
+     * @var        array<string, TBlockCallable>
      */
     protected array $blocks = [];
 
     /**
      * Stack of node values callbacks
      *
-     * @var        array<string, callable>
+     * @var        array<string, TValueCallable>
      */
     protected array $values = [];
 
@@ -55,16 +62,16 @@ class Template
     /**
      * Unknown node value callback
      *
-     * @var        callable|null
+     * @var        TUnknownValueCallable|null
      */
-    protected $unknown_value_handler;
+    protected mixed $unknown_value_handler = null;
 
     /**
      * Unknown node block callback
      *
-     * @var        callable|null
+     * @var        TUnknownBlockCallable|null
      */
-    protected $unknown_block_handler;
+    protected mixed $unknown_block_handler = null;
 
     /**
      * Stack of template file paths
@@ -118,16 +125,14 @@ class Template
     /**
      * Constructs a new instance.
      *
-     * @param      string  $cache_dir  The cache dir
-     * @param      string  $self_name  The self name
+     * @param      string  $cache_dir   cache dir
+     * @param      string  $self_name   instance self name,will be used in compiled template to call instance method or use instance properties
+     * @param      bool    $debug_mode  debug mode
+     *
+     * @throws     Exception
      */
     public function __construct(
         string $cache_dir,
-        /**
-         * Instance self name
-         *
-         * Will be use in compiled template to call instance method or use instance properties
-         */
         private readonly string $self_name,
         private readonly bool $debug_mode = false
     ) {
@@ -144,7 +149,7 @@ class Template
      *
      * @param      array<string, mixed>|ArrayObject<string, mixed>  $attr   The attribute
      */
-    public function includeFile($attr): string
+    public function includeFile(array|ArrayObject $attr): string
     {
         if (!isset($attr['src'])) {
             return '';
@@ -174,7 +179,7 @@ class Template
      * @param      array<string, mixed>|ArrayObject<string, mixed>  $attr     The attribute
      * @param      string                                           $content  The content
      */
-    public function blockSection($attr, string $content): string
+    public function blockSection(array|ArrayObject $attr, string $content): string
     {
         // Ignore attributes and return block content only
         return $content;
@@ -183,7 +188,7 @@ class Template
     /**
      * Sets the template path(s).
      *
-     * Arguments may be a string or an array of string
+     * Arguments may be a string or an array of strings
      */
     public function setPath(): void
     {
@@ -269,8 +274,7 @@ class Template
      *
      * @see        self::addBlock()
      *
-     *
-     * @param      array<string, callable>  $blocks      The blocks
+     * @param      array<string, TBlockCallable>  $blocks      The blocks
      */
     public function addBlocks(array $blocks): void
     {
@@ -284,19 +288,11 @@ class Template
     /**
      * Adds a node block callback.
      *
-     * The callback signature must be: callback(array $attr, string &$content)
-     *
-     * @param      string               $name      The name
-     * @param      callable             $callback  The callback
-     *
-     * @throws     Exception
+     * @param      string            $name      The name
+     * @param      TBlockCallable    $callback  The callback
      */
-    public function addBlock(string $name, $callback): void
+    public function addBlock(string $name, callable $callback): void
     {
-        if (!is_callable($callback)) {  // @phpstan-ignore function.alreadyNarrowedType (waiting for add a callable type in method signature)
-            throw new Exception('No valid callback for ' . $name);
-        }
-
         $this->blocks[$name] = $callback;
     }
 
@@ -305,7 +301,7 @@ class Template
      *
      * @see        self::addValue()
      *
-     * @param      array<string, callable>  $values      The values
+     * @param      array<string, TValueCallable>  $values      The values
      */
     public function addValues(array $values): void
     {
@@ -319,19 +315,13 @@ class Template
     /**
      * Adds a node value callback.
      *
-     * The callback signature must be: callback(array $attr [, string $str_attr])
+     * The callback signature must be: callback(array|ArrayObject $attr [, string $str_attr]): string
      *
      * @param      string               $name      The name
-     * @param      callable             $callback  The callback
-     *
-     * @throws     Exception
+     * @param      TValueCallable       $callback  The callback
      */
-    public function addValue(string $name, $callback): void
+    public function addValue(string $name, callable $callback): void
     {
-        if (!is_callable($callback)) {  // @phpstan-ignore function.alreadyNarrowedType (waiting for add a callable type in method signature)
-            throw new Exception('No valid callback for ' . $name);
-        }
-
         $this->values[$name] = $callback;
     }
 
@@ -360,7 +350,7 @@ class Template
     }
 
     /**
-     * Determines if ndoe tag (value or block) exists.
+     * Determines if node tag (value or block) exists.
      *
      * @param      string  $name   The name
      *
@@ -380,9 +370,9 @@ class Template
      *
      * @param      string  $name   The value name
      *
-     * @return     callable|false    The block callback.
+     * @return     TValueCallable|false    The value callback.
      */
-    public function getValueCallback(string $name)
+    public function getValueCallback(string $name): callable|false
     {
         if ($this->valueExists($name)) {
             return $this->values[$name];
@@ -396,9 +386,9 @@ class Template
      *
      * @param      string  $name   The block name
      *
-     * @return     callable|false    The block callback.
+     * @return     TBlockCallable|false    The block callback.
      */
-    public function getBlockCallback(string $name)
+    public function getBlockCallback(string $name): callable|false
     {
         if ($this->blockExists($name)) {
             return $this->blocks[$name];
@@ -438,7 +428,7 @@ class Template
     }
 
     /**
-     * Gets the template file fullpath, creating it if not exist or not in cache and recent enough.
+     * Gets the compiled template cache file fullpath, creating it if it does not exist, cache is disabled, or source is more recent.
      *
      * @param      string     $file   The file
      *
@@ -547,6 +537,8 @@ class Template
      *
      * @param      string  $________    The template filename
      * @param      bool    $globals     Declare non superglobals in $GLOBALS as global PHP variables?
+     *
+     * @throws     Exception
      *
      * @return     string  The data.
      */
@@ -794,7 +786,7 @@ class Template
      * @param      array<string, mixed>|ArrayObject<string, mixed>  $attr     The attribute
      * @param      string                                           $content  The content
      */
-    public function compileBlockNode(string $tag, $attr, string $content): string
+    public function compileBlockNode(string $tag, array|ArrayObject $attr, string $content): string
     {
         $res = '';
 
@@ -806,6 +798,7 @@ class Template
             $ret = '';
         }
 
+        // @phpstan-ignore function.alreadyNarrowedType (PHPDoc only up to now)
         if (is_string($ret)) {
             $res .= $ret;
         }
@@ -820,7 +813,7 @@ class Template
      * @param      array<string, mixed>|ArrayObject<string, mixed>  $attr      The attribute
      * @param      string                                           $str_attr  The string attribute
      */
-    public function compileValueNode(string $tag, $attr, string $str_attr): string
+    public function compileValueNode(string $tag, array|ArrayObject $attr, string $str_attr): string
     {
         $res = '';
 
@@ -832,6 +825,7 @@ class Template
             $ret = '';
         }
 
+        // @phpstan-ignore function.alreadyNarrowedType (PHPDoc only up to now)
         if (is_string($ret)) {
             $res .= $ret;
         }
@@ -856,15 +850,16 @@ class Template
 
         $res = call_user_func($this->values[$name], $attr, ltrim($str_attr));
 
+        // @phpstan-ignore function.alreadyNarrowedType (PHPDoc only up to now)
         return is_string($res) ? $res : '';
     }
 
     /**
      * Sets the unknown value handler.
      *
-     * @param      callable|null  $callback  The callback
+     * @param      TUnknownValueCallable|null  $callback  The callback
      */
-    public function setUnknownValueHandler($callback): void
+    public function setUnknownValueHandler(?callable $callback): void
     {
         $this->unknown_value_handler = $callback;
     }
@@ -872,9 +867,9 @@ class Template
     /**
      * Sets the unknown block handler.
      *
-     * @param      callable|null  $callback  The callback
+     * @param      TUnknownBlockCallable|null  $callback  The callback
      */
-    public function setUnknownBlockHandler($callback): void
+    public function setUnknownBlockHandler(?callable $callback): void
     {
         $this->unknown_block_handler = $callback;
     }

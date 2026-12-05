@@ -19,17 +19,13 @@ class TplNodeBlock extends TplNode
 {
     /**
      * Closed node block flag
-     *
-     * @var bool    $closed
      */
-    protected $closed = false;
+    protected bool $closed = false;
 
     /**
      * Node block content
-     *
-     * @var string      $content
      */
-    protected $content = '';
+    protected string $content = '';
 
     /**
      * Constructs a new instance.

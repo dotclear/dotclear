@@ -234,22 +234,22 @@ class TemplateTest extends TestCase
             $this->assertSame('', $tpl->compileValueNode('missing', [], 'value'));
 
             $tpl->setUnknownBlockHandler(static fn (string $tag, array $attr, string $content): string => $tag . ':' . $content);
-            $tpl->setUnknownValueHandler(static fn (string $tag, array $attr, string $content): string => $tag . ':' . $content);
+            $tpl->setUnknownValueHandler(static fn (string $tag, array $attr, string $str_attr): string => $tag . ':' . $str_attr);
             $this->assertSame('unknown:content', $tpl->compileBlockNode('unknown', [], 'content'));
             $this->assertSame('unknown:value', $tpl->compileValueNode('unknown', [], 'value'));
 
             try {
                 $tpl->addBlock('invalid', false);
                 $this->fail('Expected invalid block callback to be rejected');
-            } catch (\Exception $exception) {
-                $this->assertSame('No valid callback for invalid', $exception->getMessage());
+            } catch (\TypeError $error) {
+                $this->assertStringContainsString('must be of type callable', $error->getMessage());
             }
 
             try {
                 $tpl->addValue('invalid', false);
                 $this->fail('Expected invalid value callback to be rejected');
-            } catch (\Exception $exception) {
-                $this->assertSame('No valid callback for invalid', $exception->getMessage());
+            } catch (\TypeError $error) {
+                $this->assertStringContainsString('must be of type callable', $error->getMessage());
             }
 
             try {

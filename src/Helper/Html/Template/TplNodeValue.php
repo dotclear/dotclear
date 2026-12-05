@@ -19,10 +19,8 @@ class TplNodeValue extends TplNode
 {
     /**
      * Node content
-     *
-     * @var string  $content
      */
-    protected $content = '';
+    protected string $content = '';
 
     /**
      * Constructs a new instance.

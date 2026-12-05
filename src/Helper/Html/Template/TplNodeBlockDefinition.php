@@ -15,7 +15,7 @@ use ArrayObject;
 /**
  * @class TplNodeBlockDefinition
  *
- * Block node, for all <tpl:Tag>...</tpl:Tag>
+ * Block definition node, for <tpl:Block name="...">...</tpl:Block>
  */
 class TplNodeBlockDefinition extends TplNodeBlock
 {
@@ -24,7 +24,7 @@ class TplNodeBlockDefinition extends TplNodeBlock
      *
      * @var        array<string, array{pos: int, blocks: array<string|ArrayObject<int,TplNode|TplNodeBlock|TplNodeBlockDefinition|TplNodeText|TplNodeValue|TplNodeValueParent> >}>  $stack
      */
-    protected static $stack = [];
+    protected static array $stack = [];
 
     /**
      * Current block
@@ -37,7 +37,7 @@ class TplNodeBlockDefinition extends TplNodeBlock
     protected string $name = '';
 
     /**
-     * Renders the parent block of currently being displayed block
+     * Renders the parent block of the currently displayed block
      *
      * @param  Template     $tpl    The current template engine instance
      *
@@ -49,7 +49,7 @@ class TplNodeBlockDefinition extends TplNodeBlock
     }
 
     /**
-     * resets blocks stack
+     * Resets blocks stack
      */
     public static function reset(): void
     {

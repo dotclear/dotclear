@@ -13,7 +13,7 @@ namespace Dotclear\Helper\Html\Template;
 /**
  * @class TplNodeValueParent
  *
- * Value node, for all {{tpl:Tag}}
+ * Parent value node, for {{tpl:parent}}
  */
 class TplNodeValueParent extends TplNodeValue
 {
