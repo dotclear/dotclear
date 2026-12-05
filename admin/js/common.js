@@ -2,7 +2,7 @@
 'use strict';
 
 /* Get PreInit JSON data */
-dotclear.data = dotclear.getData('dotclear_init');
+dotclear.data = dotclear.getData('dotclear_init') || {};
 
 /* Set some CSS variables here
 -------------------------------------------------------- */
@@ -130,7 +130,7 @@ dotclear.htmlToNode = (html) => {
 };
 
 /**
- * Check if the current DOM element accept keybpard input
+ * Check if the current DOM element accept keyboard input
  *
  * @param      {Element}  element  The element
  * @return     {boolean}
@@ -308,10 +308,9 @@ dotclear.toggleWithLegend = (target, childs, options) => {
     `<button type="button" class="details-cmd details-cmd-legend" value="${parameters.img_on_txt}" aria-label="${parameters.img_on_alt}">${parameters.img_on_txt}</button>`,
   );
 
-  const ctarget = parameters.legend_click ? target : button;
   target.style.cursor = 'pointer';
   if (parameters.legend_click) {
-    const label = ctarget.querySelector('label');
+    const label = target.querySelector('label');
     if (label) label.style.cursor = 'pointer';
   }
   target.addEventListener('click', (e) => {
@@ -389,9 +388,10 @@ dotclear.toggleWithDetails = (target, options) => {
 /**
  * Show help viewer
  *
- * @param      {string}  selector  The help box selector
+ * @param      {string}               selector            The help box selector
+ * @param      {IntersectionObserver} [sharedHeaderObs]   Optional shared observer on #header
  */
-dotclear.helpViewer = (selector) => {
+dotclear.helpViewer = (selector, sharedHeaderObs = null) => {
   const helpBox = document.querySelector(selector);
   if (!helpBox) return;
 
@@ -443,19 +443,16 @@ dotclear.helpViewer = (selector) => {
 
     chapterTitle.addEventListener('click', function () {
       // Show/hide chapter content (finding all siblings until next h4 or end)
-      const nextSiblings = [];
       let nextSibling = this.nextElementSibling;
       while (nextSibling) {
-        nextSiblings.push(nextSibling);
-        nextSibling = nextSibling.nextElementSibling;
-      }
-      for (const sibling of nextSiblings) {
-        if (sibling.tagName.toLowerCase() === 'h4') {
+        if (nextSibling.tagName.toLowerCase() === 'h4') {
           break;
         }
-        sibling.style.display = sibling.style.display === 'none' ? '' : 'none';
-        sizeBox();
+        nextSibling.style.display = nextSibling.style.display === 'none' ? '' : 'none';
+        nextSibling = nextSibling.nextElementSibling;
       }
+      // Recalculate height once after toggling all chapter siblings
+      sizeBox();
 
       // Change show/hide chapter button
       hide = !hide;
@@ -521,26 +518,30 @@ dotclear.helpViewer = (selector) => {
     helpButtonElement.style.insetBlockStart = `${offset}px`;
   };
 
-  const headerTarget = document.querySelector('#header');
-  if (headerTarget) {
-    const headerObserver = new IntersectionObserver(
-      (changes) => {
-        for (const change of changes) {
-          if (change.isIntersecting) {
-            helpButtonElement.classList.remove('floatable');
-          } else {
-            helpButtonElement.classList.add('floatable');
+  const onHeaderVisibility = (isIntersecting) => {
+    helpButtonElement.classList.toggle('floatable', !isIntersecting);
+    positionButton();
+  };
+
+  if (sharedHeaderObs?._callbacks) {
+    sharedHeaderObs._callbacks.push(onHeaderVisibility);
+  } else {
+    const headerTarget = document.querySelector('#header');
+    if (headerTarget) {
+      const headerObserver = new IntersectionObserver(
+        (changes) => {
+          for (const change of changes) {
+            onHeaderVisibility(change.isIntersecting);
           }
-          positionButton();
-        }
-      },
-      {
-        threshold: [1],
-        trackVisibility: true,
-        delay: 100, // Set a minimum delay between notifications
-      },
-    );
-    headerObserver.observe(headerTarget);
+        },
+        {
+          threshold: [1],
+          trackVisibility: true,
+          delay: 100,
+        },
+      );
+      headerObserver.observe(headerTarget);
+    }
   }
 };
 
@@ -596,8 +597,9 @@ dotclear.enableShiftClick = (selector) => {
 dotclear.enterKeyInForm = (frm_id, ok_id, cancel_id) => {
   const submitElement = document.querySelector(ok_id);
   if (submitElement) {
-    document.querySelector(`${frm_id} :not(${cancel_id})`)?.addEventListener('keyup', (event) => {
-      if (event.key !== 'Enter' || (event.key === 'Enter' && event.shiftKey === true) || submitElement.disabled) return;
+    document.querySelector(frm_id)?.addEventListener('keyup', (event) => {
+      if (event.key !== 'Enter' || event.shiftKey || submitElement.disabled) return;
+      if (cancel_id && event.target.matches(cancel_id)) return;
       event.preventDefault();
       event.stopPropagation();
       submitElement.click();
@@ -633,10 +635,12 @@ dotclear.condSubmit = (chkboxes, target, reset = false) => {
   setButtonState();
 
   for (const checkbox of checkboxes) {
-    if (reset) {
-      checkbox.removeEventListener('change', setButtonState);
+    if (reset && checkbox._dcCondSubmitController) {
+      checkbox._dcCondSubmitController.abort();
     }
-    checkbox.addEventListener('change', setButtonState);
+    const controller = new AbortController();
+    checkbox._dcCondSubmitController = controller;
+    checkbox.addEventListener('change', setButtonState, { signal: controller.signal });
   }
 };
 
@@ -769,14 +773,16 @@ dotclear.checkboxesHelpers = (area, target, checkboxes, submit) => {
 };
 
 /**
- * Ask confirmation before destructive operation (posts deletion)
+ * Shared helper for bulk deletion confirmation on admin forms
+ *
+ * @since 2.41
  */
-dotclear.postsActionsHelper = () => {
-  document.getElementById('form-entries')?.addEventListener('submit', function (event) {
+dotclear.confirmBulkDelete = (formId, inputName, msgKey) => {
+  document.getElementById(formId)?.addEventListener('submit', function (event) {
     if (this.querySelector('select[name="action"]')?.value === 'delete') {
-      const nb = this.querySelectorAll('input[name="entries[]"]:checked')?.length;
+      const nb = this.querySelectorAll(`input[name="${inputName}"]:checked`)?.length;
       if (nb) {
-        if (globalThis.confirm(dotclear.msg.confirm_delete_posts.replace('%s', nb))) return true;
+        if (globalThis.confirm(dotclear.msg[msgKey].replace('%s', nb))) return true;
         event.preventDefault();
         return false;
       }
@@ -785,20 +791,14 @@ dotclear.postsActionsHelper = () => {
 };
 
 /**
+ * Ask confirmation before destructive operation (posts deletion)
+ */
+dotclear.postsActionsHelper = () => dotclear.confirmBulkDelete('form-entries', 'entries[]', 'confirm_delete_posts');
+
+/**
  * Ask confirmation before destructive operation (comments deletion)
  */
-dotclear.commentsActionsHelper = () => {
-  document.getElementById('form-comments')?.addEventListener('submit', function (event) {
-    if (this.querySelector('select[name="action"]')?.value === 'delete') {
-      const nb = this.querySelectorAll('input[name="comments[]"]:checked')?.length;
-      if (nb) {
-        if (globalThis.confirm(dotclear.msg.confirm_delete_comments.replace('%s', nb))) return true;
-        event.preventDefault();
-        return false;
-      }
-    }
-  });
-};
+dotclear.commentsActionsHelper = () => dotclear.confirmBulkDelete('form-comments', 'comments[]', 'confirm_delete_comments');
 
 /**
  * Add outgoing link indicators
@@ -808,20 +808,20 @@ dotclear.commentsActionsHelper = () => {
 dotclear.outgoingLinks = (target) => {
   const elements = document.querySelectorAll(target);
   for (const element of elements) {
+    if (element.classList.contains('outgoing')) {
+      continue;
+    }
     if (!(
-      (element.hostname &&
-        element.hostname !== location.hostname &&
-        !element.classList.contains('modal') &&
-        !element.classList.contains('modal-image')) ||
-      element.classList.contains('outgoing')
+      element.hostname &&
+      element.hostname !== location.hostname &&
+      !element.classList.contains('modal') &&
+      !element.classList.contains('modal-image')
     )) {
       continue;
     }
     element.title = `${element.title} (${dotclear.msg.new_window})`;
-    if (!element.classList.contains('outgoing')) {
-      element.innerHTML += '&nbsp;<img class="outgoing-js" src="images/outgoing-link.svg" alt="">';
-      element.classList.add('outgoing');
-    }
+    element.innerHTML += '&nbsp;<img class="outgoing-js" src="images/outgoing-link.svg" alt="">';
+    element.classList.add('outgoing');
     element.addEventListener('click', (e) => {
       e.preventDefault();
       globalThis.open(element.href);
@@ -932,7 +932,7 @@ dotclear.badge = (elt, options = null) => {
 
   for (const item of target) {
     // Set badgeable class to target parent's (if sibling) or target itself, if it is necessary
-    const parent = options.sibling ? item.parentNode : item;
+    const parent = opt.sibling ? item.parentNode : item;
     if (!opt.inline && !opt.remove && !parent.classList.contains('badgeable')) parent.classList.add('badgeable');
 
     // Remove existing badge if exists
@@ -998,16 +998,20 @@ dotclear.passwordHelpers = () => {
   }
 };
 
-// Close notice button helper
+/**
+ * Close notice button helper (delegated to document so dynamic/AJAX notices work automatically)
+ *
+ * @since 2.41
+ */
 dotclear.closeNoticeHelper = () => {
-  for (const btn of document.querySelectorAll('.close-notice:not(.close-notice-listen)')) {
-    btn.classList.add('close-notice-listen');
-    btn.addEventListener('click', (e) => {
-      const parent = e.target.parentNode;
-      if (parent) parent.remove();
-      e.preventDefault();
-    });
-  }
+  if (dotclear._closeNoticeDelegated) return;
+  dotclear._closeNoticeDelegated = true;
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.close-notice');
+    if (!btn) return;
+    btn.parentNode?.remove();
+    e.preventDefault();
+  });
 };
 
 // Set focus inside container helper
@@ -1137,7 +1141,6 @@ dotclear.services = (
       return promise.text();
     })
     .then((response) => onSuccess(response))
-    .then(() => dotclear.closeNoticeHelper())
     .catch((error) => onError(error));
 };
 
@@ -1292,61 +1295,46 @@ dotclear.ready(() => {
   const body = document.querySelector('body');
   const header = document.querySelector('#header') ? document.querySelector('#header') : document.querySelector('h1');
 
+  const applyTheme = (theme) => {
+    body.classList.remove(`${dotclear.data.theme}-mode`);
+    dotclear.data.theme = theme;
+    body.classList.add(`${dotclear.data.theme}-mode`);
+    dotclear.data.darkMode = dotclear.data.theme === 'dark' ? 1 : 0;
+    document.documentElement.style.setProperty('--dark-mode', dotclear.data.darkMode);
+  };
+
   // Set theme class
   body.classList.add(`${dotclear.data.theme}-mode`);
   dotclear.data.darkMode = dotclear.data.theme === 'dark' ? 1 : 0;
   if (!document.documentElement.dataset?.theme) {
     // Theme is set to automatic, keep an eye on system change
     dotclear.theme_OS = globalThis.matchMedia('(prefers-color-scheme: dark)');
-    const switchScheme = (e) => {
+    dotclear.theme_OS.addEventListener('change', (e) => {
       const theme = e.matches ? 'dark' : 'light';
-      if (theme === dotclear.data.theme) {
-        return;
+      if (theme !== dotclear.data.theme) {
+        applyTheme(theme);
       }
-      body.classList.remove(`${dotclear.data.theme}-mode`);
-      dotclear.data.theme = theme;
-      body.classList.add(`${dotclear.data.theme}-mode`);
-      document.documentElement.style.setProperty('--dark-mode', dotclear.data.theme === 'dark' ? 1 : 0);
-    };
-    try {
-      dotclear.theme_OS.addEventListener('change', (e) => switchScheme(e));
-    } catch (e) {
-      if (dotclear.debug) console.log(`matchMedia/prefers-color-scheme: ${e}`);
-      try {
-        dotclear.theme_OS.addListener((e) => switchScheme(e));
-      } catch (e) {
-        if (dotclear.debug) console.log(`matchMedia/prefers-color-scheme: ${e}`);
-        try {
-          dotclear.theme_OS.onchange((e) => switchScheme(e));
-        } catch (e) {
-          if (dotclear.debug) console.log(`matchMedia/prefers-color-scheme: ${e}`);
-        }
-      }
-    }
+    });
   }
 
-  // Accssibility flags
+  // Accessibility flags
   const mediaQuery = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
   if (mediaQuery) {
     dotclear.animationisReduced = mediaQuery.matches === true;
-    mediaQuery.onchange = (event) => {
+    mediaQuery.addEventListener('change', (event) => {
       dotclear.animationisReduced = event.matches;
-    };
+    });
   }
 
   // Watch data-theme attribute modification
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
-      let theme;
-      if (['light', 'dark'].includes(mutation.target.dataset?.theme)) {
-        theme = mutation.target.dataset.theme;
-      } else {
-        theme = globalThis.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      body.classList.remove(`${dotclear.data.theme}-mode`);
-      dotclear.data.theme = theme;
-      body.classList.add(`${dotclear.data.theme}-mode`);
-      document.documentElement.style.setProperty('--dark-mode', dotclear.data.theme === 'dark' ? 1 : 0);
+      const theme = ['light', 'dark'].includes(mutation.target.dataset?.theme)
+        ? mutation.target.dataset.theme
+        : globalThis.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+      applyTheme(theme);
     }
   });
   observer.observe(document.documentElement, {
@@ -1354,7 +1342,7 @@ dotclear.ready(() => {
   });
 
   // Header double-click event
-  if (dotclear.debug) {
+  if (dotclear.debug && header) {
     // debug mode: double click on header switch current theme
     header.addEventListener('dblclick', (event) => {
       if (event.target !== header) return;
@@ -1365,8 +1353,6 @@ dotclear.ready(() => {
       // Set new theme, the application will be cope by the mutation observer (see above)
       document.documentElement.dataset.theme = theme === 'dark' ? 'light' : 'dark';
     });
-  } else {
-    // production mode: double click on header do ... nothing yet :-p
   }
 
   // Remove class no-js from html tag; cf style/default.css for examples
@@ -1421,18 +1407,39 @@ dotclear.ready(() => {
     });
   }
 
+  // Shared IntersectionObserver for #header visibility
+  const headerTarget = document.querySelector('#header');
+  const headerCallbacks = [];
+  let sharedHeaderObserver = null;
+  if (headerTarget) {
+    sharedHeaderObserver = new IntersectionObserver(
+      (changes) => {
+        for (const change of changes) {
+          for (const cb of headerCallbacks) cb(change.isIntersecting);
+        }
+      },
+      {
+        threshold: [1],
+        trackVisibility: true,
+        delay: 100,
+      },
+    );
+    sharedHeaderObserver._callbacks = headerCallbacks;
+    sharedHeaderObserver.observe(headerTarget);
+  }
+
   // Help viewer
-  dotclear.helpViewer('#help');
+  dotclear.helpViewer('#help', sharedHeaderObserver);
 
   // Password helpers
   dotclear.passwordHelpers();
 
-  // Cope with ellipsis'ed cells
-  for (const element of document.querySelectorAll('table .maximal')) {
-    if (element.offsetWidth < element.scrollWidth && element.title === '') {
-      element.title = element.innerText;
-      element.classList.add('ellipsis');
-    }
+  // Cope with ellipsis'ed cells (batch layout reads before DOM writes)
+  const maximalCells = Array.from(document.querySelectorAll('table .maximal'));
+  const toEllipsize = maximalCells.filter((element) => element.offsetWidth < element.scrollWidth && element.title === '');
+  for (const element of toEllipsize) {
+    element.title = element.innerText;
+    element.classList.add('ellipsis');
   }
   for (const element of document.querySelectorAll('table .maximal.ellipsis a')) {
     if (element.title === '') element.title = element.innerText;
@@ -1492,82 +1499,25 @@ dotclear.ready(() => {
   }
 
   // Scroll to top management
-  const headerTarget = document.querySelector('#header');
-  if (headerTarget) {
-    const gototopButton = document.getElementById('gototop');
-    if (gototopButton) {
-      const headerObserver = new IntersectionObserver(
-        (changes) => {
-          for (const change of changes) {
-            gototopButton.style.display = change.isIntersecting ? 'none' : 'block';
-          }
-        },
-        {
-          threshold: [1],
-          trackVisibility: true,
-          delay: 100, // Set a minimum delay between notifications
-        },
-      );
-      headerObserver.observe(headerTarget);
-    }
+  const gototopButton = document.getElementById('gototop');
+  if (gototopButton && sharedHeaderObserver) {
+    headerCallbacks.push((isIntersecting) => {
+      gototopButton.style.display = isIntersecting ? 'none' : 'block';
+    });
   }
 
-  document.getElementById('gototop')?.addEventListener('click', (event) => {
-    if (dotclear.animationisReduced) {
-      // Scroll to top instantly
-      document.querySelector('html').scrollTop = 0;
-    } else {
-      // Scroll to top smoothly
-      const scrollToTop = (duration) => {
-        // cancel if already on top
-        if (document.scrollingElement.scrollTop === 0) return;
-
-        // if duration is zero, no animation
-        if (duration === 0) {
-          document.scrollingElement.scrollTop = 0;
-          return;
-        }
-
-        const cosParameter = document.scrollingElement.scrollTop / 2;
-        let scrollCount = 0;
-        let oldTimestamp = null;
-
-        const step = (newTimestamp) => {
-          if (oldTimestamp !== null) {
-            scrollCount += (Math.PI * (newTimestamp - oldTimestamp)) / duration;
-            if (scrollCount >= Math.PI) {
-              document.scrollingElement.scrollTop = 0;
-              return;
-            }
-            document.scrollingElement.scrollTop = cosParameter + cosParameter * Math.cos(scrollCount);
-          }
-          oldTimestamp = newTimestamp;
-          globalThis.requestAnimationFrame(step);
-        };
-        globalThis.requestAnimationFrame(step);
-      };
-      scrollToTop(800);
-    }
+  gototopButton?.addEventListener('click', (event) => {
     event.preventDefault();
+    globalThis.scrollTo({
+      top: 0,
+      behavior: dotclear.animationisReduced ? 'instant' : 'smooth',
+    });
   });
 
   // Menu command
   const searchinput = document.getElementById('qx');
+  const quickMenuPrefix = dotclear.data.quickMenuPrefix || ':';
   if (searchinput) {
-    // Intercept quick menu prefix key
-    const quickMenuPrefix = dotclear.data.quickMenuPrefix || ':';
-    globalThis.addEventListener('keyup', (event) => {
-      if (!document.activeElement.nodeName || dotclear.acceptsKeyboardInput(document.activeElement)) {
-        return;
-      }
-      if (event.key !== quickMenuPrefix) return;
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
-      event.preventDefault();
-      searchinput.setAttribute('value', quickMenuPrefix);
-      searchinput.setSelectionRange(1, 1);
-      searchinput.focus();
-    });
-    // Add direct submit on menu choice
     const menuList = document.querySelectorAll('#menulist option');
     if (menuList) {
       searchinput.addEventListener('change', (event) => {
@@ -1580,39 +1530,49 @@ dotclear.ready(() => {
     }
   }
 
-  // Go back (aka Cancel) button
-  for (const back of document.querySelectorAll('.go-back'))
-    back.addEventListener('click', () => {
+  // Delegated go-back button
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('.go-back')) {
       history.back();
-    });
+    }
+  });
 
-  if (!dotclear.data?.noNavKeys) {
-    // Navigation arrow keys (left/right)
-    const goprev = document.querySelector('.nav_prevnext > .prev');
-    if (goprev) {
-      globalThis.addEventListener('keyup', (e) => {
-        if (!document.activeElement.nodeName || dotclear.acceptsKeyboardInput(document.activeElement)) {
-          return;
-        }
-        if (e.key !== 'ArrowLeft') return;
-        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing) return;
-        e.preventDefault();
-        goprev.click();
-      });
+  // Centralized global keyboard shortcuts
+  const goprev = !dotclear.data?.noNavKeys ? document.querySelector('.nav_prevnext > .prev') : null;
+  const gonext = !dotclear.data?.noNavKeys ? document.querySelector('.nav_prevnext > .next') : null;
+
+  globalThis.addEventListener('keyup', (event) => {
+    if (!document.activeElement.nodeName || dotclear.acceptsKeyboardInput(document.activeElement)) {
+      return;
     }
-    const gonext = document.querySelector('.nav_prevnext > .next');
-    if (gonext) {
-      globalThis.addEventListener('keyup', (e) => {
-        if (!document.activeElement.nodeName || dotclear.acceptsKeyboardInput(document.activeElement)) {
-          return;
-        }
-        if (e.key !== 'ArrowRight') return;
-        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing) return;
-        e.preventDefault();
-        gonext.click();
-      });
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) {
+      return;
     }
-  }
+
+    switch (event.key) {
+      case quickMenuPrefix:
+        if (searchinput) {
+          const prefixLen = quickMenuPrefix.length;
+          event.preventDefault();
+          searchinput.value = quickMenuPrefix;
+          searchinput.setSelectionRange(prefixLen, prefixLen);
+          searchinput.focus();
+        }
+        break;
+      case 'ArrowLeft':
+        if (goprev) {
+          event.preventDefault();
+          goprev.click();
+        }
+        break;
+      case 'ArrowRight':
+        if (gonext) {
+          event.preventDefault();
+          gonext.click();
+        }
+        break;
+    }
+  });
 
   // Close notice buttons
   dotclear.closeNoticeHelper();
