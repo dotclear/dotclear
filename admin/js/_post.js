@@ -216,10 +216,13 @@ dotclear.ready(() => {
     });
 
     const labelCatId = document.getElementById('label_cat_id');
-    dotclear.toggleWithLegend(labelCatId, labelCatId.parentElement.querySelectorAll(':scope > :not(#label_cat_id)'), {
-      user_pref: 'dcx_cat_id',
-      legend_click: true,
-    });
+    // category might not be on the page
+    if (labelCatId) {
+      dotclear.toggleWithLegend(labelCatId, labelCatId.parentElement.querySelectorAll(':scope > :not(#label_cat_id)'), {
+        user_pref: 'dcx_cat_id',
+        legend_click: true,
+      });
+    }
 
     // no cookie on new category as we don't use this every day
     const createCat = document.getElementById('create_cat');
