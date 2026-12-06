@@ -808,20 +808,20 @@ dotclear.commentsActionsHelper = () => dotclear.confirmBulkDelete('form-comments
 dotclear.outgoingLinks = (target) => {
   const elements = document.querySelectorAll(target);
   for (const element of elements) {
-    if (element.classList.contains('outgoing')) {
-      continue;
-    }
     if (!(
-      element.hostname &&
-      element.hostname !== location.hostname &&
-      !element.classList.contains('modal') &&
-      !element.classList.contains('modal-image')
+      (element.hostname &&
+        element.hostname !== location.hostname &&
+        !element.classList.contains('modal') &&
+        !element.classList.contains('modal-image')) ||
+      element.classList.contains('outgoing')
     )) {
       continue;
     }
     element.title = `${element.title} (${dotclear.msg.new_window})`;
-    element.innerHTML += '&nbsp;<img class="outgoing-js" src="images/outgoing-link.svg" alt="">';
-    element.classList.add('outgoing');
+    if (!element.classList.contains('outgoing')) {
+      element.innerHTML += '&nbsp;<img class="outgoing-js" src="images/outgoing-link.svg" alt="">';
+      element.classList.add('outgoing');
+    }
     element.addEventListener('click', (e) => {
       e.preventDefault();
       globalThis.open(element.href);
