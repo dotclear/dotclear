@@ -1527,11 +1527,6 @@ class ModulesList
                         break;
                     }
 
-                    // Do not allow cloning of symlinked modules
-                    if (is_link($root)) {
-                        break;
-                    }
-
                     if (App::auth()->isSuperAdmin() && $this->path_writable) {
                         $submits[] = (new Submit(['clone[' . Html::escapeHTML($id) . ']'], __('Clone')))
                             ->class('clone')
