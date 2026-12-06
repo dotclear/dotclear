@@ -165,14 +165,16 @@ class Themes extends Modules implements ThemesInterface
 
                         if ($rel === (DIRECTORY_SEPARATOR . self::MODULE_FILE_DEFINE)) {
                             $buf = (string) file_get_contents($new_dir . $rel);
+
                             // Find offset of registerModule function call
-                            $pos = (int) strpos($buf, '$this->registerModule');
-                            // Change theme name to $new_name in _define.php
-                            if ((bool) preg_match('/(\$this->registerModule\(\s*)((\s*|.*)+?)(\s*\);+)/m', $buf, $matches)) {
-                                // Change only first occurence in registerModule parameters (should be the theme name)
-                                $matches[2] = preg_replace('/' . preg_quote($module_name, '/') . '/', $new_name, $matches[2], 1);
-                                $buf        = substr($buf, 0, $pos) . $matches[1] . $matches[2] . $matches[4];
+                            $pos = strpos($buf, '$this->registerModule');
+                            if ($pos !== false) {
+                                // Change theme name to $new_name in _define.php
+                                $buf = $this->replaceFirstQuotedFrom($buf, $module_name, $new_name, $pos);
+
+                                // Add clone date and origin
                                 $buf .= sprintf("\n\n// Cloned on %s from %s theme.\n", date('c'), $module_name);
+
                                 file_put_contents($new_dir . $rel, $buf);
                             } else {
                                 throw new Exception(__('Unable to modify _define.php.'));
@@ -210,6 +212,34 @@ class Themes extends Modules implements ThemesInterface
         } else {
             throw new Exception(__('Destination folder already exists.'));
         }
+    }
+
+    /**
+     * Replace the 1st occurence of quoted (' or ") string by another one, beginning at specified offset
+     *
+     * @param  string $subject     String to search and replace in
+     * @param  string $needle      String to search
+     * @param  string $replacement String to use as replacement
+     * @param  int    $offset      Offset of beginning search
+     *
+     * @return string the modified string
+     */
+    private function replaceFirstQuotedFrom(string $subject, string $needle, string $replacement, int $offset = 0): string
+    {
+        if ($needle === '') {
+            return $subject;
+        }
+
+        $offset = max(0, min($offset, mb_strlen($subject)));
+        $head   = mb_substr($subject, 0, $offset);
+        $tail   = mb_substr($subject, $offset);
+
+        $pattern           = '/(["\'])' . preg_quote($needle, '/') . '\1/u';
+        $quotedReplacement = '\\1' . addcslashes($replacement, '\\$') . '\\1';
+
+        $tail = preg_replace($pattern, $quotedReplacement, $tail, 1) ?? $tail;
+
+        return $head . $tail;
     }
 
     /**
