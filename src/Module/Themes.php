@@ -128,16 +128,26 @@ class Themes extends Modules implements ThemesInterface
             throw new Exception(__('Themes folder unreadable.'));
         }
 
-        $counter     = 0;
+        $counter     = 1;
         $module_root = is_string($module_root = $module->get('root')) ? $module_root : '';
         $module_name = is_string($module_name = $module->get('name')) ? $module_name : $id;
 
+        // Compose cloned theme root directory
         $new_dir = sprintf('%s_copy', $module_root);
+
+        // Compose cloned theme ID
+        $new_id = sprintf('%s_copy', $id);
+
+        // Check existing cloned
         while (is_dir($new_dir)) {
+            // Re-compose cloned theme root directory
             $new_dir = sprintf('%s_copy_%s', $module_root, ++$counter);
+
+            // Re-compose cloned theme ID
+            $new_id = sprintf('%s_copy_%s', $id, $counter);
         }
 
-        $new_name = $module_name . ($counter !== 0 ? sprintf(__(' (copy #%s)'), $counter) : __(' (copy)'));
+        $new_name = $module_name . ($counter > 1 ? sprintf(__(' (copy #%s)'), $counter) : __(' (copy)'));
 
         if (!is_dir($new_dir)) {
             try {
@@ -190,11 +200,9 @@ class Themes extends Modules implements ThemesInterface
                             ];
                             foreach ($prefixes as $prefix) {
                                 if ((bool) preg_match('/^namespace\s*' . preg_quote($prefix, '/') . '([^;].*);$/m', $buf, $matches)) {
-                                    $pos     = (int) strpos($buf, $matches[0]);
-                                    $rel_dir = substr($new_dir, strlen($root));
-                                    $ns      = preg_replace('/\W/', '', str_replace(['-', '.'], '', $rel_dir));
-                                    $buf     = substr($buf, 0, $pos) .
-                                        'namespace ' . $prefix . $ns . ';' .
+                                    $pos = (int) strpos($buf, $matches[0]);
+                                    $buf = substr($buf, 0, $pos) .
+                                        'namespace ' . $prefix . $new_id . ';' .
                                         substr($buf, $pos + strlen($matches[0]));
                                     file_put_contents($new_dir . $rel, $buf);
 
