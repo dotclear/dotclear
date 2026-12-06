@@ -34,6 +34,8 @@ dotclear.ready(() => {
         const a = document.createElement('a');
         a.setAttribute('href', `#${content.id}`);
         a.textContent = content.title;
+        // Avoid double tab stop on <li> and <a>
+        a.tabIndex = -1;
 
         if (content.dataset.pageTabsInfo) {
           const span = document.createElement('span');
@@ -49,6 +51,7 @@ dotclear.ready(() => {
 
         li.role = 'tab';
         li.ariaSelected = 'false';
+        li.tabIndex = -1;
 
         lis.push(li);
 
@@ -131,17 +134,19 @@ dotclear.ready(() => {
 
     if (tabsContainer) {
       tabsContainer.addEventListener('click', (event) => {
-        const target = event.target.closest('li');
+        const target = event.target.closest('li[role="tab"]');
         if (!target || target.classList.contains(options.activeClass)) return;
 
         const activeTabElement = tabsContainer.querySelector(`li.${options.activeClass}`);
         if (activeTabElement) {
           activeTabElement.ariaSelected = 'false';
+          activeTabElement.tabIndex = -1;
           activeTabElement.classList.remove(options.activeClass);
         }
 
         target.classList.add(options.activeClass);
         target.ariaSelected = 'true';
+        target.tabIndex = 0;
 
         const activeContent = document.querySelector(`.${options.contentClass}.active`);
         if (activeContent) {
@@ -166,6 +171,47 @@ dotclear.ready(() => {
         }
 
         partToActivate.dispatchEvent(new Event('tabload'));
+      });
+
+      tabsContainer.addEventListener('keydown', (event) => {
+        const currentTab = event.target.closest('li[role="tab"]');
+        if (!currentTab) return;
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+
+        const tabs = [...tabsContainer.querySelectorAll('li[role="tab"]')];
+        const currentIndex = tabs.indexOf(currentTab);
+        if (currentIndex === -1) return;
+
+        let nextTab = null;
+
+        switch (event.key) {
+          case 'ArrowLeft': {
+            nextTab = tabs[(currentIndex - 1 + tabs.length) % tabs.length];
+            break;
+          }
+          case 'ArrowRight': {
+            nextTab = tabs[(currentIndex + 1) % tabs.length];
+            break;
+          }
+          case 'Home': {
+            nextTab = tabs[0];
+            break;
+          }
+          case 'End': {
+            nextTab = tabs.at(-1);
+            break;
+          }
+          default:
+            return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (nextTab) {
+          nextTab.focus();
+          nextTab.click();
+        }
       });
 
       globalThis.addEventListener('hashchange', () => {
