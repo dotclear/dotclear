@@ -26,6 +26,7 @@ dotclear.ready(() => {
 
       for (const content of contentElements) {
         content.style.display = 'none';
+        content.role = 'tabpanel';
 
         // Create li
         const li = document.createElement('li');
@@ -34,7 +35,7 @@ dotclear.ready(() => {
         a.setAttribute('href', `#${content.id}`);
         a.textContent = content.title;
 
-        if (content.dataset.pageTabsInfo !== undefined && content.dataset.pageTabsInfo) {
+        if (content.dataset.pageTabsInfo) {
           const span = document.createElement('span');
           span.textContent = content.dataset.pageTabsInfo;
           a.append(span);
@@ -46,6 +47,9 @@ dotclear.ready(() => {
           li.classList.add(content.dataset.pageTabsClass);
         }
 
+        li.role = 'tab';
+        li.ariaSelected = 'false';
+
         lis.push(li);
 
         content.id = `${options.partPrefix}${content.id}`;
@@ -54,6 +58,7 @@ dotclear.ready(() => {
 
       const ul = document.createElement('ul');
       ul.append(...lis);
+      ul.role = 'tablist';
 
       const container = document.createElement('div');
       container.className = options.containerClass;
@@ -75,9 +80,11 @@ dotclear.ready(() => {
      */
     const clickTab = (tab, options) => {
       const tabsContainer = document.querySelector(`.${options.containerClass} ul`);
+      if (!tabsContainer) return;
+
       const defaultTab = tabsContainer.querySelector('li a')?.getAttribute('href') || '';
       const anchor = tab || getHash(defaultTab);
-      const tabElement = tabsContainer.querySelector(`li a[href="#${anchor}"]`)?.parentElement;
+      const tabElement = tabsContainer.querySelector(`li a[href="#${CSS.escape(anchor)}"]`)?.parentElement;
       if (tabElement) {
         tabElement.click();
       }
@@ -129,12 +136,12 @@ dotclear.ready(() => {
 
         const activeTabElement = tabsContainer.querySelector(`li.${options.activeClass}`);
         if (activeTabElement) {
-          activeTabElement.removeAttribute('aria-current');
+          activeTabElement.ariaSelected = 'false';
           activeTabElement.classList.remove(options.activeClass);
         }
 
         target.classList.add(options.activeClass);
-        target.setAttribute('aria-current', 'true');
+        target.ariaSelected = 'true';
 
         const activeContent = document.querySelector(`.${options.contentClass}.active`);
         if (activeContent) {
@@ -204,6 +211,6 @@ dotclear.ready(() => {
       }
     }
 
-    return this;
+    return dotclear;
   };
 });
