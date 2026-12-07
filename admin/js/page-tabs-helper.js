@@ -4,7 +4,7 @@
 dotclear.ready(() => {
   // DOM ready and content loaded
 
-  dotclear.pageTabs = function (startTab, opts) {
+  dotclear.pageTabs = (startTab, opts) => {
     const defaults = {
       containerClass: 'part-tabs',
       partPrefix: 'part-',
