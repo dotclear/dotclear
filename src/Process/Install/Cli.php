@@ -161,7 +161,7 @@ class Cli
             $full_conf = self::writeConfigValue('DC_DBPREFIX', $dbprefix, $full_conf);
             $full_conf = self::writeConfigValue('DC_ADMIN_URL', $adminurl, $full_conf);
             $full_conf = self::writeConfigValue('DC_ADMIN_MAILFROM', $adminemail, $full_conf);
-            $full_conf = self::writeConfigValue('DC_MASTER_KEY', md5(uniqid()), $full_conf);
+            $full_conf = self::writeConfigValue('DC_MASTER_KEY', bin2hex(random_bytes(32)), $full_conf);
 
             # Fix path if config file has moved elsewhere and allow environment variables
             $full_conf    = self::writeConfigValue('DC_PLUGINS_ROOT', App::config()->dotclearRoot() . '/plugins', $full_conf);
