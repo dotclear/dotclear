@@ -288,21 +288,27 @@ class ClientTest extends TestCase
     }
 
     /**
-     * @return array<string, array{0: string, 1: string, 2: null|string, 3: bool}>
+     * @return array<string, array{0: string, 1: string, 2: null|string, 3: bool, 4: string[]}>
      */
     public static function refreshCases(): array
     {
         return [
-            // stored refresh token, provider response, expected stored refresh token (null = no write), expiry expected
-            'empty refresh token'           => ['', '{"access_token":"new-access"}', null, false],
-            'new refresh token returned'    => ['old-refresh', '{"access_token":"new-access","refresh_token":"new-refresh","expires_in":3600}', 'new-refresh', true],
-            'refresh token not returned'    => ['old-refresh', '{"access_token":"new-access","expires_in":"3600"}', 'old-refresh', true],
-            'empty refresh token returned'  => ['old-refresh', '{"access_token":"new-access","refresh_token":""}', 'old-refresh', false],
+            // stored refresh token, provider response, expected stored refresh token (null = no write), expiry expected, expected scope
+            'empty refresh token'           => ['', '{"access_token":"new-access"}', null, false, ['profile']],
+            'new refresh token returned'    => ['old-refresh', '{"access_token":"new-access","refresh_token":"new-refresh","scope":"profile email","expires_in":3600}', 'new-refresh', true, ['profile', 'email']],
+            'refresh token not returned'    => ['old-refresh', '{"access_token":"new-access","scope":"email","expires_in":"3600"}', 'old-refresh', true, ['email']],
+            'empty refresh token returned'  => ['old-refresh', '{"access_token":"new-access","refresh_token":"","scope":"email"}', 'old-refresh', false, ['email']],
+            'scope not returned'            => ['old-refresh', '{"access_token":"new-access","refresh_token":"new-refresh"}', 'new-refresh', false, ['profile']],
+            'empty scope returned'          => ['old-refresh', '{"access_token":"new-access","refresh_token":"new-refresh","scope":""}', 'new-refresh', false, ['profile']],
+            'refresh token and scope not returned' => ['old-refresh', '{"access_token":"new-access","expires_in":3600}', 'old-refresh', true, ['profile']],
         ];
     }
 
+    /**
+     * @param   string[]    $scope
+     */
     #[\PHPUnit\Framework\Attributes\DataProvider('refreshCases')]
-    public function testRefreshAccessToken(string $stored, string $response, ?string $expected, bool $hasExpiry): void
+    public function testRefreshAccessToken(string $stored, string $response, ?string $expected, bool $hasExpiry, array $scope): void
     {
         $this->registerProviders();
         $previousRequest = $_REQUEST ?? null;
@@ -337,6 +343,7 @@ class ClientTest extends TestCase
                 $this->assertSame([], $requests);
                 $this->assertSame([], $store->tokenWrites);
                 $this->assertSame('old-access', $store->getToken(OAuth2UnitClientFlowProvider::PROVIDER_ID, 'local-user')->get('access_token'));
+                $this->assertSame($scope, $store->getToken(OAuth2UnitClientFlowProvider::PROVIDER_ID, 'local-user')->get('scope'));
 
                 return;
             }
@@ -354,6 +361,7 @@ class ClientTest extends TestCase
             $token = $store->getToken(OAuth2UnitClientFlowProvider::PROVIDER_ID, 'local-user');
             $this->assertSame('new-access', $token->get('access_token'));
             $this->assertSame($expected, $token->get('refresh_token'));
+            $this->assertSame($scope, $token->get('scope'));
             $this->assertSame($hasExpiry, $token->get('expiry') !== 0);
             $this->assertFalse($token->isExpired());
         } finally {

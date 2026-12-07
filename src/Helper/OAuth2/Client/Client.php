@@ -387,11 +387,22 @@ abstract class Client extends Container
 
         $token = $provider->requestRefreshToken($user_token);
 
+        $keep = [];
+
         // RFC 6749 section 6: provider MAY issue a new refresh token, otherwise keep the previous one
         if (empty($token->get('refresh_token'))) {
+            $keep['refresh_token'] = $refresh_token;
+        }
+
+        // RFC 6749 section 5.1: scope is OPTIONAL if identical to the requested one, otherwise keep the previous one
+        if (empty($token->get('scope'))) {
+            $keep['scope'] = $user_token->get('scope');
+        }
+
+        if ($keep !== []) {
             $token = new Token([
                 ...$token->getConfiguration(),
-                'refresh_token' => $refresh_token,
+                ...$keep,
             ]);
         }
 
