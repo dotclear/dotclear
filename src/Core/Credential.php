@@ -269,7 +269,7 @@ class Credential implements CredentialInterface
             $tag   = '';
             // @phpstan-ignore argument.type (waiting for typed constants support)
             $cipher = openssl_encrypt($data, static::ENCRYPTION_CIPHER, $this->getEncryptionKey(), OPENSSL_RAW_DATA, $nonce, $tag, '', self::ENCRYPTION_TAG_LENGTH);
-            if ($cipher !== false && strlen($tag) === self::ENCRYPTION_TAG_LENGTH) {
+            if ($cipher !== false && is_string($tag) && strlen($tag) === self::ENCRYPTION_TAG_LENGTH) {
                 return static::ENCRYPTION_PREFIX . base64_encode($nonce . $tag . $cipher);
             }
         }
@@ -285,8 +285,10 @@ class Credential implements CredentialInterface
             $data = $this->decryptLegacyData($data);
         }
 
+        $data = json_decode($data, true);
+
         // @phpstan-ignore return.type
-        return json_decode($data, true) ?: [];
+        return is_array($data) ? $data : [];
     }
 
     /**

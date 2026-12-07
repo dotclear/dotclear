@@ -38,6 +38,15 @@ class CredentialTest extends TestCase
     }
 
     /**
+     * @return  ArrayObject<string, mixed>
+     */
+    private function getArrayObject(): ArrayObject
+    {
+        /** @var ArrayObject<string, mixed> */
+        return new ArrayObject(self::DATA);
+    }
+
+    /**
      * Encrypt data exactly as Credential::encryptData() did before 2.41.
      *
      * @param   array<string, mixed>    $data
@@ -64,7 +73,7 @@ class CredentialTest extends TestCase
     {
         $credential = $this->getCredential();
 
-        $this->assertSame(self::DATA, $credential->decryptData($credential->encryptData(new ArrayObject(self::DATA))));
+        $this->assertSame(self::DATA, $credential->decryptData($credential->encryptData($this->getArrayObject())));
     }
 
     public function testEncryptedDataNeverRepeats(): void
@@ -118,6 +127,12 @@ class CredentialTest extends TestCase
 
         $this->assertStringStartsNotWith(Credential::ENCRYPTION_PREFIX, $legacy);
         $this->assertSame(self::DATA, $this->getCredential()->decryptData($legacy));
+    }
+
+    public function testScalarJsonGivesEmptyArray(): void
+    {
+        // A legacy plain value (no openssl) that is valid JSON but not an array
+        $this->assertSame([], $this->getCredential()->decryptData(base64_encode('1')));
     }
 
     public function testEncryptionKeyIs256Bits(): void
