@@ -14,6 +14,20 @@ html {
 
   /* Cope with automatic scheme */
   color-scheme: light dark;
+  &:not(.light):not([data-theme='light']):not(.dark):not([data-theme='dark']):not(:has(body.light-mode)):not(
+      :has(body.dark-mode)
+    ) {
+    @media (prefers-color-scheme: dark) {
+      .light-only {
+        display: none !important;
+      }
+    }
+    @media (prefers-color-scheme: light) {
+      .dark-only {
+        display: none !important;
+      }
+    }
+  }
 
   &.light,
   &[data-theme='light'],
