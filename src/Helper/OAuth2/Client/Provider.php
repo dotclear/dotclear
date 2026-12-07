@@ -584,6 +584,14 @@ abstract class Provider
             $token['scope'] = $this->scope->toArray($token['scope']);
         }
 
+        // RFC 6749 section 5.1: lifetime in seconds of the access token
+        if (isset($token['expires_in'])
+            && (is_int($token['expires_in']) || (is_string($token['expires_in']) && ctype_digit($token['expires_in'])))
+            && (int) $token['expires_in'] > 0
+        ) {
+            $token['expiry'] = Token::convertToTime((int) $token['expires_in']);
+        }
+
         return new Token($token);
     }
 

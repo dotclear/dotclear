@@ -75,6 +75,67 @@ class ProviderFlowTest extends TestCase
         $this->assertFalse($provider->getUser($token)->isConfigured());
     }
 
+    /**
+     * @return array<string, array{0: string, 1: bool}>
+     */
+    public static function expiresInResponses(): array
+    {
+        return [
+            'integer'          => ['{"access_token":"access","expires_in":3600}', true],
+            'numeric string'   => ['{"access_token":"access","expires_in":"3600"}', true],
+            'absent'           => ['{"access_token":"access"}', false],
+            'null'             => ['{"access_token":"access","expires_in":null}', false],
+            'zero'             => ['{"access_token":"access","expires_in":0}', false],
+            'zero string'      => ['{"access_token":"access","expires_in":"0"}', false],
+            'negative'         => ['{"access_token":"access","expires_in":-3600}', false],
+            'negative string'  => ['{"access_token":"access","expires_in":"-3600"}', false],
+            'float'            => ['{"access_token":"access","expires_in":3600.5}', false],
+            'float string'     => ['{"access_token":"access","expires_in":"3600.5"}', false],
+            'non numeric'      => ['{"access_token":"access","expires_in":"one hour"}', false],
+            'array'            => ['{"access_token":"access","expires_in":[3600]}', false],
+            'boolean'          => ['{"access_token":"access","expires_in":true}', false],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('expiresInResponses')]
+    public function testTokenExpiryFromExpiresIn(string $content, bool $hasExpiry): void
+    {
+        $http     = new OAuth2UnitHttp();
+        $provider = new OAuth2UnitProvider(
+            new Consumer(['provider' => OAuth2UnitProvider::PROVIDER_ID, 'key' => 'client', 'secret' => 'secret']),
+            [],
+            $http
+        );
+
+        // Access token response
+        $http->responses[] = ['content' => $content];
+        $before            = time();
+        $token             = $provider->getAccessToken([], []);
+        $after             = time();
+
+        $this->assertSame('access', $token->get('access_token'));
+        $this->assertFalse($token->isExpired());
+        if ($hasExpiry) {
+            $this->assertIsInt($token->get('expiry'));
+            $this->assertGreaterThanOrEqual($before + 3600, $token->get('expiry'));
+            $this->assertLessThanOrEqual($after + 3600, $token->get('expiry'));
+        } else {
+            $this->assertSame(0, $token->get('expiry'));
+        }
+
+        // Refresh token response uses the same parser
+        $http->responses[] = ['content' => $content];
+        $refreshed         = $provider->getRefreshToken([], []);
+        $this->assertSame($hasExpiry, $refreshed->get('expiry') !== 0);
+    }
+
+    public function testTokenWithPastExpiryIsExpired(): void
+    {
+        $this->assertTrue((new Token(['access_token' => 'access', 'expiry' => time() - 1]))->isExpired());
+        $this->assertFalse((new Token(['access_token' => 'access', 'expiry' => Token::convertToTime(60)]))->isExpired());
+        $this->assertFalse((new Token(['access_token' => 'access']))->isExpired());
+    }
+
     public function testInvalidAuthorizationAndProviderResponses(): void
     {
         $http = new OAuth2UnitHttp();
