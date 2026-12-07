@@ -226,6 +226,10 @@ a:is(.checkbox-helper, .metaGetList, .metaGetMore) {
   background: var(--addmeta-background);
 }
 
+button.metaRemove {
+  --reset-background-alt: var(--addmeta-background);
+}
+
 .metaRemove img {
   block-size: 1.25em;
   padding-block-start: 0.25em;

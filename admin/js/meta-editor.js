@@ -16,129 +16,149 @@ dotclear.MetaEditor = class {
 
     this.meta_type = meta_type;
     this.meta_dialog = null;
+    this.meta_list = undefined;
 
     this.meta_field = meta_field;
     this.meta_field_node = meta_field instanceof jQuery ? meta_field.get(0) : meta_field;
 
     this.submit_button = null;
     this.post_id = false;
-
     this.service_uri = dotclear.servicesUri;
+  }
+
+  #formatText(template) {
+    return template.replaceAll('%s', this.meta_type);
+  }
+
+  #createRemoveButton(metaId) {
+    const button = dotclear.htmlToNode(
+      '<button type="button" class="metaRemove meta-helper"><img src="images/trash.svg" alt="remove"></button>',
+    );
+    button.dataset.metaId = metaId;
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      this.removeMeta(event.currentTarget.dataset.metaId);
+    });
+    return button;
+  }
+
+  #renderMetaItems(items) {
+    this.meta_list.replaceChildren();
+
+    for (const item of items) {
+      const metaId = typeof item === 'string' ? item : item.meta_id;
+      const uri = typeof item === 'string' ? null : item.uri;
+
+      const li = document.createElement('li');
+      li.prepend(this.#createRemoveButton(metaId));
+
+      if (uri !== null) {
+        const link = document.createElement('a');
+        link.href = `${this.meta_url}${uri}`;
+        link.textContent = metaId;
+        li.append(link);
+      } else {
+        li.append(document.createTextNode(metaId));
+      }
+
+      this.meta_list.append(li);
+    }
   }
 
   displayMeta(type, post_id, input_id = 'post_meta_input') {
     this.meta_type = type;
     this.post_id = post_id;
+    this.meta_list = undefined;
     this.target_node.replaceChildren();
 
-    this.meta_dialog = dotclear.htmlToNode(
-      `<input type="text" class="ib meta-helper" title="${this.text_add_meta.replace(/%s/, this.meta_type)}" id="${input_id}">`,
-    );
-    // Meta dialog input
+    this.meta_dialog = document.createElement('input');
+    this.meta_dialog.type = 'text';
+    this.meta_dialog.className = 'ib meta-helper';
+    this.meta_dialog.title = this.#formatText(this.text_add_meta);
+    this.meta_dialog.id = input_id;
+
+    let selectingFromAutocomplete = false;
+
     this.meta_dialog.addEventListener('keydown', (event) => {
-      // We don't want to submit form!
       if (event.key === 'Enter') {
-        event.stopPropagation();
-        return false;
-      }
-      return true;
-    });
-    this.meta_dialog.addEventListener('keyup', (event) => {
-      // We don't want to submit form!
-      if (event.key === 'Enter') {
-        this.addMeta(event.currentTarget.value);
+        // Avoid form submission when pressing Enter
         event.preventDefault();
-        return false;
+        event.stopPropagation();
+
+        // Keep selection only when confirming an autocomplete suggestion: JQuery.autocomplete() classes
+        selectingFromAutocomplete = Boolean(document.querySelector('.ac_results .ac_over'));
       }
-      return true;
+    });
+
+    this.meta_dialog.addEventListener('keyup', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (selectingFromAutocomplete) {
+          selectingFromAutocomplete = false;
+          return;
+        }
+
+        this.addMeta(event.currentTarget.value);
+      }
     });
 
     this.submit_button = dotclear.htmlToNode('<input type="button" value="ok" class="ib meta-helper">');
-    this.submit_button.addEventListener('click', () => {
+    this.submit_button.addEventListener('click', (event) => {
+      event.preventDefault();
       this.addMeta(this.meta_dialog.value);
-      return false;
     });
 
     this.addMetaDialog();
 
-    if (!this.post_id) {
+    if (!this.post_id && this.meta_field_node) {
       this.target_node.append(this.meta_field_node);
     }
+
     this.displayMetaList();
   }
 
   displayMetaList() {
-    if (this.meta_list === undefined) {
+    if (!this.meta_list) {
       this.meta_list = dotclear.htmlToNode('<ul class="metaList"></ul>');
       this.target_node.prepend(this.meta_list);
     }
 
     if (!this.post_id) {
-      const meta = this.splitMetaValues(this.meta_field_node.value);
-
-      this.meta_list.replaceChildren();
-      for (const m of meta) {
-        const li = dotclear.htmlToNode(`<li>${m}</li>`);
-        const a_remove = dotclear.htmlToNode(
-          '<button type="button" class="metaRemove meta-helper"><img src="images/trash.svg" alt="remove"></button>',
-        );
-        a_remove.meta_id = m;
-        a_remove.addEventListener('click', (event) => {
-          this.removeMeta(event.currentTarget.meta_id);
-          return false;
-        });
-        li.prepend(a_remove);
-        this.meta_list.append(li);
-      }
+      const meta = this.splitMetaValues(this.meta_field_node?.value || '');
+      this.#renderMetaItems(meta);
       return;
     }
 
-    const displayDataList = (data) => {
-      this.meta_list.replaceChildren();
-      for (const elt of data) {
-        const { meta_id, uri } = elt;
-        const li = dotclear.htmlToNode(`<li><a href="${this.meta_url}${uri}">${meta_id}</a></li>`);
-        const a_remove = dotclear.htmlToNode(
-          '<button type="button" class="metaRemove meta-helper"><img src="images/trash.svg" alt="remove"></button>',
-        );
-        a_remove.meta_id = meta_id;
-        a_remove.addEventListener('click', (event) => {
-          this.removeMeta(event.currentTarget.meta_id);
-          return false;
-        });
-        li.prepend(a_remove);
-        this.meta_list.append(li);
-      }
-    };
-
-    dotclear.jsonServicesGet('getMeta', (data) => displayDataList(data), {
-      metaType: this.meta_type,
-      sortby: 'metaId,asc',
-      postId: this.post_id,
-    });
+    dotclear.jsonServicesGet(
+      'getMeta',
+      (data) => {
+        this.#renderMetaItems(data);
+      },
+      {
+        metaType: this.meta_type,
+        sortby: 'metaId,asc',
+        postId: this.post_id,
+      },
+    );
   }
 
   addMetaDialog() {
-    // Cope with jQuery selector
     this.meta_dialog = this.meta_dialog instanceof jQuery ? this.meta_dialog.get(0) : this.meta_dialog;
 
-    if (this.submit_button === null) {
-      const para = dotclear.htmlToNode('<p></p>');
-      para.append(this.meta_dialog);
-      this.target_node.append(para);
-    } else {
-      const para = dotclear.htmlToNode('<p></p>');
-      para.append(this.meta_dialog);
-      para.append(' ');
-      para.append(this.submit_button);
-      this.target_node.append(para);
+    const inputPara = document.createElement('p');
+    inputPara.append(this.meta_dialog);
+    if (this.submit_button !== null) {
+      inputPara.append(' ', this.submit_button);
     }
+    this.target_node.append(inputPara);
 
     if (this.text_separation !== '') {
-      const para = dotclear.htmlToNode('<p></p>');
-      para.classList.add('form-note');
-      para.append(this.text_separation.replace(/%s/, this.meta_type));
-      this.target_node.append(para);
+      const notePara = document.createElement('p');
+      notePara.classList.add('form-note');
+      notePara.textContent = this.#formatText(this.text_separation);
+      this.target_node.append(notePara);
     }
 
     this.showMetaList(this.list_type, this.target_node);
@@ -149,78 +169,80 @@ dotclear.MetaEditor = class {
     if (list_type === 'more') {
       params.limit = 30;
     }
+
     dotclear.jsonServicesGet(
       'getMeta',
       (data) => {
-        const pl = dotclear.htmlToNode('<p class="addMeta"></p>');
+        for (const element of targetNode.querySelectorAll('.addMeta')) {
+          element.remove();
+        }
 
-        const cleanup = targetNode.querySelectorAll('.addMeta');
-        for (const element of cleanup) element.remove();
-
-        if (data.length > 0) {
-          pl.replaceChildren();
-
-          let i = 0;
-          for (const elt of data) {
-            const meta_link = dotclear.htmlToNode(`<button type="button" class="metaItem meta-helper">${elt.meta_id}</button>`);
-            meta_link.meta_id = elt.meta_id;
-            meta_link.addEventListener('click', () => {
-              const v = this.splitMetaValues(`${this.meta_dialog.value},${elt.meta_id}`);
-              this.meta_dialog.value = v.join(',');
-              return false;
-            });
-
-            if (i > 0) {
-              pl.append(', ');
-            }
-            pl.append(meta_link);
-            i++;
-          }
-
-          if (list_type === 'more') {
-            const a_more = dotclear.htmlToNode('<button type="button" class="button metaGetMore meta-helper"></button>');
-            a_more.append(this.text_all + String.fromCodePoint(160, 187));
-            a_more.addEventListener('click', () => {
-              this.showMetaList('more-all', targetNode);
-              return false;
-            });
-            pl.append(' ... ');
-            pl.append(a_more);
-          }
-
-          if (list_type !== 'more-all') {
-            pl.classList.add('hide');
-
-            const pa = dotclear.htmlToNode('<p></p>');
-            targetNode.append(pa);
-
-            const a = dotclear.htmlToNode(
-              `<button type="button" class="button metaGetList meta-helper">${this.text_choose}</button>`,
-            );
-            a.addEventListener('click', (event) => {
-              event.currentTarget?.parentNode?.nextElementSibling.classList.remove('hide');
-              event.currentTarget.remove();
-              return false;
-            });
-
-            pa.append(a);
-          }
-
-          targetNode.append(pl);
+        if (!Array.isArray(data) || data.length === 0) {
           return;
         }
-        pl.replaceChildren();
+
+        const pl = document.createElement('p');
+        pl.className = 'addMeta';
+
+        data.forEach((elt, index) => {
+          const metaButton = document.createElement('button');
+          metaButton.type = 'button';
+          metaButton.className = 'metaItem meta-helper';
+          metaButton.textContent = elt.meta_id;
+          metaButton.addEventListener('click', (event) => {
+            event.preventDefault();
+            const merged = this.splitMetaValues(`${this.meta_dialog.value},${elt.meta_id}`);
+            this.meta_dialog.value = merged.join(',');
+          });
+
+          if (index > 0) {
+            pl.append(', ');
+          }
+          pl.append(metaButton);
+        });
+
+        if (list_type === 'more') {
+          const moreButton = document.createElement('button');
+          moreButton.type = 'button';
+          moreButton.className = 'button metaGetMore meta-helper';
+          moreButton.append(this.text_all + String.fromCodePoint(160, 187));
+          moreButton.addEventListener('click', (event) => {
+            event.preventDefault();
+            this.showMetaList('more-all', targetNode);
+          });
+          pl.append(' ... ', moreButton);
+        }
+
+        if (list_type !== 'more-all') {
+          pl.classList.add('hide');
+
+          const actionPara = document.createElement('p');
+          const chooseButton = document.createElement('button');
+          chooseButton.type = 'button';
+          chooseButton.className = 'button metaGetList meta-helper';
+          chooseButton.textContent = this.text_choose;
+          chooseButton.addEventListener('click', (event) => {
+            event.preventDefault();
+            pl.classList.remove('hide');
+            event.currentTarget.remove();
+          });
+
+          actionPara.append(chooseButton);
+          targetNode.append(actionPara);
+        }
+
+        targetNode.append(pl);
       },
       params,
     );
   }
 
   addMeta(str) {
-    let list = this.splitMetaValues(str).join(',');
-    if (!this.post_id) {
-      list = this.splitMetaValues(`${this.meta_field_node.value},${list}`);
-      this.meta_field_node.value = list;
+    const incoming = this.splitMetaValues(str).join(',');
 
+    if (!this.post_id) {
+      const merged = this.splitMetaValues(`${this.meta_field_node.value},${incoming}`);
+      this.meta_field_node.value = merged.join(',');
       this.meta_dialog.value = '';
       this.displayMetaList();
       return;
@@ -235,7 +257,7 @@ dotclear.MetaEditor = class {
       {
         postId: this.post_id,
         metaType: this.meta_type,
-        meta: list,
+        meta: incoming,
       },
     );
   }
@@ -243,33 +265,36 @@ dotclear.MetaEditor = class {
   removeMeta(meta_id) {
     if (!this.post_id) {
       const meta = this.splitMetaValues(this.meta_field_node.value);
-      const i = meta.indexOf(meta_id);
-      if (i >= 0) {
-        meta.splice(i, 1);
-      }
-      this.meta_field_node.value = meta.join(',');
+      const filtered = meta.filter((item) => item !== meta_id);
+      this.meta_field_node.value = filtered.join(',');
       this.displayMetaList();
       return;
     }
-    const text_confirm_msg = this.text_confirm_remove.replace(/%s/, this.meta_type);
 
-    if (globalThis.confirm(text_confirm_msg)) {
-      dotclear.jsonServicesPost('delMeta', (_data) => this.displayMetaList(), {
-        postId: this.post_id,
-        metaId: meta_id,
-        metaType: this.meta_type,
-      });
+    const confirmMsg = this.#formatText(this.text_confirm_remove);
+    if (globalThis.confirm(confirmMsg)) {
+      dotclear.jsonServicesPost(
+        'delMeta',
+        (_data) => {
+          this.displayMetaList();
+        },
+        {
+          postId: this.post_id,
+          metaId: meta_id,
+          metaType: this.meta_type,
+        },
+      );
     }
   }
 
   splitMetaValues(str) {
-    const list = new Set(
+    const uniqueValues = new Set(
       str
         .split(',')
         .map((s) => s.trim())
         .filter(Boolean),
     );
-    return Array.from(list).sort((a, b) => a.localeCompare(b));
+    return Array.from(uniqueValues).sort((a, b) => a.localeCompare(b));
   }
 };
 
