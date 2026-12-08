@@ -160,8 +160,8 @@ class FilesTest extends TestCase
             \Dotclear\Helper\File\Files::scandir($dir)
         );
 
-        // Not sorted
-        $this->assertEquals(
+        // Not sorted: order depends on the filesystem, only compare content
+        $this->assertEqualsCanonicalizing(
             ['.', '..', '02-two.txt', '30-three.txt', '1-one.txt'],
             \Dotclear\Helper\File\Files::scandir($dir, false)
         );

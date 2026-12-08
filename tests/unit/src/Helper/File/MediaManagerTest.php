@@ -88,7 +88,8 @@ class MediaManagerTest extends TestCase
             $rootDirs[] = $dir->relname;
         }
 
-        $this->assertEquals(
+        // getRootDirs() does not sort sub-directories (filesystem order), only compare content
+        $this->assertEqualsCanonicalizing(
             [
                 '',
                 'sub',
