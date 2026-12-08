@@ -30,9 +30,42 @@ use Dotclear\Schema\Extension\Credential as CredentialExtension;
 class Credential implements CredentialInterface
 {
     /**
+     * Legacy cipher (data written before 2.41), only used to read old data.
+     *
      * @var string SSL_ENCRYPTION
      */
     public const SSL_ENCRYPTION = 'aes-256-cbc';
+
+    /**
+     * Authenticated cipher used to encrypt data.
+     *
+     * @var string ENCRYPTION_CIPHER
+     */
+    public const ENCRYPTION_CIPHER = 'aes-256-gcm';
+
+    /**
+     * Prefix of data encrypted with self::ENCRYPTION_CIPHER.
+     *
+     * Allows to change cipher later without breaking stored data.
+     *
+     * @var string ENCRYPTION_PREFIX
+     */
+    public const ENCRYPTION_PREFIX = 'v2:';
+
+    /**
+     * Nonce length (bytes).
+     */
+    private const ENCRYPTION_NONCE_LENGTH = 12;
+
+    /**
+     * Authentication tag length (bytes).
+     */
+    private const ENCRYPTION_TAG_LENGTH = 16;
+
+    /**
+     * Key derivation context.
+     */
+    private const ENCRYPTION_KEY_INFO = 'dotclear-credential-data';
 
     private readonly string $credential_table;
 
@@ -231,9 +264,81 @@ class Credential implements CredentialInterface
     {
         $data = (string) json_encode($data, JSON_UNESCAPED_SLASHES);
 
-        if ($this->hasOpenssl()) {
-            $key = hash($this->core->config()->cryptAlgo(), $this->core->config()->masterKey());
-            $iv  = substr(hash($this->core->config()->cryptAlgo(), $this->core->config()->vendorName()), 0, 16); // find a better key
+        if ($this->hasCipher(static::ENCRYPTION_CIPHER)) {
+            $nonce = random_bytes(self::ENCRYPTION_NONCE_LENGTH);
+            $tag   = '';
+            // @phpstan-ignore argument.type (waiting for typed constants support)
+            $cipher = openssl_encrypt($data, static::ENCRYPTION_CIPHER, $this->getEncryptionKey(), OPENSSL_RAW_DATA, $nonce, $tag, '', self::ENCRYPTION_TAG_LENGTH);
+            if ($cipher !== false && is_string($tag) && strlen($tag) === self::ENCRYPTION_TAG_LENGTH) {
+                return static::ENCRYPTION_PREFIX . base64_encode($nonce . $tag . $cipher);
+            }
+        }
+
+        return $this->encryptLegacyData($data);
+    }
+
+    public function decryptData(string $data): array
+    {
+        if (str_starts_with($data, static::ENCRYPTION_PREFIX)) {
+            $data = $this->decryptAuthenticatedData(substr($data, strlen(static::ENCRYPTION_PREFIX)));
+        } else {
+            $data = $this->decryptLegacyData($data);
+        }
+
+        $data = json_decode($data, true);
+
+        // @phpstan-ignore return.type
+        return is_array($data) ? $data : [];
+    }
+
+    /**
+     * Get the binary encryption key (256 bits) derived from Dotclear master key.
+     */
+    private function getEncryptionKey(): string
+    {
+        // Hash first as HKDF does not accept an empty input key (empty master key)
+        return hash_hkdf('sha256', hash('sha256', $this->core->config()->masterKey(), true), 32, self::ENCRYPTION_KEY_INFO);
+    }
+
+    /**
+     * Decrypt data encrypted with self::ENCRYPTION_CIPHER.
+     *
+     * @param   string  $data   The base64 encoded nonce, tag and cipher text
+     *
+     * @return  string  The JSON data, or an empty string on failure (bad key or altered data)
+     */
+    private function decryptAuthenticatedData(string $data): string
+    {
+        $data = base64_decode($data, true);
+        if ($data === false
+            || strlen($data) <= self::ENCRYPTION_NONCE_LENGTH + self::ENCRYPTION_TAG_LENGTH
+            || !$this->hasCipher(static::ENCRYPTION_CIPHER)
+        ) {
+            return '';
+        }
+
+        $nonce  = substr($data, 0, self::ENCRYPTION_NONCE_LENGTH);
+        $tag    = substr($data, self::ENCRYPTION_NONCE_LENGTH, self::ENCRYPTION_TAG_LENGTH);
+        $cipher = substr($data, self::ENCRYPTION_NONCE_LENGTH + self::ENCRYPTION_TAG_LENGTH);
+
+        // @phpstan-ignore argument.type (waiting for typed constants support)
+        $data = openssl_decrypt($cipher, static::ENCRYPTION_CIPHER, $this->getEncryptionKey(), OPENSSL_RAW_DATA, $nonce, $tag);
+
+        return $data === false ? '' : $data;
+    }
+
+    /**
+     * Encrypt data the pre 2.41 way.
+     *
+     * Only used if the authenticated cipher is not available.
+     * Without openssl, data are only base64 encoded.
+     *
+     * @param   string  $data   The JSON data
+     */
+    private function encryptLegacyData(string $data): string
+    {
+        if ($this->hasCipher(static::SSL_ENCRYPTION)) {
+            [$key, $iv] = $this->getLegacyKeyAndIv();
             // @phpstan-ignore argument.type (waiting for typed constants support)
             $data = (string) openssl_encrypt($data, static::SSL_ENCRYPTION, $key, 0, $iv);
         }
@@ -241,26 +346,44 @@ class Credential implements CredentialInterface
         return base64_encode($data);
     }
 
-    public function decryptData(string $data): array
+    /**
+     * Decrypt data encrypted the pre 2.41 way.
+     *
+     * @param   string  $data   The encoded data
+     *
+     * @return  string  The JSON data
+     */
+    private function decryptLegacyData(string $data): string
     {
         $data = (string) base64_decode($data, true);
 
-        if ($this->hasOpenssl()) {
-            $key = hash($this->core->config()->cryptAlgo(), $this->core->config()->masterKey());
-            $iv  = substr(hash($this->core->config()->cryptAlgo(), $this->core->config()->vendorName()), 0, 16); // find a better key
+        if ($this->hasCipher(static::SSL_ENCRYPTION)) {
+            [$key, $iv] = $this->getLegacyKeyAndIv();
             // @phpstan-ignore argument.type (waiting for typed constants support)
             $data = (string) openssl_decrypt($data, static::SSL_ENCRYPTION, $key, 0, $iv);
         }
 
-        // @phpstan-ignore return.type
-        return json_decode($data, true) ?: [];
+        return $data;
     }
 
     /**
-     * Check if system has openssl_* methods.
+     * Get pre 2.41 key and IV (weak: fixed IV, 128 bits key), only kept to read old data.
+     *
+     * @return  array{0: string, 1: string}
      */
-    private function hasOpenssl(): bool
+    private function getLegacyKeyAndIv(): array
     {
-        return function_exists('openssl_encrypt') && in_array(static::SSL_ENCRYPTION, openssl_get_cipher_methods(), true);
+        return [
+            hash($this->core->config()->cryptAlgo(), $this->core->config()->masterKey()),
+            substr(hash($this->core->config()->cryptAlgo(), $this->core->config()->vendorName()), 0, 16),
+        ];
+    }
+
+    /**
+     * Check if system has openssl_* methods and the given cipher.
+     */
+    private function hasCipher(string $cipher): bool
+    {
+        return function_exists('openssl_encrypt') && in_array($cipher, openssl_get_cipher_methods(), true);
     }
 }

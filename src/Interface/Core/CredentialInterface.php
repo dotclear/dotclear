@@ -97,6 +97,8 @@ interface CredentialInterface
      *
      * This is used to protect sensible data in database.
      * Data encryption is linked to Dotclear's master key.
+     * Since 2.41 data are encrypted with an authenticated cipher
+     * and a random nonce; data encrypted before are still readable.
      *
      * @param   ArrayObject<string, mixed>|array<string, mixed>     $data   The credential data to encode
      *
@@ -107,7 +109,7 @@ interface CredentialInterface
     /**
      * Decrypt data.
      *
-     * Decode data encoded with self::encreyptData()
+     * Decode data encoded with self::encryptData()
      *
      * @param   string  $data   The encoded credential data
      *
