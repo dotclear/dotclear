@@ -781,6 +781,48 @@ class FilesTest extends TestCase
         }
     }
 
+    public function testDeltreeRemovesLinksNotTheirTargets(): void
+    {
+        $base    = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'dc-deltree-' . bin2hex(random_bytes(4));
+        $outside = $base . DIRECTORY_SEPARATOR . 'outside';
+        $tree    = $base . DIRECTORY_SEPARATOR . 'tree';
+        $source  = $base . DIRECTORY_SEPARATOR . 'theme-source';
+        $link    = $base . DIRECTORY_SEPARATOR . 'theme-link';
+
+        mkdir($outside . DIRECTORY_SEPARATOR . 'dir', 0o777, true);
+        mkdir($outside . DIRECTORY_SEPARATOR . 'empty');
+        file_put_contents($outside . DIRECTORY_SEPARATOR . 'secret.txt', 'secret');
+        file_put_contents($outside . DIRECTORY_SEPARATOR . 'dir' . DIRECTORY_SEPARATOR . 'inner.txt', 'inner');
+        mkdir($tree . DIRECTORY_SEPARATOR . 'sub', 0o777, true);
+        file_put_contents($tree . DIRECTORY_SEPARATOR . 'sub' . DIRECTORY_SEPARATOR . 'own.txt', 'own');
+        mkdir($source);
+        file_put_contents($source . DIRECTORY_SEPARATOR . '_define.php', '<?php');
+
+        try {
+            if (!@symlink($outside . DIRECTORY_SEPARATOR . 'secret.txt', $tree . DIRECTORY_SEPARATOR . 'link-file')
+                || !@symlink($outside . DIRECTORY_SEPARATOR . 'dir', $tree . DIRECTORY_SEPARATOR . 'sub' . DIRECTORY_SEPARATOR . 'link-dir')
+                || !@symlink($outside . DIRECTORY_SEPARATOR . 'empty', $tree . DIRECTORY_SEPARATOR . 'link-empty')
+                || !@symlink($source, $link)
+            ) {
+                $this->markTestSkipped('Symbolic links are not supported here.');
+            }
+
+            // A directory containing links to a file, a directory and an empty directory outside
+            $this->assertTrue(\Dotclear\Helper\File\Files::deltree($tree));
+            $this->assertFalse(file_exists($tree));
+            $this->assertFileExists($outside . DIRECTORY_SEPARATOR . 'secret.txt');
+            $this->assertFileExists($outside . DIRECTORY_SEPARATOR . 'dir' . DIRECTORY_SEPARATOR . 'inner.txt');
+            $this->assertDirectoryExists($outside . DIRECTORY_SEPARATOR . 'empty');
+
+            // A directory which is itself a link (ex: theme outside themes folder): only the link is removed
+            $this->assertTrue(\Dotclear\Helper\File\Files::deltree($link));
+            $this->assertFalse(is_link($link));
+            $this->assertFileExists($source . DIRECTORY_SEPARATOR . '_define.php');
+        } finally {
+            \Dotclear\Helper\File\Files::deltree($base);
+        }
+    }
+
     #[Depends('testGetDirList')]
     public function testTidyFilename(): void
     {

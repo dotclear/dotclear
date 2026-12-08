@@ -273,10 +273,19 @@ class Files
      *
      * Remove recursively a directory.
      *
+     * Symbolic links are removed, never followed: files and directories they
+     * point to are left untouched. If $directory is itself a symbolic link,
+     * only the link is removed.
+     *
      * @param string    $directory        Directory full path
      */
     public static function deltree(string $directory): bool
     {
+        if (is_link($directory)) {
+            // Remove the symbolic link itself, never its target
+            return self::removeLink($directory);
+        }
+
         if (!is_dir($directory)) {
             return false;
         }
@@ -291,15 +300,19 @@ class Files
                     continue;
                 }
 
-                $real_path = $file->getRealPath();
-                if ($real_path !== false) {
-                    if ($file->isDir()) {
-                        if (!rmdir($real_path)) {
-                            return false;
-                        }
-                    } elseif (!unlink($real_path)) {
+                // Work on the path itself, not on its real path: a symbolic link
+                // must be removed, not the file or directory it points to.
+                $path = $file->getPathname();
+                if ($file->isLink()) {
+                    if (!self::removeLink($path)) {
                         return false;
                     }
+                } elseif ($file->isDir()) {
+                    if (!rmdir($path)) {
+                        return false;
+                    }
+                } elseif (!unlink($path)) {
+                    return false;
                 }
             }
 
@@ -307,6 +320,18 @@ class Files
         } catch (Exception) {
             return false;
         }
+    }
+
+    /**
+     * Remove a symbolic link (not its target).
+     *
+     * On Windows, a link to a directory is removed with rmdir().
+     *
+     * @param   string  $link   The link path
+     */
+    private static function removeLink(string $link): bool
+    {
+        return @unlink($link) || (is_dir($link) && @rmdir($link));
     }
 
     /**
