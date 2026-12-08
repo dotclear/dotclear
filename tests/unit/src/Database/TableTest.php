@@ -15,7 +15,6 @@ class TableTest extends TestCase
 
         // Fields
 
-        // @phpstan-ignore method.notFound
         $table
             ->field('id', 'INTEGER', 0, false, 0)
             ->field('status', 'SMALLINT', 0, true, -1)
@@ -256,21 +255,20 @@ class TableTest extends TestCase
 
         // Fields
 
-        // @phpstan-ignore method.notFound
         $table
-            ->id('INTEGER', 0, false, 0)
-            ->status('SMALLINT', 0, true, -1)
-            ->uid('BIGINT')
-            ->cost('FLOAT')
-            ->discount('REAL')
-            ->number('NUMERIC')
-            ->date('DATE')
-            ->hour('TIME')
-            ->ts('TIMESTAMP', 0, true, 'now()')
-            ->name('CHAR', 256, true, null)
-            ->fullname('VARCHAR')
-            ->description('TEXT')
-            ->strange('WTF', 0, true, null, false)
+            ->field('id', 'INTEGER', 0, false, 0)
+            ->field('status', 'SMALLINT', 0, true, -1)
+            ->field('uid', 'BIGINT')
+            ->field('cost', 'FLOAT')
+            ->field('discount', 'REAL')
+            ->field('number', 'NUMERIC')
+            ->field('date', 'DATE')
+            ->field('hour', 'TIME')
+            ->field('ts', 'TIMESTAMP', 0, true, 'now()')
+            ->field('name', 'CHAR', 256, true, null)
+            ->field('fullname', 'VARCHAR')
+            ->field('description', 'TEXT')
+            ->field('strange', 'WTF', 0, true, null, false)
         ;
 
         // Unique keys
@@ -304,21 +302,20 @@ class TableTest extends TestCase
 
         // Fields
 
-        // @phpstan-ignore method.notFound
         $table
-            ->id('INTEGER', 0, false, 0)
-            ->status('SMALLINT', 0, true, -1)
-            ->uid('BIGINT')
-            ->cost('FLOAT')
-            ->discount('REAL')
-            ->number('NUMERIC')
-            ->date('DATE')
-            ->hour('TIME')
-            ->ts('TIMESTAMP', 0, true, 'now()')
-            ->name('CHAR', 256, true, null)
-            ->fullname('VARCHAR')
-            ->description('TEXT')
-            ->strange('WTF', 0, true, null, false)
+            ->field('id', 'INTEGER', 0, false, 0)
+            ->field('status', 'SMALLINT', 0, true, -1)
+            ->field('uid', 'BIGINT')
+            ->field('cost', 'FLOAT')
+            ->field('discount', 'REAL')
+            ->field('number', 'NUMERIC')
+            ->field('date', 'DATE')
+            ->field('hour', 'TIME')
+            ->field('ts', 'TIMESTAMP', 0, true, 'now()')
+            ->field('name', 'CHAR', 256, true, null)
+            ->field('fullname', 'VARCHAR')
+            ->field('description', 'TEXT')
+            ->field('strange', 'WTF', 0, true, null, false)
         ;
 
         // Primary key
@@ -351,27 +348,25 @@ class TableTest extends TestCase
 
         // Fields
 
-        // @phpstan-ignore method.notFound
         $table
-            ->id('INTEGER', 0, false, 0)
-            ->status('SMALLINT', 0, true, -1)
-            ->uid('BIGINT')
-            ->cost('FLOAT')
-            ->discount('REAL')
-            ->number('NUMERIC')
-            ->date('DATE')
-            ->hour('TIME')
-            ->ts('TIMESTAMP', 0, true, 'now()')
-            ->name('CHAR', 256, true, null)
-            ->fullname('VARCHAR')
-            ->description('TEXT')
-            ->strange('WTF', 0, true, null, false)
+            ->field('id', 'INTEGER', 0, false, 0)
+            ->field('status', 'SMALLINT', 0, true, -1)
+            ->field('uid', 'BIGINT')
+            ->field('cost', 'FLOAT')
+            ->field('discount', 'REAL')
+            ->field('number', 'NUMERIC')
+            ->field('date', 'DATE')
+            ->field('hour', 'TIME')
+            ->field('ts', 'TIMESTAMP', 0, true, 'now()')
+            ->field('name', 'CHAR', 256, true, null)
+            ->field('fullname', 'VARCHAR')
+            ->field('description', 'TEXT')
+            ->field('strange', 'WTF', 0, true, null, false)
         ;
 
         $this->expectException(DatabaseException::class);
         $this->expectExceptionMessage('Invalid data type weird in schema');
 
-        // @phpstan-ignore method.notFound
-        $table->bizarre('weird', 0);
+        $table->field('bizarre', 'weird', 0, true, '');
     }
 }

@@ -106,10 +106,11 @@ class DatabaseTestAbstractHandler extends AbstractHandler
     public const HANDLER_DRIVER = 'test';
     public const HANDLER_SYNTAX = 'test';
 
-    public array $queries = [];
-    public int $locks = 0;
-    public int $unlocks = 0;
-    public bool $persistent = false;
+    /** @var list<string> */
+    public array $queries    = [];
+    public int $locks        = 0;
+    public int $unlocks      = 0;
+    public bool $persistent  = false;
     public bool $fetchResult = true;
 
     public function db_connect(string $host, string $user, string $password, string $database)
@@ -198,7 +199,7 @@ class DatabaseTestAbstractHandler extends AbstractHandler
         return 2;
     }
 
-    public function db_last_error($handle): false|string
+    public function db_last_error($handle): string
     {
         return 'test error';
     }
@@ -259,7 +260,7 @@ class AbstractHandlerTest extends TestCase
         $this->assertSame("a\\'b", $con->escapeStr("a'b"));
         $this->assertSame('"a"b"', $con->escapeSystem('a"b'));
         $this->assertSame("a\\'b", $con->escape("a'b"));
-        $this->assertSame(["a\\'b", ''], $con->escape(["a'b", new \stdClass()]));
+        $this->assertSame(['first' => "a\\'b", 'second' => ''], $con->escape(['first' => "a'b", 'second' => new \stdClass()]));
         $this->assertSame('NULL', $con->formatValue(null));
         $this->assertSame('', $con->formatValue(new \stdClass()));
         $this->assertInstanceOf(Cursor::class, $con->openCursor('items'));
@@ -294,7 +295,7 @@ class AbstractHandlerTest extends TestCase
 
     public function testRecordHandlesMissingRowsAndConnections(): void
     {
-        $con = new DatabaseTestAbstractHandler('', 'database');
+        $con              = new DatabaseTestAbstractHandler('', 'database');
         $con->fetchResult = false;
 
         $record = $con->select('SELECT id');

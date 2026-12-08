@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Dotclear\Tests\Database;
 
+use Dotclear\Database\AbstractHandler;
+use Dotclear\Interface\Database\ConnectionInterface;
 use Exception;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -18,29 +20,52 @@ class RecordExtend
     }
 }
 
+/**
+ * @method mixed unknown()
+ */
+class DatabaseTestRecord extends \Dotclear\Database\Record
+{
+}
+
 #[AllowMockObjectsWithoutExpectations]
 class RecordTest extends TestCase
 {
-    private function getConnection(string $driver, string $driver_folder, string $syntax): MockObject
+    /**
+     * @param class-string<AbstractHandler> $handlerClass
+     * @param list<non-empty-string>        $methods
+     */
+    private function createHandlerMock(string $handlerClass, array $methods): AbstractHandler & ConnectionInterface & MockObject
     {
-        // Build a mock handler for the driver
-        $handlerClass = implode('\\', ['Dotclear', 'Schema', 'Database', $driver_folder, 'Handler']);
-        // @phpstan-ignore argument.templateType, argument.type
-        $mock = $this->getMockBuilder($handlerClass)
+        return $this->getMockBuilder($handlerClass)
             ->disableOriginalConstructor()
-            ->onlyMethods([
-                'link',
-                'select',
-                'openCursor',
-                'changes',
-                'vacuum',
-                'escapeStr',
-                'driver',
-                'syntax',
-                'db_result_seek',
-                'db_fetch_assoc',
-            ])
+            ->onlyMethods($methods)
             ->getMock();
+    }
+
+    private function getConnection(string $driver, string $driver_folder, string $syntax): AbstractHandler & ConnectionInterface & MockObject
+    {
+        $handlerClass = match ($driver_folder) {
+            'Mysqli'      => \Dotclear\Schema\Database\Mysqli\Handler::class,
+            'Mysqlimb4'   => \Dotclear\Schema\Database\Mysqlimb4\Handler::class,
+            'Pgsql'       => \Dotclear\Schema\Database\Pgsql\Handler::class,
+            'PdoSqlite'   => \Dotclear\Schema\Database\PdoSqlite\Handler::class,
+            'PdoMysql'    => \Dotclear\Schema\Database\PdoMysql\Handler::class,
+            'PdoMysqlMb4' => \Dotclear\Schema\Database\PdoMysqlMb4\Handler::class,
+            'PdoPgsql'    => \Dotclear\Schema\Database\PdoPgsql\Handler::class,
+            default       => throw new \LogicException('Unknown database handler: ' . $driver_folder),
+        };
+        $mock = $this->createHandlerMock($handlerClass, [
+            'link',
+            'select',
+            'openCursor',
+            'changes',
+            'vacuum',
+            'escapeStr',
+            'driver',
+            'syntax',
+            'db_result_seek',
+            'db_fetch_assoc',
+        ]);
 
         // Common return values
 
@@ -57,15 +82,12 @@ class RecordTest extends TestCase
         $mock->method('link')->willReturn($mock);
         $mock->method('select')->willReturn(
             !str_starts_with($driver, 'pdo') ?
-            // @phpstan-ignore argument.type
             new \Dotclear\Database\Record([], $info) :
-            // @phpstan-ignore argument.type
             new \Dotclear\Database\StaticRecord([], $info)
         );
-        // @phpstan-ignore argument.type
         $mock->method('openCursor')->willReturn(new \Dotclear\Database\Cursor($mock, 'dc_table'));
         $mock->method('changes')->willReturn(1);
-        $mock->method('escapeStr')->willReturnCallback(fn ($str) => addslashes((string) $str));
+        $mock->method('escapeStr')->willReturnCallback(fn (string $str) => addslashes($str));
         $mock->method('driver')->willReturn($driver);
         $mock->method('syntax')->willReturn($syntax);
 
@@ -74,9 +96,9 @@ class RecordTest extends TestCase
 
     /**
      * @param  array<array-key, mixed>  &$rows
-     * @param  array{con: mixed, cols: int, rows: int, info: array{name: list<string>, type: list<string>}}  &$info
+     * @param  array{con: AbstractHandler|null, cols: int, rows: int, info: array{name: list<string>, type: list<string>}}  &$info
      */
-    private function createRecord(string $driver, string $driver_folder, string $syntax, ?array &$rows, array &$info, bool &$valid, int &$pointer): \Dotclear\Database\Record
+    private function createRecord(string $driver, string $driver_folder, string $syntax, ?array &$rows, array &$info, bool &$valid, int &$pointer): DatabaseTestRecord
     {
         $con = $this->getConnection($driver, $driver_folder, $syntax);
 
@@ -90,8 +112,11 @@ class RecordTest extends TestCase
         });
 
         $con->method('db_fetch_assoc')->willReturnCallback(function ($res) use (&$valid, &$pointer, $rows) {
-            // @phpstan-ignore offsetAccess.notFound
-            $ret = $valid ? $rows[$pointer] : false;
+            if (!is_int($pointer)) {
+                throw new \LogicException('Database row pointer must be an integer.');
+            }
+
+            $ret = $valid ? ($rows[$pointer] ?? false) : false;
             $pointer++;
             $valid   = ($pointer >= 0 && $pointer < 2);
             $pointer = $valid ? $pointer : 0;
@@ -99,8 +124,7 @@ class RecordTest extends TestCase
             return $ret;
         });
 
-        // @phpstan-ignore argument.type
-        $record = new \Dotclear\Database\Record($rows, $info);
+        $record = new DatabaseTestRecord($rows, $info);
 
         return $record;
     }
@@ -454,7 +478,6 @@ class RecordTest extends TestCase
         $this->assertSame(\Dotclear\Tests\Database\RecordExtend::class, $reflection->getClosureScopeClass()?->getName());
 
         $this->assertTrue(
-            // @phpstan-ignore method.notFound
             $record->isEditable()
         );
 
@@ -467,7 +490,6 @@ class RecordTest extends TestCase
             $record->index()
         );
         $this->assertFalse(
-            // @phpstan-ignore method.notFound
             $record->isEditable()
         );
 
@@ -482,7 +504,6 @@ class RecordTest extends TestCase
             $record->valid()
         );
         $this->assertTrue(
-            // @phpstan-ignore method.notFound
             $record->isEditable()
         );
 
@@ -497,13 +518,12 @@ class RecordTest extends TestCase
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Call to undefined method Record::unknown()');
 
-        // @phpstan-ignore method.notFound
         $record->unknown();
     }
 
     public function testUnknownCallReturnsNullWhenWarningIsHandled(): void
     {
-        $record = new \Dotclear\Database\Record(null, [
+        $record = new DatabaseTestRecord(null, [
             'con'  => null,
             'cols' => 0,
             'rows' => 0,

@@ -16,9 +16,9 @@ class StructureCoverageTest extends TestCase
         $schema = $this->createMock(SchemaInterface::class);
         $schema->method('getTables')->willReturn(['dc_items', 'other_table']);
         $schema->method('getColumns')->willReturn([
-            'id'         => ['type' => 'integer', 'len' => 0, 'null' => false, 'default' => 0],
-            'name'       => ['type' => 'varchar', 'len' => 40, 'null' => true, 'default' => null],
-            'parent_id'  => ['type' => 'integer', 'len' => 0, 'null' => true, 'default' => null],
+            'id'        => ['type' => 'integer', 'len' => 0, 'null' => false, 'default' => 0],
+            'name'      => ['type' => 'varchar', 'len' => 40, 'null' => true, 'default' => null],
+            'parent_id' => ['type' => 'integer', 'len' => 0, 'null' => true, 'default' => null],
         ]);
         $schema->method('getKeys')->willReturn([
             ['name' => 'PRIMARY', 'primary' => true, 'unique' => true, 'cols' => ['id']],
@@ -46,7 +46,7 @@ class StructureCoverageTest extends TestCase
         $target = $this->buildMatchingStructure($con);
         $this->assertSame(0, $current->synchronize($target));
 
-        $target = new Structure($con, 'dc_');
+        $target      = new Structure($con, 'dc_');
         $targetTable = $target->table('items');
         $targetTable->field('id', 'integer', 0, false, 0);
         $targetTable->field('name', 'varchar', 80, true, null);
@@ -77,7 +77,7 @@ class StructureCoverageTest extends TestCase
     private function buildMatchingStructure(ConnectionInterface $con): Structure
     {
         $structure = new Structure($con, 'dc_');
-        $table = $structure->table('items');
+        $table     = $structure->table('items');
         $table->field('id', 'integer', 0, false, 0);
         $table->field('name', 'varchar', 40, true, null);
         $table->field('parent_id', 'integer', 0, true, null);

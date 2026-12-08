@@ -60,8 +60,10 @@ class SessionHandlerTest extends TestCase
 
         $this->assertTrue($this->handler->updateTimestamp($existingId, 'session-data'));
 
-        $record = $this->con->select("SELECT ses_time, ses_value FROM sessions WHERE ses_id = '$existingId'");
-        $updatedAt = (int) $record->field('ses_time');
+        $record    = $this->con->select("SELECT ses_time, ses_value FROM sessions WHERE ses_id = '$existingId'");
+        $timestamp = $record->field('ses_time');
+        $this->assertIsNumeric($timestamp);
+        $updatedAt = (int) $timestamp;
         $this->assertGreaterThan(1, $updatedAt);
         $this->assertLessThanOrEqual(time(), $updatedAt);
         $this->assertSame('session-data', $record->field('ses_value'));

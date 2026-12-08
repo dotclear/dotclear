@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Dotclear\Tests\Database;
 
+use Dotclear\Database\AbstractHandler;
+use Dotclear\Interface\Database\ConnectionInterface;
 use Exception;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -18,29 +20,52 @@ class MetaRecordExtend
     }
 }
 
+/**
+ * @method mixed unknown()
+ */
+class DatabaseTestMetaRecord extends \Dotclear\Database\MetaRecord
+{
+}
+
 #[AllowMockObjectsWithoutExpectations]
 class MetaRecordTest extends TestCase
 {
-    private function getConnection(string $driver, string $driver_folder, string $syntax): MockObject
+    /**
+     * @param class-string<AbstractHandler> $handlerClass
+     * @param list<non-empty-string>        $methods
+     */
+    private function createHandlerMock(string $handlerClass, array $methods): AbstractHandler & ConnectionInterface & MockObject
     {
-        // Build a mock handler for the driver
-        $handlerClass = implode('\\', ['Dotclear', 'Schema', 'Database', $driver_folder, 'Handler']);
-        // @phpstan-ignore argument.templateType, argument.type
-        $mock = $this->getMockBuilder($handlerClass)
+        return $this->getMockBuilder($handlerClass)
             ->disableOriginalConstructor()
-            ->onlyMethods([
-                'link',
-                'select',
-                'openCursor',
-                'changes',
-                'vacuum',
-                'escapeStr',
-                'driver',
-                'syntax',
-                'db_result_seek',
-                'db_fetch_assoc',
-            ])
+            ->onlyMethods($methods)
             ->getMock();
+    }
+
+    private function getConnection(string $driver, string $driver_folder, string $syntax): AbstractHandler & ConnectionInterface & MockObject
+    {
+        $handlerClass = match ($driver_folder) {
+            'Mysqli'      => \Dotclear\Schema\Database\Mysqli\Handler::class,
+            'Mysqlimb4'   => \Dotclear\Schema\Database\Mysqlimb4\Handler::class,
+            'Pgsql'       => \Dotclear\Schema\Database\Pgsql\Handler::class,
+            'PdoSqlite'   => \Dotclear\Schema\Database\PdoSqlite\Handler::class,
+            'PdoMysql'    => \Dotclear\Schema\Database\PdoMysql\Handler::class,
+            'PdoMysqlMb4' => \Dotclear\Schema\Database\PdoMysqlMb4\Handler::class,
+            'PdoPgsql'    => \Dotclear\Schema\Database\PdoPgsql\Handler::class,
+            default       => throw new \LogicException('Unknown database handler: ' . $driver_folder),
+        };
+        $mock = $this->createHandlerMock($handlerClass, [
+            'link',
+            'select',
+            'openCursor',
+            'changes',
+            'vacuum',
+            'escapeStr',
+            'driver',
+            'syntax',
+            'db_result_seek',
+            'db_fetch_assoc',
+        ]);
 
         // Common return values
 
@@ -57,15 +82,12 @@ class MetaRecordTest extends TestCase
         $mock->method('link')->willReturn($mock);
         $mock->method('select')->willReturn(
             !str_starts_with($driver, 'pdo') ?
-            // @phpstan-ignore argument.type
             new \Dotclear\Database\Record([], $info) :
-            // @phpstan-ignore argument.type
             new \Dotclear\Database\StaticRecord([], $info)
         );
-        // @phpstan-ignore argument.type
         $mock->method('openCursor')->willReturn(new \Dotclear\Database\Cursor($mock, 'dc_table'));
         $mock->method('changes')->willReturn(1);
-        $mock->method('escapeStr')->willReturnCallback(fn ($str) => addslashes((string) $str));
+        $mock->method('escapeStr')->willReturnCallback(fn (string $str) => addslashes($str));
         $mock->method('driver')->willReturn($driver);
         $mock->method('syntax')->willReturn($syntax);
 
@@ -74,9 +96,9 @@ class MetaRecordTest extends TestCase
 
     /**
      * @param  array<array-key, mixed>  &$rows
-     * @param  array{con: mixed, cols: int, rows: int, info: array{name: list<string>, type: list<string>}}  &$info
+     * @param  array{con: AbstractHandler|null, cols: int, rows: int, info: array{name: list<string>, type: list<string>}}  &$info
      */
-    private function createRecord(string $driver, string $driver_folder, string $syntax, ?array &$rows, array &$info, bool &$valid, int &$pointer, bool $static = false): \Dotclear\Database\MetaRecord
+    private function createRecord(string $driver, string $driver_folder, string $syntax, ?array &$rows, array &$info, bool &$valid, int &$pointer, bool $static = false): DatabaseTestMetaRecord
     {
         $con = $this->getConnection($driver, $driver_folder, $syntax);
 
@@ -90,8 +112,11 @@ class MetaRecordTest extends TestCase
         });
 
         $con->method('db_fetch_assoc')->willReturnCallback(function ($res) use (&$valid, &$pointer, $rows) {
-            // @phpstan-ignore offsetAccess.notFound
-            $ret = $valid ? $rows[$pointer] : false;
+            if (!is_int($pointer)) {
+                throw new \LogicException('Database row pointer must be an integer.');
+            }
+
+            $ret = $valid ? ($rows[$pointer] ?? false) : false;
             $pointer++;
             $valid   = ($pointer >= 0 && $pointer < 2);
             $pointer = $valid ? $pointer : 0;
@@ -99,11 +124,9 @@ class MetaRecordTest extends TestCase
             return $ret;
         });
 
-        $record = new \Dotclear\Database\MetaRecord(
+        $record = new DatabaseTestMetaRecord(
             $static ?
-            // @phpstan-ignore argument.type
             new \Dotclear\Database\StaticRecord($rows, $info) :
-            // @phpstan-ignore argument.type
             new \Dotclear\Database\Record($rows, $info)
         );
 
@@ -256,10 +279,10 @@ class MetaRecordTest extends TestCase
         );
         $this->assertEquals(
             'Dotclear',
-            $record->Name
+            $record->field('Name')
         );
         $this->assertTrue(
-            isset($record->Age)
+            $record->exists('Age')
         );
 
         // Moves
@@ -330,7 +353,7 @@ class MetaRecordTest extends TestCase
 
         $this->assertEquals(
             42,
-            $record->Age
+            $record->field('Age')
         );
     }
 
@@ -510,7 +533,7 @@ class MetaRecordTest extends TestCase
 
     public function testUnknownCallReturnsNullWhenWarningIsHandled(): void
     {
-        $record = new \Dotclear\Database\MetaRecord(\Dotclear\Database\StaticRecord::newFromArray(null));
+        $record = new DatabaseTestMetaRecord(\Dotclear\Database\StaticRecord::newFromArray(null));
 
         set_error_handler(static fn (int $errno, string $errstr): bool => true, E_USER_WARNING);
 
@@ -732,7 +755,7 @@ class MetaRecordTest extends TestCase
         );
         $this->assertEquals(
             'Dotclear',
-            $record->Name
+            $record->field('Name')
         );
 
         // Moves
@@ -825,7 +848,7 @@ class MetaRecordTest extends TestCase
         );
         $this->assertEquals(
             'Dotclear',
-            $record->Name
+            $record->field('Name')
         );
         $this->assertFalse(
             $record->exists('Country')
@@ -857,14 +880,14 @@ class MetaRecordTest extends TestCase
         );
         $this->assertEquals(
             13,
-            $record->Age
+            $record->field('Age')
         );
 
         $record->set('Age', 14);
 
         $this->assertEquals(
             14,
-            $record->Age
+            $record->field('Age')
         );
 
         $record->sort('Age', 'asc');
@@ -872,7 +895,7 @@ class MetaRecordTest extends TestCase
 
         $this->assertEquals(
             'Wordpress',
-            $record->Name
+            $record->field('Name')
         );
 
         $record->sort('Age', 'desc');
@@ -880,7 +903,7 @@ class MetaRecordTest extends TestCase
 
         $this->assertEquals(
             'Dotclear',
-            $record->Name
+            $record->field('Name')
         );
 
         $record->sort('Name', 'asc');
@@ -888,7 +911,7 @@ class MetaRecordTest extends TestCase
 
         $this->assertEquals(
             'Dotclear',
-            $record->Name
+            $record->field('Name')
         );
 
         $record->lexicalSort('Name', 'asc');
@@ -896,7 +919,7 @@ class MetaRecordTest extends TestCase
 
         $this->assertEquals(
             'Dotclear',
-            $record->Name
+            $record->field('Name')
         );
 
         $record->lexicalSort('Name', 'desc');
@@ -904,7 +927,7 @@ class MetaRecordTest extends TestCase
 
         $this->assertEquals(
             'Wordpress',
-            $record->Name
+            $record->field('Name')
         );
 
         $record->lexicalSort('Age', 'asc');
@@ -912,13 +935,13 @@ class MetaRecordTest extends TestCase
 
         $this->assertEquals(
             'Wordpress',
-            $record->Name
+            $record->field('Name')
         );
         ;
 
         // From array
 
-        $record = new \Dotclear\Database\MetaRecord(\Dotclear\Database\StaticRecord::newFromArray($rows));
+        $record = new DatabaseTestMetaRecord(\Dotclear\Database\StaticRecord::newFromArray($rows));
 
         $this->assertEquals(
             2,
@@ -929,7 +952,7 @@ class MetaRecordTest extends TestCase
         );
         $this->assertEquals(
             'Dotclear',
-            $record->Name
+            $record->field('Name')
         );
         $this->assertFalse(
             $record->exists('Country')
@@ -967,7 +990,7 @@ class MetaRecordTest extends TestCase
         );
         $this->assertEquals(
             'Dotclear',
-            $record->Name
+            $record->field('Name')
         );
         $this->assertFalse(
             $record->exists('Country')
@@ -994,7 +1017,7 @@ class MetaRecordTest extends TestCase
 
         // From null
 
-        $record = new \Dotclear\Database\MetaRecord(\Dotclear\Database\StaticRecord::newFromArray(null));
+        $record = new DatabaseTestMetaRecord(\Dotclear\Database\StaticRecord::newFromArray(null));
 
         $this->assertEquals(
             0,
@@ -1004,7 +1027,7 @@ class MetaRecordTest extends TestCase
             $record->isEmpty()
         );
         $this->assertNull(
-            $record->Name
+            $record->field('Name')
         );
         $this->assertFalse(
             $record->exists('Country')

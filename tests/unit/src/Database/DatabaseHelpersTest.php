@@ -12,6 +12,7 @@ use Dotclear\Schema\Database\PdoSqlite\Handler as SqliteHandler;
 use Dotclear\Schema\Database\PdoSqlite\Schema as SqliteSchema;
 use PDO;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
 class DatabaseTestSqliteHandler extends SqliteHandler
 {
@@ -27,9 +28,14 @@ class DatabaseTestSqliteHandler extends SqliteHandler
         parent::vacuum($table);
     }
 
-    public function handle(): mixed
+    public function handle(): PDO
     {
-        return $this->link();
+        $handle = $this->link();
+        if (!$handle instanceof PDO) {
+            throw new RuntimeException('SQLite connection is not available.');
+        }
+
+        return $handle;
     }
 
     public function schema(): SchemaInterface
@@ -40,10 +46,10 @@ class DatabaseTestSqliteHandler extends SqliteHandler
 
 class DatabaseTestGenericPdoHandler extends AbstractPdoHandler
 {
-    public const HANDLER_NAME = 'SQLite test';
+    public const HANDLER_NAME   = 'SQLite test';
     public const HANDLER_DRIVER = 'pdotest';
     public const HANDLER_SYNTAX = 'sqlite';
-    public const HANDLER_PDO = 'sqlite';
+    public const HANDLER_PDO    = 'sqlite';
 
     public function __construct()
     {
@@ -78,13 +84,13 @@ class DatabaseHelpersTest extends TestCase
             $this->assertSame('', $con->limit('invalid'));
             $this->assertSame(' IN (NULL) ', $con->in(null));
             $this->assertSame(" IN ('value') ", $con->in('value'));
-            $this->assertSame(" IN ('value',NULL,3) ", $con->in(['value', null, 3, true, new \stdClass()]));
+            $this->assertSame(" IN ('value',NULL,3) ", $con->in(['first' => 'value', 'null' => null, 'number' => 3, 'boolean' => true, 'object' => new \stdClass()]));
             $this->assertSame(' IN (4) ', $con->in(4));
             $this->assertSame(' ORDER BY id,name DESC ', $con->orderBy('id', ['field' => 'name', 'order' => 'desc']));
             $this->assertSame('', $con->orderBy(['field' => '']));
             $this->assertSame('LOWER(id),LOWER(name)', $con->lexFields('id', 'name'));
             $this->assertSame('first || second', $con->concat('first', 'second'));
-            $this->assertSame(["a''b", '', '3'], $con->escape(["a'b", new \stdClass(), 3]));
+            $this->assertSame(['first' => "a''b", 'second' => '', 'third' => '3'], $con->escape(['first' => "a'b", 'second' => new \stdClass(), 'third' => 3]));
             $this->assertSame("'a''b'", $con->escapeSystem("a'b"));
             $this->assertSame('1', $con->formatValue(true));
             $this->assertSame('0', $con->formatValue(false));
@@ -122,7 +128,7 @@ class DatabaseHelpersTest extends TestCase
             $this->assertTrue($current->tableExists('sample'));
             $this->assertNotEmpty($current->table('sample')->getIndexes());
 
-            $target = new \Dotclear\Database\Structure($con);
+            $target      = new \Dotclear\Database\Structure($con);
             $targetTable = $target->table('sample');
             foreach ($current->table('sample')->getFields() as $name => $field) {
                 $targetTable->field($name, $field['type'], $field['len'], $field['null'], $field['default']);
@@ -150,6 +156,7 @@ class DatabaseHelpersTest extends TestCase
         }
 
         $con = new DatabaseTestSqliteHandler('', ':memory:');
+
         try {
             $con->execute('CREATE TABLE sessions (ses_id TEXT PRIMARY KEY, ses_time INTEGER, ses_start INTEGER, ses_value TEXT)');
             $sessions = new SessionHandler($con, 'sessions', '1 day');
@@ -189,6 +196,7 @@ class DatabaseHelpersTest extends TestCase
         }
 
         $con = new DatabaseTestSqliteHandler('', ':memory:');
+
         try {
             $handle = $con->handle();
             $this->assertSame($handle->getAttribute(PDO::ATTR_SERVER_VERSION), $con->db_version($handle));
@@ -218,11 +226,12 @@ class DatabaseHelpersTest extends TestCase
             $this->assertSame(0, $con->db_changes(null, null));
 
             $handle->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_SILENT);
+
             try {
                 $con->db_query($handle, 'INVALID SQL');
                 $this->fail('Expected invalid SQL to throw');
-            } catch (DatabaseException) {
-                $this->addToAssertionCount(1);
+            } catch (DatabaseException $exception) {
+                $this->assertNotEmpty($exception->getMessage());
             }
 
             try {
@@ -238,6 +247,10 @@ class DatabaseHelpersTest extends TestCase
             $temporaryDirectory = sys_get_temp_dir() . '/database-pconnect-' . bin2hex(random_bytes(6));
             $this->assertTrue(mkdir($temporaryDirectory));
             $workingDirectory = getcwd();
+            if ($workingDirectory === false) {
+                throw new RuntimeException('Unable to determine the current working directory.');
+            }
+
             try {
                 chdir($temporaryDirectory);
                 $persistentHandle = $pdo->db_pconnect('', '', '', ':memory:');

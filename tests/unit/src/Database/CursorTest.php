@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Dotclear\Tests\Database;
 
+use Dotclear\Database\AbstractHandler;
 use Dotclear\Exception\DatabaseException;
+use Dotclear\Interface\Database\ConnectionInterface;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -13,24 +15,40 @@ use PHPUnit\Framework\TestCase;
 #[AllowMockObjectsWithoutExpectations]
 class CursorTest extends TestCase
 {
-    private function getConnection(string $driver, string $driver_folder, string $syntax): MockObject
+    /**
+     * @param class-string<AbstractHandler> $handlerClass
+     * @param list<non-empty-string>        $methods
+     */
+    private function createHandlerMock(string $handlerClass, array $methods): AbstractHandler & ConnectionInterface & MockObject
     {
-        // Build a mock handler for the driver
-        $handlerClass = implode('\\', ['Dotclear', 'Schema', 'Database', $driver_folder, 'Handler']);
-        // @phpstan-ignore argument.templateType, argument.type
-        $mock = $this->getMockBuilder($handlerClass)
+        return $this->getMockBuilder($handlerClass)
             ->disableOriginalConstructor()
-            ->onlyMethods([
-                'link',
-                'select',
-                'openCursor',
-                'changes',
-                'vacuum',
-                'escapeStr',
-                'driver',
-                'syntax',
-            ])
+            ->onlyMethods($methods)
             ->getMock();
+    }
+
+    private function getConnection(string $driver, string $driver_folder, string $syntax): AbstractHandler & ConnectionInterface & MockObject
+    {
+        $handlerClass = match ($driver_folder) {
+            'Mysqli'      => \Dotclear\Schema\Database\Mysqli\Handler::class,
+            'Mysqlimb4'   => \Dotclear\Schema\Database\Mysqlimb4\Handler::class,
+            'Pgsql'       => \Dotclear\Schema\Database\Pgsql\Handler::class,
+            'PdoSqlite'   => \Dotclear\Schema\Database\PdoSqlite\Handler::class,
+            'PdoMysql'    => \Dotclear\Schema\Database\PdoMysql\Handler::class,
+            'PdoMysqlMb4' => \Dotclear\Schema\Database\PdoMysqlMb4\Handler::class,
+            'PdoPgsql'    => \Dotclear\Schema\Database\PdoPgsql\Handler::class,
+            default       => throw new \LogicException('Unknown database handler: ' . $driver_folder),
+        };
+        $mock = $this->createHandlerMock($handlerClass, [
+            'link',
+            'select',
+            'openCursor',
+            'changes',
+            'vacuum',
+            'escapeStr',
+            'driver',
+            'syntax',
+        ]);
 
         // Common return values
 
@@ -47,15 +65,12 @@ class CursorTest extends TestCase
         $mock->method('link')->willReturn($mock);
         $mock->method('select')->willReturn(
             !str_starts_with($driver, 'pdo') ?
-            // @phpstan-ignore argument.type
             new \Dotclear\Database\Record([], $info) :
-            // @phpstan-ignore argument.type
             new \Dotclear\Database\StaticRecord([], $info)
         );
-        // @phpstan-ignore argument.type
         $mock->method('openCursor')->willReturn(new \Dotclear\Database\Cursor($mock, 'dc_table'));
         $mock->method('changes')->willReturn(1);
-        $mock->method('escapeStr')->willReturnCallback(fn ($str) => addslashes((string) $str));
+        $mock->method('escapeStr')->willReturnCallback(fn (string $str) => addslashes($str));
         $mock->method('driver')->willReturn($driver);
         $mock->method('syntax')->willReturn($syntax);
 
@@ -65,8 +80,7 @@ class CursorTest extends TestCase
     #[DataProvider('dataProviderTest')]
     public function test(string $driver, string $driver_folder, string $syntax): void
     {
-        $con = $this->getConnection($driver, $driver_folder, $syntax);
-        // @phpstan-ignore argument.type
+        $con    = $this->getConnection($driver, $driver_folder, $syntax);
         $cursor = new \Dotclear\Database\Cursor($con, 'dc_table');
 
         $this->assertFalse(
@@ -77,21 +91,21 @@ class CursorTest extends TestCase
 
         $this->assertEquals(
             'Dotclear',
-            $cursor->Name
+            $cursor->getField('Name')
         );
 
-        $cursor->Town = 'Paris';
+        $cursor->setField('Town', 'Paris');
 
         $this->assertEquals(
             'Paris',
-            $cursor->Town
+            $cursor->getField('Town')
         );
 
-        $cursor->Age = 42;
+        $cursor->setField('Age', 42);
 
         $this->assertEquals(
             42,
-            $cursor->Age
+            $cursor->getField('Age')
         );
 
         $cursor->unsetField('Town');
@@ -118,8 +132,8 @@ class CursorTest extends TestCase
             $cursor->update(' WHERE Name = \'Dotclear\'')
         );
 
-        $cursor->Data = ['AVG(Age)'];
-        $cursor->Void = null;
+        $cursor->setField('Data', ['AVG(Age)']);
+        $cursor->setField('Void', null);
 
         $this->assertEquals(
             'INSERT INTO dc_table (Name,Age,Data,Void) VALUES (\'Dotclear\',42,\'AVG(Age)\',NULL)',
@@ -133,15 +147,14 @@ class CursorTest extends TestCase
             $cursor->isField('Name')
         );
         $this->assertNull(
-            $cursor->Unknown
+            $cursor->getField('Unknown')
         );
     }
 
     #[DataProvider('dataProviderTest')]
     public function testInsertError(string $driver, string $driver_folder, string $syntax): void
     {
-        $con = $this->getConnection($driver, $driver_folder, $syntax);
-        // @phpstan-ignore argument.type
+        $con    = $this->getConnection($driver, $driver_folder, $syntax);
         $cursor = new \Dotclear\Database\Cursor($con, '');
 
         $this->expectException(DatabaseException::class);
@@ -153,8 +166,7 @@ class CursorTest extends TestCase
     #[DataProvider('dataProviderTest')]
     public function testUpdateError(string $driver, string $driver_folder, string $syntax): void
     {
-        $con = $this->getConnection($driver, $driver_folder, $syntax);
-        // @phpstan-ignore argument.type
+        $con    = $this->getConnection($driver, $driver_folder, $syntax);
         $cursor = new \Dotclear\Database\Cursor($con, '');
 
         $this->expectException(DatabaseException::class);
@@ -166,8 +178,7 @@ class CursorTest extends TestCase
     #[DataProvider('dataProviderTest')]
     public function testTypedFieldAccessors(string $driver, string $driver_folder, string $syntax): void
     {
-        $con = $this->getConnection($driver, $driver_folder, $syntax);
-        // @phpstan-ignore argument.type
+        $con    = $this->getConnection($driver, $driver_folder, $syntax);
         $cursor = new \Dotclear\Database\Cursor($con, 'dc_table');
 
         $cursor->setStrField('name', 'Dotclear');

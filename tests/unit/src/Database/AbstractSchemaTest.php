@@ -10,46 +10,58 @@ use PHPUnit\Framework\TestCase;
 
 class DatabaseTestSchema extends AbstractSchema
 {
-    /**
-     * @var list<array{string, list<mixed>}>
-     */
+    /** @var list<array{string, array<array-key, mixed>}> */
     public array $calls = [];
 
     /**
-     * @var array<string, mixed>
+     * @var array{
+     *     db_get_tables?: list<string>,
+     *     db_get_columns?: array<string, array{type: string, len: int, null: bool, default: mixed}>,
+     *     db_get_keys?: list<array{name: string, primary: bool, unique: bool, cols: list<string>}>,
+     *     db_get_indexes?: list<array{name: string, type: string, cols: list<string>}>,
+     *     db_get_references?: list<array{name: string, c_cols: list<string>, p_table: string, p_cols: list<string>, update: string, delete: string}>
+     * }
      */
     public array $responses = [];
 
-    private function call(string $method, mixed ...$arguments): mixed
+    private function call(string $method, mixed ...$arguments): void
     {
         $this->calls[] = [$method, $arguments];
-
-        return $this->responses[$method] ?? null;
     }
 
     public function db_get_tables(): array
     {
-        return $this->call(__FUNCTION__);
+        $this->call(__FUNCTION__);
+
+        return $this->responses[__FUNCTION__] ?? [];
     }
 
     public function db_get_columns(string $table): array
     {
-        return $this->call(__FUNCTION__, $table);
+        $this->call(__FUNCTION__, $table);
+
+        return $this->responses[__FUNCTION__] ?? [];
     }
 
     public function db_get_keys(string $table): array
     {
-        return $this->call(__FUNCTION__, $table);
+        $this->call(__FUNCTION__, $table);
+
+        return $this->responses[__FUNCTION__] ?? [];
     }
 
     public function db_get_indexes(string $table): array
     {
-        return $this->call(__FUNCTION__, $table);
+        $this->call(__FUNCTION__, $table);
+
+        return $this->responses[__FUNCTION__] ?? [];
     }
 
     public function db_get_references(string $table): array
     {
-        return $this->call(__FUNCTION__, $table);
+        $this->call(__FUNCTION__, $table);
+
+        return $this->responses[__FUNCTION__] ?? [];
     }
 
     public function db_create_table(string $name, array $fields): void
@@ -117,8 +129,8 @@ class AbstractSchemaTest extends TestCase
 {
     public function testTypeConversionAndSchemaMethodDelegation(): void
     {
-        $schema = new DatabaseTestSchema($this->createStub(ConnectionInterface::class));
-        $length = 12;
+        $schema  = new DatabaseTestSchema($this->createStub(ConnectionInterface::class));
+        $length  = 12;
         $default = null;
 
         $this->assertSame('boolean', $schema->dbt2udt('bool', $length, $default));
@@ -128,19 +140,19 @@ class AbstractSchemaTest extends TestCase
 
         $schema->responses = [
             'db_get_tables'     => ['items'],
-            'db_get_columns'    => ['id' => ['type' => 'int']],
-            'db_get_keys'       => ['primary'],
-            'db_get_indexes'    => ['index'],
-            'db_get_references' => ['reference'],
+            'db_get_columns'    => ['id' => ['type' => 'integer', 'len' => 0, 'null' => false, 'default' => null]],
+            'db_get_keys'       => [['name' => 'primary', 'primary' => true, 'unique' => true, 'cols' => ['id']]],
+            'db_get_indexes'    => [['name' => 'index', 'type' => 'btree', 'cols' => ['id']]],
+            'db_get_references' => [['name' => 'reference', 'c_cols' => ['parent_id'], 'p_table' => 'parents', 'p_cols' => ['id'], 'update' => 'cascade', 'delete' => 'cascade']],
         ];
 
         $this->assertSame(['items'], $schema->getTables());
-        $this->assertSame(['id' => ['type' => 'int']], $schema->getColumns('items'));
-        $this->assertSame(['primary'], $schema->getKeys('items'));
-        $this->assertSame(['index'], $schema->getIndexes('items'));
-        $this->assertSame(['reference'], $schema->getReferences('items'));
+        $this->assertSame(['id' => ['type' => 'integer', 'len' => 0, 'null' => false, 'default' => null]], $schema->getColumns('items'));
+        $this->assertSame([['name' => 'primary', 'primary' => true, 'unique' => true, 'cols' => ['id']]], $schema->getKeys('items'));
+        $this->assertSame([['name' => 'index', 'type' => 'btree', 'cols' => ['id']]], $schema->getIndexes('items'));
+        $this->assertSame([['name' => 'reference', 'c_cols' => ['parent_id'], 'p_table' => 'parents', 'p_cols' => ['id'], 'update' => 'cascade', 'delete' => 'cascade']], $schema->getReferences('items'));
 
-        $schema->createTable('items', ['id' => 'integer']);
+        $schema->createTable('items', ['id' => ['type' => 'integer', 'len' => 0, 'default' => null, 'null' => false]]);
         $schema->createField('items', 'name', 'varchar', 20, true, null);
         $schema->createPrimary('items', 'pk_items', ['id']);
         $schema->createUnique('items', 'uk_items_name', ['name']);
@@ -160,7 +172,7 @@ class AbstractSchemaTest extends TestCase
             ['db_get_keys', ['items']],
             ['db_get_indexes', ['items']],
             ['db_get_references', ['items']],
-            ['db_create_table', ['items', ['id' => 'integer']]],
+            ['db_create_table', ['items', ['id' => ['type' => 'integer', 'len' => 0, 'default' => null, 'null' => false]]]],
             ['db_create_field', ['items', 'name', 'varchar', 20, true, null]],
             ['db_create_primary', ['items', 'pk_items', ['id']]],
             ['db_create_unique', ['items', 'uk_items_name', ['name']]],

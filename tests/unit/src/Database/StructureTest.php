@@ -8,22 +8,36 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use ReflectionClass;
+use Dotclear\Database\AbstractHandler;
+use Dotclear\Interface\Database\SchemaInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 class StructureTest extends TestCase
 {
     private \Dotclear\Database\Structure $structure;
+
     /**
-     * @var array<array-key, mixed> $info
+     * @var array<string, array{
+     *     columns: array<string, array{type: string, len: int, null: bool, default: mixed}>,
+     *     keys: list<array{name: string, primary: bool, unique: bool, cols: list<string>}>,
+     *     indexes: list<array{name: string, type: string, cols: list<string>}>,
+     *     references: list<array{name: string, c_cols: list<string>, p_table: string, p_cols: list<string>, update: string, delete: string}>
+     * }>
      */
     private array $info;
 
-    private function getConnection(string $driver, string $driver_folder, string $syntax): MockObject
+    private function getConnection(string $driver, string $driver_folder, string $syntax): AbstractHandler&MockObject
     {
-        // Build a mock handler for the driver
-        $handlerClass = implode('\\', ['Dotclear', 'Schema', 'Database', $driver_folder, 'Handler']);
-        // @phpstan-ignore argument.templateType, argument.type
+        $handlerClass = match ($driver_folder) {
+            'Mysqli'      => \Dotclear\Schema\Database\Mysqli\Handler::class,
+            'Mysqlimb4'   => \Dotclear\Schema\Database\Mysqlimb4\Handler::class,
+            'Pgsql'       => \Dotclear\Schema\Database\Pgsql\Handler::class,
+            'PdoSqlite'   => \Dotclear\Schema\Database\PdoSqlite\Handler::class,
+            'PdoMysql'    => \Dotclear\Schema\Database\PdoMysql\Handler::class,
+            'PdoMysqlMb4' => \Dotclear\Schema\Database\PdoMysqlMb4\Handler::class,
+            'PdoPgsql'    => \Dotclear\Schema\Database\PdoPgsql\Handler::class,
+            default       => throw new \LogicException('Unknown database handler: ' . $driver_folder),
+        };
         $mock = $this->getMockBuilder($handlerClass)
             ->disableOriginalConstructor()
             ->onlyMethods([
@@ -51,26 +65,29 @@ class StructureTest extends TestCase
         $mock->method('link')->willReturn($mock);
         $mock->method('driver')->willReturn($driver);
         $mock->method('syntax')->willReturn($syntax);
-        $mock->method('escapeStr')->willReturnCallback(fn ($str) => addslashes((string) $str));
+        $mock->method('escapeStr')->willReturnCallback(fn (string $str) => addslashes($str));
         $mock->method('execute')->willReturn(true);
         $mock->method('select')->willReturn(
             !str_starts_with($driver, 'pdo') ?
-            // @phpstan-ignore argument.type
             new \Dotclear\Database\Record(null, $info) :
-            // @phpstan-ignore argument.type
             new \Dotclear\Database\StaticRecord(null, $info)
         );
 
         return $mock;
     }
 
-    private function getSchema(mixed $con, string $schema_folder): MockObject
+    private function getSchema(AbstractHandler&MockObject $con, string $schema_folder): SchemaInterface&MockObject
     {
-        // Build a mock handler for the driver
-        $schemaClass = implode('\\', ['Dotclear', 'Schema', 'Database', $schema_folder, 'Schema']);
-        // @phpstan-ignore argument.templateType, argument.type
+        $schemaClass = match ($schema_folder) {
+            'Mysql'     => \Dotclear\Schema\Database\Mysqli\Schema::class,
+            'Mysqli'    => \Dotclear\Schema\Database\Mysqli\Schema::class,
+            'Mysqlimb4' => \Dotclear\Schema\Database\Mysqlimb4\Schema::class,
+            'Pgsql'     => \Dotclear\Schema\Database\Pgsql\Schema::class,
+            'PdoSqlite' => \Dotclear\Schema\Database\PdoSqlite\Schema::class,
+            default     => throw new \LogicException('Unknown database schema: ' . $schema_folder),
+        };
         $mock = $this->getMockBuilder($schemaClass)
-            ->disableOriginalConstructor()
+            ->setConstructorArgs([$con])
             ->onlyMethods([
                 'flushStack',
                 'getTables',
@@ -81,23 +98,16 @@ class StructureTest extends TestCase
             ])
             ->getMock();
 
-        // Mock con protected property
-        // @phpstan-ignore argument.type
-        $reflection          = new ReflectionClass($schemaClass);
-        $reflection_property = $reflection->getProperty('con');
-        // $reflection_property->setAccessible(true); not necessary since PHP 8.1
-        $reflection_property->setValue($mock, $con);
-
         // Update $con->schema()
         $con->method('schema')->willReturn($mock);
 
         // Common return values
-        $table_exists = fn ($table) => in_array($table, ['dc_table', 'dc_dc_table']);
+        $table_exists = static fn (mixed $table): bool => is_string($table) && in_array($table, ['dc_table', 'dc_dc_table'], true);
 
         $mock->method('getTables')->willReturnCallback(function (): array {
             $res    = [];
             $tables = $this->structure->getTables();
-            if (count($tables)) {
+            if ($tables !== []) {
                 $res = array_keys($tables);
             }
 
@@ -116,7 +126,6 @@ class StructureTest extends TestCase
     {
         $con = $this->getConnection($driver, $driver_folder, $syntax);
 
-        // @phpstan-ignore argument.type
         $structure = new \Dotclear\Database\Structure($con, 'dc_');
 
         $this->assertEquals(
@@ -139,26 +148,20 @@ class StructureTest extends TestCase
             array_keys($tables)
         );
 
-        $table = $tables['dc_table'];
-
-        // @phpstan-ignore method.alreadyNarrowedType
-        $this->assertNotNull(
-            $table
-        );
         $this->assertTrue(
             $structure->tableExists('table')
         );
         ;
 
-        // Use magic to create a second table
+        // Create a second table
 
         $this->assertEquals(
             [],
-            $structure->table_bis->getFields()
+            $structure->table('table_bis')->getFields()
         );
         $this->assertEquals(
             [],
-            $structure->table->getFields()
+            $structure->table('table')->getFields()
         );
 
         $tables = $structure->getTables();
@@ -188,8 +191,8 @@ class StructureTest extends TestCase
     }
 
     /**
-     * @param array<array-key, mixed>   $data
-     * @param array<array-key, mixed>   $info
+     * @param array{table: string, fields: list<array{string, string, int, bool, mixed}>, primary: list<string>, unique: list<list<string>>, indexes: list<list<string>>, references: list<list<string>>} $data
+     * @param array<string, array{columns: array<string, array{type: string, len: int, null: bool, default: mixed}>, keys: list<array{name: string, primary: bool, unique: bool, cols: list<string>}>, indexes: list<array{name: string, type: string, cols: list<string>}>, references: list<array{name: string, c_cols: list<string>, p_table: string, p_cols: list<string>, update: string, delete: string}>}> $info
      * @param list<string>              $sql
      * @param list<string>              $sql_bis
      */
@@ -199,15 +202,13 @@ class StructureTest extends TestCase
         if ($syntax === 'sqlite') {
             $this->expectNotToPerformAssertions();
         } else {
-            $con    = $this->getConnection($driver, $driver_folder, $syntax);
-            $schema = $this->getSchema($con, $schema_folder);
+            $con = $this->getConnection($driver, $driver_folder, $syntax);
+            $this->getSchema($con, $schema_folder);
 
             // Prepare current structure
-            // @phpstan-ignore argument.type
             $current_str = new \Dotclear\Database\Structure($con, 'dc_');
 
             // Prepare new structure (empty)
-            // @phpstan-ignore argument.type
             $update_str = new \Dotclear\Database\Structure($con, 'dc_');
 
             $this->structure = $current_str;
@@ -235,11 +236,12 @@ class StructureTest extends TestCase
             }
 
             // Expect SQL calls on synchronize
-            $matcher = $this->exactly(count($sql));
+            $matcher   = $this->exactly(count($sql));
+            $callIndex = 0;
             $con->expects($matcher)->method('execute')->with(
-                $this->callback(function ($query) use ($sql, $matcher) {
-                    // @phpstan-ignore method.internalClass
-                    $expected = $sql[$matcher->numberOfInvocations() - 1];
+                $this->callback(function ($query) use ($sql, &$callIndex): bool {
+                    $expected = $sql[$callIndex] ?? null;
+                    ++$callIndex;
 
                     return $query === $expected;
                 })
@@ -255,8 +257,8 @@ class StructureTest extends TestCase
     }
 
     /**
-     * @param array<array-key, mixed>   $data
-     * @param array<array-key, mixed>   $info
+     * @param array{table: string, fields: list<array{string, string, int, bool, mixed}>, primary: list<string>, unique: list<list<string>>, indexes: list<list<string>>, references: list<list<string>>} $data
+     * @param array<string, array{columns: array<string, array{type: string, len: int, null: bool, default: mixed}>, keys: list<array{name: string, primary: bool, unique: bool, cols: list<string>}>, indexes: list<array{name: string, type: string, cols: list<string>}>, references: list<array{name: string, c_cols: list<string>, p_table: string, p_cols: list<string>, update: string, delete: string}>}> $info
      * @param list<string>              $sql
      * @param list<string>              $sql_bis
      */
@@ -270,11 +272,9 @@ class StructureTest extends TestCase
             $schema = $this->getSchema($con, $schema_folder);
 
             // Prepare current structure
-            // @phpstan-ignore argument.type
             $current_str = new \Dotclear\Database\Structure($con, 'dc_');
 
             // Prepare new structure (empty)
-            // @phpstan-ignore argument.type
             $update_str = new \Dotclear\Database\Structure($con, 'dc_');
 
             $this->structure = $current_str;
@@ -315,7 +315,6 @@ class StructureTest extends TestCase
             // Add some stuff to current structure, then run synchronize and test execute queries
 
             // Prepare new structure
-            // @phpstan-ignore argument.type
             $update_bis_str = new \Dotclear\Database\Structure($con, 'dc_');
 
             // Clone existing structure
@@ -360,49 +359,48 @@ class StructureTest extends TestCase
 
             // Check current structure
 
-            // @phpstan-ignore method.alreadyNarrowedType
-            $this->assertNotNull(
+            $this->assertNotEmpty(
                 $update_str->getTables()
             );
             $this->assertTrue(
                 $update_str->tableExists($data['table'])
             );
-            $this->assertNotNull(
-                // @phpstan-ignore method.notFound
+            $this->assertSame(
+                array_keys($update_str->getTables()),
                 $schema->getTables()
             );
-            $this->assertNotNull(
-                // @phpstan-ignore method.notFound
+            $this->assertSame(
+                $info['dc_table']['columns'],
                 $schema->getColumns($data['table'])
             );
-            $this->assertNotNull(
-                // @phpstan-ignore method.notFound
+            $this->assertSame(
+                $info['dc_table']['keys'],
                 $schema->getKeys($data['table'])
             );
-            $this->assertNotNull(
-                // @phpstan-ignore method.notFound
+            $this->assertSame(
+                $info['dc_table']['indexes'],
                 $schema->getIndexes($data['table'])
             );
-            $this->assertNotNull(
-                // @phpstan-ignore method.notFound
+            $this->assertSame(
+                $info['dc_table']['references'],
                 $schema->getReferences($data['table'])
             );
 
             // Check new structure
 
-            // @phpstan-ignore method.alreadyNarrowedType
-            $this->assertNotNull(
+            $this->assertNotEmpty(
                 $update_bis_str->getTables()
             );
             $this->assertTrue(
                 $update_bis_str->tableExists($data['table'])
             );
 
-            $matcher_bis = $this->exactly(count($sql_bis));
+            $matcher_bis  = $this->exactly(count($sql_bis));
+            $callIndexBis = 0;
             $con->expects($matcher_bis)->method('execute')->with(
-                $this->callback(function ($query) use ($sql_bis, $matcher_bis) {
-                    // @phpstan-ignore method.internalClass
-                    $expected = $sql_bis[$matcher_bis->numberOfInvocations() - 1];
+                $this->callback(function ($query) use ($sql_bis, &$callIndexBis): bool {
+                    $expected = $sql_bis[$callIndexBis] ?? null;
+                    ++$callIndexBis;
 
                     return $query === $expected;
                 })
@@ -454,7 +452,14 @@ class StructureTest extends TestCase
             ],
         ];
 
-        $info = [];
+        $info = [
+            'dc_table' => [
+                'columns'    => [],
+                'keys'       => [],
+                'indexes'    => [],
+                'references' => [],
+            ],
+        ];
 
         // getColumns()
         foreach ($data['fields'] as $field) {
