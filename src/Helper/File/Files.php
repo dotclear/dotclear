@@ -519,7 +519,7 @@ class Files
      * Recursive directory scanning
      *
      * Returns an array of a given directory's content. The array contains two arrays: dirs and files.
-     * Directory's content is fetched recursively.
+     * Directory's content is fetched recursively, symbolic links are followed (except loops).
      *
      * @param string                                     $directory    Directory name
      * @param array<'dirs'|'files', string[]>|null   $list         Contents array (leave it empty)
@@ -533,11 +533,38 @@ class Files
             'files' => [],
         ];
 
+        $parents = [];
+        self::scanDirList($directory, $list, $parents);
+
+        return $list;
+    }
+
+    /**
+     * Recursive directory scanning (see getDirList()).
+     *
+     * Symbolic links are followed, but a directory which resolves to one of its
+     * own parents (symbolic link loop) is skipped to avoid an endless recursion.
+     *
+     * @param string                            $directory  Directory name
+     * @param array<'dirs'|'files', string[]>   $list       Contents array
+     * @param array<string, true>               $parents    Real paths of the directories being scanned
+     */
+    private static function scanDirList(string $directory, array &$list, array &$parents): void
+    {
         $exclude_list = ['.svn', '.git', '.hg'];
 
         $directory = (string) preg_replace('|/$|', '', $directory);
         if (!is_dir($directory)) {
             throw new Exception(sprintf(__('%s is not a directory.'), $directory));
+        }
+
+        $real = realpath($directory);
+        if ($real !== false) {
+            if (isset($parents[$real])) {
+                // Symbolic link loop
+                return;
+            }
+            $parents[$real] = true;
         }
 
         $list['dirs'][] = $directory;
@@ -548,7 +575,7 @@ class Files
                 $filename = $file->getFilename();
                 if (!$file->isDot() && !in_array($filename, $exclude_list, true)) {
                     if ($file->isDir()) {
-                        static::getDirList($file->getPathname(), $list);
+                        self::scanDirList($file->getPathname(), $list, $parents);
                     } else {
                         $list['files'][] = $file->getPathname();
                     }
@@ -556,9 +583,11 @@ class Files
             }
         } catch (Exception) {
             throw new Exception('Unable to open directory.');
+        } finally {
+            if ($real !== false) {
+                unset($parents[$real]);
+            }
         }
-
-        return $list;
     }
 
     /**
