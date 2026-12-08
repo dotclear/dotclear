@@ -700,17 +700,17 @@ abstract class Component
 
             ($this->ariaCurrent !== null && (bool) $this->ariaCurrent ?
                 ' aria-current="' . ($this->ariaCurrent === true ? 'true' : $this->ariaCurrent) . '"' : '') .
-            ($this->ariaDescribedby !== null ?
+            ($this->ariaDescribedby !== null && $this->ariaDescribedby !== '' ?
                 ' aria-describedby="' . $this->ariaDescribedby . '"' : '') .
-            ($this->ariaDetails !== null ?
+            ($this->ariaDetails !== null && $this->ariaDetails !== '' ?
                 ' aria-details="' . $this->ariaDetails . '"' : '') .
             ($this->ariaDisabled !== null && $this->ariaDisabled ?
                 ' aria-disabled="true"' : '') .
             ($this->ariaHidden !== null && $this->ariaHidden ?
                 ' aria-hidden="true"' : '') .
-            ($this->ariaLabel !== null ?
+            ($this->ariaLabel !== null && $this->ariaLabel !== '' ?
                 ' aria-label="' . $this->ariaLabel . '"' : '') .
-            ($this->ariaLabelledby !== null ?
+            ($this->ariaLabelledby !== null && $this->ariaLabelledby !== '' ?
                 ' aria-labelledby="' . $this->ariaLabelledby . '"' : '') .
 
         '';
