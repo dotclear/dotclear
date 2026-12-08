@@ -125,14 +125,14 @@ class ModuleVariantsTest extends TestCase
 
         mkdir($themeRoot . '_copy');
         $themes->cloneModule('original');
-        $copy = $themeRoot . '_copy_1';
+        $copy = $themeRoot . '_copy_2';
 
         $this->assertFileExists($copy . '/_define.php');
         $this->assertFileExists($copy . '/src/Example.php');
         $this->assertFileExists($copy . '/src/Modern.php');
-        $this->assertStringContainsString('Original (copy #1)', (string) file_get_contents($copy . '/_define.php'));
-        $this->assertStringContainsString('namespace themes\\original_copy_1;', (string) file_get_contents($copy . '/src/Example.php'));
-        $this->assertStringContainsString('namespace Dotclear\\Theme\\original_copy_1;', (string) file_get_contents($copy . '/src/Modern.php'));
+        $this->assertStringContainsString('Original (copy #2)', (string) file_get_contents($copy . '/_define.php'));
+        $this->assertStringContainsString('namespace themes\\original_copy_2;', (string) file_get_contents($copy . '/src/Example.php'));
+        $this->assertStringContainsString('namespace Dotclear\\Theme\\original_copy_2;', (string) file_get_contents($copy . '/src/Modern.php'));
         $this->assertTrue($themes->isOverloadable('original'));
         $this->assertFalse($themes->isOverloadable('unknown'));
     }
