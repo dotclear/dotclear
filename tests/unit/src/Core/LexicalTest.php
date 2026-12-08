@@ -369,11 +369,14 @@ class LexicalTest extends TestCase
     #[DataProvider('dataProviderUnhandledNamespaces')]
     public function testSetLexicalLangWithUnhandledNamespace(string $namespace): void
     {
-        // No error and no locale change
-        $this->lexical()->setLexicalLang($namespace, 'fr_FR');
+        // Locale names depend on the system, use an installed one (fr_FR alone is often not installed)
+        $locale = $this->requireSystemLocale('fr_FR.UTF-8', 'fr_FR.utf8', 'fr_FR', 'en_US.UTF-8', 'en_US.utf8', 'C.UTF-8', 'C.utf8');
+
+        // No error, the given language is used as LC_COLLATE locale
+        $this->lexical()->setLexicalLang($namespace, $locale);
 
         $this->assertSame(
-            'fr_FR',
+            $locale,
             setlocale(LC_COLLATE, '0')
         );
     }
