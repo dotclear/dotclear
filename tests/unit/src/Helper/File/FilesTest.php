@@ -18,12 +18,17 @@ class FilesTest extends TestCase
 
     // Permissions
     public const WRITE_ONLY                    = 0o200;
+
     public const READ_ONLY                     = 0o400;
+
     public const READ_WRITE_EXECUTE            = 0o700;
+
     public const READ_WRITE_EXECUTE_USER_GROUP = 0o770;
+
     public const FULL_ACCESS                   = 0o777;
 
     private string $testDirectory;
+
     private string $providerDirectory;
 
     protected function setUp(): void
@@ -259,7 +264,7 @@ class FilesTest extends TestCase
             \Dotclear\Helper\File\Files::isDeletable((string) $tmpname)
         );
 
-        if ($file) {
+        if ($file !== false) {
             fclose($file);
         }
 
@@ -316,7 +321,7 @@ class FilesTest extends TestCase
         $dirstructure = implode(DIRECTORY_SEPARATOR, [$dir, 'testDeltree', 'tests', 'are', 'good', 'for', 'you']);
         mkdir($dirstructure, self::READ_WRITE_EXECUTE, true);
         touch($dirstructure . DIRECTORY_SEPARATOR . 'file.txt');
-        $del = \Dotclear\Helper\File\Files::deltree(join(DIRECTORY_SEPARATOR, [$dir, 'testDeltree']));
+        $del = \Dotclear\Helper\File\Files::deltree(implode(DIRECTORY_SEPARATOR, [$dir, 'testDeltree']));
 
         $this->assertTrue(
             $del
@@ -451,7 +456,7 @@ class FilesTest extends TestCase
     #[Depends('testMakeDirWithParent')]
     public function testMakeDirImpossible(): void
     {
-        if (DIRECTORY_SEPARATOR == '\\') {
+        if (DIRECTORY_SEPARATOR === '\\') {
             $dir = 'COM1'; // Windows system forbid that name
         } else {
             $dir = '/dummy'; // On Unix system can't create a directory at root
@@ -616,34 +621,60 @@ class FilesTest extends TestCase
     #[Depends('testStr2Bytes')]
     public function testUploadStatus(): void
     {
-        $this->assertTrue(\Dotclear\Helper\File\Files::uploadStatus(['error' => UPLOAD_ERR_OK]));
-        $this->assertTrue(\Dotclear\Helper\File\Files::uploadStatus(['error' => 999]));
+        $this->assertTrue(\Dotclear\Helper\File\Files::uploadStatus($this->uploadedFile(UPLOAD_ERR_OK)));
+        $this->assertTrue(\Dotclear\Helper\File\Files::uploadStatus($this->uploadedFile(999)));
     }
 
+    /**
+     * @param ?int  $error  Upload error code, null for a file array without error entry
+     */
     #[DataProvider('dataProviderUploadStatusErrors')]
-    public function testUploadStatusErrors(array $file, string $message): void
+    public function testUploadStatusErrors(?int $error, string $message): void
     {
         $this->expectException(Exception::class);
         $this->expectExceptionMessage($message);
 
-        \Dotclear\Helper\File\Files::uploadStatus($file);
+        \Dotclear\Helper\File\Files::uploadStatus($this->uploadedFile($error));
     }
 
     /**
-     * @return array<string, array{array<string, int>, string}>
+     * @return array<string, array{?int, string}>
      */
     public static function dataProviderUploadStatusErrors(): array
     {
         return [
-            'missing error' => [[], 'Not an uploaded file.'],
-            'ini size' => [['error' => UPLOAD_ERR_INI_SIZE], 'The uploaded file exceeds the maximum file size allowed.'],
-            'form size' => [['error' => UPLOAD_ERR_FORM_SIZE], 'The uploaded file exceeds the maximum file size allowed.'],
-            'partial' => [['error' => UPLOAD_ERR_PARTIAL], 'The uploaded file was only partially uploaded.'],
-            'no file' => [['error' => UPLOAD_ERR_NO_FILE], 'No file was uploaded.'],
-            'no temporary directory' => [['error' => UPLOAD_ERR_NO_TMP_DIR], 'Missing a temporary folder.'],
-            'write failure' => [['error' => UPLOAD_ERR_CANT_WRITE], 'Failed to write file to disk.'],
-            'extension failure' => [['error' => UPLOAD_ERR_EXTENSION], 'A PHP extension stopped the file upload.'],
+            'missing error'          => [null, 'Not an uploaded file.'],
+            'ini size'               => [UPLOAD_ERR_INI_SIZE, 'The uploaded file exceeds the maximum file size allowed.'],
+            'form size'              => [UPLOAD_ERR_FORM_SIZE, 'The uploaded file exceeds the maximum file size allowed.'],
+            'partial'                => [UPLOAD_ERR_PARTIAL, 'The uploaded file was only partially uploaded.'],
+            'no file'                => [UPLOAD_ERR_NO_FILE, 'No file was uploaded.'],
+            'no temporary directory' => [UPLOAD_ERR_NO_TMP_DIR, 'Missing a temporary folder.'],
+            'write failure'          => [UPLOAD_ERR_CANT_WRITE, 'Failed to write file to disk.'],
+            'extension failure'      => [UPLOAD_ERR_EXTENSION, 'A PHP extension stopped the file upload.'],
         ];
+    }
+
+    /**
+     * Build a $_FILES like entry for Files::uploadStatus()
+     *
+     * @param ?int  $error  Upload error code, null to omit the error entry
+     *
+     * @return array{name: string, type: string, size: int, tmp_name: string, error?: int, full_path: string}
+     */
+    private function uploadedFile(?int $error): array
+    {
+        $file = [
+            'name'      => 'test.txt',
+            'type'      => 'text/plain',
+            'size'      => 0,
+            'tmp_name'  => '',
+            'full_path' => 'test.txt',
+        ];
+        if ($error !== null) {
+            $file['error'] = $error;
+        }
+
+        return $file;
     }
 
     #[Depends('testUploadStatus')]
@@ -677,16 +708,16 @@ class FilesTest extends TestCase
         );
 
         // Deep structure read
-        $dirstructure = join(DIRECTORY_SEPARATOR, [$dir, 'testGetDirList', 'tests', 'are', 'good', 'for', 'you']);
+        $dirstructure = implode(DIRECTORY_SEPARATOR, [$dir, 'testGetDirList', 'tests', 'are', 'good', 'for', 'you']);
         mkdir($dirstructure, self::READ_WRITE_EXECUTE, true);
-        \Dotclear\Helper\File\Files::getDirList(join(DIRECTORY_SEPARATOR, [$dir, 'testGetDirList']), $arr);
+        \Dotclear\Helper\File\Files::getDirList(implode(DIRECTORY_SEPARATOR, [$dir, 'testGetDirList']), $arr);
 
         $this->assertNotEmpty(
             // @phpstan-ignore offsetAccess.notFound
             $arr['dirs']
         );
 
-        \Dotclear\Helper\File\Files::deltree(join(DIRECTORY_SEPARATOR, [$dir, 'testGetDirList']));
+        \Dotclear\Helper\File\Files::deltree(implode(DIRECTORY_SEPARATOR, [$dir, 'testGetDirList']));
 
         $this->expectException(Exception::class);
         $this->expectExceptionMessage(sprintf('%s is not a directory.', $dir . DIRECTORY_SEPARATOR . 'void'));
@@ -703,6 +734,9 @@ class FilesTest extends TestCase
 
         $list = \Dotclear\Helper\File\Files::getDirList($dir);
 
+        $this->assertNotNull($list);
+        $this->assertArrayHasKey('dirs', $list);
+        $this->assertArrayHasKey('files', $list);
         $this->assertNotContains($repositoryFolder, $list['dirs']);
         $this->assertNotContains($repositoryFolder . DIRECTORY_SEPARATOR . 'ignored.txt', $list['files']);
 

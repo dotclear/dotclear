@@ -9,6 +9,7 @@ use PHPUnit\Framework\TestCase;
 class MediaManagerTest extends TestCase
 {
     private string $root;
+
     private string $url;
 
     protected function setUp(): void
@@ -52,7 +53,8 @@ class MediaManagerTest extends TestCase
         );
 
         // Extract basenames
-        $dirs = $files = [];
+        $dirs  = [];
+        $files = [];
         foreach ($manager->getDirs() as $dir) {
             $dirs[] = $dir->relname;
         }
