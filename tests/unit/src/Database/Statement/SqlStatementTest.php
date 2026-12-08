@@ -5,20 +5,36 @@ declare(strict_types=1);
 namespace Dotclear\Tests\Database\Statement;
 
 use Exception;
+use Dotclear\Interface\Database\ConnectionInterface;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
+/**
+ * @property string $syntax
+ */
+class SqlStatementTestSubject extends \Dotclear\Database\Statement\SqlStatement
+{
+}
+
 #[AllowMockObjectsWithoutExpectations]
 class SqlStatementTest extends TestCase
 {
-    private function getConnection(string $driver, string $driver_folder, string $syntax): MockObject
+    private function getConnection(string $driver, string $driver_folder, string $syntax): ConnectionInterface & MockObject
     {
         // Build a mock handler for the driver
-        $handlerClass = implode('\\', ['Dotclear', 'Schema', 'Database', $driver_folder, 'Handler']);
-        // @phpstan-ignore argument.templateType, argument.type
+        $handlerClass = match ($driver_folder) {
+            'Mysqli'      => \Dotclear\Schema\Database\Mysqli\Handler::class,
+            'Mysqlimb4'   => \Dotclear\Schema\Database\Mysqlimb4\Handler::class,
+            'Pgsql'       => \Dotclear\Schema\Database\Pgsql\Handler::class,
+            'PdoSqlite'   => \Dotclear\Schema\Database\PdoSqlite\Handler::class,
+            'PdoMysql'    => \Dotclear\Schema\Database\PdoMysql\Handler::class,
+            'PdoMysqlMb4' => \Dotclear\Schema\Database\PdoMysqlMb4\Handler::class,
+            'PdoPgsql'    => \Dotclear\Schema\Database\PdoPgsql\Handler::class,
+            default       => throw new \LogicException('Unknown database handler: ' . $driver_folder),
+        };
         $mock = $this->getMockBuilder($handlerClass)
             ->disableOriginalConstructor()
             ->onlyMethods([
@@ -32,7 +48,7 @@ class SqlStatementTest extends TestCase
 
         // Common return values
         $mock->method('link')->willReturn($mock);
-        $mock->method('escapeStr')->willReturnCallback(fn ($str) => addslashes((string) $str));
+        $mock->method('escapeStr')->willReturnCallback(fn (string $str) => addslashes($str));
         $mock->method('driver')->willReturn($driver);
         $mock->method('syntax')->willReturn($syntax);
         $mock->method('execute')->willReturn(true);
@@ -209,8 +225,11 @@ class SqlStatementTest extends TestCase
         ];
     }
 
+    /**
+     * @param array<int|string|null>|int|string|null $values
+     */
     #[DataProvider('dataProviderTestIn')]
-    public function testIn(string $driver, string $driver_folder, string $syntax, mixed $values, string $cast, string $result): void
+    public function testIn(string $driver, string $driver_folder, string $syntax, array|int|string|null $values, string $cast, string $result): void
     {
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
@@ -761,28 +780,22 @@ class SqlStatementTest extends TestCase
     public function testMagic(string $driver, string $driver_folder, string $syntax): void
     {
         $con = $this->getConnection($driver, $driver_folder, $syntax);
-        $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
+        $sql = new SqlStatementTestSubject($con, $syntax);
 
-        // @phpstan-ignore property.protected
         $sql->syntax = 'Hello';
 
         $this->assertEquals(
             'Hello',
-            // @phpstan-ignore property.protected
             $sql->syntax
         );
-        // @phpstan-ignore method.alreadyNarrowedType
         $this->assertTrue(
-            // @phpstan-ignore isset.property, property.protected
-            isset($sql->syntax)
+            $sql->__isset('syntax')
         );
 
-        // @phpstan-ignore property.protected
         unset($sql->syntax);
 
         $this->assertFalse(
-            // @phpstan-ignore property.protected
-            isset($sql->syntax)
+            $sql->__isset('syntax')
         );
     }
 
@@ -790,32 +803,28 @@ class SqlStatementTest extends TestCase
     public function testMagicSetError(string $driver, string $driver_folder, string $syntax): void
     {
         $con = $this->getConnection($driver, $driver_folder, $syntax);
-        $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
+        $sql = new SqlStatementTestSubject($con, $syntax);
 
         $this->assertFalse(
-            // @phpstan-ignore property.notFound
-            isset($sql->syntaxEngine)
+            $sql->__isset('syntaxEngine')
         );
 
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Unknown property syntaxEngine');
 
-        // @phpstan-ignore property.notFound
-        $sql->syntaxEngine = 'Hello';
+        $sql->__set('syntaxEngine', 'Hello');
     }
 
     #[DataProvider('dataProviderTest')]
     public function testMagicGetError(string $driver, string $driver_folder, string $syntax): void
     {
         $con = $this->getConnection($driver, $driver_folder, $syntax);
-        $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
+        $sql = new SqlStatementTestSubject($con, $syntax);
 
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Unknown property syntaxEngine');
 
-        // @phpstan-ignore property.notFound
-        if ($sql->syntaxEngine === 'Hello')
-        ;
+        $sql->__get('syntaxEngine');
     }
 
     #[DataProvider('dataProviderTest')]
@@ -938,6 +947,9 @@ class SqlStatementTest extends TestCase
         $this->assertEquals($sql->quoteName('MyTable'), $sql->quoteIdentifier('MyTable'));
     }
 
+    /**
+     * @param array<int|string|null>|null $result
+     */
     #[DataProvider('dataProviderTestSanitizeIn')]
     public function testSanitizeIn(mixed $param, string $cast, bool $null_allowed, ?array $result): void
     {

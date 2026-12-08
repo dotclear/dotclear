@@ -43,8 +43,8 @@ class InsertStatement extends SqlStatement
     /**
      * Adds update value(s)
      *
-     * @param string|string[]   $c      the insert values(s)
-     * @param boolean           $reset  reset previous insert value(s) first
+     * @param string|array<array-key, string|array<array-key, string>>  $c      the insert value(s)
+     * @param boolean                                                   $reset  reset previous insert value(s) first
      *
      * @return self instance, enabling to chain calls
      */
