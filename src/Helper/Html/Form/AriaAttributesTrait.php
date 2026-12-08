@@ -11,8 +11,10 @@ declare(strict_types=1);
 namespace Dotclear\Helper\Html\Form;
 
 /**
- * @class Component
- * @brief HTML Forms creation helpers
+ * @class AriaAttributesTrait
+ * @brief HTML Forms creation helpers: ARIA attributes (and role) for components
+ *
+ * Empty string values are not rendered.
  */
 trait AriaAttributesTrait
 {
@@ -38,7 +40,7 @@ trait AriaAttributesTrait
     protected ?string $ariaDescribedby = null;
 
     /**
-     * ariaDescribedby attribute
+     * ariaDetails attribute
      */
     protected ?string $ariaDetails = null;
 

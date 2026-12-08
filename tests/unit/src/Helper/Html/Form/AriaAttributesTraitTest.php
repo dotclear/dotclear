@@ -203,11 +203,12 @@ class AriaAttributesTraitTest extends TestCase
         );
     }
 
-    public function testRenderEmptyStringAttributesAreKept(): void
+    public function testRenderEmptyStringAttributesAreOmitted(): void
     {
-        // Unlike role and aria-current, empty string values of these attributes are still rendered
+        // Empty string values of role and all ARIA attributes are not rendered
         $component = new \Dotclear\Helper\Html\Form\Span('TEXT');
         $component
+            ->role('')
             ->ariaDescribedby('')
             ->ariaDetails('')
             ->ariaLabel('')
@@ -215,7 +216,7 @@ class AriaAttributesTraitTest extends TestCase
         ;
 
         $this->assertEquals(
-            '<span aria-describedby="" aria-details="" aria-label="" aria-labelledby="">TEXT</span>',
+            '<span>TEXT</span>',
             $component->render()
         );
     }
