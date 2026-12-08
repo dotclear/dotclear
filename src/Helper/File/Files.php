@@ -281,6 +281,12 @@ class Files
      */
     public static function deltree(string $directory): bool
     {
+        // A trailing separator makes the system follow a link ("link/" is its target)
+        $trimmed = rtrim($directory, '/\\');
+        if ($trimmed !== '' && !preg_match('/^[A-Za-z]:$/', $trimmed)) {
+            $directory = $trimmed;
+        }
+
         if (is_link($directory)) {
             // Remove the symbolic link itself, never its target
             return self::removeLink($directory);
@@ -325,13 +331,14 @@ class Files
     /**
      * Remove a symbolic link (not its target).
      *
-     * On Windows, a link to a directory is removed with rmdir().
+     * On Windows, a link to a directory is removed with rmdir() (rmdir() never
+     * follows a link on other systems, it fails instead).
      *
      * @param   string  $link   The link path
      */
     private static function removeLink(string $link): bool
     {
-        return @unlink($link) || (is_dir($link) && @rmdir($link));
+        return @unlink($link) || @rmdir($link);
     }
 
     /**
