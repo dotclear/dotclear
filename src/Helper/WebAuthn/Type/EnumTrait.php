@@ -19,7 +19,7 @@ namespace Dotclear\Helper\WebAuthn\Type;
 trait EnumTrait
 {
     /**
-     * @return  array<int, int|string>
+     * @return  list<value-of<self>>
      */
     public static function values(): array
     {
