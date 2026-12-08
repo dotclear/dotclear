@@ -282,8 +282,8 @@ class Files
     public static function deltree(string $directory): bool
     {
         // A trailing separator makes the system follow a link ("link/" is its target)
-        $trimmed = rtrim($directory, '/\\');
-        if ($trimmed !== '' && !preg_match('/^[A-Za-z]:$/', $trimmed)) {
+        $trimmed = rtrim($directory, DIRECTORY_SEPARATOR === '\\' ? '/\\' : '/');
+        if ($trimmed !== '' && !(bool) preg_match('/^[A-Za-z]:$/', $trimmed)) {
             $directory = $trimmed;
         }
 

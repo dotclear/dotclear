@@ -814,11 +814,17 @@ class FilesTest extends TestCase
             $this->assertFileExists($outside . DIRECTORY_SEPARATOR . 'dir' . DIRECTORY_SEPARATOR . 'inner.txt');
             $this->assertDirectoryExists($outside . DIRECTORY_SEPARATOR . 'empty');
 
-            // A directory which is itself a link (ex: theme outside themes folder): only the link is removed,
-            // even with a trailing separator
-            $this->assertTrue(\Dotclear\Helper\File\Files::deltree($link . DIRECTORY_SEPARATOR));
+            // A directory which is itself a link (ex: theme outside themes folder): only the link is removed
+            $this->assertTrue(\Dotclear\Helper\File\Files::deltree($link));
             $this->assertFalse(is_link($link));
             $this->assertFileExists($source . DIRECTORY_SEPARATOR . '_define.php');
+
+            // Same with a trailing separator
+            if (@symlink($source, $link)) {
+                $this->assertTrue(\Dotclear\Helper\File\Files::deltree($link . DIRECTORY_SEPARATOR));
+                $this->assertFalse(is_link($link));
+                $this->assertFileExists($source . DIRECTORY_SEPARATOR . '_define.php');
+            }
 
             // A broken link is removed too
             $broken = $base . DIRECTORY_SEPARATOR . 'broken-link';
