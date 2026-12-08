@@ -88,14 +88,44 @@ class MediaManagerTest extends TestCase
             $rootDirs[] = $dir->relname;
         }
 
-        $this->assertEquals(
+        // Excluded directory "private" is not listed, order depends on the filesystem
+        $this->assertEqualsCanonicalizing(
             [
                 '',
                 'sub',
-                'private',
             ],
             $rootDirs
         );
+    }
+
+    public function testGetRootDirsSkipsExcludedDirectories(): void
+    {
+        $base = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'dc-rootdirs-' . bin2hex(random_bytes(4));
+
+        try {
+            foreach (['a', 'b' . DIRECTORY_SEPARATOR . 'c', 'hidden' . DIRECTORY_SEPARATOR . 'deep'] as $dir) {
+                mkdir($base . DIRECTORY_SEPARATOR . $dir, 0o777, true);
+            }
+
+            $root    = (string) realpath($base);
+            $manager = new \Dotclear\Helper\File\MediaManager($root, $this->url);
+            $manager->addExclusion([$root . DIRECTORY_SEPARATOR . 'hidden']);
+
+            $rootDirs = array_map(static fn (\Dotclear\Helper\File\MediaFile $dir): string => $dir->relname, $manager->getRootDirs());
+
+            // Neither the excluded directory nor its sub-directories
+            $this->assertEqualsCanonicalizing(
+                [
+                    '',
+                    'a',
+                    'b',
+                    'b/c',
+                ],
+                $rootDirs
+            );
+        } finally {
+            \Dotclear\Helper\File\Files::deltree($base);
+        }
     }
 
     public function testGetDirWithoutSortingAndWithPatternExclusion(): void
