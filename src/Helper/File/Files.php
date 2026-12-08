@@ -524,6 +524,8 @@ class Files
      * @param string                                     $directory    Directory name
      * @param array<'dirs'|'files', string[]>|null   $list         Contents array (leave it empty)
      *
+     * @param-out array<'dirs'|'files', string[]>    $list
+     *
      * @return array<'dirs'|'files', string[]>|null
      */
     public static function getDirList(string $directory, ?array &$list = null): ?array
