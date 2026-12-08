@@ -36,7 +36,7 @@ class Consumer extends Descriptor
     ];
 
     /**
-     * @var string[] MUSFILLED
+     * @var string[] MUSTFILLED
      */
     public const MUSTFILLED = [
         'key',

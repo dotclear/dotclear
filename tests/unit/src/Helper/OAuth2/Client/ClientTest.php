@@ -216,7 +216,7 @@ class ClientTest extends TestCase
             $refreshStore->setToken(
                 OAuth2UnitClientFlowProvider::PROVIDER_ID,
                 'local-user',
-                new OAuth2UnitWrappedRefreshToken(['access_token' => 'old-access'])
+                new Token(['access_token' => 'old-access', 'refresh_token' => 'old-refresh'])
             );
             OAuth2UnitClientFlowProvider::$testHttp = new OAuth2UnitHttp();
             OAuth2UnitClientFlowProvider::$testHttp->responses[] = ['content' => '{"access_token":"refreshed"}'];
@@ -228,6 +228,22 @@ class ClientTest extends TestCase
                 'local-user'
             )->get('access_token'));
             $this->assertSame(Methods::POST, OAuth2UnitClientFlowProvider::$testHttp->requests[0]['method']);
+
+            // A refresh token which is not a string is ignored
+            $wrappedStore = new OAuth2UnitStore('https://site.test/callback');
+            $wrappedStore->setConsumer(OAuth2UnitClientFlowProvider::PROVIDER_ID, 'client', 'secret');
+            $wrappedStore->setToken(
+                OAuth2UnitClientFlowProvider::PROVIDER_ID,
+                'local-user',
+                new OAuth2UnitWrappedRefreshToken(['access_token' => 'old-access'])
+            );
+            $wrappedStore->tokenWrites = [];
+            OAuth2UnitClientFlowProvider::$testHttp = new OAuth2UnitHttp();
+            $client   = new OAuth2UnitClient($wrappedStore);
+            $_REQUEST = ['refresh' => OAuth2UnitClientFlowProvider::PROVIDER_ID];
+            $client->requestAction('local-user');
+            $this->assertSame([], $wrappedStore->tokenWrites);
+            $this->assertSame([], OAuth2UnitClientFlowProvider::$testHttp->requests);
 
             $noRefreshStore = new OAuth2UnitStore('https://site.test/callback');
             $noRefreshStore->setConsumer(OAuth2UnitClientFlowProvider::PROVIDER_ID, 'client', 'secret');
@@ -255,6 +271,93 @@ class ClientTest extends TestCase
         } finally {
             OAuth2UnitClientFlowProvider::$testHttp = null;
             OAuth2UnitClientFlowProvider::$emptyUid = false;
+            if (session_status() === PHP_SESSION_ACTIVE) {
+                session_write_close();
+            }
+            if ($previousRequest === null) {
+                unset($_REQUEST);
+            } else {
+                $_REQUEST = $previousRequest;
+            }
+            if ($previousSession === null) {
+                unset($_SESSION);
+            } else {
+                $_SESSION = $previousSession;
+            }
+        }
+    }
+
+    /**
+     * @return array<string, array{0: string, 1: string, 2: null|string, 3: bool}>
+     */
+    public static function refreshCases(): array
+    {
+        return [
+            // stored refresh token, provider response, expected stored refresh token (null = no write), expiry expected
+            'empty refresh token'           => ['', '{"access_token":"new-access"}', null, false],
+            'new refresh token returned'    => ['old-refresh', '{"access_token":"new-access","refresh_token":"new-refresh","expires_in":3600}', 'new-refresh', true],
+            'refresh token not returned'    => ['old-refresh', '{"access_token":"new-access","expires_in":"3600"}', 'old-refresh', true],
+            'empty refresh token returned'  => ['old-refresh', '{"access_token":"new-access","refresh_token":""}', 'old-refresh', false],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('refreshCases')]
+    public function testRefreshAccessToken(string $stored, string $response, ?string $expected, bool $hasExpiry): void
+    {
+        $this->registerProviders();
+        $previousRequest = $_REQUEST ?? null;
+        $previousSession = $_SESSION ?? null;
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+        $_SESSION = [];
+
+        try {
+            $store = new OAuth2UnitStore('https://site.test/callback');
+            $store->setConsumer(OAuth2UnitClientFlowProvider::PROVIDER_ID, 'client', 'secret');
+            $store->setToken(
+                OAuth2UnitClientFlowProvider::PROVIDER_ID,
+                'local-user',
+                new Token(['access_token' => 'old-access', 'refresh_token' => $stored, 'scope' => ['profile']])
+            );
+            $store->tokenWrites = [];
+
+            OAuth2UnitClientFlowProvider::$testHttp              = new OAuth2UnitHttp();
+            OAuth2UnitClientFlowProvider::$testHttp->responses[] = ['content' => $response];
+
+            $client   = new OAuth2UnitClient($store);
+            $_REQUEST = ['refresh' => OAuth2UnitClientFlowProvider::PROVIDER_ID];
+            $client->requestAction('local-user');
+
+            $this->assertSame([], $client->handledErrors);
+            $requests = OAuth2UnitClientFlowProvider::$testHttp->requests;
+
+            if ($expected === null) {
+                // Nothing requested, nothing saved
+                $this->assertSame([], $requests);
+                $this->assertSame([], $store->tokenWrites);
+                $this->assertSame('old-access', $store->getToken(OAuth2UnitClientFlowProvider::PROVIDER_ID, 'local-user')->get('access_token'));
+
+                return;
+            }
+
+            // Refresh grant request sent with the stored refresh token
+            $this->assertCount(1, $requests);
+            $this->assertSame(Methods::POST, $requests[0]['method']);
+            $this->assertSame('https://provider.test/token', $requests[0]['url']);
+            $this->assertIsArray($requests[0]['parameters']);
+            $this->assertSame('refresh_token', $requests[0]['parameters']['grant_type']);
+            $this->assertSame($stored, $requests[0]['parameters']['refresh_token']);
+
+            // New token saved once
+            $this->assertCount(1, $store->tokenWrites);
+            $token = $store->getToken(OAuth2UnitClientFlowProvider::PROVIDER_ID, 'local-user');
+            $this->assertSame('new-access', $token->get('access_token'));
+            $this->assertSame($expected, $token->get('refresh_token'));
+            $this->assertSame($hasExpiry, $token->get('expiry') !== 0);
+            $this->assertFalse($token->isExpired());
+        } finally {
+            OAuth2UnitClientFlowProvider::$testHttp = null;
             if (session_status() === PHP_SESSION_ACTIVE) {
                 session_write_close();
             }

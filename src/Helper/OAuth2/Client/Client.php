@@ -381,11 +381,19 @@ abstract class Client extends Container
 
         $user_token    = $this->store->getToken($service, $user_id);
         $refresh_token = $user_token->get('refresh_token');
-        if (!$refresh_token instanceof Token) {
+        if (!is_string($refresh_token) || $refresh_token === '') {
             return;
         }
 
-        $token = $provider->requestRefreshToken($refresh_token);
+        $token = $provider->requestRefreshToken($user_token);
+
+        // RFC 6749 section 6: provider MAY issue a new refresh token, otherwise keep the previous one
+        if (empty($token->get('refresh_token'))) {
+            $token = new Token([
+                ...$token->getConfiguration(),
+                'refresh_token' => $refresh_token,
+            ]);
+        }
 
         $this->store->setToken($service, $user_id, $token);
     }

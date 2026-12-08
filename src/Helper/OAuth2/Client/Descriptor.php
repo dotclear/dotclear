@@ -33,7 +33,7 @@ abstract class Descriptor
     public const REQUIREMENTS = [];
 
     /**
-     * Required configuration keys.
+     * Configuration keys that must not be empty.
      *
      * @var     string[]    MUSTFILLED
      */
