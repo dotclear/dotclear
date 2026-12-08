@@ -743,6 +743,44 @@ class FilesTest extends TestCase
         $this->delTempDir($dir);
     }
 
+    public function testGetDirListFollowsSymlinksButNotLoops(): void
+    {
+        $dir    = $this->getTempDir();
+        $sub    = $dir . DIRECTORY_SEPARATOR . 'sub';
+        $target = $dir . DIRECTORY_SEPARATOR . 'target';
+        $loop   = $sub . DIRECTORY_SEPARATOR . 'loop';
+        $link   = $dir . DIRECTORY_SEPARATOR . 'link';
+        mkdir($sub);
+        mkdir($target);
+        touch($target . DIRECTORY_SEPARATOR . 'linked.txt');
+
+        try {
+            if (!@symlink($dir, $loop) || !@symlink($target, $link)) {
+                $this->markTestSkipped('Symbolic links are not supported here.');
+            }
+
+            // Must not loop forever through sub/loop -> parent directory
+            $list = \Dotclear\Helper\File\Files::getDirList($dir);
+
+            $this->assertNotNull($list);
+            $this->assertArrayHasKey('dirs', $list);
+            $this->assertArrayHasKey('files', $list);
+            $this->assertNotContains($loop, $list['dirs']);
+            $this->assertContains($sub, $list['dirs']);
+            // Other symbolic links are still followed
+            $this->assertContains($link, $list['dirs']);
+            $this->assertContains($link . DIRECTORY_SEPARATOR . 'linked.txt', $list['files']);
+        } finally {
+            // Remove links first (deltree() would follow them)
+            foreach ([$loop, $link] as $item) {
+                if (is_link($item)) {
+                    unlink($item);
+                }
+            }
+            $this->delTempDir($dir);
+        }
+    }
+
     #[Depends('testGetDirList')]
     public function testTidyFilename(): void
     {

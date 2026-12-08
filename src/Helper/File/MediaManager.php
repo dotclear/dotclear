@@ -119,7 +119,10 @@ class MediaManager extends Manager
         $res = [];
         if ($directories !== null) {
             foreach ($directories['dirs'] as $directory) {
-                $res[] = new MediaFile($directory, $this->root, $this->root_url);
+                // Same rule as getDir(): skip excluded paths
+                if (!$this->isExclude((string) Path::real($directory))) {
+                    $res[] = new MediaFile($directory, $this->root, $this->root_url);
+                }
             }
         }
 
