@@ -26,3 +26,6 @@
 /playwright-report
 /blob-report
 /playwright
+
+# PHPStan stuff
+phpstan.local.neon
