@@ -251,7 +251,7 @@ final class SuperGlobalValidatorTest extends TestCase
             'age'  => ['type' => 'int'],
         ];
 
-        $validator = SuperGlobalValidator::fromArrayObject($data, $schema);
+        $validator = SuperGlobalValidator::fromArrayObject($schema, $data);
         $result    = $validator->validate();
 
         $this->assertInstanceOf(ArrayObject::class, $result);

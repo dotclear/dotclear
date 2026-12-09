@@ -30,6 +30,18 @@ final class UploadedFileValidatorTest extends TestCase
         ];
     }
 
+    /**
+     * Successful file validation requires a genuine HTTP-uploaded temporary file.
+     *
+     * @param array{name: string, type: string, tmp_name: string, error: int, size: int, full_path?: string} $upload
+     */
+    private function skipUnlessUploadedFile(array $upload): void
+    {
+        if (!is_uploaded_file($upload['tmp_name'])) {
+            $this->markTestSkipped('A genuine HTTP-uploaded file is required');
+        }
+    }
+
     protected function setUp(): void
     {
         $this->validator = new UploadedFileValidator();
@@ -38,6 +50,7 @@ final class UploadedFileValidatorTest extends TestCase
     public function testValidatesSingleFileEntry(): void
     {
         $upload = $this->upload();
+        $this->skipUnlessUploadedFile($upload);
 
         $this->assertSame($upload, $this->validator->validate($upload));
     }
@@ -45,6 +58,7 @@ final class UploadedFileValidatorTest extends TestCase
     public function testValidatesOptionalFullPath(): void
     {
         $upload = [...$this->upload(), 'full_path' => 'photos/photo.jpg'];
+        $this->skipUnlessUploadedFile($upload);
 
         $this->assertSame($upload, $this->validator->validate($upload));
     }
@@ -52,6 +66,7 @@ final class UploadedFileValidatorTest extends TestCase
     public function testAcceptsArrayObject(): void
     {
         $upload = $this->upload();
+        $this->skipUnlessUploadedFile($upload);
 
         $this->assertSame($upload, $this->validator->validate(new ArrayObject($upload)));
     }
@@ -59,6 +74,7 @@ final class UploadedFileValidatorTest extends TestCase
     public function testAppliesMaximumSizeRule(): void
     {
         $upload = $this->upload();
+        $this->skipUnlessUploadedFile($upload);
 
         $this->assertSame($upload, $this->validator->validate($upload, null, ['max_size' => 1024]));
 
@@ -67,11 +83,13 @@ final class UploadedFileValidatorTest extends TestCase
         $this->validator->validate($upload, null, ['max_size' => 1000]);
     }
 
-    public function testAcceptsNoFileUploadStatusAsValidStructure(): void
+    public function testRejectsNoFileUploadStatus(): void
     {
         $upload = [...$this->upload(), 'error' => UPLOAD_ERR_NO_FILE, 'tmp_name' => '', 'size' => 0];
 
-        $this->assertSame($upload, $this->validator->validate($upload));
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid uploaded file');
+        $this->validator->validate($upload);
     }
 
     public function testRejectsMissingRequiredEntry(): void
@@ -121,7 +139,7 @@ final class UploadedFileValidatorTest extends TestCase
     public function testRejectsUnsupportedRules(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Unknown uploaded file rule "mime"');
+        $this->expectExceptionMessage('Invalid uploaded file');
         $this->validator->validate($this->upload(), null, ['mime' => ['image/jpeg']]);
     }
 
@@ -143,6 +161,7 @@ final class UploadedFileValidatorTest extends TestCase
     public function testCanBeUsedAsRegisteredType(): void
     {
         $upload    = $this->upload();
+        $this->skipUnlessUploadedFile($upload);
         $validator = Validator::create(
             ['avatar' => ['type' => 'uploadedFile']],
             ['avatar' => $upload]

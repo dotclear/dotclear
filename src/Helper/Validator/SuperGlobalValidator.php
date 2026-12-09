@@ -160,8 +160,8 @@ final class SuperGlobalValidator extends Validator
      * @param ArrayObject<string, mixed>    $data
      */
     public static function fromArrayObject(
-        ArrayObject $data,
-        array $schema
+        array $schema,
+        ArrayObject $data
     ): self {
         return new self($schema, $data);
     }

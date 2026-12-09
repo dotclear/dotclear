@@ -22,7 +22,7 @@ final class StringValidator implements TypeInterface
             throw new InvalidArgumentException('String cannot be empty');
         }
 
-        if ($value === null || $value === '') {
+        if ($value === null) {
             return $default;
         }
 

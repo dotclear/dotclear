@@ -187,11 +187,7 @@ class Validator
                 throw new InvalidArgumentException("Field '$name' is not defined in schema");
             }
 
-            $this->validated = $this->inputWasArrayObject ? new ArrayObject() : [];
-            $validatedValue  = $this->validateField($name, $this->schema[$name]);
-
-            $this->validated[$name] = $validatedValue;
-            $validated              = $this->validated;
+            throw new ValidationException($this->errors);
         }
 
         return self::getValue($validated, $name);

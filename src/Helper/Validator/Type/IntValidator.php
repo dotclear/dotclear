@@ -24,17 +24,21 @@ final class IntValidator implements TypeInterface
 
         if (is_int($value)) {
             $intValue = $value;
-        } elseif (is_float($value)) {
-            throw new InvalidArgumentException('Expected integer value');
-        } elseif (is_string($value) && preg_match('/^[+-]?[0-9]+$/D', $value) === 1) {
-            $validated = filter_var($value, FILTER_VALIDATE_INT);
-            if ($validated === false) {
+        } elseif (is_string($value)) {
+            $integer = trim($value);
+            if ($integer === '') {
+                return $default;
+            }
+
+            if (preg_match('/\A([+-]?)([0-9]+)\z/', $integer, $matches) !== 1) {
                 throw new InvalidArgumentException('Expected integer value');
             }
 
-            $intValue = $validated;
-        } elseif (is_string($value) && ctype_digit($value)) {
-            $validated = filter_var($value, FILTER_VALIDATE_INT);
+            $digits = ltrim($matches[2], '0');
+            $digits = $digits === '' ? '0' : $digits;
+            $normalized = ($matches[1] === '-' ? '-' : '') . $digits;
+
+            $validated = filter_var($normalized, FILTER_VALIDATE_INT);
             if ($validated === false) {
                 throw new InvalidArgumentException('Expected integer value');
             }

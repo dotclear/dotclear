@@ -70,19 +70,17 @@ final class UploadedFileValidator implements TypeInterface
             throw new InvalidArgumentException('Invalid uploaded file error code');
         }
 
-        foreach ($rules as $rule => $ruleValue) {
-            if ($rule !== 'max_size') {
-                throw new InvalidArgumentException(sprintf('Unknown uploaded file rule "%s"', $rule));
-            }
-
-            if (!is_int($ruleValue) || $ruleValue < 0) {
-                throw new InvalidArgumentException('Rule max_size must be a non-negative integer');
-            }
-
-            if ($value['size'] > $ruleValue) {
-                throw new InvalidArgumentException(sprintf('Uploaded file exceeds maximum size of %d bytes', $ruleValue));
-            }
+        if (!is_uploaded_file($value['tmp_name'])) {
+            throw new InvalidArgumentException('Invalid uploaded file');
         }
+
+        // Applique les règles
+
+        /**
+         * @var array{name: string, type: string, size: int, tmp_name: string, error?: int, full_path: string}  $file
+         */
+        $file = $value;
+        $this->applyRules($file, $rules);
 
         $validated = [
             'name'     => $value['name'],
@@ -97,5 +95,28 @@ final class UploadedFileValidator implements TypeInterface
         }
 
         return $validated;
+    }
+
+    /**
+     * Applique les règles de validation
+     *
+     * @param array<string, mixed> $value
+     * @param array<string, mixed> $rules
+     */
+    private function applyRules(array $value, array $rules): void
+    {
+        if (isset($rules['no_error_only']) && $value['error'] !== UPLOAD_ERR_OK) {
+            throw new InvalidArgumentException('File uploaded with error');
+        }
+
+        if (isset($rules['max_size'])) {
+            if (!is_int($rules['max_size']) || $rules['max_size'] < 0) {
+                throw new InvalidArgumentException('Rule max_size must be a non-negative integer');
+            }
+
+            if ($value['size'] > $rules['max_size']) {
+                throw new InvalidArgumentException(sprintf('Uploaded file exceeds maximum size of %d bytes', $rules['max_size']));
+            }
+        }
     }
 }

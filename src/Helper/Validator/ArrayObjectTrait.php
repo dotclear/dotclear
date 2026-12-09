@@ -12,30 +12,6 @@ use ArrayObject;
 trait ArrayObjectTrait
 {
     /**
-     * Convertit ArrayObject ou array en array
-     *
-     * @param array<string, mixed>|ArrayObject<string, mixed> $data
-     *
-     * @return array<string, mixed>
-     */
-    protected static function toArray(array|ArrayObject $data): array
-    {
-        return $data instanceof ArrayObject ? $data->getArrayCopy() : $data;
-    }
-
-    /**
-     * Convertit array en ArrayObject
-     *
-     * @param array<string, mixed> $data
-     *
-     * @return ArrayObject<string, mixed>
-     */
-    protected static function toArrayObject(array $data): ArrayObject
-    {
-        return new ArrayObject($data);
-    }
-
-    /**
      * Vérifie si la valeur est un ArrayObject
      */
     protected static function isArrayObject(mixed $value): bool

@@ -22,7 +22,7 @@ final class StringValidatorTest extends TestCase
     public function testValidateString(): void
     {
         $this->assertSame('hello', $this->validator->validate('hello'));
-        $this->assertNull($this->validator->validate(''));
+        $this->assertSame('', $this->validator->validate(''));
         $this->assertSame('test', $this->validator->validate('test'));
     }
 
@@ -49,7 +49,7 @@ final class StringValidatorTest extends TestCase
         $this->assertSame('default', $result);
 
         $result = $this->validator->validate('', 'default');
-        $this->assertSame('default', $result);
+        $this->assertSame('', $result);
     }
 
     public function testValidateNull(): void
@@ -202,7 +202,7 @@ final class StringValidatorTest extends TestCase
     public function testEmptyStringWithNotEmptyRule(): void
     {
         $result = $this->validator->validate('', null, ['not_empty' => false]);
-        $this->assertNull($result);
+        $this->assertSame('', $result);
     }
 
     public function testEmptyStringIsRejectedByNotEmptyRule(): void

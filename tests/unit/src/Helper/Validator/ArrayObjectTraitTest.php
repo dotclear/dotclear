@@ -28,31 +28,6 @@ final class ArrayObjectTraitTest extends TestCase
         return $method->invoke(null, ...$args);
     }
 
-    public function testToArrayWithArray(): void
-    {
-        $data   = ['a' => 1, 'b' => 2];
-        $result = $this->invokeStaticMethod('toArray', $data);
-
-        $this->assertSame($data, $result);
-    }
-
-    public function testToArrayWithArrayObject(): void
-    {
-        $data   = new ArrayObject(['a' => 1, 'b' => 2]);
-        $result = $this->invokeStaticMethod('toArray', $data);
-
-        $this->assertSame(['a' => 1, 'b' => 2], $result);
-    }
-
-    public function testToArrayObject(): void
-    {
-        $data   = ['a' => 1, 'b' => 2];
-        $result = $this->invokeStaticMethod('toArrayObject', $data);
-
-        $this->assertInstanceOf(ArrayObject::class, $result);
-        $this->assertSame($data, $result->getArrayCopy());
-    }
-
     public function testIsArrayObjectWithArray(): void
     {
         $this->assertFalse($this->invokeStaticMethod('isArrayObject', ['a' => 1]));

@@ -37,6 +37,19 @@ final class IntValidatorTest extends TestCase
         $this->assertSame(123, $this->validator->validate('123'));
     }
 
+    public function testValidateStringWithLeadingZeroes(): void
+    {
+        $this->assertSame(8, $this->validator->validate('08'));
+        $this->assertSame(7, $this->validator->validate('007'));
+        $this->assertSame(-8, $this->validator->validate('-008'));
+    }
+
+    public function testValidateStringWithSurroundingWhitespace(): void
+    {
+        $this->assertSame(5, $this->validator->validate(' 5'));
+        $this->assertSame(5, $this->validator->validate(" \t5\n "));
+    }
+
     public function testValidateWithDefault(): void
     {
         $result = $this->validator->validate(null, 10);
@@ -147,6 +160,24 @@ final class IntValidatorTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
         $this->validator->validate('42.5');
+    }
+
+    public function testDecimalStringsWithWhitespaceOrCommaAreRejected(): void
+    {
+        foreach ([' 1.5', '1,5'] as $value) {
+            try {
+                $this->validator->validate($value);
+                $this->fail(sprintf('Expected "%s" to be rejected', $value));
+            } catch (InvalidArgumentException $exception) {
+                $this->assertSame('Expected integer value', $exception->getMessage());
+            }
+        }
+    }
+
+    public function testIntegerStringOutsidePhpIntegerRangeIsRejected(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->validator->validate('999999999999999999999999999999');
     }
 
     public function testFloatIsRejected(): void
