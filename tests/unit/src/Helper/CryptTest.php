@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Dotclear\Tests\Helper;
 
-use Faker\Factory;
 use PHPUnit\Framework\TestCase;
+use Random\Randomizer;
 
 class CryptTest extends TestCase
 {
@@ -17,9 +17,10 @@ class CryptTest extends TestCase
 
     protected function setUp(): void
     {
-        $faker         = Factory::create();
-        $this->big_key = $faker->text(self::BIG_KEY_SIZE);
-        $this->data    = $faker->text(self::DATA_SIZE);
+        $randomizer = new Randomizer();
+
+        $this->big_key = $randomizer->getBytes(self::BIG_KEY_SIZE);
+        $this->data    = $randomizer->getBytes(self::DATA_SIZE);
     }
 
     /**

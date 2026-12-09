@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Dotclear\Tests\Helper\Html;
 
-use Faker\Factory;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Xefi\Faker\Faker;
 
 class WikiToHtmlTest extends TestCase
 {
@@ -261,8 +261,8 @@ class WikiToHtmlTest extends TestCase
     {
         $wiki = new \Dotclear\Helper\Html\WikiToHtml();
 
-        $faker  = Factory::create();
-        $phrase = $faker->text(20);
+        $faker  = new Faker();
+        $phrase = $faker->sentences(1);
 
         $this->assertSame(
             sprintf('<p>Before <%1$s>%2$s</%1$s> After</p>', $tag, $phrase),
@@ -279,11 +279,11 @@ class WikiToHtmlTest extends TestCase
     {
         $wiki = new \Dotclear\Helper\Html\WikiToHtml();
 
-        $faker = Factory::create();
+        $faker = new Faker();
 
-        $lang  = $faker->languageCode();
-        $title = $faker->text(10);
-        $label = $faker->text(20);
+        $lang  = 'fr';
+        $title = $faker->sentences(1);
+        $label = $faker->words(1);
         $url   = $faker->url();
 
         $this->assertSame(
@@ -346,12 +346,12 @@ class WikiToHtmlTest extends TestCase
     {
         $wiki = new \Dotclear\Helper\Html\WikiToHtml();
 
-        $faker = Factory::create();
+        $faker = new Faker();
 
-        $title  = $faker->text(10);
-        $alt    = $faker->text(20);
+        $title  = $faker->sentences(1);
+        $alt    = $faker->words(2);
         $url    = $faker->url();
-        $legend = $faker->text(30);
+        $legend = $faker->sentences(1);
 
         $this->assertSame(
             sprintf('<p><img src="%s" alt="%s"></p>', $url, $alt),
@@ -602,11 +602,11 @@ class WikiToHtmlTest extends TestCase
     {
         $wiki = new \Dotclear\Helper\Html\WikiToHtml();
 
-        $faker = Factory::create();
+        $faker = new Faker();
 
         $url  = $faker->url();
-        $word = $faker->word();
-        $lang = $faker->languageCode();
+        $word = $faker->words(1);
+        $lang = 'fr';
 
         $search  = ['%url%', '%lang%', '%word%'];
         $replace = [$url, $lang, $word];
@@ -617,7 +617,7 @@ class WikiToHtmlTest extends TestCase
         if (preg_match('/%(\d\$)*s/', $in)) {
             $phrase = [];
             for ($n = 1; $n <= $count; $n++) {
-                $phrase[$n] = $faker->text(20);
+                $phrase[$n] = $faker->words(1);
             }
 
             $in  = vsprintf($in, $phrase);
@@ -632,9 +632,8 @@ class WikiToHtmlTest extends TestCase
     public function testAutoBR(): void
     {
         $wiki  = new \Dotclear\Helper\Html\WikiToHtml();
-        $faker = Factory::create();
-
-        $text = $faker->paragraphs(3);
+        $faker = new Faker();
+        $text  = $faker->sentences(3);
         if (!is_array($text)) {
             $text = [$text];
         }
@@ -857,12 +856,12 @@ class WikiToHtmlTest extends TestCase
 
     public function testEscapedLineTagAndLocalImageDimensions(): void
     {
-        $wiki = new \Dotclear\Helper\Html\WikiToHtml();
+        $wiki  = new \Dotclear\Helper\Html\WikiToHtml();
         $image = (string) realpath(implode(DIRECTORY_SEPARATOR, [__DIR__, '..', '..', '..', 'fixtures', 'src', 'Helper', 'Image', 'image.png']));
 
         $this->assertSame(
             '<p>!!!heading</p>',
-            $wiki->transform("\\!!!heading")
+            $wiki->transform('\\!!!heading')
         );
         $this->assertStringContainsString(
             'width="240" height="65"',

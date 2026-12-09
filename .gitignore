@@ -19,6 +19,8 @@
 
 # phpUnit stuff
 .phpunit.result.cache
+faker_mixin.php
+packages.php
 
 # Playwright
 /node_modules

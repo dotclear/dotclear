@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Dotclear\Tests\Helper;
 
-use Faker\Factory;
 use PHPUnit\Framework\TestCase;
+use Xefi\Faker\Faker;
 
 class L10nTest extends TestCase
 {
@@ -26,8 +26,8 @@ class L10nTest extends TestCase
 
     public function testWithoutTranslation(): void
     {
-        $faker = Factory::create();
-        $text  = $faker->text(50);
+        $faker = new Faker();
+        $text  = $faker->paragraphs(3);
 
         $this->assertEquals(
             $text,
@@ -149,8 +149,8 @@ class L10nTest extends TestCase
 
     public function testPhpFormatSingular(): void
     {
-        $faker = Factory::create();
-        $text  = $faker->text(20);
+        $faker = new Faker();
+        $text  = $faker->paragraphs(3);
 
         \Dotclear\Helper\L10n::init();
         \Dotclear\Helper\L10n::set(implode(DIRECTORY_SEPARATOR, [$this->l10n_dir, 'fr','php-format']));
@@ -417,10 +417,10 @@ class L10nTest extends TestCase
         $strings  = \Dotclear\Helper\L10n::getPoFile((string) $tmp_file);
 
         $this->assertSame([
-            "Say \"hi\"\nnow"      => "Dire \"salut\"\nmaintenant",
-            'Back\\slash and \\n'  => 'Antislash et \\n',
-            "Tab\there"            => "Tabulation\tici",
-            "Windows\r\nline"      => "Ligne\r\nWindows",
+            "Say \"hi\"\nnow"     => "Dire \"salut\"\nmaintenant",
+            'Back\\slash and \\n' => 'Antislash et \\n',
+            "Tab\there"           => "Tabulation\tici",
+            "Windows\r\nline"     => "Ligne\r\nWindows",
         ], $strings);
 
         if (file_exists((string) $tmp_file)) {

@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Dotclear\Tests\Helper;
 
-use Faker\Factory;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Xefi\Faker\Faker;
 
 class TextTest extends TestCase
 {
     public function testIsEmail(): void
     {
-        $faker = Factory::create();
+        $faker = new Faker();
         $text  = $faker->email();
 
         $this->assertTrue(
@@ -379,8 +379,8 @@ class TextTest extends TestCase
 
     public function testcutString(): void
     {
-        $faker = Factory::create();
-        $text  = $faker->realText(400);
+        $faker = new Faker();
+        $text  = $faker->paragraphs(3);
 
         $this->assertLessThanOrEqual(
             200,
