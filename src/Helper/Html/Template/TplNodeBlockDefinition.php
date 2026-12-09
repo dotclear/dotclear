@@ -67,6 +67,11 @@ class TplNodeBlockDefinition extends TplNodeBlock
      */
     public static function getStackBlock(string $name, Template $tpl): string
     {
+        if (!isset(self::$stack[$name])) {
+            // Unknown block (ex: {{tpl:parent}} outside of any block) => return empty
+            return '';
+        }
+
         $stack = &self::$stack[$name];
         $pos   = $stack['pos'];
 
