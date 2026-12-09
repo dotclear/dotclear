@@ -77,9 +77,11 @@ interface ContainerInterface
     public static function getLoadsCount(): int;
 
     /**
-     * Get containers services requests count.
+     * Get current container services requests count.
      *
-     * @return  array<string, int>
+     * Empty array if no service of this container has been requested.
+     *
+     * @return  array<string, int>  The requests count by service ID
      */
     public static function getServicesCount(): array;
 }

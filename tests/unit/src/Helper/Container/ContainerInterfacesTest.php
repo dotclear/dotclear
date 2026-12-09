@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Dotclear\Tests\Helper\Container;
 
+use Dotclear\Exception\ContextException;
 use Dotclear\Helper\Container\Container;
 use Dotclear\Helper\Container\ContainerException;
 use Dotclear\Helper\Container\ContainerExceptionInterface;
@@ -26,6 +27,34 @@ class ContainerInterfacesTestContainer extends Container
 class ContainerInterfacesTestSingleton extends Container
 {
     public const CONTAINER_ID = 'unit_container_interfaces_singleton';
+}
+
+class ContainerInterfacesTestCounted extends Container
+{
+    public const CONTAINER_ID = 'unit_container_interfaces_counted';
+
+    public const CONTAINER_SINGLETON = false;
+}
+
+class ContainerInterfacesTestCountedUnknown extends Container
+{
+    public const CONTAINER_ID = 'unit_container_interfaces_counted_unknown';
+
+    public const CONTAINER_SINGLETON = false;
+}
+
+class ContainerInterfacesTestIsolated extends Container
+{
+    public const CONTAINER_ID = 'unit_container_interfaces_isolated';
+
+    public const CONTAINER_SINGLETON = false;
+}
+
+class ContainerInterfacesTestFresh extends Container
+{
+    public const CONTAINER_ID = 'unit_container_interfaces_fresh';
+
+    public const CONTAINER_SINGLETON = false;
 }
 
 abstract class ContainerInterfacesTestNotInstantiable
@@ -224,25 +253,122 @@ class ContainerInterfacesTest extends TestCase
         }
     }
 
-    public function testSingletonWatchdogCaughtByInterface(): void
+    public function testSingletonWatchdog(): void
     {
         new ContainerInterfacesTestSingleton(new Factory(ContainerInterfacesTestSingleton::CONTAINER_ID));
 
         try {
             new ContainerInterfacesTestSingleton(new Factory(ContainerInterfacesTestSingleton::CONTAINER_ID));
             $this->fail('Expected a second singleton container to be rejected');
-        } catch (Throwable $throwable) {
-            $this->assertSame('ContainerInterfacesTestSingleton can not be started twice.', $throwable->getMessage());
+        } catch (ContextException $contextException) {
+            $this->assertSame('ContainerInterfacesTestSingleton can not be started twice.', $contextException->getMessage());
 
-            if (!$throwable instanceof ContainerExceptionInterface) {
-                $this->markTestIncomplete(
-                    'Suspected inconsistency: Container::__construct() documents @throws ContainerExceptionInterface, ' .
-                    'but the singleton watchdog (AbstractSingleton::checkSingleton()) throws ' . $throwable::class . ', ' .
-                    'which does not implement ContainerExceptionInterface: a caller cannot catch it through the PSR-11 interface.'
-                );
-            }
-
-            $this->assertInstanceOf(ContainerExceptionInterface::class, $throwable);
+            // As documented in Container::__construct(), the singleton watchdog error is a context error,
+            // not a container error: it can not be caught with the PSR-11 interfaces.
+            $this->assertNotInstanceOf(ContainerExceptionInterface::class, $contextException);
+            $this->assertNotInstanceOf(NotFoundExceptionInterface::class, $contextException);
         }
+    }
+
+    public function testServicesCount(): void
+    {
+        $factory = new Factory(ContainerInterfacesTestCounted::CONTAINER_ID);
+        $factory->set('first', static fn (): object => new \stdClass());
+        $factory->set('second', static fn (): object => new \stdClass());
+
+        $container = new ContainerInterfacesTestCounted($factory);
+
+        [$count, $errors] = $this->callAndCatchErrors(static function () use ($container): array {
+            $container->get('first');
+            $container->get('first');   // already instanciated service is also counted
+            $container->get('second');
+
+            return ContainerInterfacesTestCounted::getServicesCount();
+        });
+
+        $this->assertSame([], $errors);
+        $this->assertSame(['first' => 2, 'second' => 1], $count);
+
+        // Same result through the interface, from an instance
+        $use = static fn (ContainerInterface $container): array => $container::getServicesCount();
+
+        $this->assertSame(['first' => 2, 'second' => 1], $use($container));
+    }
+
+    public function testServicesCountWithUnknownService(): void
+    {
+        $container = new ContainerInterfacesTestCountedUnknown(new Factory(ContainerInterfacesTestCountedUnknown::CONTAINER_ID));
+
+        try {
+            $container->get('missing');
+            $this->fail('Expected an undefined service to be rejected');
+        } catch (NotFoundExceptionInterface) {
+            // Request of an unknown service is counted before the exception is thrown
+            $this->assertSame(['missing' => 1], ContainerInterfacesTestCountedUnknown::getServicesCount());
+        }
+    }
+
+    public function testServicesCountIsolatedByContainer(): void
+    {
+        $factory = new Factory(ContainerInterfacesTestIsolated::CONTAINER_ID);
+        $factory->set('service', static fn (): object => new \stdClass());
+
+        $container = new ContainerInterfacesTestIsolated($factory);
+        $container->get('service');
+
+        $this->assertSame(['service' => 1], ContainerInterfacesTestIsolated::getServicesCount());
+
+        // Other containers do not see these requests
+        $this->assertArrayNotHasKey('service', ContainerInterfacesTestFresh::getServicesCount());
+    }
+
+    public function testServicesCountFreshContainer(): void
+    {
+        [$count, $errors] = $this->callAndCatchErrors(static function (): array {
+            // Container class never instanciated
+            $before = ContainerInterfacesTestFresh::getServicesCount();
+
+            // Container instanciated, but no service requested
+            new ContainerInterfacesTestFresh(new Factory(ContainerInterfacesTestFresh::CONTAINER_ID));
+
+            return [$before, ContainerInterfacesTestFresh::getServicesCount()];
+        });
+
+        $this->assertSame([], $errors);
+        $this->assertSame([[], []], $count);
+    }
+
+    public function testServicesCountBaseContainer(): void
+    {
+        // Base container ID ("undefined") is never used by a factory in tests
+        [$count, $errors] = $this->callAndCatchErrors(static fn (): array => Container::getServicesCount());
+
+        $this->assertSame([], $errors);
+        $this->assertSame([], $count);
+    }
+
+    /**
+     * Call a function and catch PHP errors (warnings, notices, deprecations) it emits
+     *
+     * @param   callable(): array<mixed>    $callback
+     *
+     * @return  array{0: array<mixed>, 1: list<string>}
+     */
+    private function callAndCatchErrors(callable $callback): array
+    {
+        $errors = [];
+        set_error_handler(static function (int $errno, string $errstr) use (&$errors): bool {
+            $errors[] = $errstr;
+
+            return true;
+        });
+
+        try {
+            $result = $callback();
+        } finally {
+            restore_error_handler();
+        }
+
+        return [$result, $errors];
     }
 }
