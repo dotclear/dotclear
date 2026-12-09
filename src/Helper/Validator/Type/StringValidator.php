@@ -1,0 +1,159 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Dotclear\Helper\Validator\Type;
+
+use InvalidArgumentException;
+use Dotclear\Helper\Validator\Filter\FilterManager;
+
+/**
+ * Validateur pour les chaînes de caractères
+ */
+final class StringValidator implements TypeInterface
+{
+    public function validate(
+        mixed $value,
+        mixed $default = null,
+        array $rules = [],
+        array $filters = []
+    ): mixed {
+        if (isset($rules['not_empty']) && $this->isTruthy($rules['not_empty']) && $value === '') {
+            throw new InvalidArgumentException('String cannot be empty');
+        }
+
+        if ($value === null || $value === '') {
+            return $default;
+        }
+
+        if (!is_scalar($value)) {
+            throw new InvalidArgumentException('Expected string value');
+        }
+
+        $stringValue = (string) $value;
+
+        // Applique les filtres
+        /** @var array<string|callable> $filters */
+        $result = FilterManager::apply($stringValue, $filters);
+
+        if (!is_string($result)) {
+            throw new InvalidArgumentException('Expected string value');
+        }
+
+        // Applique les règles après les filtres
+        $this->applyRules($result, $rules);
+
+        return $result;
+    }
+
+    /**
+     * Applique les règles de validation
+     *
+     * @param array<string, mixed> $rules
+     */
+    private function applyRules(string $value, array $rules): void
+    {
+        // Règle in : valeur doit être dans une liste
+        if (isset($rules['in']) && is_array($rules['in'])) {
+            $inList = $rules['in'];
+            if (!in_array($value, $inList, true)) {
+                throw new InvalidArgumentException(
+                    sprintf(
+                        'Value must be one of: %s',
+                        implode(', ', ValueToString::convertArray($inList))
+                    )
+                );
+            }
+        }
+
+        // Règle not_in : valeur ne doit PAS être dans une liste
+        if (isset($rules['not_in']) && is_array($rules['not_in'])) {
+            $notInList = $rules['not_in'];
+            if (in_array($value, $notInList, true)) {
+                throw new InvalidArgumentException(
+                    sprintf(
+                        'Value must not be one of: %s',
+                        implode(', ', ValueToString::convertArray($notInList))
+                    )
+                );
+            }
+        }
+
+        // Règle min_length : longueur minimale de la valeur
+        if (isset($rules['min_length']) && is_int($rules['min_length']) && mb_strlen($value) < $rules['min_length']) {
+            throw new InvalidArgumentException(
+                sprintf('String length must be >= %d', $rules['min_length'])
+            );
+        }
+
+        // Règle max_length : longueur maximale de la valeur
+        if (isset($rules['max_length']) && is_int($rules['max_length']) && mb_strlen($value) > $rules['max_length']) {
+            throw new InvalidArgumentException(
+                sprintf('String length must be <= %d', $rules['max_length'])
+            );
+        }
+
+        // Règle length : longueur comprise entre deux bornes (comprises)
+        if (isset($rules['length']) && is_array($rules['length']) && count($rules['length']) === 2) {
+            [$min, $max] = $rules['length'];
+            if (is_int($min) && is_int($max) && (mb_strlen($value) < $min || mb_strlen($value) > $max)) {
+                throw new InvalidArgumentException(
+                    sprintf('String length must be between %d and %d', $min, $max)
+                );
+            }
+        }
+
+        // Règle regex : valide l'expression régulière
+        if (isset($rules['regex']) && is_string($rules['regex'])) {
+            if (!(bool) preg_match($rules['regex'], $value)) {
+                throw new InvalidArgumentException('String does not match required pattern');
+            }
+        }
+
+        // Règle not_empty : non vide
+        if (isset($rules['not_empty'])) {
+            $notEmpty = $this->isTruthy($rules['not_empty']);
+            if ($notEmpty && trim($value) === '') {
+                throw new InvalidArgumentException('String cannot be empty');
+            }
+        }
+
+        // Règle email : email valide
+        if (isset($rules['email'])) {
+            $isEmail = $this->isTruthy($rules['email']);
+            if ($isEmail && !(bool) filter_var($value, FILTER_VALIDATE_EMAIL)) {
+                throw new InvalidArgumentException('Invalid email format');
+            }
+        }
+
+        // Règle url : url valide
+        if (isset($rules['url'])) {
+            $isUrl = $this->isTruthy($rules['url']);
+            if ($isUrl && !(bool) filter_var($value, FILTER_VALIDATE_URL)) {
+                throw new InvalidArgumentException('Invalid URL format');
+            }
+        }
+
+        // Règle ip : ip (v4/v6) valide
+        if (isset($rules['ip'])) {
+            $ipVersion = $rules['ip'];
+            $filter    = 0;
+            if ($ipVersion === 'v6') {
+                $filter = FILTER_FLAG_IPV6;
+            } elseif ($ipVersion === 'v4') {
+                $filter = FILTER_FLAG_IPV4;
+            }
+            if (!(bool) filter_var($value, FILTER_VALIDATE_IP, $filter)) {
+                throw new InvalidArgumentException('Invalid IP address format');
+            }
+        }
+    }
+
+    /**
+     * Vérifie si une valeur est truthy (booléen vrai)
+     */
+    private function isTruthy(mixed $value): bool
+    {
+        return (bool) $value;
+    }
+}
