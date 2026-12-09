@@ -580,7 +580,7 @@ abstract class Component
         // Filter some attributes
         $class = $this->class;
         if (is_array($class)) {
-            $class = array_filter($class, fn (string $value): bool => !empty($value));
+            $class = array_filter($class, fn (string $value): bool => !empty($value) || $value === '0');
         }
 
         if ($class === '' || $class === []) {
