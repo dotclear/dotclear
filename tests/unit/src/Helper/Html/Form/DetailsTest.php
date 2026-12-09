@@ -115,6 +115,7 @@ class DetailsTest extends TestCase
         $summary = new \Dotclear\Helper\Html\Form\Summary('mylabel');
         $component->attachSummary($summary);
         $component->attachSummary(null);
+
         $rendered = $component->render();
 
         $this->assertStringNotContainsString(
@@ -130,6 +131,7 @@ class DetailsTest extends TestCase
         $summary = new \Dotclear\Helper\Html\Form\Summary('mylabel');
         $component->attachSummary($summary);
         $component->detachSummary();
+
         $rendered = $component->render();
 
         $this->assertStringNotContainsString(
@@ -236,6 +238,7 @@ class DetailsTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Details();
         $component->open(false);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -252,6 +255,7 @@ class DetailsTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Details();
         $component->open(true);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

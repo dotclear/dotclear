@@ -130,6 +130,7 @@ class InputTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Input('my');
         $component->checked(true);
+
         $rendered = $component->render();
 
         $this->assertStringContainsString(
@@ -142,6 +143,7 @@ class InputTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Input('my');
         $component->popovertarget('My-Popover');
+
         $rendered = $component->render();
 
         $this->assertStringContainsString(
@@ -154,6 +156,7 @@ class InputTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Input('my');
         $component->popovertargetaction('show');
+
         $rendered = $component->render();
 
         $this->assertStringContainsString(
@@ -287,9 +290,9 @@ class InputTest extends TestCase
         return new class ($id, $hasMandatoryAttributes, $verbose, $element) extends \Dotclear\Helper\Html\Form\Input {
             public function __construct(
                 ?string $id,
-                private bool $hasMandatoryAttributes,
-                private bool $verbose,
-                private ?string $element
+                private readonly bool $hasMandatoryAttributes,
+                private readonly bool $verbose,
+                private readonly ?string $element
             ) {
                 parent::__construct($id);
             }

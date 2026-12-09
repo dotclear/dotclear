@@ -23,6 +23,7 @@ class LinkTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Link();
         $component->href('#here');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -39,6 +40,7 @@ class LinkTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Link();
         $component->rel('me');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -55,6 +57,7 @@ class LinkTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Link();
         $component->target('_blank');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -71,6 +74,7 @@ class LinkTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Link();
         $component->download(true);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -99,6 +103,7 @@ class LinkTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Link();
         $component->download('downloadable_file.txt');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -127,6 +132,7 @@ class LinkTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Link();
         $component->text('Here');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

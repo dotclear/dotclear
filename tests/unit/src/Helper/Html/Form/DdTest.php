@@ -23,6 +23,7 @@ class DdTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Dd();
         $component->text('Here');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

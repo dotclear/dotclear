@@ -52,6 +52,7 @@ class ImageTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Image('img.jpg', 'my');
         $component->alt('textual alternative');
+
         $rendered = $component->render();
 
         $this->assertEquals(

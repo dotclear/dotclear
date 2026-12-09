@@ -23,6 +23,7 @@ class NoteTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Note();
         $component->text('Here');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

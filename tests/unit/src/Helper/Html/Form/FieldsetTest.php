@@ -111,6 +111,7 @@ class FieldsetTest extends TestCase
         $legend = new \Dotclear\Helper\Html\Form\Legend('mylabel');
         $component->attachLegend($legend);
         $component->attachLegend(null);
+
         $rendered = $component->render();
 
         $this->assertStringNotContainsString(
@@ -126,6 +127,7 @@ class FieldsetTest extends TestCase
         $legend = new \Dotclear\Helper\Html\Form\Legend('mylabel');
         $component->attachLegend($legend);
         $component->detachLegend();
+
         $rendered = $component->render();
 
         $this->assertStringNotContainsString(

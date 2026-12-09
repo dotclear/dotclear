@@ -23,6 +23,7 @@ class TextTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Text(null, 'TEXT');
         $component->setIdentifier('myid');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

@@ -27,6 +27,7 @@ class SummaryTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Summary();
         $component->text('My summary');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

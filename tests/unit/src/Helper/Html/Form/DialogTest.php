@@ -136,6 +136,7 @@ class DialogTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Dialog();
         $component->closedby('any');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -152,6 +153,7 @@ class DialogTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Dialog();
         $component->open(false);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -168,6 +170,7 @@ class DialogTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Dialog();
         $component->open(true);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

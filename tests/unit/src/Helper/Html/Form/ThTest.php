@@ -23,6 +23,7 @@ class ThTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Th();
         $component->text('Here');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -54,6 +55,7 @@ class ThTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Th();
         $component->colspan(2);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -70,6 +72,7 @@ class ThTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Th();
         $component->rowspan(4);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -86,6 +89,7 @@ class ThTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Th();
         $component->headers('id1 id2');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -102,6 +106,7 @@ class ThTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Th();
         $component->scope('row');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

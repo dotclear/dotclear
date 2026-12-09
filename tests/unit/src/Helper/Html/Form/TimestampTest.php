@@ -27,6 +27,7 @@ class TimestampTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Timestamp();
         $component->text('My timestamp');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -43,6 +44,7 @@ class TimestampTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Timestamp();
         $component->datetime('My-Datetime');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

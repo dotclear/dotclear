@@ -112,6 +112,7 @@ class TimeTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Time(['myname','myid'], 'value');
         $component->size(13);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -152,6 +153,7 @@ class TimeTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Time(['myname','myid'], 'value');
         $component->maxlength(21);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -192,6 +194,7 @@ class TimeTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Time(['myname','myid'], 'value');
         $component->pattern('[0-9]{2}');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -232,6 +235,7 @@ class TimeTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Time(['myname','myid'], 'value');
         $component->placeholder('12:15');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
