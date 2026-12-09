@@ -222,10 +222,13 @@ class PathTest extends TestCase
         }
     }
 
-    #[RequiresPhpExtension('opcache'), RequiresFunction('opcache_get_status'), RequiresFunction('opcache_reset')]
+    #[RequiresPhpExtension('Zend OPcache'), RequiresFunction('opcache_get_status'), RequiresFunction('opcache_reset')]
     public function testResetCache(): void
     {
         $status = opcache_get_status();
+        if (!is_array($status)) {
+            $this->markTestSkipped('OPcache is not enabled for CLI (opcache.enable_cli=0)');
+        }
 
         \Dotclear\Helper\File\Path::resetServerCache();
 
