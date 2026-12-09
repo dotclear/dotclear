@@ -14,6 +14,7 @@ use Dotclear\Helper\WebAuthn\Util\CborDecoder;
 use Dotclear\Helper\WebAuthn\Util\DerEncoder;
 use Dotclear\Interface\Helper\WebAuthn\Attestation\AttestedCredentialInterface;
 use Dotclear\Interface\Helper\WebAuthn\Attestation\CredentialPublicKeyInterface;
+use Dotclear\Interface\Helper\WebAuthn\Util\ByteBufferInterface;
 use Dotclear\Interface\Helper\WebAuthn\Util\CborDecoderInterface;
 use Dotclear\Interface\Helper\WebAuthn\Util\DerEncoderInterface;
 use PHPUnit\Framework\TestCase;
@@ -86,7 +87,7 @@ class AttestationComponentsTest extends TestCase
         $key->expects($this->once())->method('fromCbor')->with([1 => 2]);
         $cbor = $this->createMock(CborDecoderInterface::class);
         $cbor->expects($this->once())->method('decodeInPlace')->willReturnCallback(
-            function ($binary, $start, &$end): array {
+            function (ByteBufferInterface|string $binary, int $start, int &$end): array {
                 $end = $start + 1;
 
                 return [1 => 2];
@@ -138,6 +139,9 @@ class AttestationComponentsTest extends TestCase
         $key->fromCbor([1 => 2, 3 => -7, -1 => 1]);
     }
 
+    /**
+     * @return array<string, array{array<int, int|ByteBuffer>, string}>
+     */
     public static function invalidCoseKeys(): array
     {
         $bytes32 = ByteBuffer::fromBinary(str_repeat('x', 32));
@@ -155,6 +159,9 @@ class AttestationComponentsTest extends TestCase
         ];
     }
 
+    /**
+     * @param array<int, int|ByteBuffer> $coseKey
+     */
     #[\PHPUnit\Framework\Attributes\DataProvider('invalidCoseKeys')]
     public function testCredentialPublicKeyRejectsInvalidCoseKey(array $coseKey, string $message): void
     {

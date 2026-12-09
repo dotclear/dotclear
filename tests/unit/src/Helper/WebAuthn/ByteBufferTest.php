@@ -93,6 +93,9 @@ class ByteBufferTest extends TestCase
         $this->assertSame(2 ** -24, ByteBuffer::fromBinary("\x00\x01")->getHalfFloatVal(0));
     }
 
+    /**
+     * @return array<string, array{callable(): mixed}>
+     */
     public static function invalidReads(): array
     {
         return [

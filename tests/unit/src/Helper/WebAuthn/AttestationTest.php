@@ -10,11 +10,16 @@ use Dotclear\Helper\WebAuthn\Util\ByteBuffer;
 use Dotclear\Helper\WebAuthn\WebAuthnContainer;
 use Dotclear\Interface\Helper\WebAuthn\Attestation\AuthenticatorInterface;
 use Dotclear\Interface\Helper\WebAuthn\Util\CborDecoderInterface;
+use OpenSSLAsymmetricKey;
+use OpenSSLCertificateSigningRequest;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
 class AttestationTest extends TestCase
 {
+    /**
+     * @param array<string, mixed> $decoded
+     */
     private function attestation(array $decoded, ?AuthenticatorInterface $authenticator = null, ?WebAuthnContainer $container = null): Attestation
     {
         $cbor = $this->createStub(CborDecoderInterface::class);
@@ -94,17 +99,20 @@ class AttestationTest extends TestCase
         $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048]);
         $this->assertNotFalse($key);
         $request = openssl_csr_new(['commonName' => 'attestation.test', 'organizationName' => 'Unit tests'], $key);
-        $this->assertNotFalse($request);
+        $this->assertInstanceOf(OpenSSLCertificateSigningRequest::class, $request);
+        $this->assertInstanceOf(OpenSSLAsymmetricKey::class, $key);
         $certificate = openssl_csr_sign($request, null, $key, 1);
         $this->assertNotFalse($certificate);
         $pem = '';
         $this->assertTrue(openssl_x509_export($certificate, $pem));
+        $this->assertIsString($pem);
         $der = base64_decode(implode('', array_slice(explode("\n", trim($pem)), 1, -1)), true);
         $this->assertIsString($der);
 
         $authData = hash('sha256', 'rp.example', true) . "\x00" . pack('N', 0);
         $clientHash = hash('sha256', 'client data', true);
         openssl_sign($authData . $clientHash, $signature, $key, OPENSSL_ALGO_SHA256);
+        $this->assertIsString($signature);
         $byteString = static function (string $bytes): string {
             $length = strlen($bytes);
 

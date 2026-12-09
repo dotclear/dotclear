@@ -62,7 +62,7 @@ class EnumTraitTest extends TestCase
     {
         $values = EnumTraitStringTester::values();
 
-        $this->assertTrue(array_is_list($values));
+        $this->assertSame(range(0, count($values) - 1), array_keys($values));
         $this->assertSame(
             array_map(fn (EnumTraitStringTester $case): string => $case->value, EnumTraitStringTester::cases()),
             $values

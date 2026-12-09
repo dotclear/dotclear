@@ -26,11 +26,42 @@ use Dotclear\Helper\WebAuthn\Type\UserVerificationEnum;
 use Dotclear\Helper\WebAuthn\Util\ByteBuffer;
 use Dotclear\Interface\Helper\WebAuthn\Data\CredentialInterface;
 use Dotclear\Interface\Helper\WebAuthn\Data\StoreInterface;
+use Dotclear\Interface\Helper\WebAuthn\Util\ByteBufferInterface;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
 class OptionTest extends TestCase
 {
+    /**
+     * Check that a credentials list option is a list of objects, and return its first entry.
+     */
+    private function firstCredential(mixed $credentials): stdClass
+    {
+        $this->assertIsArray($credentials);
+        $this->assertArrayHasKey(0, $credentials);
+        $this->assertInstanceOf(stdClass::class, $credentials[0]);
+
+        return $credentials[0];
+    }
+
+    /**
+     * Check that a credentials list option is a list of objects with binary ids, and return these ids.
+     *
+     * @return list<string>
+     */
+    private function credentialIds(mixed $credentials): array
+    {
+        $this->assertIsArray($credentials);
+        $ids = [];
+        foreach ($credentials as $credential) {
+            $this->assertInstanceOf(stdClass::class, $credential);
+            $this->assertInstanceOf(ByteBufferInterface::class, $credential->id);
+            $ids[] = $credential->id->getBinaryString();
+        }
+
+        return $ids;
+    }
+
     public function testRelyingPartyAndUserOptions(): void
     {
         $rp = (new RpOption())->configure(['id' => ' example.test ', 'name' => ' Example ']);
@@ -40,6 +71,7 @@ class OptionTest extends TestCase
 
         $create = new stdClass();
         $rp->parseCredentialTypeOptions(CredentialMethodEnum::CREATE, $create);
+        $this->assertInstanceOf(stdClass::class, $create->rp);
         $this->assertSame('example.test', $create->rp->id);
         $this->assertSame('Example', $create->rp->name);
         $get = new stdClass();
@@ -50,6 +82,8 @@ class OptionTest extends TestCase
         $user   = (new UserOption($buffer))->configure(['id' => 'user-id', 'name' => 'login', 'displayname' => 'User']);
         $args   = new stdClass();
         $user->parseCredentialTypeOptions(CredentialMethodEnum::CREATE, $args);
+        $this->assertInstanceOf(stdClass::class, $args->user);
+        $this->assertInstanceOf(ByteBufferInterface::class, $args->user->id);
         $this->assertSame('user-id', $args->user->id->getBinaryString());
         $this->assertSame('login', $args->user->name);
         $this->assertSame('User', $args->user->displayName);
@@ -86,6 +120,7 @@ class OptionTest extends TestCase
         $this->assertTrue($selection->requireUserVerification());
         $args = new stdClass();
         $selection->parseCredentialTypeOptions(CredentialMethodEnum::CREATE, $args);
+        $this->assertInstanceOf(stdClass::class, $args->authenticatorSelection);
         $this->assertSame('cross-platform', $args->authenticatorSelection->authenticatorAttachment);
         $this->assertTrue($args->authenticatorSelection->requireResidentKey);
         $get = new stdClass();
@@ -106,6 +141,7 @@ class OptionTest extends TestCase
         $extensions = (new ExtensionsOption())->configure();
         $args = new stdClass();
         $extensions->parseCredentialTypeOptions(CredentialMethodEnum::CREATE, $args);
+        $this->assertInstanceOf(stdClass::class, $args->extensions);
         $this->assertTrue($args->extensions->exts);
         $get = new stdClass();
         $extensions->parseCredentialTypeOptions(CredentialMethodEnum::GET, $get);
@@ -114,6 +150,7 @@ class OptionTest extends TestCase
         $params = (new PubKeyCredParamsOption())->configure();
         $args = new stdClass();
         $params->parseCredentialTypeOptions(CredentialMethodEnum::CREATE, $args);
+        $this->assertIsArray($args->pubKeyCredParams);
         $this->assertContains(AlgEnum::RS256->value, array_column($args->pubKeyCredParams, 'alg'));
     }
 
@@ -121,10 +158,11 @@ class OptionTest extends TestCase
     {
         $store  = $this->createMock(StoreInterface::class);
         $buffer = new ByteBuffer();
-        $store->expects($this->once())->method('setChallenge')->with($this->callback(fn ($challenge): bool => $challenge->getLength() === 9));
+        $store->expects($this->once())->method('setChallenge')->with($this->callback(fn (ByteBufferInterface $challenge): bool => $challenge->getLength() === 9));
         $challenge = (new ChallengeOption($store, $buffer))->configure(['length' => 9]);
         $args      = new stdClass();
         $challenge->parseCredentialTypeOptions(CredentialMethodEnum::CREATE, $args);
+        $this->assertInstanceOf(ByteBufferInterface::class, $args->challenge);
         $this->assertSame(9, $args->challenge->getLength());
         $this->assertTrue((new ChallengeOption($store, $buffer))->configure(['length' => '5'])->isConfigured());
 
@@ -134,9 +172,10 @@ class OptionTest extends TestCase
         $allow = (new AllowCredentialsOption($store, $buffer))->configure(['credentials' => ['a', '', 3]]);
         $args  = new stdClass();
         $allow->parseCredentialTypeOptions(CredentialMethodEnum::GET, $args);
+        $this->assertIsArray($args->allowCredentials);
         $this->assertCount(1, $args->allowCredentials);
-        $this->assertSame(['a'], array_map(fn ($item) => $item->id->getBinaryString(), $args->allowCredentials));
-        $this->assertSame(TransportsEnum::values(), $args->allowCredentials[0]->transports);
+        $this->assertSame(['a'], $this->credentialIds($args->allowCredentials));
+        $this->assertSame(TransportsEnum::values(), $this->firstCredential($args->allowCredentials)->transports);
         $this->assertObjectNotHasProperty('allowCredentials', (object) []);
 
         $emptyCredential = $this->createStub(CredentialInterface::class);
@@ -145,7 +184,7 @@ class OptionTest extends TestCase
         $allowForUser = (new AllowCredentialsOption($userStore, $buffer))->configure(['user_id' => 'owner']);
         $args = new stdClass();
         $allowForUser->parseCredentialTypeOptions(CredentialMethodEnum::GET, $args);
-        $this->assertSame(['cred'], array_map(fn ($item) => $item->id->getBinaryString(), $args->allowCredentials));
+        $this->assertSame(['cred'], $this->credentialIds($args->allowCredentials));
 
         $user = $this->createStub(\Dotclear\Interface\Helper\WebAuthn\Credentials\Option\UserOptionInterface::class);
         $user->method('id')->willReturn('user');
@@ -153,7 +192,9 @@ class OptionTest extends TestCase
         $exclude = (new ExcludeCredentialsOption($store, $buffer))->configure();
         $args    = new stdClass();
         $exclude->parseCredentialTypeOptions(CredentialMethodEnum::CREATE, $args);
-        $this->assertSame('cred', $args->excludeCredentials[0]->id->getBinaryString());
-        $this->assertSame('public-key', $args->excludeCredentials[0]->type);
+        $excluded = $this->firstCredential($args->excludeCredentials);
+        $this->assertInstanceOf(ByteBufferInterface::class, $excluded->id);
+        $this->assertSame('cred', $excluded->id->getBinaryString());
+        $this->assertSame('public-key', $excluded->type);
     }
 }

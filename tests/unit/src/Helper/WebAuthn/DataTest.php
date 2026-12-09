@@ -31,7 +31,7 @@ class DataTest extends TestCase
         $this->assertFalse($client->checkChallenge());
         $this->assertFalse($client->checkOrigin());
 
-        $json = json_encode(['type' => 'webauthn.create', 'challenge' => 'bm9uY2U', 'origin' => 'https://example.test']);
+        $json = json_encode(['type' => 'webauthn.create', 'challenge' => 'bm9uY2U', 'origin' => 'https://example.test'], JSON_THROW_ON_ERROR);
         $client->fromResponse($json);
         $this->assertTrue($client->checkObject());
         $this->assertTrue($client->checkCreate());
@@ -107,15 +107,17 @@ class DataTest extends TestCase
             'userVerified' => 1, 'isBackupEligible' => 1, 'isBackedUp' => 1,
         ];
         $credential->fromArray($data);
-        foreach ([
-            'createDate' => 'today', 'label' => 'Key', 'rpId' => 'rp',
-            'attestationFormat' => 'none', 'credentialId' => 'cid',
-            'credentialPublicKey' => 'pem', 'certificateChain' => 'chain',
-            'certificate' => 'cert', 'certificateIssuer' => 'issuer',
-            'certificateSubject' => 'subject', 'AAGUID' => str_repeat("\x02", 16),
-        ] as $method => $expected) {
-            $this->assertSame($expected, $credential->$method());
-        }
+        $this->assertSame('today', $credential->createDate());
+        $this->assertSame('Key', $credential->label());
+        $this->assertSame('rp', $credential->rpId());
+        $this->assertSame('none', $credential->attestationFormat());
+        $this->assertSame('cid', $credential->credentialId());
+        $this->assertSame('pem', $credential->credentialPublicKey());
+        $this->assertSame('chain', $credential->certificateChain());
+        $this->assertSame('cert', $credential->certificate());
+        $this->assertSame('issuer', $credential->certificateIssuer());
+        $this->assertSame('subject', $credential->certificateSubject());
+        $this->assertSame(str_repeat("\x02", 16), $credential->AAGUID());
         $this->assertSame(3, $credential->signatureCounter());
         $this->assertTrue($credential->userPresent());
         $this->assertTrue($credential->userVerified());
@@ -203,6 +205,7 @@ class DataTest extends TestCase
             }
         };
         $this->assertSame('Local key', $provider->getProvider('id'));
+        // @phpstan-ignore method.alreadyNarrowedType (second call checks the providers cache, getProvider() is not declared impure)
         $this->assertSame('Local key', $provider->getProvider('id'));
         $this->assertSame('Unknown passkey.', $provider->getProvider('missing'));
 
@@ -218,6 +221,7 @@ class DataTest extends TestCase
             }
         };
         $this->assertSame('Unknown passkey.', $failing->getProvider('unknown'));
+        // @phpstan-ignore method.alreadyNarrowedType (second call checks that a failed refresh is not retried, getProvider() is not declared impure)
         $this->assertSame('Unknown passkey.', $failing->getProvider('unknown'));
         $this->assertSame(1, $failing->attempts);
     }

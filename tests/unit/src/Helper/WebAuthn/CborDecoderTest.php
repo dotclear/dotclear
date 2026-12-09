@@ -25,7 +25,9 @@ class CborDecoderTest extends TestCase
         $this->assertSame(10, $decoder->decode("\x0a"));
         $this->assertSame(-2, $decoder->decode("\x21"));
         $this->assertSame('hi', $decoder->decode("\x62hi"));
-        $this->assertSame("\x01\x02", $decoder->decode("\x42\x01\x02")->getBinaryString());
+        $bytes = $decoder->decode("\x42\x01\x02");
+        $this->assertInstanceOf(ByteBuffer::class, $bytes);
+        $this->assertSame("\x01\x02", $bytes->getBinaryString());
         $this->assertSame([1, 'a'], $decoder->decode("\x82\x01\x61a"));
         $this->assertSame(['a' => 1], $decoder->decode("\xa1\x61a\x01"));
         $this->assertSame('tagged', $decoder->decode("\xc1\x66tagged"));
@@ -51,6 +53,9 @@ class CborDecoderTest extends TestCase
         $this->assertSame('ok', $decoder->decode(ByteBuffer::fromBinary("\x62ok")));
     }
 
+    /**
+     * @return array<string, array{string}>
+     */
     public static function malformedItems(): array
     {
         return [
