@@ -126,6 +126,7 @@ class Path
     {
         // Flattened all elements in list
         $flatten = function (array $list): array {
+            /** @var string[] $new */
             $new = [];
             array_walk_recursive($list, function ($array) use (&$new): void {
                 $new[] = $array;
@@ -134,15 +135,15 @@ class Path
             return $new;
         };
 
+        /** @var string[] $flat */
         $flat = $flatten($elements);
 
         if ($separator !== '') {
             // Explode all elements with given separator
+            /** @var string[] $flat */
             $list = [];
             foreach ($flat as $value) {
-                if (is_string($value)) {
-                    array_push($list, ... explode($separator, $value));
-                }
+                array_push($list, ... explode($separator, $value));
             }
         } else {
             $list = $flat;
@@ -150,12 +151,10 @@ class Path
 
         $table = [];
         foreach ($list as $element) {
-            if (is_string($element)) {
-                if ($element === '..' && count($table) > 0) {
-                    array_pop($table);     // Remove previous element from $table
-                } elseif ($element !== '.') {
-                    $table[] = $element;   // Add element to $table
-                }
+            if ($element === '..' && count($table) > 0) {
+                array_pop($table);     // Remove previous element from $table
+            } elseif ($element !== '.') {
+                $table[] = $element;   // Add element to $table
             }
         }
 
