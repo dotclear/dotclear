@@ -15,6 +15,7 @@ declare(strict_types=1);
 
 namespace Dotclear\Helper\Container;
 
+use Dotclear\Exception\ContextException;
 use Dotclear\Helper\Process\AbstractSingleton;
 
 /**
@@ -49,7 +50,8 @@ class Container extends AbstractSingleton implements ContainerInterface
     /**
      * Constructor gets container services.
      *
-     * @throws  ContainerExceptionInterface
+     * @throws  ContainerExceptionInterface     If the factory does not belong to this container
+     * @throws  ContextException                If a singleton container (CONTAINER_SINGLETON) is instanciated twice
      *
      * @param   Factory     $factory    The factory (third party services)
      */
@@ -78,7 +80,8 @@ class Container extends AbstractSingleton implements ContainerInterface
      *
      * By default, an object is instanciated once.
      *
-     * @throws NotFoundExceptionInterface
+     * @throws NotFoundExceptionInterface   If the service is unknown
+     * @throws ContainerExceptionInterface  If the service class can not be resolved
      *
      * @param   string      $id         The object ID
      * @param   ?bool       $reload     Force reload the class if true, do not if false, load once and forget if null
@@ -218,6 +221,7 @@ class Container extends AbstractSingleton implements ContainerInterface
 
     public static function getServicesCount(): array
     {
-        return self::$stats['service'];
+        // Statistics are stored by factory ID, which is the container ID
+        return self::$stats[static::CONTAINER_ID] ?? [];
     }
 }
