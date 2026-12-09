@@ -130,8 +130,8 @@ class WebAuthnTest extends TestCase
         try {
             $webauthn->processCreate('not-json', '', '', 'label');
             $this->fail('Invalid client JSON must be rejected');
-        } catch (ClientException $exception) {
-            $this->assertSame('invalid client data', $exception->getMessage());
+        } catch (ClientException $clientException) {
+            $this->assertSame('invalid client data', $clientException->getMessage());
         }
 
         $this->expectException(AuthenticatorException::class);
@@ -165,16 +165,16 @@ class WebAuthnTest extends TestCase
         try {
             $webauthn->processCreate($this->clientData('webauthn.create'), $this->noneAttestation('other.test'), '', '');
             $this->fail('Incorrect RP ID hash must be rejected');
-        } catch (AttestationException $exception) {
-            $this->assertSame('invalid rpId hash', $exception->getMessage());
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('invalid rpId hash', $attestationException->getMessage());
         }
 
         $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
         try {
             $webauthn->processCreate($this->clientData('webauthn.create'), $this->noneAttestation('example.test', 0x40), '', '');
             $this->fail('Missing user presence must be rejected');
-        } catch (AuthenticatorException $exception) {
-            $this->assertSame('user not present during authentication', $exception->getMessage());
+        } catch (AuthenticatorException $authenticatorException) {
+            $this->assertSame('user not present during authentication', $authenticatorException->getMessage());
         }
     }
 
@@ -214,8 +214,8 @@ class WebAuthnTest extends TestCase
         try {
             $webauthn->processGet('', $this->clientData('webauthn.get'), str_repeat("\0", 32) . "\x01" . pack('N', 1), '', '');
             $this->fail('Incorrect RP ID hash must be rejected');
-        } catch (AuthenticatorException $exception) {
-            $this->assertSame('invalid rpId hash', $exception->getMessage());
+        } catch (AuthenticatorException $authenticatorException) {
+            $this->assertSame('invalid rpId hash', $authenticatorException->getMessage());
         }
     }
 
@@ -339,8 +339,8 @@ class WebAuthnTest extends TestCase
         try {
             $webauthn->processGet('credential', $client, $authData, 'bad-signature', 'user');
             $this->fail('Invalid signatures must fail authentication');
-        } catch (AuthenticatorException $exception) {
-            $this->assertSame('invalid signature', $exception->getMessage());
+        } catch (AuthenticatorException $authenticatorException) {
+            $this->assertSame('invalid signature', $authenticatorException->getMessage());
         }
 
         $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));

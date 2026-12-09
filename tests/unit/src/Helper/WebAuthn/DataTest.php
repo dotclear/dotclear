@@ -79,6 +79,7 @@ class DataTest extends TestCase
         $rp->method('id')->willReturn('rp.example');
         $credential = new Credential($rp);
         $credential->fromArray(['label' => 'Passkey', 'credentialId' => 'id', 'signatureCounter' => '7', 'AAGUID' => str_repeat("\x01", 16), 'userPresent' => true]);
+
         $copy = $credential->newFromArray(['label' => 12, 'signatureCounter' => 'invalid']);
 
         $this->assertSame('Passkey', $credential->label());
