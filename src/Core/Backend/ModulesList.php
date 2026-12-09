@@ -523,7 +523,7 @@ class ModulesList
                     ]);
             }
             # Letter having modules
-            elseif (isset($indexes[$char]) && $indexes[$char] !== 0) {
+            elseif (isset($indexes[$char])) {
                 $title     = sprintf(__('One result', '%d results', $indexes[$char]), $indexes[$char]);
                 $buttons[] = (new Li())
                     ->class('btn')
