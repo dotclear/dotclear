@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dotclear\Tests\Helper\Html\Template;
 
 use ArrayObject;
+use Dotclear\Helper\File\Files;
 use Dotclear\Helper\Html\Template\Template;
 use Dotclear\Helper\Html\Template\TplNodeBlockDefinition;
 use Dotclear\Helper\Html\Template\TplNodeText;
@@ -325,51 +326,92 @@ class TplNodeBlockDefinitionTest extends TestCase
     public function testGetStackBlockUnknown(): void
     {
         $tpl = $this->getTemplate();
-        [$result, $warnings] = $this->callAndCatchWarnings(static fn (): string => TplNodeBlockDefinition::getStackBlock('unknown', $tpl));
+        [$result, $errors] = $this->callAndCatchErrors(static fn (): string => TplNodeBlockDefinition::getStackBlock('unknown', $tpl));
 
-        if ($warnings !== []) {
-            $this->markTestIncomplete(
-                'Suspected bug: TplNodeBlockDefinition::getStackBlock() emits a warning for an unknown block name ' .
-                '(' . implode(' / ', $warnings) . '), as the reference on self::$stack[$name] creates a null entry ' .
-                'and $stack[\'pos\'] is then read on null (line 71).'
-            );
-        }
+        // Unknown block: empty string, no warning and no entry added in stack
+        $this->assertSame('', $result);
+        $this->assertSame([], $errors);
+        $this->assertSame([], TplNodeBlockDefinitionTester::stackSummary());
+        $this->assertNull(TplNodeBlockDefinitionTester::getCurrentBlock());
+    }
+
+    public function testGetStackBlockUnknownKeepsExistingBlocks(): void
+    {
+        $this->getBlock('main', 'content');
+
+        $tpl = $this->getTemplate();
+        [$result, $errors] = $this->callAndCatchErrors(static fn (): string => TplNodeBlockDefinition::getStackBlock('unknown', $tpl));
 
         $this->assertSame('', $result);
+        $this->assertSame([], $errors);
+        $this->assertSame(
+            [
+                'main' => ['pos' => 0, 'blocks' => [1]],
+            ],
+            TplNodeBlockDefinitionTester::stackSummary()
+        );
     }
 
     public function testRenderParentWithoutCurrentBlock(): void
     {
         // Same case as a theme template using {{tpl:parent}} outside of any <tpl:Block>
         $tpl = $this->getTemplate();
-        [$result, $warnings] = $this->callAndCatchWarnings(static fn (): string => TplNodeBlockDefinition::renderParent($tpl));
-
-        if ($warnings !== []) {
-            $this->markTestIncomplete(
-                'Suspected bug: TplNodeBlockDefinition::renderParent() without current block calls getStackBlock(\'\'), ' .
-                'which emits a warning (' . implode(' / ', $warnings) . ', line 71). ' .
-                'Reachable from a theme template with {{tpl:parent}} outside of any <tpl:Block>.'
-            );
-        }
+        [$result, $errors] = $this->callAndCatchErrors(static fn (): string => TplNodeBlockDefinition::renderParent($tpl));
 
         $this->assertSame('', $result);
+        $this->assertSame([], $errors);
+        $this->assertSame([], TplNodeBlockDefinitionTester::stackSummary());
+    }
+
+    public function testValueParentNodeWithoutCurrentBlock(): void
+    {
+        $node = new TplNodeValueParent('parent', [], '');
+
+        $tpl = $this->getTemplate();
+        [$result, $errors] = $this->callAndCatchErrors(static fn (): string => $node->compile($tpl));
+
+        $this->assertSame('', $result);
+        $this->assertSame([], $errors);
+        $this->assertSame([], TplNodeBlockDefinitionTester::stackSummary());
+    }
+
+    public function testTemplateWithParentOutsideOfBlock(): void
+    {
+        // Real template using {{tpl:parent}} outside of any <tpl:Block>
+        $root = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'tpl-block-definition-unit-' . bin2hex(random_bytes(6));
+        mkdir($root, 0o777, true);
+        file_put_contents($root . DIRECTORY_SEPARATOR . 'page.html', 'X{{tpl:parent}}Y');
+
+        try {
+            $tpl            = new Template($root, '$tpl');
+            $tpl->use_cache = false;
+            $tpl->setPath($root);
+
+            [$result, $errors] = $this->callAndCatchErrors(static fn (): string => $tpl->getData('page.html'));
+
+            $this->assertSame('XY', $result);
+            $this->assertSame([], $errors);
+            $this->assertSame([], TplNodeBlockDefinitionTester::stackSummary());
+        } finally {
+            Files::deltree($root);
+        }
     }
 
     /**
-     * Call a function and catch PHP warnings it emits
+     * Call a function and catch PHP errors (warnings, notices, deprecations) it emits
      *
      * @param   callable(): string  $callback
      *
      * @return  array{0: string, 1: list<string>}
      */
-    private function callAndCatchWarnings(callable $callback): array
+    private function callAndCatchErrors(callable $callback): array
     {
-        $warnings = [];
-        set_error_handler(static function (int $errno, string $errstr) use (&$warnings): bool {
-            $warnings[] = $errstr;
+        $errors = [];
+        set_error_handler(static function (int $errno, string $errstr) use (&$errors): bool {
+            $errors[] = $errstr;
 
             return true;
-        }, E_WARNING);
+        });
 
         try {
             $result = $callback();
@@ -377,6 +419,6 @@ class TplNodeBlockDefinitionTest extends TestCase
             restore_error_handler();
         }
 
-        return [$result, $warnings];
+        return [$result, $errors];
     }
 }
