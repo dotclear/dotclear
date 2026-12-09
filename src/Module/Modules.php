@@ -265,6 +265,7 @@ class Modules implements ModulesInterface
                             __('Module "%1$s" requires "%2$s" version %3$s, but version %4$s is installed.'),
                             $module->getId(),
                             $dep[0],
+                            // @phpstan-ignore argument.type (false positive, $dep[1] is string, tested before)
                             $dep[1],
                             $dep_v
                         );
