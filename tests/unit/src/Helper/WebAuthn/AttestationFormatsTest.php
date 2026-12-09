@@ -14,6 +14,8 @@ use Dotclear\Helper\WebAuthn\Attestation\Format\U2f;
 use Dotclear\Helper\WebAuthn\Exception\AttestationException;
 use Dotclear\Helper\WebAuthn\Util\ByteBuffer;
 use Dotclear\Interface\Helper\WebAuthn\Attestation\AuthenticatorInterface;
+use OpenSSLAsymmetricKey;
+use OpenSSLCertificateSigningRequest;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
@@ -27,11 +29,13 @@ class AttestationFormatsTest extends TestCase
         $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048]);
         $this->assertNotFalse($key);
         $request = openssl_csr_new(['commonName' => $commonName, 'organizationName' => 'Unit tests'], $key, ['digest_alg' => 'sha256']);
-        $this->assertNotFalse($request);
+        $this->assertInstanceOf(OpenSSLCertificateSigningRequest::class, $request);
+        $this->assertInstanceOf(OpenSSLAsymmetricKey::class, $key);
         $certificate = openssl_csr_sign($request, null, $key, 1, ['digest_alg' => 'sha256']);
         $this->assertNotFalse($certificate);
         $pem = '';
         $this->assertTrue(openssl_x509_export($certificate, $pem));
+        $this->assertIsString($pem);
         $der = base64_decode(implode('', array_slice(explode("\n", trim($pem)), 1, -1)), true);
         $this->assertIsString($der);
 
@@ -46,11 +50,13 @@ class AttestationFormatsTest extends TestCase
         $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
         $this->assertNotFalse($key);
         $request = openssl_csr_new(['commonName' => $commonName, 'organizationName' => 'Unit tests'], $key, ['digest_alg' => 'sha256']);
-        $this->assertNotFalse($request);
+        $this->assertInstanceOf(OpenSSLCertificateSigningRequest::class, $request);
+        $this->assertInstanceOf(OpenSSLAsymmetricKey::class, $key);
         $certificate = openssl_csr_sign($request, null, $key, 1, ['digest_alg' => 'sha256']);
         $this->assertNotFalse($certificate);
         $pem = '';
         $this->assertTrue(openssl_x509_export($certificate, $pem));
+        $this->assertIsString($pem);
         $der = base64_decode(implode('', array_slice(explode("\n", trim($pem)), 1, -1)), true);
         $this->assertIsString($der);
 
@@ -71,11 +77,13 @@ class AttestationFormatsTest extends TestCase
 
         try {
             $request = openssl_csr_new(['commonName' => $commonName, 'organizationName' => 'Unit tests'], $key, ['config' => $config, 'digest_alg' => 'sha256']);
-            $this->assertNotFalse($request);
+            $this->assertInstanceOf(OpenSSLCertificateSigningRequest::class, $request);
+            $this->assertInstanceOf(OpenSSLAsymmetricKey::class, $key);
             $certificate = openssl_csr_sign($request, null, $key, 1, ['config' => $config, 'x509_extensions' => 'v3_req', 'digest_alg' => 'sha256']);
             $this->assertNotFalse($certificate);
             $pem = '';
             $this->assertTrue(openssl_x509_export($certificate, $pem));
+            $this->assertIsString($pem);
             $der = base64_decode(implode('', array_slice(explode("\n", trim($pem)), 1, -1)), true);
             $this->assertIsString($der);
 
@@ -100,16 +108,24 @@ class AttestationFormatsTest extends TestCase
         $this->assertFalse($format->validateRootCertificate([]));
         $this->assertStringContainsString('BEGIN CERTIFICATE', $format->certificate('local'));
         foreach ([-65535 => 'SHA1', -257 => 'SHA256', -258 => 'SHA384', -259 => 'SHA512'] as $alg => $hash) {
-            $this->assertSame($hash, $format->algorithm($alg)->hash);
+            $algorithm = $format->algorithm($alg);
+            $this->assertNotNull($algorithm);
+            $this->assertSame($hash, $algorithm->hash);
         }
         foreach ([-37, -7, 5] as $alg) {
-            $this->assertSame('SHA256', $format->algorithm($alg)->hash);
+            $algorithm = $format->algorithm($alg);
+            $this->assertNotNull($algorithm);
+            $this->assertSame('SHA256', $algorithm->hash);
         }
         foreach ([-38, -35, 6] as $alg) {
-            $this->assertSame('SHA384', $format->algorithm($alg)->hash);
+            $algorithm = $format->algorithm($alg);
+            $this->assertNotNull($algorithm);
+            $this->assertSame('SHA384', $algorithm->hash);
         }
         foreach ([-39, -36, 7] as $alg) {
-            $this->assertSame('SHA512', $format->algorithm($alg)->hash);
+            $algorithm = $format->algorithm($alg);
+            $this->assertNotNull($algorithm);
+            $this->assertSame('SHA512', $algorithm->hash);
         }
         $this->assertNull($format->algorithm(12345));
     }
@@ -156,7 +172,9 @@ class AttestationFormatsTest extends TestCase
         $clientHash = hash('sha256', 'client-data', true);
         $nonce = hash('SHA256', $authenticatorData . $clientHash, true);
         [$key, $certificate] = $this->localAppleCertificate('apple.test', $nonce);
-        $publicKey = openssl_pkey_get_details($key)['key'];
+        $details = openssl_pkey_get_details($key);
+        $this->assertIsArray($details);
+        $publicKey = $details['key'];
         $authenticator = $this->createStub(AuthenticatorInterface::class);
         $authenticator->method('getBinary')->willReturn($authenticatorData);
         $authenticator->method('getPublicKeyPem')->willReturn($publicKey);
@@ -178,9 +196,11 @@ class AttestationFormatsTest extends TestCase
 
         $otherKey = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
         $this->assertNotFalse($otherKey);
+        $otherDetails = openssl_pkey_get_details($otherKey);
+        $this->assertIsArray($otherDetails);
         $mismatchedAuthenticator = $this->createStub(AuthenticatorInterface::class);
         $mismatchedAuthenticator->method('getBinary')->willReturn($authenticatorData);
-        $mismatchedAuthenticator->method('getPublicKeyPem')->willReturn(openssl_pkey_get_details($otherKey)['key']);
+        $mismatchedAuthenticator->method('getPublicKeyPem')->willReturn($otherDetails['key']);
         $mismatchedKey = new Apple($mismatchedAuthenticator);
         $mismatchedKey->initFormat(['attStmt' => ['x5c' => [ByteBuffer::fromBinary($certificate)]]]);
         $this->expectException(AttestationException::class);
@@ -195,6 +215,7 @@ class AttestationFormatsTest extends TestCase
         $authenticator->method('getBinary')->willReturn('authenticator-data');
         $clientHash = hash('sha256', 'client-data', true);
         openssl_sign('authenticator-data' . $clientHash, $signature, $key, OPENSSL_ALGO_SHA256);
+        $this->assertIsString($signature);
         $androidKey = new AndroidKey($authenticator);
         $androidKey->initFormat(['attStmt' => [
             'alg' => -257,
@@ -217,6 +238,7 @@ class AttestationFormatsTest extends TestCase
         $payload = $encode(json_encode(['nonce' => $nonce, 'basicIntegrity' => true, 'ctsProfileMatch' => true], JSON_THROW_ON_ERROR));
         $signed = $header . '.' . $payload;
         openssl_sign($signed, $jwsSignature, $key, OPENSSL_ALGO_SHA256);
+        $this->assertIsString($jwsSignature);
         $format = new AndroidSafetyNet($authenticator);
         $format->initFormat(['attStmt' => [
             'ver' => '1.0',
@@ -332,12 +354,15 @@ class AttestationFormatsTest extends TestCase
     {
         $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048]);
         $this->assertNotFalse($key);
-        $publicKey = openssl_pkey_get_details($key)['key'];
+        $details = openssl_pkey_get_details($key);
+        $this->assertIsArray($details);
+        $publicKey = $details['key'];
         $authenticator = $this->createStub(AuthenticatorInterface::class);
         $authenticator->method('getBinary')->willReturn('authenticator-data');
         $authenticator->method('getPublicKeyPem')->willReturn($publicKey);
         $clientHash = hash('sha256', 'client-data', true);
         openssl_sign('authenticator-data' . $clientHash, $signature, $key, OPENSSL_ALGO_SHA256);
+        $this->assertIsString($signature);
 
         $format = new Packed($authenticator);
         $format->initFormat(['attStmt' => ['alg' => -257, 'sig' => ByteBuffer::fromBinary($signature)]]);
@@ -354,19 +379,21 @@ class AttestationFormatsTest extends TestCase
         $chainKey = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048]);
         $this->assertNotFalse($chainKey);
         $request = openssl_csr_new(['commonName' => 'packed-chain.test'], $chainKey, ['digest_alg' => 'sha256']);
-        $this->assertNotFalse($request);
+        $this->assertInstanceOf(OpenSSLCertificateSigningRequest::class, $request);
         $root = openssl_x509_read($rootPem);
         $this->assertNotFalse($root);
         $chainCertificate = openssl_csr_sign($request, $root, $key, 1, ['digest_alg' => 'sha256']);
         $this->assertNotFalse($chainCertificate);
         $chainPem = '';
         $this->assertTrue(openssl_x509_export($chainCertificate, $chainPem));
+        $this->assertIsString($chainPem);
         $chainDer = base64_decode(implode('', array_slice(explode("\n", trim($chainPem)), 1, -1)), true);
         $this->assertIsString($chainDer);
         $authenticator = $this->createStub(AuthenticatorInterface::class);
         $authenticator->method('getBinary')->willReturn('authenticator-data');
         $clientHash = hash('sha256', 'client-data', true);
         openssl_sign('authenticator-data' . $clientHash, $signature, $key, OPENSSL_ALGO_SHA256);
+        $this->assertIsString($signature);
         $format = new Packed($authenticator);
         $format->initFormat(['attStmt' => [
             'alg' => -257,
@@ -388,6 +415,7 @@ class AttestationFormatsTest extends TestCase
         $extraData = hash('SHA256', $attestationData, true);
         $certInfo = "\xFF\x54\x43\x47\x80\x17\x00\x00" . pack('n', strlen($extraData)) . $extraData;
         openssl_sign($certInfo, $signature, $key, OPENSSL_ALGO_SHA256);
+        $this->assertIsString($signature);
         $statement = [
             'ver' => '2.0',
             'alg' => -257,
@@ -460,6 +488,7 @@ class AttestationFormatsTest extends TestCase
         $authenticator->method('getPublicKeyU2F')->willReturn($publicKey);
         $data = "\x00" . $rpIdHash . $clientHash . $credentialId . $publicKey;
         openssl_sign($data, $signature, $key, OPENSSL_ALGO_SHA256);
+        $this->assertIsString($signature);
 
         $format = new U2f($authenticator);
         $format->initFormat(['attStmt' => [

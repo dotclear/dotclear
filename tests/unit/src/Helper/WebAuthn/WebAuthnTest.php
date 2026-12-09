@@ -27,6 +27,7 @@ use Dotclear\Interface\Helper\WebAuthn\Credentials\Option\UserOptionInterface;
 use Dotclear\Interface\Helper\WebAuthn\Credentials\Option\OptionInterface;
 use Dotclear\Interface\Helper\WebAuthn\Credentials\Option\AuthenticatorSelectionOptionInterface;
 use Dotclear\Interface\Helper\WebAuthn\Attestation\Format\FormatTpmInterface;
+use Dotclear\Interface\Helper\WebAuthn\Data\CredentialInterface;
 use Dotclear\Interface\Helper\WebAuthn\Data\StoreInterface;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
@@ -58,6 +59,9 @@ class WebAuthnTest extends TestCase
         ], JSON_THROW_ON_ERROR);
     }
 
+    /**
+     * @param int<0, 255> $flags
+     */
     private function noneAttestation(string $rpId = 'example.test', int $flags = 0x41): string
     {
         $x = str_repeat("\x11", 32);
@@ -67,7 +71,7 @@ class WebAuthnTest extends TestCase
             . str_repeat("\0", 16) . pack('n', 1) . 'c' . $cose;
 
         return "\xa3\x63fmt\x64none\x67attStmt\xa0\x68authData"
-            . "\x58" . chr(strlen($authData)) . $authData;
+            . "\x58" . pack('C', strlen($authData)) . $authData;
     }
 
     private function configureSelection(ResidentKeyEnum $residentKey, UserVerificationEnum $verification): void
@@ -100,6 +104,7 @@ class WebAuthnTest extends TestCase
             'pubKeyCredParamsOption', 'rpOption', 'timeoutOption', 'userOption',
             'allowCredentialsOption',
         ] as $service) {
+            // @phpstan-ignore method.dynamicName, method.alreadyNarrowedType (each accessor is deliberately called by name to check that it builds its service)
             $this->assertIsObject($container->$service());
         }
     }
@@ -112,12 +117,14 @@ class WebAuthnTest extends TestCase
 
         $create = $webauthn->prepareCredentialsOptions(CredentialMethodEnum::CREATE);
         $this->assertObjectHasProperty('publicKey', $create);
+        $this->assertIsObject($create->publicKey);
         $this->assertObjectHasProperty('rp', $create->publicKey);
         $this->assertObjectHasProperty('challenge', $create->publicKey);
         $this->assertObjectHasProperty('user', $create->publicKey);
 
         $get = $webauthn->prepareCredentialsOptions(CredentialMethodEnum::GET);
         $this->assertObjectHasProperty('publicKey', $get);
+        $this->assertIsObject($get->publicKey);
         $this->assertObjectHasProperty('challenge', $get->publicKey);
 
         try {
@@ -272,7 +279,7 @@ class WebAuthnTest extends TestCase
         $authData = hash('sha256', 'example.test', true) . "\x41" . pack('N', 0)
             . str_repeat("\0", 16) . pack('n', 1) . 'c' . $cose;
         $attestation = "\xa3\x63fmt\x64none\x67attStmt\xa0\x68authData"
-            . "\x58" . chr(strlen($authData)) . $authData;
+            . "\x58" . pack('C', strlen($authData)) . $authData;
 
         $this->assertTrue($webauthn->processCreate($this->clientData('webauthn.create'), $attestation, '', '  Laptop  '));
         $this->assertSame('Laptop', TestWebAuthnStore::$credentials[0]->label());
@@ -286,7 +293,10 @@ class WebAuthnTest extends TestCase
         $privateKey = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
         $this->assertNotFalse($privateKey);
         openssl_pkey_export($privateKey, $privatePem);
-        $publicPem = openssl_pkey_get_details($privateKey)['key'];
+        $this->assertIsString($privatePem);
+        $details = openssl_pkey_get_details($privateKey);
+        $this->assertIsArray($details);
+        $publicPem = $details['key'];
         TestWebAuthnStore::$credentials = [(new Credential($webauthn->rpOption()))->newFromArray([
             'credentialId' => 'credential',
             'credentialPublicKey' => $publicPem,
@@ -297,20 +307,28 @@ class WebAuthnTest extends TestCase
         $client = $this->clientData('webauthn.get');
         $authData = hash('sha256', 'example.test', true) . "\x01" . pack('N', 1);
         openssl_sign($authData . hash('sha256', $client, true), $signature, $privatePem, OPENSSL_ALGO_SHA256);
+        $this->assertIsString($signature);
 
         $this->assertSame('user', $webauthn->processGet('credential', $client, $authData, $signature, 'user'));
-        $this->assertSame(1, $webauthn->getAuthenticatedCredential()->signatureCounter());
+        $credential = $webauthn->getAuthenticatedCredential();
+        $this->assertNotNull($credential);
+        $this->assertSame(1, $credential->signatureCounter());
     }
 
     public function testGetAssertionRejectsBadSignatureAndNonIncreasingCounter(): void
     {
         $webauthn = $this->configuredWebAuthn();
         $privateKey = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
+        $this->assertNotFalse($privateKey);
         openssl_pkey_export($privateKey, $privatePem);
-        $publicPem = openssl_pkey_get_details($privateKey)['key'];
+        $this->assertIsString($privatePem);
+        $details = openssl_pkey_get_details($privateKey);
+        $this->assertIsArray($details);
+        $publicPem = $details['key'];
         $client = $this->clientData('webauthn.get');
         $authData = hash('sha256', 'example.test', true) . "\x01" . pack('N', 1);
         openssl_sign($authData . hash('sha256', $client, true), $signature, $privatePem, OPENSSL_ALGO_SHA256);
+        $this->assertIsString($signature);
         TestWebAuthnStore::$credentials = [(new Credential($webauthn->rpOption()))->newFromArray([
             'credentialId' => 'credential',
             'credentialPublicKey' => $publicPem,
@@ -333,10 +351,10 @@ class WebAuthnTest extends TestCase
 
 class TestWebAuthnStore extends Store
 {
-    /** @var Credential[] */
+    /** @var CredentialInterface[] */
     public static array $credentials = [];
 
-    public function setCredential(\Dotclear\Interface\Helper\WebAuthn\Data\CredentialInterface $credential): void
+    public function setCredential(CredentialInterface $credential): void
     {
         self::$credentials = [$credential];
     }
