@@ -239,6 +239,7 @@ class DivTest extends TestCase
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel');
         $component->attachLabel($label);
         $component->attachLabel(null);
+
         $rendered = $component->render();
 
         $this->assertStringNotContainsString(
@@ -409,6 +410,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->type('magic');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -425,6 +427,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->value('magic');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -441,6 +444,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->value(142);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -458,6 +462,7 @@ class DivTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         // @phpstan-ignore argument.type
         $component->value(null);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -474,6 +479,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->value('');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -490,6 +496,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->value(0);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -507,6 +514,7 @@ class DivTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         // @phpstan-ignore argument.type
         $component->value(false);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -524,6 +532,7 @@ class DivTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         // @phpstan-ignore argument.type
         $component->value(true);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -540,6 +549,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->default('magic');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -556,6 +566,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->default('magic');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -577,6 +588,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->checked(false);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -593,6 +605,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->accesskey('s');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -609,6 +622,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->autocapitalize('words');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -625,6 +639,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->autocomplete('off');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -641,6 +656,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->autocorrect('on');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -657,6 +673,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->autofocus(true);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -673,6 +690,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->autofocus(false);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -689,6 +707,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->class('myclass');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -705,6 +724,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->class(['myfirstclass', 'mysecondclass', '']);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -721,6 +741,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->class([]);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -737,6 +758,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->contenteditable(true);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -753,6 +775,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->contenteditable(false);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -769,6 +792,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->dir('ltr');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -785,6 +809,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->disabled(true);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -801,6 +826,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->disabled(false);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -817,6 +843,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->enterkeyhint('go');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -833,6 +860,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->form('myform');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -849,6 +877,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->inert(true);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -865,6 +894,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->inert(false);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -881,6 +911,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->inputmode('numeric');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -897,6 +928,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->lang('fr');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -913,6 +945,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->max(13);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -929,6 +962,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->max(0);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -945,6 +979,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->max(null);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -961,6 +996,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->max('13');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -977,6 +1013,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->max(-13);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -993,6 +1030,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->min(13);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1009,6 +1047,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->min(0);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1025,6 +1064,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->min(null);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1041,6 +1081,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->min('13');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1057,6 +1098,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->min(-13);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1073,6 +1115,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->popover(true);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1089,6 +1132,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->popover(false);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1105,6 +1149,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->popover('hint');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1121,6 +1166,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->readonly(true);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1137,6 +1183,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->readonly(false);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1153,6 +1200,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->required(true);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1169,6 +1217,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->required(false);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1185,6 +1234,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->role('banner');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1201,6 +1251,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->role('');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1217,6 +1268,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->size(13);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1233,6 +1285,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->size(0);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1249,6 +1302,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->spellcheck(true);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1265,6 +1319,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->spellcheck(false);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1281,6 +1336,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->translate(true);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1297,6 +1353,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->translate(false);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1313,6 +1370,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->tabindex(13);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1329,6 +1387,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->tabindex(0);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1345,6 +1404,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->tabindex(-13);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1361,6 +1421,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->title('My Title');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1416,6 +1477,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->extra('extra="1"');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -1504,6 +1566,7 @@ class DivTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         // @phpstan-ignore method.notFound
         $component->unknown('unknown');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

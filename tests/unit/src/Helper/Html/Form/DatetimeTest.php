@@ -112,6 +112,7 @@ class DatetimeTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Datetime(['myname','myid'], 'value');
         $component->size(13);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -152,6 +153,7 @@ class DatetimeTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Datetime(['myname','myid'], 'value');
         $component->maxlength(21);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -192,6 +194,7 @@ class DatetimeTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Datetime(['myname','myid'], 'value');
         $component->pattern('[0-9]{2}-[0-9]{2}');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -232,6 +235,7 @@ class DatetimeTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Datetime(['myname','myid'], 'value');
         $component->placeholder('2023-03-17');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

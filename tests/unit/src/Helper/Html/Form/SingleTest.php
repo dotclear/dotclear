@@ -34,6 +34,7 @@ class SingleTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Single('hr');
         $component->setIdentifier('myid');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

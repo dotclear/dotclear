@@ -167,6 +167,7 @@ class SelectTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Select('myid');
         $component->items([]);
+
         $rendered = $component->render();
 
         $this->assertStringNotContainsString(

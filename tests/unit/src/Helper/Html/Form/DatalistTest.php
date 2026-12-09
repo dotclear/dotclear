@@ -96,6 +96,7 @@ class DatalistTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Datalist('My datalist');
         $component->items([]);
+
         $rendered = $component->render();
 
         $this->assertStringNotContainsString(

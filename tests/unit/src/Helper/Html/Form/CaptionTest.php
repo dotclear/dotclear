@@ -27,6 +27,7 @@ class CaptionTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Caption();
         $component->text('My Caption');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

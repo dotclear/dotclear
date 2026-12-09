@@ -69,6 +69,7 @@ class OptionTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Option('text', 'value');
         $component->selected(true);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -93,6 +94,7 @@ class OptionTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Option('text', 'value');
         $component->selected(false);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

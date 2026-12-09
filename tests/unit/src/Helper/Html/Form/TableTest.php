@@ -111,6 +111,7 @@ class TableTest extends TestCase
         $caption = new \Dotclear\Helper\Html\Form\Caption('mylabel');
         $component->attachCaption($caption);
         $component->attachCaption(null);
+
         $rendered = $component->render();
 
         $this->assertStringNotContainsString(
@@ -126,6 +127,7 @@ class TableTest extends TestCase
         $caption = new \Dotclear\Helper\Html\Form\Caption('mylabel');
         $component->attachCaption($caption);
         $component->detachCaption();
+
         $rendered = $component->render();
 
         $this->assertStringNotContainsString(

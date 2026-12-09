@@ -135,6 +135,7 @@ class OptgroupTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Optgroup('My Group');
         $component->items([]);
+
         $rendered = $component->render();
 
         $this->assertStringNotContainsString(

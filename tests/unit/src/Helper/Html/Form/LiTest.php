@@ -23,6 +23,7 @@ class LiTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Li();
         $component->text('Here');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -54,6 +55,7 @@ class LiTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Li();
         $component->type('I');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

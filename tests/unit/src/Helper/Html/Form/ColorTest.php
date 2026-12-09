@@ -96,6 +96,7 @@ class ColorTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Color(['myname','myid'], 'value');
         $component->size(13);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -128,6 +129,7 @@ class ColorTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Color(['myname','myid'], 'value');
         $component->maxlength(21);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

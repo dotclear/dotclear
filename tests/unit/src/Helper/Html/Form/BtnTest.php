@@ -12,7 +12,7 @@ class BtnTest extends TestCase
      * PHPUnit warns about the testWithText() test, saying: Test code or tested code did not remove its own exception handlers
      * Follow advice given here (https://github.com/laravel/framework/issues/49502#issuecomment-2948464945) to avoid this.
      */
-    public function tearDown(): void
+    protected function tearDown(): void
     {
         parent::tearDown();
         restore_exception_handler();
@@ -37,6 +37,7 @@ class BtnTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Btn();
         $component->text('My Btn');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -53,6 +54,7 @@ class BtnTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Btn();
         $component->command('toggle-popover');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -69,6 +71,7 @@ class BtnTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Btn();
         $component->commandfor('My-Popover');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -85,6 +88,7 @@ class BtnTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Btn();
         $component->popovertarget('My-Popover');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -101,6 +105,7 @@ class BtnTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Btn();
         $component->popovertargetaction('show');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

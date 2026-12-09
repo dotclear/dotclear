@@ -42,6 +42,7 @@ class OlTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Ol();
         $component->start('3');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -58,6 +59,7 @@ class OlTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Ol();
         $component->type('I');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -74,6 +76,7 @@ class OlTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Ol();
         $component->reversed(true);
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(

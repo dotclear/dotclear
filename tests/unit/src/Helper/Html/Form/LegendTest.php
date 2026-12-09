@@ -27,6 +27,7 @@ class LegendTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Legend();
         $component->text('My Legend');
+
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
