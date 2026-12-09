@@ -40,7 +40,7 @@ class SelectStatementTest extends TestCase
 
         // Common return values
         $mock->method('link')->willReturn($mock);
-        $mock->method('escapeStr')->willReturnCallback(fn (string $str) => addslashes($str));
+        $mock->method('escapeStr')->willReturnCallback(fn (string $str): string => addslashes($str));
         $mock->method('driver')->willReturn($driver);
         $mock->method('syntax')->willReturn($syntax);
         $mock->method('execute')->willReturn(true);

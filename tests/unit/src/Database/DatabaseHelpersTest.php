@@ -47,8 +47,11 @@ class DatabaseTestSqliteHandler extends SqliteHandler
 class DatabaseTestGenericPdoHandler extends AbstractPdoHandler
 {
     public const HANDLER_NAME   = 'SQLite test';
+
     public const HANDLER_DRIVER = 'pdotest';
+
     public const HANDLER_SYNTAX = 'sqlite';
+
     public const HANDLER_PDO    = 'sqlite';
 
     public function __construct()
@@ -151,8 +154,8 @@ class DatabaseHelpersTest extends TestCase
         try {
             new DatabaseTestSqliteHandler('', '/database/path/that/does/not/exist/test.sqlite');
             $this->fail('Expected an invalid SQLite path to fail');
-        } catch (DatabaseException $exception) {
-            $this->assertSame('Unable to connect to database', $exception->getMessage());
+        } catch (DatabaseException $databaseException) {
+            $this->assertSame('Unable to connect to database', $databaseException->getMessage());
         }
 
         $con = new DatabaseTestSqliteHandler('', ':memory:');
@@ -191,8 +194,8 @@ class DatabaseHelpersTest extends TestCase
         try {
             DatabaseTestUnavailablePdoHandler::precondition();
             $this->fail('Expected unavailable PDO driver to fail its precondition');
-        } catch (DatabaseException $exception) {
-            $this->assertSame('PHP SQLite test PDO driver is not available', $exception->getMessage());
+        } catch (DatabaseException $databaseException) {
+            $this->assertSame('PHP SQLite test PDO driver is not available', $databaseException->getMessage());
         }
 
         $con = new DatabaseTestSqliteHandler('', ':memory:');

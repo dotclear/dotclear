@@ -28,6 +28,7 @@ class SessionHandlerTest extends TestCase
 
         $this->con = new SessionHandlerTestSqliteHandler('', ':memory:');
         $this->con->execute('CREATE TABLE sessions (ses_id TEXT PRIMARY KEY, ses_time INTEGER, ses_start INTEGER, ses_value TEXT)');
+
         $this->handler = new SessionHandler($this->con, 'sessions', '1 day');
     }
 

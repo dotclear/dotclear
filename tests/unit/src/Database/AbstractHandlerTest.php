@@ -104,13 +104,18 @@ class DatabaseTestResult
 class DatabaseTestAbstractHandler extends AbstractHandler
 {
     public const HANDLER_DRIVER = 'test';
+
     public const HANDLER_SYNTAX = 'test';
 
     /** @var list<string> */
     public array $queries    = [];
+
     public int $locks        = 0;
+
     public int $unlocks      = 0;
+
     public bool $persistent  = false;
+
     public bool $fetchResult = true;
 
     public function db_connect(string $host, string $user, string $password, string $database)

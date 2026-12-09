@@ -72,7 +72,7 @@ class StaticRecordTest extends TestCase
         );
         $mock->method('openCursor')->willReturn(new \Dotclear\Database\Cursor($mock, 'dc_table'));
         $mock->method('changes')->willReturn(1);
-        $mock->method('escapeStr')->willReturnCallback(fn (string $str) => addslashes($str));
+        $mock->method('escapeStr')->willReturnCallback(fn (string $str): string => addslashes($str));
         $mock->method('driver')->willReturn($driver);
         $mock->method('syntax')->willReturn($syntax);
 
@@ -89,7 +89,7 @@ class StaticRecordTest extends TestCase
 
         $info['con'] = $con;
 
-        $con->method('db_result_seek')->willReturnCallback(function ($res, $row) use (&$valid, &$pointer) {
+        $con->method('db_result_seek')->willReturnCallback(function ($res, $row) use (&$valid, &$pointer): bool {
             $valid   = ($row >= 0 && $row < 2);
             $pointer = $valid ? $row : 0;
 
@@ -109,11 +109,9 @@ class StaticRecordTest extends TestCase
             return $ret;
         });
 
-        $record = $from_array ?
+        return $from_array ?
             \Dotclear\Database\StaticRecord::newFromArray($rows) :
             new \Dotclear\Database\StaticRecord($rows, $info);
-
-        return $record;
     }
 
     protected function setUp(): void

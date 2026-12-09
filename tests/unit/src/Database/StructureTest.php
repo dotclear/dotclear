@@ -65,7 +65,7 @@ class StructureTest extends TestCase
         $mock->method('link')->willReturn($mock);
         $mock->method('driver')->willReturn($driver);
         $mock->method('syntax')->willReturn($syntax);
-        $mock->method('escapeStr')->willReturnCallback(fn (string $str) => addslashes($str));
+        $mock->method('escapeStr')->willReturnCallback(fn (string $str): string => addslashes($str));
         $mock->method('execute')->willReturn(true);
         $mock->method('select')->willReturn(
             !str_starts_with($driver, 'pdo') ?
