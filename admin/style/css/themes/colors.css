@@ -11,6 +11,7 @@ html {
   --mark-pending-filter: none;
   --mark-locked-filter: none;
   --toolbar-btn-filter: none;
+  --removemeta-filter: none;
 
   /* Cope with automatic scheme */
   color-scheme: light dark;
@@ -58,6 +59,7 @@ html {
     --mark-pending-filter: brightness(2);
     --mark-locked-filter: brightness(2);
     --toolbar-btn-filter: contrast(130%) brightness(1.5);
+    --removemeta-filter: brightness(3);
   }
 }
 
@@ -222,6 +224,9 @@ html {
   --addmeta-background: light-dark(transparent, transparent);
   --addmeta-focus-color: light-dark(#000, #000);
   --addmeta-focus-background: light-dark(#abd0eb, #abd0eb);
+
+  --removemeta-background: light-dark(transparent, transparent);
+  --removemeta-focus-background: light-dark(#abd0eb, #000);
 
   /*  Messages */
 

@@ -217,7 +217,6 @@ a:is(.checkbox-helper, .metaGetList, .metaGetMore) {
   }
 }
 
-.metaRemove,
 .addMeta :is(button, a):not(.metaGetMore) {
   border: none;
   border-radius: 0;
@@ -226,14 +225,28 @@ a:is(.checkbox-helper, .metaGetList, .metaGetMore) {
   background: var(--addmeta-background);
 }
 
-button.metaRemove {
-  --reset-background-alt: var(--addmeta-background);
-}
+li:has(button.metaRemove) {
+  display: flex;
+  gap: 0.25em;
+  align-items: center;
+  line-height: normal;
 
-.metaRemove img {
-  block-size: 1.25em;
-  padding-block-start: 0.25em;
-  padding-inline-end: 0.25em;
+  button.metaRemove {
+    border: none;
+    padding: 0;
+    background: var(--removemeta-background);
+
+    &:is(:hover, :active) {
+      background: var(--removemeta-focus-background);
+    }
+
+    img {
+      block-size: round(nearest, 1.5em, 1px);
+      padding: 0.25em;
+      vertical-align: middle;
+      filter: var(--removemeta-filter);
+    }
+  }
 }
 
 .addMeta :is(button, a):not(.metaGetMore) {
