@@ -36,7 +36,6 @@ class TraitDynamicPropertiesTest extends TestCase
 
         unset($tdp->myProperty);
         $this->assertNull(
-            // @phpstan-ignore property.notFound
             $tdp->myProperty
         );
         $this->assertFalse(
