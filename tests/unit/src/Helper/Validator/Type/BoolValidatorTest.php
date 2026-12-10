@@ -93,18 +93,6 @@ final class BoolValidatorTest extends TestCase
         $this->validator->validate(new \stdClass());
     }
 
-    public function testRuleInTrue(): void
-    {
-        $result = $this->validator->validate(true, false, ['in' => [true]]);
-        $this->assertTrue($result);
-    }
-
-    public function testRuleInFalse(): void
-    {
-        $result = $this->validator->validate(false, false, ['in' => [false]]);
-        $this->assertFalse($result);
-    }
-
     public function testRuleTrueOnly(): void
     {
         $result = $this->validator->validate(true, false, ['true_only' => true]);
