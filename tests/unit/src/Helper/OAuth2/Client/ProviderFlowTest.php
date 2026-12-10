@@ -270,4 +270,35 @@ class ProviderFlowTest extends TestCase
             }
         }
     }
+
+    public function testPkceChallengeMethodIsS256(): void
+    {
+        $previousSession = $_SESSION ?? null;
+        $_SESSION        = [];
+        try {
+            $provider = new OAuth2UnitChallengeProvider(
+                new Consumer(['provider' => OAuth2UnitChallengeProvider::PROVIDER_ID, 'key' => 'client']),
+                ['state' => 'pkce-state'],
+                new OAuth2UnitHttp()
+            );
+
+            $query = parse_url($provider->buildAuthorizeUrl(), PHP_URL_QUERY);
+            $this->assertIsString($query);
+            parse_str($query, $parameters);
+
+            // Only S256 is emitted, never plain (RFC 7636 §4.2)
+            $this->assertSame('S256', $parameters['code_challenge_method'] ?? null);
+            $this->assertSame(
+                OAuth2UnitChallengeProvider::getPKCEChallenge($provider->codeVerifierForTesting()),
+                $parameters['code_challenge'] ?? null
+            );
+            $this->assertNotSame($provider->codeVerifierForTesting(), $parameters['code_challenge']);
+        } finally {
+            if ($previousSession === null) {
+                unset($_SESSION);
+            } else {
+                $_SESSION = $previousSession;
+            }
+        }
+    }
 }
