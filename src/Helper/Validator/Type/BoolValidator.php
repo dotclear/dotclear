@@ -13,6 +13,13 @@ use Dotclear\Helper\Validator\Filter\FilterManager;
 final class BoolValidator implements TypeInterface
 {
     /**
+     * Known rules and the expected kind of their value.
+     *
+     * @var array<string, RuleChecker::*>
+     */
+    public const RULES = ['filter' => RuleChecker::FILTERS, 'true_only' => RuleChecker::FLAG, 'false_only' => RuleChecker::FLAG];
+
+    /**
      * Liste des valeurs considérées comme vraies
      *
      * @var array<mixed>
@@ -32,6 +39,8 @@ final class BoolValidator implements TypeInterface
         array $rules = [],
         array $filters = []
     ): mixed {
+        RuleChecker::check($rules, self::RULES, 'bool');
+
         if ($value === null) {
             return $default;
         }

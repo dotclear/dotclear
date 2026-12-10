@@ -14,6 +14,13 @@ use InvalidArgumentException;
 final readonly class UploadedFileValidator implements TypeInterface
 {
     /**
+     * Known rules and the expected kind of their value.
+     *
+     * @var array<string, RuleChecker::*>
+     */
+    public const RULES = ['no_error_only' => RuleChecker::FLAG, 'max_size' => RuleChecker::UINT];
+
+    /**
      * @var Closure(string): bool
      */
     private Closure $uploadVerifier;
@@ -32,6 +39,8 @@ final readonly class UploadedFileValidator implements TypeInterface
         array $rules = [],
         array $filters = []
     ): mixed {
+        RuleChecker::check($rules, self::RULES, 'uploadedFile');
+
         if ($value === null || $value === '') {
             return $default;
         }
@@ -119,18 +128,13 @@ final readonly class UploadedFileValidator implements TypeInterface
      */
     private function applyRules(array $value, array $rules): void
     {
-        if (isset($rules['no_error_only']) && $value['error'] !== UPLOAD_ERR_OK) {
+        if (($rules['no_error_only'] ?? false) === true && $value['error'] !== UPLOAD_ERR_OK) {
             throw new InvalidArgumentException('File uploaded with error');
         }
 
-        if (isset($rules['max_size'])) {
-            if (!is_int($rules['max_size']) || $rules['max_size'] < 0) {
-                throw new InvalidArgumentException('Rule max_size must be a non-negative integer');
-            }
-
-            if ($value['size'] > $rules['max_size']) {
-                throw new InvalidArgumentException(sprintf('Uploaded file exceeds maximum size of %d bytes', $rules['max_size']));
-            }
+        // max_size is checked by RuleChecker (non-negative integer)
+        if (isset($rules['max_size']) && is_int($rules['max_size']) && $value['size'] > $rules['max_size']) {
+            throw new InvalidArgumentException(sprintf('Uploaded file exceeds maximum size of %d bytes', $rules['max_size']));
         }
     }
 }

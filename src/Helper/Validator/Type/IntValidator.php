@@ -12,12 +12,21 @@ use Dotclear\Helper\Validator\Filter\FilterManager;
  */
 final class IntValidator implements TypeInterface
 {
+    /**
+     * Known rules and the expected kind of their value.
+     *
+     * @var array<string, RuleChecker::*>
+     */
+    public const RULES = ['filter' => RuleChecker::FILTERS, 'in' => RuleChecker::LIST, 'not_in' => RuleChecker::LIST, 'min' => RuleChecker::INT, 'max' => RuleChecker::INT, 'range' => RuleChecker::INT_PAIR];
+
     public function validate(
         mixed $value,
         mixed $default = null,
         array $rules = [],
         array $filters = []
     ): mixed {
+        RuleChecker::check($rules, self::RULES, 'int');
+
         if ($value === null || $value === '') {
             return $default;
         }

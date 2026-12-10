@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Dotclear\Helper\Validator\Type;
 
+use Dotclear\Helper\Validator\Exception\SchemaException;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -134,6 +136,42 @@ final class StringValidatorTest extends TestCase
 
         $this->expectException(InvalidArgumentException::class);
         $this->validator->validate('not-a-url', null, ['url' => true]);
+    }
+
+    /**
+     * @return array<string, array{0: string}>
+     */
+    public static function dataProviderUrlWithForbiddenScheme(): array
+    {
+        return [
+            'javascript' => ['javascript://comment%0Aalert(1)'],
+            'data'       => ['data://text/plain;base64,SGVsbG8='],
+            'ftp'        => ['ftp://example.com/file'],
+            'file'       => ['file://localhost/etc/passwd'],
+        ];
+    }
+
+    #[DataProvider('dataProviderUrlWithForbiddenScheme')]
+    public function testRuleUrlRejectsSchemesOtherThanHttp(string $url): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('URL scheme must be one of: http, https');
+        $this->validator->validate($url, null, ['url' => true]);
+    }
+
+    public function testRuleUrlWithCustomSchemes(): void
+    {
+        $this->assertSame('ftp://example.com/file', $this->validator->validate('ftp://example.com/file', null, ['url' => ['ftp', 'sftp']]));
+        $this->assertSame('HTTP://EXAMPLE.COM', $this->validator->validate('HTTP://EXAMPLE.COM', null, ['url' => true]));
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->validator->validate('https://example.com', null, ['url' => ['ftp']]);
+    }
+
+    public function testRuleUrlWithInvalidRuleValue(): void
+    {
+        $this->expectException(SchemaException::class);
+        $this->validator->validate('https://example.com', null, ['url' => []]);
     }
 
     public function testRuleIpV4(): void

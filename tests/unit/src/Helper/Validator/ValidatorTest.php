@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dotclear\Helper\Validator;
 
 use ArrayObject;
+use Dotclear\Helper\Validator\Exception\SchemaException;
 use Dotclear\Helper\Validator\Exception\ValidationException;
 use Dotclear\Helper\Validator\Type\StringValidator;
 use Dotclear\Helper\Validator\Type\TypeInterface;
@@ -703,15 +704,59 @@ final class ValidatorTest extends TestCase
         $this->assertArrayHasKey('count', $result['errors']);
     }
 
-    public function testUnknownTypeThrowsValidationException(): void
+    public function testUnknownTypeThrowsSchemaException(): void
     {
         $validator = Validator::create(
             ['value' => ['type' => 'intrger']],
             ['value' => 'test']
         );
 
-        $this->expectException(ValidationException::class);
+        // A schema error is a programming error, never a field error
+        $this->expectException(SchemaException::class);
+        $this->expectExceptionMessage("Unknown validator type 'intrger'");
+        $validator->validateSafe();
+    }
+
+    public function testUnknownRuleThrowsSchemaException(): void
+    {
+        $validator = Validator::create(
+            ['name' => ['type' => 'string', 'rules' => ['max_lenght' => 3]]],
+            ['name' => 'abcdef']
+        );
+
+        $this->expectException(SchemaException::class);
+        $this->expectExceptionMessage('Unknown rule "max_lenght" for type "string"');
         $validator->validate();
+    }
+
+    public function testInvalidRuleValueThrowsSchemaException(): void
+    {
+        $validator = Validator::create(
+            ['age' => ['type' => 'int', 'rules' => ['max' => '10']]],
+            ['age' => '50']
+        );
+
+        $this->expectException(SchemaException::class);
+        $this->expectExceptionMessage('Invalid value for rule "max" of type "int"');
+        $validator->getOr('age', 0);
+    }
+
+    public function testGetValidFieldDespiteAnotherInvalidField(): void
+    {
+        $schema = [
+            'age'  => ['type' => 'int'],
+            'name' => ['type' => 'string', 'required' => true],
+        ];
+
+        // First call, without a previous validate()
+        $this->assertSame(5, Validator::create($schema, ['age' => '5'])->get('age'));
+        $this->assertSame(5, Validator::create($schema, ['age' => '5'])->getOr('age', 18));
+
+        // The invalid field still throws
+        $validator = Validator::create($schema, ['age' => '5']);
+        $this->assertSame('fallback', $validator->getOr('name', 'fallback'));
+        $this->expectException(ValidationException::class);
+        $validator->get('name');
     }
 
     public function testUnknownFilterThrowsValidationException(): void

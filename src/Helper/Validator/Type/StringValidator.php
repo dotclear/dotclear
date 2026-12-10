@@ -12,12 +12,28 @@ use Dotclear\Helper\Validator\Filter\FilterManager;
  */
 final class StringValidator implements TypeInterface
 {
+    /**
+     * Known rules and the expected kind of their value.
+     *
+     * @var array<string, RuleChecker::*>
+     */
+    /**
+     * URL schemes allowed by default by the "url" rule.
+     *
+     * @var list<non-empty-string>
+     */
+    public const URL_SCHEMES = ['http', 'https'];
+
+    public const RULES = ['filter' => RuleChecker::FILTERS, 'in' => RuleChecker::LIST, 'not_in' => RuleChecker::LIST, 'min_length' => RuleChecker::UINT, 'max_length' => RuleChecker::UINT, 'length' => RuleChecker::INT_PAIR, 'regex' => RuleChecker::REGEX, 'not_empty' => RuleChecker::FLAG, 'email' => RuleChecker::FLAG, 'url' => RuleChecker::URL, 'ip' => RuleChecker::IP];
+
     public function validate(
         mixed $value,
         mixed $default = null,
         array $rules = [],
         array $filters = []
     ): mixed {
+        RuleChecker::check($rules, self::RULES, 'string');
+
         if ($value === null) {
             return $default;
         }
@@ -136,11 +152,18 @@ final class StringValidator implements TypeInterface
             }
         }
 
-        // Règle url : url valide
-        if (isset($rules['url'])) {
-            $isUrl = $this->isTruthy($rules['url']);
-            if ($isUrl && !(bool) filter_var($value, FILTER_VALIDATE_URL)) {
+        // Règle url : url valide, avec un schéma autorisé (http et https par défaut, ou la liste donnée)
+        if (isset($rules['url']) && $rules['url'] !== false) {
+            /** @var true|list<non-empty-string> $schemes */
+            $schemes = $rules['url'];
+            $schemes = $schemes === true ? self::URL_SCHEMES : $schemes;
+            if (!(bool) filter_var($value, FILTER_VALIDATE_URL)) {
                 throw new InvalidArgumentException('Invalid URL format');
+            }
+
+            $scheme = parse_url($value, PHP_URL_SCHEME);
+            if (!is_string($scheme) || !in_array(strtolower($scheme), array_map(strtolower(...), $schemes), true)) {
+                throw new InvalidArgumentException(sprintf('URL scheme must be one of: %s', implode(', ', $schemes)));
             }
         }
 

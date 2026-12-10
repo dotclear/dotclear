@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dotclear\Helper\Validator;
 
 use ArrayObject;
+use Dotclear\Helper\Validator\Exception\SchemaException;
 use Dotclear\Helper\Validator\Exception\ValidationException;
 use Dotclear\Helper\Validator\Type\TypeInterface;
 use InvalidArgumentException;
@@ -177,7 +178,12 @@ class Validator
     public function get(string $name): mixed
     {
         if ($this->validated === null) {
-            $this->validate();
+            try {
+                $this->validate();
+            } catch (ValidationException) {
+                // An invalid field must not prevent getting another valid one:
+                // the valid values are kept in $this->validated, checked below.
+            }
         }
 
         /** @var array<string, mixed>|ArrayObject<string, mixed> $validated */
@@ -541,7 +547,7 @@ class Validator
         $className = __NAMESPACE__ . '\\Type\\' . ucfirst($type) . 'Validator';
 
         if (!class_exists($className)) {
-            throw new InvalidArgumentException("Unknown validator type '$type'");
+            throw new SchemaException("Unknown validator type '$type'");
         }
 
         /** @var class-string<TypeInterface> $className */
