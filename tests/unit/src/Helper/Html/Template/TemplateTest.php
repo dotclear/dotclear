@@ -22,9 +22,12 @@ class TemplateTest extends TestCase
             new \RecursiveDirectoryIterator($fixtures),
             \RecursiveIteratorIterator::LEAVES_ONLY
         ) as $file) {
-            if (preg_match('/\.test$/', $file->getFilename())) {
-                //yield $file->getRealpath();
-                $list[] = [$file->getRealpath()];
+            if ($file instanceof \SplFileInfo && preg_match('/\.test$/', $file->getFilename()) === 1) {
+                $path = $file->getRealPath();
+                if ($path !== false) {
+                    //yield $path;
+                    $list[] = [$path];
+                }
             }
         }
 
@@ -57,35 +60,37 @@ class TemplateTest extends TestCase
             if (!is_dir($targetdir)) {
                 @mkdir($targetdir, 0o777, true);
             }
-            if ($basetpl == '') {
+            if ($basetpl === '') {
                 $basetpl = $targetfile;
             }
             file_put_contents($targetdir . '/' . $targetfile, $content);
         }
-        $GLOBALS['tpl']            = new \Dotclear\Helper\Html\Template\Template($cachedir, '$tpl');
-        $GLOBALS['tpl']->use_cache = false;
+        // Compiled templates use the global $tpl
+        $tpl            = new \Dotclear\Helper\Html\Template\Template($cachedir, '$tpl');
+        $tpl->use_cache = false;
+        $GLOBALS['tpl'] = $tpl;
 
-        if (empty($t['path'])) {
-            $GLOBALS['tpl']->setPath($dir);
+        if ($t['path'] === []) {
+            $tpl->setPath($dir);
         } else {
             $path = [];
             foreach ($t['path'] as $p) {
                 $path[] = $dir . '/' . trim($p);
             }
-            $GLOBALS['tpl']->setPath($path);
+            $tpl->setPath($path);
         }
 
-        mockTemplates::register($GLOBALS['tpl']);
+        mockTemplates::register($tpl);
         if ($t['exception'] === false) {
-            $result = $GLOBALS['tpl']->getData($basetpl);
+            $result = $tpl->getData($basetpl);
             $this->assertEquals(
                 mockTemplates::trimHereDoc($t['outputs'][0][1]),
                 mockTemplates::trimHereDoc($result)
             );
         } else {
             $this->expectException(\Exception::class);
-            $GLOBALS['tpl']->getData($basetpl);
             $this->expectExceptionMessage(trim($t['exception']));
+            $tpl->getData($basetpl);
         }
 
         foreach ($t['templates'] as $name => $content) {
@@ -102,14 +107,22 @@ class TemplateTest extends TestCase
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array{
+     *     name: string,
+     *     msg: string,
+     *     condition: string,
+     *     templates: array<string, string>,
+     *     exception: string|false,
+     *     path: list<string>,
+     *     outputs: array<int, array<int, string>>
+     * }
      */
     protected function parse(string $file): array
     {
         $fixtures = implode(DIRECTORY_SEPARATOR, [__DIR__, '..', '..', '..', '..', 'fixtures', 'src', 'Helper', 'Html', 'Template']);
 
         $test = (string) file_get_contents($file);
-        if (preg_match('/--TEST--\s*(.*?)\s*(?:--CONDITION--\s*(.*))?\s*((?:--TEMPLATE(?:\(.*?\))?--(?:.*?))+)(?:--PATH--\s*(.*))?--EXCEPTION--\s*(.*)/s', $test, $match)) {
+        if (preg_match('/--TEST--\s*(.*?)\s*(?:--CONDITION--\s*(.*))?\s*((?:--TEMPLATE(?:\(.*?\))?--(?:.*?))+)(?:--PATH--\s*(.*))?--EXCEPTION--\s*(.*)/s', $test, $match) === 1) {
             $message   = $match[1];
             $condition = $match[2];
             $templates = $this->parseTemplates($match[3]);
@@ -118,7 +131,7 @@ class TemplateTest extends TestCase
             $exception = $match[5];
             //$outputs = array(array(null, $match[4], null, ''));
             $outputs = [];
-        } elseif (preg_match('/--TEST--\s*(.*?)\s*(?:--CONDITION--\s*(.*))?\s*((?:--TEMPLATE(?:\(.*?\))?--(?:.*?))+)(?:--PATH--\s*(.*))?--EXPECT--.*/s', $test, $match)) {
+        } elseif (preg_match('/--TEST--\s*(.*?)\s*(?:--CONDITION--\s*(.*))?\s*((?:--TEMPLATE(?:\(.*?\))?--(?:.*?))+)(?:--PATH--\s*(.*))?--EXPECT--.*/s', $test, $match) === 1) {
             $message   = $match[1];
             $condition = $match[2];
             $templates = $this->parseTemplates($match[3]);
@@ -150,7 +163,7 @@ class TemplateTest extends TestCase
         $templates = [];
         preg_match_all('/--TEMPLATE(?:\((.*?)\))?--\s*(.*?)(?=\-\-TEMPLATE|$)/s', $test, $matches, PREG_SET_ORDER);
         foreach ($matches as $match) {
-            $templates[($match[1] ? $match[1] : 'index.twig')] = $match[2];
+            $templates[($match[1] !== '' ? $match[1] : 'index.twig')] = $match[2];
         }
 
         return $templates;
@@ -168,11 +181,11 @@ class TemplateTest extends TestCase
             @mkdir($cachedir);
         }
 
-        $GLOBALS['tpl']            = new \Dotclear\Helper\Html\Template\Template($cachedir, '$tpl');
-        $GLOBALS['tpl']->use_cache = false;
-        $GLOBALS['tpl']->setPath($dir);
+        $tpl            = new \Dotclear\Helper\Html\Template\Template($cachedir, '$tpl');
+        $tpl->use_cache = false;
+        $tpl->setPath($dir);
 
-        $path = $GLOBALS['tpl']->getPath();
+        $path = $tpl->getPath();
         $this->assertEquals(
             $dir,
             $path[0]
@@ -214,7 +227,9 @@ class TemplateTest extends TestCase
 
             $block = static fn (array $attr, string $content): string => $content . ' block';
             $value = static fn (array $attr, string $str): string => $str;
+            // @phpstan-ignore argument.type (non-string key tested on purpose: it must be ignored)
             $tpl->addBlocks([0 => $block, 'known' => $block]);
+            // @phpstan-ignore argument.type (non-string key tested on purpose: it must be ignored)
             $tpl->addValues([0 => $value, 'value' => $value]);
 
             $this->assertTrue($tpl->blockExists('known'));
@@ -239,6 +254,7 @@ class TemplateTest extends TestCase
             $this->assertSame('unknown:value', $tpl->compileValueNode('unknown', [], 'value'));
 
             try {
+                // @phpstan-ignore argument.type (invalid callback tested on purpose)
                 $tpl->addBlock('invalid', false);
                 $this->fail('Expected invalid block callback to be rejected');
             } catch (\TypeError $error) {
@@ -246,6 +262,7 @@ class TemplateTest extends TestCase
             }
 
             try {
+                // @phpstan-ignore argument.type (invalid callback tested on purpose)
                 $tpl->addValue('invalid', false);
                 $this->fail('Expected invalid value callback to be rejected');
             } catch (\TypeError $error) {
@@ -315,7 +332,8 @@ class mockTemplates
     {
         $ret = '<div';
         foreach ($attr as $k => $v) {
-            $ret .= ' ' . $k . ($v ? '="' . $v . '"' : '');
+            // Template attributes are strings, '' and '0' render as boolean attribute
+            $ret .= ' ' . $k . (is_string($v) && $v !== '' && $v !== '0' ? '="' . $v . '"' : '');
         }
         $ret .= '>' . "\n" . $content . '</div>' . "\n";
 
@@ -334,12 +352,12 @@ class mockTemplates
         $ret = '';
         $txt = [];
         foreach ($attr as $k => $v) {
-            $txt[] = '"' . $k . '":"' . $v . '"';
+            $txt[] = '"' . $k . '":"' . (is_string($v) ? $v : '') . '"';
         }
         if (!empty($txt)) {
             $ret .= '{' . join(',', $txt) . '}';
         }
-        if (!$attr->count()) {
+        if ($attr->count() === 0) {
             $ret .= '[' . $str . ']';
         }
 
@@ -357,13 +375,13 @@ class mockTemplates
 
         $ret = '';
         if (isset($attr['times'])) {
-            $times = (int) $attr['times'];
+            $times = is_numeric($attr['times']) ? (int) $attr['times'] : 0;
             for ($i = 0; $i < $times; $i++) {
                 $ret .= $content;
             }
             unset($attr['times']);
         }
-        if ($attr->count()) {
+        if ($attr->count() > 0) {
             $ret = self::tplecho($attr, '') . $ret;
         }
 

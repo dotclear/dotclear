@@ -73,7 +73,11 @@ class ImageTest extends TestCase
 
         $expected = '<input type="image" name="send" id="send" class="submit-image" src="send.png" alt="Submit" height="24" width="72">';
 
-        $this->assertSame($expected, $component->render());
-        $this->assertSame($expected, $component->render());
+        // Successive renderings must not repeat attributes
+        $first  = $component->render();
+        $second = $component->render();
+
+        $this->assertSame($expected, $first);
+        $this->assertSame($expected, $second);
     }
 }

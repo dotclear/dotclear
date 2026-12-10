@@ -32,6 +32,7 @@ class SelectTest extends TestCase
     public function testItemsText(): void
     {
         $component = new \Dotclear\Helper\Html\Form\Select('myid');
+        // @phpstan-ignore argument.type (int option value tested on purpose: Option accepts string|int, items() PHPDoc only lists string)
         $component->items([
             'one' => 1,
             'two' => '0',
@@ -132,6 +133,7 @@ class SelectTest extends TestCase
     public function testItemsArray(): void
     {
         $component = new \Dotclear\Helper\Html\Form\Select('myid');
+        // @phpstan-ignore argument.type (int option value tested on purpose: Option accepts string|int, items() PHPDoc only lists string)
         $component->items([
             'First' => [
                 'one' => 1,
@@ -238,7 +240,6 @@ class SelectTest extends TestCase
         $component->detachLabel();
 
         $this->assertNull(
-            // @phpstan-ignore arguments.count
             $component->getLabel()
         );
     }

@@ -36,7 +36,7 @@ class DivTest extends TestCase
     public function testStatic(): void
     {
         $component = \Dotclear\Helper\Html\Form\Div::init('my');
-        // @phpstan-ignore method.notFound
+        $this->assertInstanceOf(\Dotclear\Helper\Html\Form\Div::class, $component);
         $rendered = $component->render();
 
         $this->assertMatchesRegularExpression(
@@ -208,8 +208,9 @@ class DivTest extends TestCase
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel');
         $component->attachLabel($label);
-        // @phpstan-ignore arguments.count
-        $rendered = $component->getLabel()->render();
+        $attached = $component->getLabel();
+        $this->assertInstanceOf(Label::class, $attached);
+        $rendered = $attached->render();
 
         $this->assertEquals(
             '<label>mylabel</label>',
@@ -223,8 +224,9 @@ class DivTest extends TestCase
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel');
         $component->attachLabel($label, Label::IL_TF);
-        // @phpstan-ignore arguments.count
-        $rendered = $component->getLabel()->render();
+        $attached = $component->getLabel();
+        $this->assertInstanceOf(Label::class, $attached);
+        $rendered = $attached->render();
 
         $this->assertStringContainsString(
             '<label>mylabel</label>',
@@ -257,7 +259,6 @@ class DivTest extends TestCase
         $component->detachLabel();
 
         $this->assertNull(
-            // @phpstan-ignore arguments.count
             $component->getLabel()
         );
     }
@@ -460,7 +461,6 @@ class DivTest extends TestCase
     public function testCommonAttributeNullValue(): void
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
-        // @phpstan-ignore argument.type
         $component->value(null);
 
         $rendered = $component->render();
@@ -512,7 +512,6 @@ class DivTest extends TestCase
     public function testCommonAttributeFalseValue(): void
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
-        // @phpstan-ignore argument.type
         $component->value(false);
 
         $rendered = $component->render();
@@ -530,7 +529,6 @@ class DivTest extends TestCase
     public function testCommonAttributeTrueValue(): void
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
-        // @phpstan-ignore argument.type
         $component->value(true);
 
         $rendered = $component->render();
@@ -587,6 +585,7 @@ class DivTest extends TestCase
     public function testCommonAttributeFalseChecked(): void
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
+        // @phpstan-ignore method.notFound (deprecated magic API tested on purpose: checked() only exists on Input since 2.41)
         $component->checked(false);
 
         $rendered = $component->render();
@@ -1592,6 +1591,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
 
+        // @phpstan-ignore property.notFound (deprecated magic API tested on purpose)
         $component->legacyProperty = 'stored';
         $this->assertSame('stored', $component->legacyProperty);
         $this->assertTrue(isset($component->legacyProperty));
@@ -1600,8 +1600,11 @@ class DivTest extends TestCase
         $this->assertFalse(isset($component->legacyProperty));
         $this->assertNull($component->legacyProperty);
 
+        // @phpstan-ignore method.notFound (deprecated magic API tested on purpose)
         $component->legacyMethod('stored');
+        // @phpstan-ignore method.notFound (deprecated magic API tested on purpose)
         $this->assertSame('stored', $component->legacyMethod());
+        // @phpstan-ignore method.notFound (deprecated magic API tested on purpose)
         $this->assertNull($component->unknownLegacyMethod());
     }
 
@@ -1676,16 +1679,18 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->extra([]);
-
-        $this->assertSame(
-            ' id="my"',
-            $component->renderCommonAttributes()
-        );
+        $withEmptyArray = $component->renderCommonAttributes();
 
         $component->extra('');
+        $withEmptyString = $component->renderCommonAttributes();
+
         $this->assertSame(
             ' id="my"',
-            $component->renderCommonAttributes()
+            $withEmptyArray
+        );
+        $this->assertSame(
+            ' id="my"',
+            $withEmptyString
         );
     }
 
