@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dotclear 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 18:54+0100\n"
+"POT-Creation-Date: 2026-12-09 19:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -225,7 +225,7 @@ msgid "No blog selected."
 msgstr ""
 
 #: src/Core/Backend/Action/ActionsBlogsDefault.php:105
-#: src/Core/Backend/ModulesList.php:1891 src/Core/Backend/ThemesList.php:846
+#: src/Core/Backend/ModulesList.php:1886 src/Core/Backend/ThemesList.php:846
 #: src/Core/Upgrade/PluginsList.php:430 src/Process/Backend/BlogDel.php:78
 #: src/Process/Backend/Langs.php:139 src/Process/Backend/Langs.php:186
 #: src/Process/Backend/User.php:184 src/Process/Backend/UsersActions.php:221
@@ -455,7 +455,7 @@ msgstr ""
 #: src/Core/Backend/Action/ActionsPostsDefault.php:402
 #: src/Core/Backend/Action/ActionsPostsDefault.php:513
 #: src/Core/Backend/Action/ActionsPostsDefault.php:603
-#: src/Core/Backend/ModulesList.php:2222 src/Process/Backend/BlogPref.php:1320
+#: src/Core/Backend/ModulesList.php:2217 src/Process/Backend/BlogPref.php:1320
 #: src/Process/Backend/Category.php:338 src/Process/Backend/Category.php:377
 #: src/Process/Backend/Category.php:413 src/Process/Backend/Comment.php:380
 #: src/Process/Backend/Home.php:634 src/Process/Backend/Home.php:690
@@ -508,7 +508,7 @@ msgid "Entry language:"
 msgstr ""
 
 #: src/Core/Backend/Auth/OAuth2Client.php:77
-#: src/Core/Backend/ModulesList.php:2125 src/Process/Backend/Auth.php:450
+#: src/Core/Backend/ModulesList.php:2120 src/Process/Backend/Auth.php:450
 #: src/Process/Upgrade/Auth.php:163 src/Process/Upgrade/Auth.php:238
 msgid "Insufficient permissions."
 msgstr ""
@@ -916,7 +916,7 @@ msgid "No blog matches the filter"
 msgstr ""
 
 #: src/Core/Backend/Listing/ListingBlogs.php:91
-#: src/Core/Backend/ModulesList.php:2015 src/Core/Backend/UserPref.php:92
+#: src/Core/Backend/ModulesList.php:2010 src/Core/Backend/UserPref.php:92
 #: src/Process/Backend/LinkPopup.php:102
 #: src/Process/Backend/UsersActions.php:428
 msgid "URL"
@@ -1224,7 +1224,7 @@ msgstr ""
 msgid "Plugins"
 msgstr ""
 
-#: src/Core/Backend/Menus.php:223 src/Core/Backend/ModulesList.php:1555
+#: src/Core/Backend/Menus.php:223 src/Core/Backend/ModulesList.php:1550
 #: src/Core/Upgrade/PluginsList.php:163 src/Core/Upgrade/Utility.php:394
 #: src/Process/Upgrade/Upgrade.php:60 src/Process/Upgrade/Upgrade.php:85
 #: src/Process/Upgrade/Upgrade.php:324
@@ -1389,115 +1389,115 @@ msgstr ""
 msgid "Deactivate"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1536
+#: src/Core/Backend/ModulesList.php:1531
 msgid "Clone"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1546 src/Core/Upgrade/PluginsList.php:154
+#: src/Core/Backend/ModulesList.php:1541 src/Core/Upgrade/PluginsList.php:154
 msgid "Install"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1597 src/Core/Upgrade/PluginsList.php:193
+#: src/Core/Backend/ModulesList.php:1592 src/Core/Upgrade/PluginsList.php:193
 msgid "Activate selected plugins"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1598 src/Core/Upgrade/PluginsList.php:194
+#: src/Core/Backend/ModulesList.php:1593 src/Core/Upgrade/PluginsList.php:194
 msgid "Activate all plugins from this list"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1608 src/Core/Upgrade/PluginsList.php:204
+#: src/Core/Backend/ModulesList.php:1603 src/Core/Upgrade/PluginsList.php:204
 msgid "Deactivate selected plugins"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1609 src/Core/Upgrade/PluginsList.php:205
+#: src/Core/Backend/ModulesList.php:1604 src/Core/Upgrade/PluginsList.php:205
 msgid "Deactivate all plugins from this list"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1619 src/Core/Upgrade/PluginsList.php:215
+#: src/Core/Backend/ModulesList.php:1614 src/Core/Upgrade/PluginsList.php:215
 msgid "Update selected plugins"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1620 src/Core/Upgrade/PluginsList.php:216
+#: src/Core/Backend/ModulesList.php:1615 src/Core/Upgrade/PluginsList.php:216
 msgid "Update all plugins from this list"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1672 src/Core/Backend/ModulesList.php:1742
-#: src/Core/Backend/ModulesList.php:1775 src/Core/Backend/ModulesList.php:1815
-#: src/Core/Backend/ModulesList.php:1880 src/Core/Upgrade/PluginsList.php:256
+#: src/Core/Backend/ModulesList.php:1667 src/Core/Backend/ModulesList.php:1737
+#: src/Core/Backend/ModulesList.php:1770 src/Core/Backend/ModulesList.php:1810
+#: src/Core/Backend/ModulesList.php:1875 src/Core/Upgrade/PluginsList.php:256
 #: src/Core/Upgrade/PluginsList.php:307 src/Core/Upgrade/PluginsList.php:335
 #: src/Core/Upgrade/PluginsList.php:370 src/Core/Upgrade/PluginsList.php:419
 msgid "No such plugin."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1700 src/Core/Upgrade/PluginsList.php:273
+#: src/Core/Backend/ModulesList.php:1695 src/Core/Upgrade/PluginsList.php:273
 msgid "You don't have permissions to delete this plugin."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1704 src/Core/Upgrade/PluginsList.php:277
+#: src/Core/Backend/ModulesList.php:1699 src/Core/Upgrade/PluginsList.php:277
 msgid "Some plugins have not been delete."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1707 src/Core/Upgrade/PluginsList.php:280
+#: src/Core/Backend/ModulesList.php:1702 src/Core/Upgrade/PluginsList.php:280
 msgid "Plugin has been successfully deleted."
 msgid_plural "Plugins have been successuflly deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Backend/ModulesList.php:1746 src/Core/Upgrade/PluginsList.php:311
+#: src/Core/Backend/ModulesList.php:1741 src/Core/Upgrade/PluginsList.php:311
 msgid "Plugin has been successfully installed."
 msgid_plural "Plugins have been successfully installed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Backend/ModulesList.php:1779 src/Core/Upgrade/PluginsList.php:339
+#: src/Core/Backend/ModulesList.php:1774 src/Core/Upgrade/PluginsList.php:339
 msgid "Plugin has been successfully activated."
 msgid_plural "Plugins have been successuflly activated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Backend/ModulesList.php:1819 src/Core/Upgrade/PluginsList.php:374
+#: src/Core/Backend/ModulesList.php:1814 src/Core/Upgrade/PluginsList.php:374
 msgid "Some plugins have not been deactivated."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1822 src/Core/Upgrade/PluginsList.php:377
+#: src/Core/Backend/ModulesList.php:1817 src/Core/Upgrade/PluginsList.php:377
 msgid "Plugin has been successfully deactivated."
 msgid_plural "Plugins have been successuflly deactivated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Backend/ModulesList.php:1833
+#: src/Core/Backend/ModulesList.php:1828
 msgid "No plugin selected."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1877 src/Core/Upgrade/PluginsList.php:416
+#: src/Core/Backend/ModulesList.php:1872 src/Core/Upgrade/PluginsList.php:416
 msgid "Plugin has been successfully updated."
 msgid_plural "Plugins have been successfully updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Backend/ModulesList.php:1904 src/Core/Backend/ThemesList.php:859
+#: src/Core/Backend/ModulesList.php:1899 src/Core/Backend/ThemesList.php:859
 #: src/Core/Upgrade/PluginsList.php:442 src/Process/Backend/Langs.php:196
 #: src/Process/Upgrade/Langs.php:234
 msgid "Unable to move uploaded file."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1916 src/Core/Backend/ThemesList.php:871
+#: src/Core/Backend/ModulesList.php:1911 src/Core/Backend/ThemesList.php:871
 msgid "Upload or download error."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1929 src/Core/Upgrade/PluginsList.php:455
+#: src/Core/Backend/ModulesList.php:1924 src/Core/Upgrade/PluginsList.php:455
 msgid "The plugin has been successfully updated."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1930 src/Core/Upgrade/PluginsList.php:456
+#: src/Core/Backend/ModulesList.php:1925 src/Core/Upgrade/PluginsList.php:456
 msgid "The plugin has been successfully installed."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1956 src/Process/Backend/Langs.php:412
+#: src/Core/Backend/ModulesList.php:1951 src/Process/Backend/Langs.php:412
 msgid "Upload a zip file"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1960 src/Core/Backend/ModulesList.php:2007
+#: src/Core/Backend/ModulesList.php:1955 src/Core/Backend/ModulesList.php:2002
 #: src/Process/Backend/Blog.php:132 src/Process/Backend/BlogPref.php:651
 #: src/Process/Backend/BlogPref.php:1144 src/Process/Backend/Category.php:288
 #: src/Process/Backend/Comment.php:314 src/Process/Backend/Home.php:571
@@ -1510,11 +1510,11 @@ msgstr ""
 msgid "Fields preceded by %s are mandatory."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1967
+#: src/Core/Backend/ModulesList.php:1962
 msgid "Zip file path:"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1978 src/Core/Backend/ModulesList.php:2028
+#: src/Core/Backend/ModulesList.php:1973 src/Core/Backend/ModulesList.php:2023
 #: src/Process/Backend/Langs.php:387 src/Process/Backend/Langs.php:436
 #: src/Process/Backend/Post.php:920 src/Process/Backend/User.php:433
 #: src/Process/Backend/User.php:457 src/Process/Backend/User.php:625
@@ -1523,39 +1523,39 @@ msgstr ""
 msgid "Password"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1981 src/Core/Backend/ModulesList.php:2031
+#: src/Core/Backend/ModulesList.php:1976 src/Core/Backend/ModulesList.php:2026
 #: src/Process/Backend/BlogDel.php:139 src/Process/Backend/Langs.php:390
 #: src/Process/Backend/Langs.php:440 src/Process/Upgrade/Langs.php:389
 #: src/Process/Upgrade/Langs.php:395 src/Process/Upgrade/Langs.php:444
 msgid "Your password:"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1989 src/Core/Backend/Page.php:1713
+#: src/Core/Backend/ModulesList.php:1984 src/Core/Backend/Page.php:1713
 #: src/Process/Backend/Media.php:887
 msgid "Upload"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:2003
+#: src/Core/Backend/ModulesList.php:1998
 msgid "Download a zip file"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:2017
+#: src/Core/Backend/ModulesList.php:2012
 msgid "Zip file URL:"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:2039
+#: src/Core/Backend/ModulesList.php:2034
 msgid "Download"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:2095
+#: src/Core/Backend/ModulesList.php:2090
 msgid "Unknown plugin ID."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:2108 src/Core/Backend/ModulesList.php:2116
+#: src/Core/Backend/ModulesList.php:2103 src/Core/Backend/ModulesList.php:2111
 msgid "This plugin has no configuration file."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:2203 src/Process/Backend/Blog.php:212
+#: src/Core/Backend/ModulesList.php:2198 src/Process/Backend/Blog.php:212
 #: src/Process/Backend/BlogDel.php:151 src/Process/Backend/BlogPref.php:1322
 #: src/Process/Backend/Category.php:341 src/Process/Backend/Comment.php:382
 #: src/Process/Backend/Media.php:949 src/Process/Backend/MediaItem.php:1486
@@ -2082,8 +2082,8 @@ msgstr ""
 msgid "Invalid file type."
 msgstr ""
 
-#: src/Core/Backend/ThemeConfig.php:455 src/Helper/File/Manager.php:439
-#: src/Helper/File/Manager.php:479
+#: src/Core/Backend/ThemeConfig.php:455 src/Helper/File/Manager.php:442
+#: src/Helper/File/Manager.php:482
 msgid "An error occurred while writing the file."
 msgstr ""
 
@@ -2878,83 +2878,83 @@ msgstr ""
 msgid "Invalid diff format."
 msgstr ""
 
-#: src/Helper/File/Files.php:350
+#: src/Helper/File/Files.php:382
 #, php-format
 msgid "Unable to create \"%s\" directory. A file or a link already exists with the same name."
 msgstr ""
 
-#: src/Helper/File/Files.php:370
+#: src/Helper/File/Files.php:402
 #, php-format
 msgid "Unable to create \"%s\" directory."
 msgstr ""
 
-#: src/Helper/File/Files.php:414
+#: src/Helper/File/Files.php:446
 msgid "File is not writable."
 msgstr ""
 
-#: src/Helper/File/Files.php:420
+#: src/Helper/File/Files.php:452
 msgid "Unable to open file."
 msgstr ""
 
-#: src/Helper/File/Files.php:492
+#: src/Helper/File/Files.php:524
 msgid "Not an uploaded file."
 msgstr ""
 
-#: src/Helper/File/Files.php:501
+#: src/Helper/File/Files.php:533
 msgid "The uploaded file exceeds the maximum file size allowed."
 msgstr ""
 
-#: src/Helper/File/Files.php:503
+#: src/Helper/File/Files.php:535
 msgid "The uploaded file was only partially uploaded."
 msgstr ""
 
-#: src/Helper/File/Files.php:505
+#: src/Helper/File/Files.php:537
 msgid "No file was uploaded."
 msgstr ""
 
-#: src/Helper/File/Files.php:507
+#: src/Helper/File/Files.php:539
 msgid "Missing a temporary folder."
 msgstr ""
 
-#: src/Helper/File/Files.php:509
+#: src/Helper/File/Files.php:541
 msgid "Failed to write file to disk."
 msgstr ""
 
-#: src/Helper/File/Files.php:511
+#: src/Helper/File/Files.php:543
 msgid "A PHP extension stopped the file upload."
 msgstr ""
 
-#: src/Helper/File/Files.php:540
+#: src/Helper/File/Files.php:592
 #, php-format
 msgid "%s is not a directory."
 msgstr ""
 
-#: src/Helper/File/Files.php:591
+#: src/Helper/File/Files.php:654
 msgid "Can't get file path"
 msgstr ""
 
-#: src/Helper/File/Files.php:598
+#: src/Helper/File/Files.php:661
 msgid "Can't lock a directory"
 msgstr ""
 
-#: src/Helper/File/Files.php:610
+#: src/Helper/File/Files.php:673
 msgid "Can't call php function named flock"
 msgstr ""
 
-#: src/Helper/File/Files.php:624
+#: src/Helper/File/Files.php:687
 msgid "Can't create file"
 msgstr ""
 
-#: src/Helper/File/Files.php:634
+#: src/Helper/File/Files.php:697
 msgid "Can't open file"
 msgstr ""
 
-#: src/Helper/File/Files.php:642
+#: src/Helper/File/Files.php:705
 msgid "Can't lock file"
 msgstr ""
 
-#: src/Helper/File/Files.php:663 src/Helper/File/Manager.php:571
-#: src/Helper/File/Manager.php:575
+#: src/Helper/File/Files.php:726 src/Helper/File/Manager.php:574
+#: src/Helper/File/Manager.php:578
 msgid "File cannot be removed."
 msgstr ""
 
@@ -2962,44 +2962,44 @@ msgstr ""
 msgid "Not enough memory to open image."
 msgstr ""
 
-#: src/Helper/File/Manager.php:423 src/Helper/File/Manager.php:466
+#: src/Helper/File/Manager.php:426 src/Helper/File/Manager.php:469
 msgid "Uploading this file is not allowed."
 msgstr ""
 
-#: src/Helper/File/Manager.php:427 src/Helper/File/Manager.php:470
+#: src/Helper/File/Manager.php:430 src/Helper/File/Manager.php:473
 msgid "Destination directory is not in jail."
 msgstr ""
 
-#: src/Helper/File/Manager.php:431
+#: src/Helper/File/Manager.php:434
 msgid "File already exists."
 msgstr ""
 
-#: src/Helper/File/Manager.php:435 src/Helper/File/Manager.php:474
+#: src/Helper/File/Manager.php:438 src/Helper/File/Manager.php:477
 msgid "Cannot write in this directory."
 msgstr ""
 
-#: src/Helper/File/Manager.php:515
+#: src/Helper/File/Manager.php:518
 msgid "Source file does not exist."
 msgstr ""
 
-#: src/Helper/File/Manager.php:521 src/Helper/File/Manager.php:525
-#: src/Helper/File/Manager.php:567
+#: src/Helper/File/Manager.php:524 src/Helper/File/Manager.php:528
+#: src/Helper/File/Manager.php:570
 msgid "File is not in jail."
 msgstr ""
 
-#: src/Helper/File/Manager.php:529
+#: src/Helper/File/Manager.php:532
 msgid "Destination directory is not writable."
 msgstr ""
 
-#: src/Helper/File/Manager.php:533
+#: src/Helper/File/Manager.php:536
 msgid "Unable to rename file."
 msgstr ""
 
-#: src/Helper/File/Manager.php:591
+#: src/Helper/File/Manager.php:594
 msgid "Directory is not in jail."
 msgstr ""
 
-#: src/Helper/File/Manager.php:595 src/Helper/File/Manager.php:599
+#: src/Helper/File/Manager.php:598 src/Helper/File/Manager.php:602
 msgid "Directory cannot be removed."
 msgstr ""
 
@@ -3045,18 +3045,18 @@ msgstr ""
 msgid "Unable to write ZIP archive."
 msgstr ""
 
-#: src/Helper/Html/Template/Template.php:682
-#: src/Helper/Html/Template/Template.php:734
+#: src/Helper/Html/Template/Template.php:674
+#: src/Helper/Html/Template/Template.php:726
 #, php-format
 msgid "Did not find closing tag for block <tpl:%s>. Content has been ignored."
 msgstr ""
 
-#: src/Helper/Html/Template/Template.php:689
+#: src/Helper/Html/Template/Template.php:681
 #, php-format
 msgid "Unexpected closing tag </tpl:%s> found."
 msgstr ""
 
-#: src/Helper/Html/Template/Template.php:741
+#: src/Helper/Html/Template/Template.php:733
 msgid "WARNING: the following errors have been found while parsing template file :"
 msgstr ""
 
@@ -3134,7 +3134,7 @@ msgstr ""
 
 #: src/Helper/OAuth2/Client/Provider.php:399
 #: src/Helper/OAuth2/Client/Provider.php:478
-#: src/Helper/OAuth2/Client/Provider.php:707
+#: src/Helper/OAuth2/Client/Provider.php:715
 msgid "Invalid response content."
 msgstr ""
 
@@ -3180,78 +3180,78 @@ msgstr ""
 msgid "Module \"%1$s\" requires \"%2$s\" version %3$s, but version %4$s is installed."
 msgstr ""
 
-#: src/Module/Modules.php:277
+#: src/Module/Modules.php:278
 #, php-format
 msgid "Module \"%1$s\" requires module \"%2$s\" which is disabled."
 msgstr ""
 
-#: src/Module/Modules.php:686
+#: src/Module/Modules.php:687
 #, php-format
 msgid "Module \"%1$s\" has type \"%2$s\" that mismatch required module type \"%3$s\"."
 msgstr ""
 
-#: src/Module/Modules.php:695 src/Module/Modules.php:700
-#: src/Module/Modules.php:939 src/Module/Modules.php:1071
-#: src/Module/Modules.php:1076
+#: src/Module/Modules.php:696 src/Module/Modules.php:701
+#: src/Module/Modules.php:940 src/Module/Modules.php:1072
+#: src/Module/Modules.php:1077
 msgid "Cannot deactivate plugin."
 msgstr ""
 
-#: src/Module/Modules.php:704
+#: src/Module/Modules.php:705
 #, php-format
 msgid "Module \"%1$s\" has been definitively disabled."
 msgstr ""
 
-#: src/Module/Modules.php:709
+#: src/Module/Modules.php:710
 #, php-format
 msgid "Module \"%1$s\" should be disabled or deleted manually."
 msgstr ""
 
-#: src/Module/Modules.php:738
+#: src/Module/Modules.php:739
 #, php-format
 msgid "Module %1$s is installed twice in %2$s and %3$s."
 msgstr ""
 
-#: src/Module/Modules.php:820
+#: src/Module/Modules.php:821
 msgid "Empty module zip file."
 msgstr ""
 
-#: src/Module/Modules.php:827
+#: src/Module/Modules.php:828
 msgid "The zip file does not appear to be a valid Dotclear module."
 msgstr ""
 
-#: src/Module/Modules.php:862 src/Module/Modules.php:899
+#: src/Module/Modules.php:863 src/Module/Modules.php:900
 #, php-format
 msgid "Module is not installed: %s."
 msgstr ""
 
-#: src/Module/Modules.php:915
+#: src/Module/Modules.php:916
 msgid "An error occurred during module deletion."
 msgstr ""
 
-#: src/Module/Modules.php:923
+#: src/Module/Modules.php:924
 #, php-format
 msgid "Unable to upgrade \"%s\" (older or same version)."
 msgstr ""
 
-#: src/Module/Modules.php:929
+#: src/Module/Modules.php:930
 #, php-format
 msgid "Unable to read new %s file."
 msgstr ""
 
-#: src/Module/Modules.php:1036 src/Module/Modules.php:1065
-#: src/Module/Modules.php:1092
+#: src/Module/Modules.php:1037 src/Module/Modules.php:1066
+#: src/Module/Modules.php:1093
 msgid "No such module."
 msgstr ""
 
-#: src/Module/Modules.php:1045
+#: src/Module/Modules.php:1046
 msgid "Cannot remove module symbolic link."
 msgstr ""
 
-#: src/Module/Modules.php:1048
+#: src/Module/Modules.php:1049
 msgid "Cannot remove module files."
 msgstr ""
 
-#: src/Module/Modules.php:1096 src/Module/Modules.php:1101
+#: src/Module/Modules.php:1097 src/Module/Modules.php:1102
 msgid "Cannot activate plugin."
 msgstr ""
 
@@ -3271,20 +3271,20 @@ msgstr ""
 msgid "Themes folder unreadable."
 msgstr ""
 
-#: src/Module/Themes.php:140
+#: src/Module/Themes.php:150
 #, php-format
 msgid " (copy #%s)"
 msgstr ""
 
-#: src/Module/Themes.php:140
+#: src/Module/Themes.php:150
 msgid " (copy)"
 msgstr ""
 
-#: src/Module/Themes.php:178
+#: src/Module/Themes.php:190
 msgid "Unable to modify _define.php."
 msgstr ""
 
-#: src/Module/Themes.php:211
+#: src/Module/Themes.php:221
 msgid "Destination folder already exists."
 msgstr ""
 
