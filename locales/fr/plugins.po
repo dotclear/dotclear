@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 11:39+0100\n"
-"PO-Revision-Date: 2026-12-04 18:04\n"
+"PO-Revision-Date: 2026-12-10 10:07\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "Language: fr_FR\n"
@@ -311,34 +311,34 @@ msgid "Failed to delete \"%s\" users preferences workspace."
 msgstr "Impossible de supprimer l'espace de travail des préférences personnelles «%s»."
 
 msgid "delete selected users preferences workspaces"
-msgstr "supprimer les préférences personnelles sélectionnées"
+msgstr "supprimer les espaces de travail des préférences personnelles sélectionnés"
 
 msgid "delete \"%s\" preferences workspace"
-msgstr "supprimer les préférences personnelles «%s»"
+msgstr "supprimer l'espace de travail des préférences «%s»"
 
 msgid "\"%s\" preferences workspace deleted."
-msgstr "«%s» : l'espace de travail des préférences personnelles a été supprimé."
+msgstr "«%s» : l'espace de travail des préférences a été supprimé."
 
 msgid "Failed to delete \"%s\" preferences workspace."
-msgstr "Impossible de supprimer l'espace de travail des préférences personnelles «%s»."
+msgstr "Impossible de supprimer l'espace de travail des préférences «%s»."
 
 msgid "delete selected preferences workspaces"
-msgstr "supprimer les préférences personnelles sélectionnées"
+msgstr "supprimer les espaces de travail des préférences sélectionnés"
 
 msgid "delete related preferences"
-msgstr "supprimer les préférences personnelles associées"
+msgstr "supprimer les préférences associées"
 
 msgid "related preferences deleted."
-msgstr "les préférences personnelles associées ont été supprimées."
+msgstr "les préférences associées ont été supprimées."
 
 msgid "Failed to delete related preferences."
-msgstr "Impossible de supprimer les préférences personnelles associées."
+msgstr "Impossible de supprimer les préférences associées."
 
 msgid "Namespaces registered in settings"
 msgstr "Espaces de noms enregistrés dans les paramètres"
 
 msgid "delete \"%s\" global settings namespace"
-msgstr "supprimer l'espace de travail des préférences globales «%s»"
+msgstr "supprimer l'espace de noms des paramètres globaux «%s»"
 
 msgid "\"%s\" global settings namespace deleted."
 msgstr "L'espace de noms des paramètres globaux «%s» a été supprimé."
@@ -347,10 +347,10 @@ msgid "Failed to delete \"%s\" global settings namespace."
 msgstr "Échec de la suppression de l'espace de noms des paramètres globaux «%s»."
 
 msgid "delete selected global settings namespaces"
-msgstr "supprimer les espaces de travail des préférences globales sélectionnés"
+msgstr "supprimer les espaces de noms des paramètres globaux sélectionnés"
 
 msgid "delete \"%s\" blog settings namespace"
-msgstr "supprimer l'espace de travail des préférences globales «%s»"
+msgstr "supprimer l'espace de noms des paramètres du blog «%s»"
 
 msgid "\"%s\" blog settings namespace deleted."
 msgstr "L'espace de noms «%s» des paramètres du blog a été supprimé."
@@ -359,10 +359,10 @@ msgid "Failed to delete \"%s\" blog settings namespace."
 msgstr "Impossible de supprimer l'espace de noms des paramètres du blog «%s»."
 
 msgid "delete selected blog settings namespaces"
-msgstr "supprimer les espaces de noms des paramètres de blog sélectionnés"
+msgstr "supprimer les espaces de noms des paramètres du blog sélectionnés"
 
 msgid "delete \"%s\" settings namespace"
-msgstr "supprimer l'espace de travail des paramètres «%s»"
+msgstr "supprimer l'espace de noms des paramètres «%s»"
 
 msgid "\"%s\" settings namespace deleted."
 msgstr "L'espace de noms «%s» a été supprimé."
@@ -371,10 +371,10 @@ msgid "Failed to delete \"%s\" settings namespace."
 msgstr "Échec de la suppression de l'espace de noms de paramètres «%s»."
 
 msgid "delete selected settings namespaces"
-msgstr "supprimer les espaces de travail des paramètres sélectionnés"
+msgstr "supprimer les espaces de noms des paramètres sélectionnés"
 
 msgid "delete related settings"
-msgstr "supprimer les paramètres connexes"
+msgstr "supprimer les paramètres associés"
 
 msgid "related settings deleted."
 msgstr "les paramètres associés ont été supprimés."
