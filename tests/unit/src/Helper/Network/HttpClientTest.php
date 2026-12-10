@@ -26,6 +26,8 @@ namespace Dotclear\Helper\Network {
     }
 
     /**
+     * @param resource $stream
+     *
      * @return array<string, mixed>
      */
     function stream_get_meta_data(mixed $stream): array
@@ -47,12 +49,18 @@ namespace Dotclear\Helper\Network\Socket {
         return HttpClientTest::fsockopen($hostname, $port, $error_code, $error_message, $timeout);
     }
 
+    /**
+     * @param resource          $stream
+     * @param int<0, max>|null  $length
+     */
     function fwrite(mixed $stream, string $data, ?int $length = null): int|false
     {
         return HttpClientTest::socketWrite($stream, $data, $length);
     }
 
     /**
+     * @param resource $stream
+     *
      * @return array<string, mixed>
      */
     function stream_get_meta_data(mixed $stream): array
@@ -124,6 +132,10 @@ namespace Dotclear\Tests\Helper\Network {
             return $handle;
         }
 
+        /**
+         * @param resource      $stream
+         * @param int<0, max>|null  $length
+         */
         public static function socketWrite(mixed $stream, string $data, ?int $length = null): int|false
         {
             if ($stream === self::$mock_handle) {
@@ -144,6 +156,8 @@ namespace Dotclear\Tests\Helper\Network {
         }
 
         /**
+         * @param resource $stream
+         *
          * @return array<string, mixed>
          */
         public static function stream_get_meta_data(mixed $stream): array
@@ -152,10 +166,8 @@ namespace Dotclear\Tests\Helper\Network {
                 return ['timed_out' => true];
             }
 
-            $metadata = \stream_get_meta_data($stream);
-            $metadata['timed_out'] ??= false;
-
-            return $metadata;
+            // Mocked sockets are php://temp streams, which have no 'timed_out' key (unlike real sockets)
+            return \stream_get_meta_data($stream) + ['timed_out' => false];
         }
 
         /**
@@ -415,6 +427,7 @@ namespace Dotclear\Tests\Helper\Network {
         public function testCompressedResponseAndCookies(): void
         {
             $compressed = gzencode('compressed fixture');
+            $this->assertIsString($compressed);
             self::setResponses([
                 self::httpResponse(200, 'OK', $compressed, [
                     'Content-Type: text/plain',

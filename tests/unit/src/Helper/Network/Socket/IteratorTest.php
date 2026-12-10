@@ -87,6 +87,6 @@ class IteratorTest extends TestCase
 
         $this->expectException(Exception::class);
         // @phpstan-ignore argument.type
-        $iterator = new \Dotclear\Helper\Network\Socket\Iterator($handle);
+        new \Dotclear\Helper\Network\Socket\Iterator($handle);
     }
 }

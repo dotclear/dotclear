@@ -78,7 +78,7 @@ class ClientTester extends \Dotclear\Helper\Network\XmlRpc\Client
 
     protected function doRequest(): bool
     {
-        $this->requestHeaders = $this->buildRequest();
+        $this->requestHeaders = array_values($this->buildRequest());
         $this->status         = $this->responseStatus;
         $this->status_string  = $this->responseMessage;
         $this->content        = $this->responseContent;

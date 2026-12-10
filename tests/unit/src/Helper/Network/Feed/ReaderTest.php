@@ -152,7 +152,7 @@ class ReaderTester extends Reader
         $this->setAuthorization(null, null);
         $this->method = 'GET';
         $this->path   = '/feed';
-        $this->lastRequestHeaders = $this->buildRequest();
+        $this->lastRequestHeaders = array_values($this->buildRequest());
         $this->status  = $this->responseStatus;
         $this->content = $this->responseContent;
 

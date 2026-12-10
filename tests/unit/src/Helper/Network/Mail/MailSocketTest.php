@@ -139,6 +139,8 @@ namespace Dotclear\Tests\Helper\Network\Mail {
 
         public static function fclose(mixed $stream): bool
         {
+            self::assertIsResource(self::$handle);
+
             return \fclose(self::$handle);
         }
 

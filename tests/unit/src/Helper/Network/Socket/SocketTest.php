@@ -77,11 +77,13 @@ class SocketTest extends TestCase
         $socket->close();
 
         $server = stream_socket_server('tcp://127.0.0.1:0', $errorCode, $errorMessage);
-        $this->assertNotFalse($server, $errorMessage);
+        $this->assertNotFalse($server, (string) $errorMessage);
 
         $address = stream_socket_get_name($server, false);
         $this->assertNotFalse($address);
-        $port = (int) substr((string) $address, strrpos((string) $address, ':') + 1);
+        $colon = strrpos($address, ':');
+        $this->assertNotFalse($colon);
+        $port = (int) substr($address, $colon + 1);
         $socket = new \Dotclear\Helper\Network\Socket\Socket('tcp://127.0.0.1', $port);
         $socket->verifyPeer(false);
         $socket->streamTimeout(2);
@@ -139,8 +141,8 @@ class SocketTest extends TestCase
     {
         $this->expectException(Exception::class);
 
-        $socket   = new \Dotclear\Helper\Network\Socket\Socket('127.0.0.1', 0);
-        $iterator = $socket->open();
+        $socket = new \Dotclear\Helper\Network\Socket\Socket('127.0.0.1', 0);
+        $socket->open();
 
         $this->assertFalse(
             $socket->isOpen()

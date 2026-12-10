@@ -22,6 +22,7 @@ class IntrospectionServerTest extends TestCase
         );
 
         $result = $server->invoke('sample.types', ['text', 1, 2, 3.14, new Date(1_234_567_890), true, 'base64', ['key' => 'value']]);
+        $this->assertIsArray($result);
         $this->assertSame('text', $result[0]);
         $this->assertSame(['text', 1, 2, 3.14, $result[4], true, 'base64', ['key' => 'value']], $result);
         $this->assertInstanceOf(Date::class, $result[4]);
@@ -34,8 +35,12 @@ class IntrospectionServerTest extends TestCase
         $this->assertSame(['struct' => 'struct'], $signature[8]);
         $this->assertSame('Sample documentation', $server->help('sample.types'));
 
-        $this->assertArrayHasKey('introspection', $server->invoke('system.getCapabilities', []));
-        $this->assertContains('sample.types', $server->invoke('system.listMethods', []));
+        $capabilities = $server->invoke('system.getCapabilities', []);
+        $this->assertIsArray($capabilities);
+        $this->assertArrayHasKey('introspection', $capabilities);
+        $methods = $server->invoke('system.listMethods', []);
+        $this->assertIsArray($methods);
+        $this->assertContains('sample.types', $methods);
         $this->assertIsArray($server->invoke('system.methodSignature', ['sample.types']));
         $this->assertSame('Sample documentation', $server->invoke('system.methodHelp', ['sample.types']));
     }
@@ -101,6 +106,9 @@ class IntrospectionServerTest extends TestCase
 
 class IntrospectionServerTester extends \Dotclear\Helper\Network\XmlRpc\IntrospectionServer
 {
+    /**
+     * @param array<array-key, mixed> $signature
+     */
     public function register(string $method, callable $callback, array $signature, string $help = ''): void
     {
         $this->addCallback($method, $callback, $signature, $help);
@@ -111,6 +119,9 @@ class IntrospectionServerTester extends \Dotclear\Helper\Network\XmlRpc\Introspe
         return $this->call($method, $args);
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function signature(string $method): array
     {
         return $this->methodSignature($method);
