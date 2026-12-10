@@ -14,17 +14,60 @@ use Dotclear\Helper\Validator\Exception\SchemaException;
  */
 final class RuleChecker
 {
-    public const FLAG       = 'flag';           // bool
-    public const INT        = 'int';            // int
-    public const UINT       = 'uint';           // int >= 0
-    public const NUMBER     = 'number';         // int|float
-    public const INT_PAIR   = 'int_pair';       // [int, int]
-    public const NUMBER_PAIR = 'number_pair';   // [int|float, int|float]
-    public const LIST       = 'list';           // array
-    public const FILTERS    = 'filters';        // string|array<string|callable>
-    public const REGEX      = 'regex';          // valid PCRE pattern
-    public const IP         = 'ip';             // bool|'v4'|'v6'
-    public const URL        = 'url';            // bool|list<non-empty-string> (allowed schemes)
+    /**
+     * @var string FLAG bool
+     */
+    public const FLAG = 'flag';
+
+    /**
+     * @var string INT int
+     */
+    public const INT = 'int';
+
+    /**
+     * @var string  UINT int >= 0
+     */
+    public const UINT = 'uint';
+
+    /**
+     * @var string NUMBER int|float
+     */
+    public const NUMBER = 'number';
+
+    /**
+     * @var string INT_PAIR [int, int]
+     */
+    public const INT_PAIR = 'int_pair';
+
+    /**
+     * @var string NUMBER_PAIR [int|float, int|float]
+     */
+    public const NUMBER_PAIR = 'number_pair';
+
+    /**
+     * @var string LIST array
+     */
+    public const LIST = 'list';
+
+    /**
+     * @var string FILTERS string|array<string|callable>
+     */
+    public const FILTERS = 'filters';
+
+    /**
+     * @var string REGEX valid PCRE pattern
+     */
+    public const REGEX = 'regex';
+
+    /**
+     * @var string IP true|'v4'|'v6'
+     */
+    public const IP = 'ip';
+
+    /**
+     * @var string URL bool|list<non-empty-string> (allowed schemes)
+     */
+    public const URL = 'url';
 
     /**
      * @param array<string, mixed>                  $rules  The rules to check
@@ -63,7 +106,7 @@ final class RuleChecker
             self::INT         => is_int($value),
             self::UINT        => is_int($value) && $value >= 0,
             self::NUMBER      => is_int($value) || is_float($value),
-            self::INT_PAIR    => is_array($value) && array_is_list($value) && count($value) === 2 && is_int($value[0]) && is_int($value[1]) && $value[0] <= $value[1],
+            self::INT_PAIR    => is_array($value) && array_is_list($value) && count($value) === 2 && is_int($value[0]) && is_int($value[1]) && $value[0]                                                   <= $value[1],
             self::NUMBER_PAIR => is_array($value) && array_is_list($value) && count($value) === 2 && (is_int($value[0]) || is_float($value[0])) && (is_int($value[1]) || is_float($value[1])) && $value[0] <= $value[1],
             self::LIST        => is_array($value),
             self::FILTERS     => is_string($value) || is_array($value),
