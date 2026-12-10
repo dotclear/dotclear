@@ -22,7 +22,7 @@ class MediaFileTest extends TestCase
         // Nothing to really test here, waiting for getter/setter and may be other methods if any will be defined
 
         $file->media_id      = 13;
-        $file->media_dt      = (int) strtotime('now');
+        $file->media_dt      = strtotime('now');
         $file->media_dtstr   = \Dotclear\Helper\Date::str('%Y-%m-%d %H:%M', $file->media_dt);
         $file->media_icon    = 'icon';
         $file->media_image   = true;

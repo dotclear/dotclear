@@ -360,6 +360,7 @@ class FileTest extends TestCase
     {
         $file = new \Dotclear\Helper\File\File($this->root . DIRECTORY_SEPARATOR . 'valid.md', $this->root);
 
+        // @phpstan-ignore property.notFound (dynamic property tested on purpose, deprecated since PHP 8.2)
         $file->mySweetProperty = true;
 
         $this->assertTrue(
