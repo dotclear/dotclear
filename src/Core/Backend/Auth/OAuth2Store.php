@@ -275,6 +275,7 @@ class OAuth2Store extends Store
 
         if (isset($session['state'])
             && is_array($session['state'])
+            && isset($session['state'][$state])
             && is_string($session['state'][$state])
         ) {
             return $session['state'][$state];
