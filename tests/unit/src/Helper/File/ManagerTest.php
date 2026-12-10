@@ -146,6 +146,7 @@ namespace Dotclear\Tests\Helper\File {
     class ManagerTest extends TestCase
     {
         private string $root;
+
         private string $url;
 
         protected function setUp(): void
@@ -283,6 +284,7 @@ namespace Dotclear\Tests\Helper\File {
         {
             $manager = new \Dotclear\Helper\File\Manager($this->root, $this->url);
             $manager->chdir('sub');
+
             $current = fileperms($manager->getPwd());
 
             $this->assertTrue(
@@ -343,9 +345,9 @@ namespace Dotclear\Tests\Helper\File {
                 3,
                 count($manager->getFiles())
             );
-
             // Extract basenames
-            $dirs = $files = [];
+            $dirs = [];
+            $files = [];
             foreach ($manager->getDirs() as $dir) {
                 $dirs[] = $dir->relname;
             }
@@ -396,9 +398,9 @@ namespace Dotclear\Tests\Helper\File {
                 1,
                 count($manager->getFiles())
             );
-
             // Extract basenames
-            $dirs = $files = [];
+            $dirs = [];
+            $files = [];
             foreach ($manager->getDirs() as $dir) {
                 $dirs[] = $dir->basename;
             }
@@ -448,9 +450,9 @@ namespace Dotclear\Tests\Helper\File {
                 2,
                 count($manager->getFiles())
             );
-
             // Extract basenames
-            $dirs = $files = [];
+            $dirs = [];
+            $files = [];
             foreach ($manager->getDirs() as $dir) {
                 $dirs[] = $dir->relname;
             }
@@ -496,7 +498,7 @@ namespace Dotclear\Tests\Helper\File {
             foreach ($manager->getRootDirs() as $dir) {
                 $dirs[] = $dir->basename;
             }
-            usort($dirs, fn ($a, $b) => strcasecmp($a, $b));
+            usort($dirs, strcasecmp(...));
 
             $this->assertEquals(
                 [
@@ -708,6 +710,7 @@ namespace Dotclear\Tests\Helper\File {
             $manager->moveFile('hello.md', 'hello-clone.md');
 
             $manager->chdir('sub');
+
             $current = fileperms($manager->getPwd());
             chmod($manager->getPwd(), 0o500);
 

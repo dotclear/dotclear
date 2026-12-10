@@ -8,7 +8,7 @@ namespace Dotclear\Helper\File\Image {
 
     // Holds the mock callback
 
-    if (!\class_exists('Dotclear\Helper\File\Image\FunctionExistsMock')) {
+    if (!\class_exists(\Dotclear\Helper\File\Image\FunctionExistsMock::class)) {
         function function_exists(string $function): bool
         {
             return FunctionExistsMock::$callback instanceof Closure
@@ -76,7 +76,7 @@ namespace Dotclear\Helper\File\Image {
             : \imageavif($image, $file, $quality, $speed); // fallback to real function
     }
 
-    if (!\class_exists('Dotclear\Helper\File\Image\FunctionExistsMock')) {
+    if (!\class_exists(\Dotclear\Helper\File\Image\FunctionExistsMock::class)) {
         final class FunctionExistsMock
         {
             /**
