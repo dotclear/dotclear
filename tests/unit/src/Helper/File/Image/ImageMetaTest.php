@@ -10,30 +10,36 @@ namespace Dotclear\Helper\File\Image {
     if (!\class_exists('Dotclear\Helper\File\Image\FunctionExistsMock')) {
         function function_exists(string $function): bool
         {
-            return FunctionExistsMock::$callback
+            return FunctionExistsMock::$callback instanceof Closure
                 ? (FunctionExistsMock::$callback)($function)
                 : \function_exists($function); // fallback to real function
         }
     }
 
     /**
-     * @param  array<array-key, mixed>  &$image_info
+     * @param  array<array-key, mixed>|null  &$image_info
      *
      * @return array<array-key, mixed>|false
      */
     function getimagesize(string $filename, ?array &$image_info): array|false
     {
-        return GetImageSizeMock::$callback
-            ? (GetImageSizeMock::$callback)($filename, $image_info)
-            : \getimagesize($filename, $image_info); // fallback to real function
+        $info = $image_info;
+        $size = GetImageSizeMock::$callback instanceof Closure
+            ? (GetImageSizeMock::$callback)($filename, $info)
+            : \getimagesize($filename, $info); // fallback to real function
+        $image_info = is_array($info) ? $info : null;
+
+        return $size;
     }
 
     /**
+     * @param  resource|string  $file
+     *
      * @return array<array-key, mixed>|false
      */
     function exif_read_data(mixed $file, ?string $required_sections = null, bool $as_arrays = false, bool $read_thumbnail = false): array|false
     {
-        return ExifReadDataMock::$callback
+        return ExifReadDataMock::$callback instanceof Closure
             ? (ExifReadDataMock::$callback)($file, $required_sections, $as_arrays, $read_thumbnail)
             : \exif_read_data($file, $required_sections, $as_arrays, $read_thumbnail); // fallback to real function
     }
@@ -41,7 +47,14 @@ namespace Dotclear\Helper\File\Image {
     if (!\class_exists('Dotclear\Helper\File\Image\FunctionExistsMock')) {
         final class FunctionExistsMock
         {
+            /**
+             * @var null|Closure(string): bool
+             */
             public static ?Closure $callback = null;
+
+            /**
+             * @param  null|Closure(string): bool  $callback
+             */
             public static function set(?Closure $callback): void
             {
                 self::$callback = $callback;
@@ -51,7 +64,14 @@ namespace Dotclear\Helper\File\Image {
 
     final class GetImageSizeMock
     {
+        /**
+         * @var null|Closure(string, array<array-key, mixed>|null &): (array<array-key, mixed>|false)
+         */
         public static ?Closure $callback = null;
+
+        /**
+         * @param  null|Closure(string, array<array-key, mixed>|null &): (array<array-key, mixed>|false)  $callback
+         */
         public static function set(?Closure $callback): void
         {
             self::$callback = $callback;
@@ -60,7 +80,14 @@ namespace Dotclear\Helper\File\Image {
 
     final class ExifReadDataMock
     {
+        /**
+         * @var null|Closure(resource|string, ?string, bool, bool): (array<array-key, mixed>|false)
+         */
         public static ?Closure $callback = null;
+
+        /**
+         * @param  null|Closure(resource|string, ?string, bool, bool): (array<array-key, mixed>|false)  $callback
+         */
         public static function set(?Closure $callback): void
         {
             self::$callback = $callback;
@@ -237,17 +264,17 @@ namespace Dotclear\Tests\Helper\File\Image {
             $this->expectException(Exception::class);
             $this->expectExceptionMessage('Unable to read file');
 
-            $meta = \Dotclear\Helper\File\Image\ImageMeta::readMeta(implode(DIRECTORY_SEPARATOR, [$this->root, 'none.jpg']));
+            \Dotclear\Helper\File\Image\ImageMeta::readMeta(implode(DIRECTORY_SEPARATOR, [$this->root, 'none.jpg']));
         }
 
         public function testNoMetadataAndEmptyXml(): void
         {
             $xmlFile = tempnam(sys_get_temp_dir(), 'dotclear-image-meta-');
             $this->assertNotFalse($xmlFile);
-            file_put_contents((string) $xmlFile, '<svg/>');
-            $xml = \Dotclear\Helper\File\Image\ImageMeta::readMeta((string) $xmlFile);
+            file_put_contents($xmlFile, '<svg/>');
+            $xml = \Dotclear\Helper\File\Image\ImageMeta::readMeta($xmlFile);
 
-            unlink((string) $xmlFile);
+            unlink($xmlFile);
 
             $this->assertNull($xml['Title']);
             $this->assertNull($xml['Description']);
@@ -338,7 +365,7 @@ namespace Dotclear\Tests\Helper\File\Image {
         public function testGetImageSizeDisabled(): void
         {
             // Mock getimagesize()
-            GetImageSizeMock::set(fn (string $function, &$image_info): bool => false);
+            GetImageSizeMock::set(fn (string $filename, ?array &$image_info): false => false);
 
             $meta = \Dotclear\Helper\File\Image\ImageMeta::readMeta(implode(DIRECTORY_SEPARATOR, [$this->root, 'img_exif_iptc.jpg']));
 
@@ -378,7 +405,7 @@ namespace Dotclear\Tests\Helper\File\Image {
         public function testExifReadDataError(): void
         {
             // Mock exif_read_data()
-            ExifReadDataMock::set(fn ($file, ?string $required_sections = null, bool $as_arrays = false, bool $read_thumbnail = false): bool => false);
+            ExifReadDataMock::set(fn (mixed $file, ?string $required_sections = null, bool $as_arrays = false, bool $read_thumbnail = false): false => false);
 
             $meta = \Dotclear\Helper\File\Image\ImageMeta::readMeta(implode(DIRECTORY_SEPARATOR, [$this->root, 'img_exif_iptc.jpg']));
 

@@ -11,7 +11,7 @@ namespace Dotclear\Helper\File\Image {
     if (!\class_exists('Dotclear\Helper\File\Image\FunctionExistsMock')) {
         function function_exists(string $function): bool
         {
-            return FunctionExistsMock::$callback
+            return FunctionExistsMock::$callback instanceof Closure
                 ? (FunctionExistsMock::$callback)($function)
                 : \function_exists($function); // fallback to real function
         }
@@ -19,42 +19,59 @@ namespace Dotclear\Helper\File\Image {
 
     function header(string $header, bool $replace = true, int $response_code = 0): void
     {
-        HeaderMock::$callback
-            ? (HeaderMock::$callback)($header, $replace, $response_code)
-            : \header($header, $replace, $response_code); // fallback to real function
+        if (HeaderMock::$callback instanceof Closure) {
+            (HeaderMock::$callback)($header, $replace, $response_code);
+        } else {
+            \header($header, $replace, $response_code); // fallback to real function
+        }
     }
 
+    /**
+     * @param  resource|string|null  $file
+     */
     function imagepng(GdImage $image, mixed $file = null, int $quality = -1, int $filters = -1): bool
     {
-        return ImagePngMock::$callback
+        return ImagePngMock::$callback instanceof Closure
             ? (ImagePngMock::$callback)($image, $file, $quality, $filters)
             : \imagepng($image, $file, $quality, $filters); // fallback to real function
     }
 
+    /**
+     * @param  resource|string|null  $file
+     */
     function imagejpeg(GdImage $image, mixed $file = null, int $quality = -1): bool
     {
-        return ImageJpegMock::$callback
+        return ImageJpegMock::$callback instanceof Closure
             ? (ImageJpegMock::$callback)($image, $file, $quality)
             : \imagejpeg($image, $file, $quality); // fallback to real function
     }
 
+    /**
+     * @param  resource|string|null  $file
+     */
     function imagegif(GdImage $image, mixed $file = null): bool
     {
-        return ImageGifMock::$callback
+        return ImageGifMock::$callback instanceof Closure
             ? (ImageGifMock::$callback)($image, $file)
             : \imagegif($image, $file); // fallback to real function
     }
 
+    /**
+     * @param  resource|string|null  $file
+     */
     function imagewebp(GdImage $image, mixed $file = null, int $quality = -1): bool
     {
-        return ImageWebpMock::$callback
+        return ImageWebpMock::$callback instanceof Closure
             ? (ImageWebpMock::$callback)($image, $file, $quality)
             : \imagewebp($image, $file, $quality); // fallback to real function
     }
 
+    /**
+     * @param  resource|string|null  $file
+     */
     function imageavif(GdImage $image, mixed $file = null, int $quality = -1, int $speed = -1): bool
     {
-        return ImageAvifMock::$callback
+        return ImageAvifMock::$callback instanceof Closure
             ? (ImageAvifMock::$callback)($image, $file, $quality, $speed)
             : \imageavif($image, $file, $quality, $speed); // fallback to real function
     }
@@ -62,7 +79,14 @@ namespace Dotclear\Helper\File\Image {
     if (!\class_exists('Dotclear\Helper\File\Image\FunctionExistsMock')) {
         final class FunctionExistsMock
         {
+            /**
+             * @var null|Closure(string): bool
+             */
             public static ?Closure $callback = null;
+
+            /**
+             * @param  null|Closure(string): bool  $callback
+             */
             public static function set(?Closure $callback): void
             {
                 self::$callback = $callback;
@@ -72,7 +96,14 @@ namespace Dotclear\Helper\File\Image {
 
     final class HeaderMock
     {
+        /**
+         * @var null|Closure(string, bool, int): void
+         */
         public static ?Closure $callback = null;
+
+        /**
+         * @param  null|Closure(string, bool, int): void  $callback
+         */
         public static function set(?Closure $callback): void
         {
             self::$callback = $callback;
@@ -81,7 +112,14 @@ namespace Dotclear\Helper\File\Image {
 
     final class ImagePngMock
     {
+        /**
+         * @var null|Closure(GdImage, resource|string|null, int, int): bool
+         */
         public static ?Closure $callback = null;
+
+        /**
+         * @param  null|Closure(GdImage, resource|string|null, int, int): bool  $callback
+         */
         public static function set(?Closure $callback): void
         {
             self::$callback = $callback;
@@ -90,7 +128,14 @@ namespace Dotclear\Helper\File\Image {
 
     final class ImageJpegMock
     {
+        /**
+         * @var null|Closure(GdImage, resource|string|null, int): bool
+         */
         public static ?Closure $callback = null;
+
+        /**
+         * @param  null|Closure(GdImage, resource|string|null, int): bool  $callback
+         */
         public static function set(?Closure $callback): void
         {
             self::$callback = $callback;
@@ -99,7 +144,14 @@ namespace Dotclear\Helper\File\Image {
 
     final class ImageGifMock
     {
+        /**
+         * @var null|Closure(GdImage, resource|string|null): bool
+         */
         public static ?Closure $callback = null;
+
+        /**
+         * @param  null|Closure(GdImage, resource|string|null): bool  $callback
+         */
         public static function set(?Closure $callback): void
         {
             self::$callback = $callback;
@@ -108,7 +160,14 @@ namespace Dotclear\Helper\File\Image {
 
     final class ImageWebpMock
     {
+        /**
+         * @var null|Closure(GdImage, resource|string|null, int): bool
+         */
         public static ?Closure $callback = null;
+
+        /**
+         * @param  null|Closure(GdImage, resource|string|null, int): bool  $callback
+         */
         public static function set(?Closure $callback): void
         {
             self::$callback = $callback;
@@ -117,7 +176,14 @@ namespace Dotclear\Helper\File\Image {
 
     final class ImageAvifMock
     {
+        /**
+         * @var null|Closure(GdImage, resource|string|null, int, int): bool
+         */
         public static ?Closure $callback = null;
+
+        /**
+         * @param  null|Closure(GdImage, resource|string|null, int, int): bool  $callback
+         */
         public static function set(?Closure $callback): void
         {
             self::$callback = $callback;
@@ -168,11 +234,9 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $tool->getW()
             );
 
-            $that = $this;
-
             // Mock header()
-            HeaderMock::set(function (string $header, bool $replace = true, int $response_code = 0) use ($that) {
-                $that->assertContains(
+            HeaderMock::set(function (string $header, bool $replace = true, int $response_code = 0): void {
+                $this->assertContains(
                     $header,
                     [
                         'Cache-Control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0',
@@ -182,11 +246,16 @@ namespace Dotclear\Tests\Helper\File\Image {
             });
 
             // Mock imagepng()
-            ImagePngMock::set(function (GdImage $image, $file = null, int $quality = -1, int $filters = -1) use ($that) {
-                $file ??= implode(DIRECTORY_SEPARATOR, [$that->root, 'output.png']);
+            ImagePngMock::set(
+                /**
+                 * @param  resource|string|null  $file
+                 */
+                function (GdImage $image, mixed $file = null, int $quality = -1, int $filters = -1): bool {
+                    $file ??= implode(DIRECTORY_SEPARATOR, [$this->root, 'output.png']);
 
-                return \imagepng($image, $file, $quality, $filters);
-            });
+                    return \imagepng($image, $file, $quality, $filters);
+                }
+            );
 
             $this->assertTrue(
                 $tool->output('png', implode(DIRECTORY_SEPARATOR, [$this->root, 'file.png']))
@@ -231,11 +300,9 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $tool->getW()
             );
 
-            $that = $this;
-
             // Mock header()
-            HeaderMock::set(function (string $header, bool $replace = true, int $response_code = 0) use ($that) {
-                $that->assertContains(
+            HeaderMock::set(function (string $header, bool $replace = true, int $response_code = 0): void {
+                $this->assertContains(
                     $header,
                     [
                         'Cache-Control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0',
@@ -245,11 +312,16 @@ namespace Dotclear\Tests\Helper\File\Image {
             });
 
             // Mock imagejpeg()
-            ImageJpegMock::set(function (GdImage $image, $file = null, int $quality = -1) use ($that) {
-                $file ??= implode(DIRECTORY_SEPARATOR, [$that->root, 'output.jpg']);
+            ImageJpegMock::set(
+                /**
+                 * @param  resource|string|null  $file
+                 */
+                function (GdImage $image, mixed $file = null, int $quality = -1): bool {
+                    $file ??= implode(DIRECTORY_SEPARATOR, [$this->root, 'output.jpg']);
 
-                return \imagejpeg($image, $file, $quality);
-            });
+                    return \imagejpeg($image, $file, $quality);
+                }
+            );
 
             $this->assertTrue(
                 $tool->output('jpg', implode(DIRECTORY_SEPARATOR, [$this->root, 'file.jpg']), 50)
@@ -294,11 +366,9 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $tool->getW()
             );
 
-            $that = $this;
-
             // Mock header()
-            HeaderMock::set(function (string $header, bool $replace = true, int $response_code = 0) use ($that) {
-                $that->assertContains(
+            HeaderMock::set(function (string $header, bool $replace = true, int $response_code = 0): void {
+                $this->assertContains(
                     $header,
                     [
                         'Cache-Control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0',
@@ -308,11 +378,16 @@ namespace Dotclear\Tests\Helper\File\Image {
             });
 
             // Mock imagegif()
-            ImageGifMock::set(function (GdImage $image, $file = null) use ($that) {
-                $file ??= implode(DIRECTORY_SEPARATOR, [$that->root, 'output.gif']);
+            ImageGifMock::set(
+                /**
+                 * @param  resource|string|null  $file
+                 */
+                function (GdImage $image, mixed $file = null): bool {
+                    $file ??= implode(DIRECTORY_SEPARATOR, [$this->root, 'output.gif']);
 
-                return \imagegif($image, $file);
-            });
+                    return \imagegif($image, $file);
+                }
+            );
 
             $this->assertTrue(
                 $tool->output('gif', implode(DIRECTORY_SEPARATOR, [$this->root, 'file.gif']))
@@ -357,11 +432,9 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $tool->getW()
             );
 
-            $that = $this;
-
             // Mock header()
-            HeaderMock::set(function (string $header, bool $replace = true, int $response_code = 0) use ($that) {
-                $that->assertContains(
+            HeaderMock::set(function (string $header, bool $replace = true, int $response_code = 0): void {
+                $this->assertContains(
                     $header,
                     [
                         'Cache-Control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0',
@@ -371,11 +444,16 @@ namespace Dotclear\Tests\Helper\File\Image {
             });
 
             // Mock imagewebp()
-            ImageWebpMock::set(function (GdImage $image, $file = null, int $quality = -1) use ($that) {
-                $file ??= implode(DIRECTORY_SEPARATOR, [$that->root, 'output.webp']);
+            ImageWebpMock::set(
+                /**
+                 * @param  resource|string|null  $file
+                 */
+                function (GdImage $image, mixed $file = null, int $quality = -1): bool {
+                    $file ??= implode(DIRECTORY_SEPARATOR, [$this->root, 'output.webp']);
 
-                return \imagewebp($image, $file, $quality);
-            });
+                    return \imagewebp($image, $file, $quality);
+                }
+            );
 
             $this->assertTrue(
                 $tool->output('webp', implode(DIRECTORY_SEPARATOR, [$this->root, 'file.webp']), 90)
@@ -420,11 +498,9 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $tool->getW()
             );
 
-            $that = $this;
-
             // Mock header()
-            HeaderMock::set(function (string $header, bool $replace = true, int $response_code = 0) use ($that) {
-                $that->assertContains(
+            HeaderMock::set(function (string $header, bool $replace = true, int $response_code = 0): void {
+                $this->assertContains(
                     $header,
                     [
                         'Cache-Control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0',
@@ -434,11 +510,16 @@ namespace Dotclear\Tests\Helper\File\Image {
             });
 
             // Mock imageavif()
-            ImageAvifMock::set(function (GdImage $image, $file = null, int $quality = -1, int $speed = -1) use ($that) {
-                $file ??= implode(DIRECTORY_SEPARATOR, [$that->root, 'output.avif']);
+            ImageAvifMock::set(
+                /**
+                 * @param  resource|string|null  $file
+                 */
+                function (GdImage $image, mixed $file = null, int $quality = -1, int $speed = -1): bool {
+                    $file ??= implode(DIRECTORY_SEPARATOR, [$this->root, 'output.avif']);
 
-                return \imageavif($image, $file, $quality, $speed);
-            });
+                    return \imageavif($image, $file, $quality, $speed);
+                }
+            );
 
             $this->assertTrue(
                 $tool->output('avif', implode(DIRECTORY_SEPARATOR, [$this->root, 'file.avif']), 90)
@@ -495,7 +576,7 @@ namespace Dotclear\Tests\Helper\File\Image {
             $this->expectException(Exception::class);
             $this->expectExceptionMessage('GD is not installed');
 
-            $tool = new \Dotclear\Helper\File\Image\ImageTools();
+            new \Dotclear\Helper\File\Image\ImageTools();
 
             // Unmock function_exists()
             FunctionExistsMock::set(null);
@@ -525,10 +606,10 @@ namespace Dotclear\Tests\Helper\File\Image {
                 (new ImageToolsTester())->allocate(1, 1);
             } finally {
                 FunctionExistsMock::set(null);
-                ini_set('memory_limit', (string) $limit);
+                ini_set('memory_limit', $limit);
             }
 
-            $this->assertSame((string) $limit, ini_get('memory_limit'));
+            $this->assertSame($limit, ini_get('memory_limit'));
         }
 
         public function testUnsupportedOutputAndPixelResize(): void
