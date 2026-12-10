@@ -156,6 +156,7 @@ class ModulesTest extends TestCase
         $dependent = new ModuleDefine('another');
         $dependent->set('requires', [['dependency']]);
         $dependent->set('state', ModuleDefine::STATE_ENABLED);
+
         $modules->checkDependencies($dependent);
         $this->assertStringContainsString('disabled', $dependent->getMissing()['dependency']);
 
@@ -340,6 +341,7 @@ class ModulesTest extends TestCase
         file_put_contents($failureRoot . '/_install.php', "<?php\nthrow new RuntimeException('install failed');\n");
         $modules->add('failed', $failureRoot, ['name' => 'Failed', 'version' => '1.0']);
         $modules->throwOnInstall = true;
+
         $message = '';
         $this->assertFalse($modules->installModule('failed', $message));
         $this->assertSame('install failed', $message);

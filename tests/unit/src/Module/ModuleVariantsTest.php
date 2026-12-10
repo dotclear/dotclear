@@ -117,6 +117,7 @@ class ModuleVariantsTest extends TestCase
             ->set('root', $themeRoot);
         $themes->addDefinition($define);
         $themes->setThemePath($this->temporaryDirectory);
+
         $define->set('state', ModuleDefine::STATE_ENABLED);
         $themes->loadNsFile('original', 'upgrade');
         $themes->loadNsFile('unknown', 'public');

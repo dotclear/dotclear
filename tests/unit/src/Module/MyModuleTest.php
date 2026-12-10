@@ -20,11 +20,9 @@ class FixtureMyModule extends MyModule
 
     protected static function define(): ModuleDefine
     {
-        if (self::$definition === null) {
-            self::$definition = (new ModuleDefine('fixture'))
-            ->set('name', 'Fixture')
-            ->set('root', '/tmp/fixture-module');
-        }
+        self::$definition ??= (new ModuleDefine('fixture'))
+        ->set('name', 'Fixture')
+        ->set('root', '/tmp/fixture-module');
 
         return self::$definition;
     }

@@ -11,8 +11,11 @@ use PHPUnit\Framework\TestCase;
 class FixtureStoreReader extends StoreReader
 {
     public bool $fetchSucceeds = true;
+
     public int $responseStatus = 200;
+
     public string $responseContent = '<modules/>';
+
     public int $fetchCount = 0;
 
     /**
@@ -103,6 +106,7 @@ class StoreReaderTest extends TestCase
         $reader->setForce(false);
 
         $reader->responseContent = '<modules><module id="sample"><name>Sample</name><version>1.0</version></module></modules>';
+
         $parsed = $reader->parse('https://repository.example.test/dcstore.xml');
         $this->assertInstanceOf(StoreParser::class, $parsed);
         $this->assertSame(['sample'], array_map(static fn ($define): string => $define->getId(), $parsed->getDefines()));
@@ -185,6 +189,7 @@ class StoreReaderTest extends TestCase
         $reader->setCacheDir($this->cacheDirectory);
         $reader->setCacheTTL('1 minute');
         $reader->fetchSucceeds = false;
+
         $cached = $reader->parse($url);
         $this->assertInstanceOf(StoreParser::class, $cached);
         $this->assertSame('cached', $cached->getDefines()[0]->getId());
