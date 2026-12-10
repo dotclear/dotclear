@@ -5,13 +5,27 @@ declare(strict_types=1);
 namespace Dotclear\Helper\Validator\Type;
 
 use ArrayObject;
+use Closure;
 use InvalidArgumentException;
 
 /**
  * Valide une des entrées $_FILES (super globale).
  */
-final class UploadedFileValidator implements TypeInterface
+final readonly class UploadedFileValidator implements TypeInterface
 {
+    /**
+     * @var Closure(string): bool
+     */
+    private Closure $uploadVerifier;
+
+    /**
+     * @param Closure(string): bool|null $uploadVerifier Replaces the native upload check, primarily for tests.
+     */
+    public function __construct(?Closure $uploadVerifier = null)
+    {
+        $this->uploadVerifier = $uploadVerifier ?? is_uploaded_file(...);
+    }
+
     public function validate(
         mixed $value,
         mixed $default = null,
@@ -70,11 +84,11 @@ final class UploadedFileValidator implements TypeInterface
             throw new InvalidArgumentException('Invalid uploaded file error code');
         }
 
-        if (!is_uploaded_file($value['tmp_name'])) {
+        if (!(($this->uploadVerifier)($value['tmp_name']))) {
             throw new InvalidArgumentException('Invalid uploaded file');
         }
 
-        // Applique les règles
+        // Applique les règles de validation
 
         /**
          * @var array{name: string, type: string, size: int, tmp_name: string, error?: int, full_path: string}  $file

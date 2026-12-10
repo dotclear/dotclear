@@ -199,6 +199,31 @@ final class StringValidatorTest extends TestCase
         $this->assertSame('hello', $result);
     }
 
+    public function testFilterRuleRunsBeforeValidationRulesAndReturnsFilteredValue(): void
+    {
+        $result = $this->validator->validate(
+            '  HELLO  ',
+            null,
+            [
+                'filter'     => ['trim', 'strtolower'],
+                'in'         => ['hello'],
+                'not_empty'  => true,
+                'max_length' => 5,
+            ]
+        );
+
+        $this->assertSame('hello', $result);
+    }
+
+    public function testFilterRuleRejectsNonStringResult(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Expected string value');
+        $this->validator->validate('hello', null, [
+            'filter' => [static fn (mixed $value): int => is_string($value) ? 1 : 0],
+        ]);
+    }
+
     public function testEmptyStringWithNotEmptyRule(): void
     {
         $result = $this->validator->validate('', null, ['not_empty' => false]);

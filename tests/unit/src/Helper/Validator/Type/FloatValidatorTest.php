@@ -143,6 +143,64 @@ final class FloatValidatorTest extends TestCase
         $this->assertSame(0.0, $result);
     }
 
+    public function testFilterRuleRunsBeforeValidationRules(): void
+    {
+        $result = $this->validator->validate(
+            1.5,
+            null,
+            [
+                'filter' => [static fn (mixed $value): float => is_float($value) ? $value * 2 : 0.0],
+                'min'    => 3.0,
+                'in'     => [3.0],
+            ]
+        );
+
+        $this->assertSame(3.0, $result);
+    }
+
+    public function testNumericStringThatOverflowsToInfinityIsRejected(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Expected finite float value');
+        $this->validator->validate('1e9999');
+    }
+
+    public function testOutputFilterReturningNonFloatIsRejected(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Expected float value after filtering');
+        $this->validator->validate(1.5, null, [], [
+            static fn (mixed $value): int => is_float($value) ? 2 : 0,
+        ]);
+    }
+
+    public function testOutputFilterReturningInfiniteFloatIsRejected(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Expected finite float value');
+        $this->validator->validate(1.5, null, [], [
+            static fn (mixed $value): float => INF,
+        ]);
+    }
+
+    public function testFilterRuleRejectsNonFloatResult(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Expected float value after filtering');
+        $this->validator->validate(1.5, null, [
+            'filter' => [static fn (mixed $value): int => is_float($value) ? 2 : 0],
+        ]);
+    }
+
+    public function testFilterRuleRejectsInfiniteFloatResult(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Expected finite float value');
+        $this->validator->validate(1.5, null, [
+            'filter' => [static fn (mixed $value): float => INF],
+        ]);
+    }
+
     public function testInfiniteFloatIsRejected(): void
     {
         $this->expectException(InvalidArgumentException::class);

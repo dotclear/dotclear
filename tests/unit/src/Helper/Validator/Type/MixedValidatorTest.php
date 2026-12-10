@@ -167,4 +167,18 @@ final class MixedValidatorTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->validator->validate(42, null, ['not_in' => [42, 43, 44]]);
     }
+
+    public function testFilterRuleRunsBeforeMixedRulesAndReturnsFilteredValue(): void
+    {
+        $result = $this->validator->validate(
+            'HELLO',
+            null,
+            [
+                'filter' => ['strtolower'],
+                'in'     => ['hello'],
+            ]
+        );
+
+        $this->assertSame('hello', $result);
+    }
 }

@@ -152,6 +152,20 @@ final class ArrayValidatorTest extends TestCase
         $this->assertSame(['hello', 'world'], $result);
     }
 
+    public function testFilterRuleRunsBeforeArrayRulesAndReturnsFilteredValues(): void
+    {
+        $result = $this->validator->validate(
+            ['A', 'B'],
+            null,
+            [
+                'filter' => ['strtolower'],
+                'in'     => ['a', 'b'],
+            ]
+        );
+
+        $this->assertSame(['a', 'b'], $result);
+    }
+
     public function testArrayObjectWithRules(): void
     {
         $input  = new ArrayObject(['a', 'b', 'c']);

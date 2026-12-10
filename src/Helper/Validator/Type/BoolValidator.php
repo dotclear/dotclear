@@ -53,19 +53,17 @@ final class BoolValidator implements TypeInterface
             throw new InvalidArgumentException('Expected boolean value');
         }
 
-        // Applique les filtres
+        // Applique les règles de validation
+        $boolValue = $this->applyRules($boolValue, $rules);
+
+        // Applique les filtres de sortie
         /** @var array<string|callable> $filters */
         $result = FilterManager::apply($boolValue, $filters);
         if (!is_bool($result)) {
             throw new InvalidArgumentException('Expected boolean value after filtering');
         }
 
-        $boolValue = $result;
-
-        // Applique les règles
-        $this->applyRules($boolValue, $rules);
-
-        return $boolValue;
+        return $result;
     }
 
     /**
@@ -73,8 +71,21 @@ final class BoolValidator implements TypeInterface
      *
      * @param array<string, mixed> $rules
      */
-    private function applyRules(bool $value, array $rules): void
+    private function applyRules(bool $value, array $rules): bool
     {
+        // Règle filter : applique des filtres au préalable
+        if (isset($rules['filter']) && (is_array($rules['filter']) || is_string($rules['filter']))) {
+            /** @var string|array<string|callable> $filters */
+            $filters = $rules['filter'];
+
+            /** @var array<string|callable> $filters */
+            $result = FilterManager::apply($value, $filters);
+            if (!is_bool($result)) {
+                throw new InvalidArgumentException('Expected boolean value after filtering');
+            }
+            $value = $result;
+        }
+
         // Règle true_only: doit être vrai
         if (isset($rules['true_only']) && $rules['true_only'] === true && !$value) {
             throw new InvalidArgumentException('Value must be true');
@@ -84,5 +95,7 @@ final class BoolValidator implements TypeInterface
         if (isset($rules['false_only']) && $rules['false_only'] === true && $value) {
             throw new InvalidArgumentException('Value must be false');
         }
+
+        return $value;
     }
 }

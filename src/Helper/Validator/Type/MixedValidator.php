@@ -20,13 +20,13 @@ final class MixedValidator implements TypeInterface
     ): mixed {
         $result = $value ?? $default;
 
-        // Applique les filtres
+        // Applique les règles de validation
+        $result = $this->applyRules($result, $rules);
+
+        // Applique les filtres de sortie
         if ($filters !== []) {
             $result = FilterManager::apply($result, $filters);
         }
-
-        // Applique les règles
-        $this->applyRules($result, $rules);
 
         return $result;
     }
@@ -36,8 +36,17 @@ final class MixedValidator implements TypeInterface
      *
      * @param array<string, mixed> $rules
      */
-    private function applyRules(mixed $value, array $rules): void
+    private function applyRules(mixed $value, array $rules): mixed
     {
+        // Règle filter : applique des filtres au préalable
+        if (isset($rules['filter']) && (is_array($rules['filter']) || is_string($rules['filter']))) {
+            /** @var string|array<string|callable> $filters */
+            $filters = $rules['filter'];
+
+            /** @var array<string|callable> $filters */
+            $value = FilterManager::apply($value, $filters);
+        }
+
         // Règle in : valeur doit être dans une liste
         if (isset($rules['in']) && is_array($rules['in']) && $value !== null) {
             $inList = $rules['in'];
@@ -63,5 +72,7 @@ final class MixedValidator implements TypeInterface
                 );
             }
         }
+
+        return $value;
     }
 }

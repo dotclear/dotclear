@@ -7,6 +7,7 @@ namespace Dotclear\Helper\Validator;
 use ArrayObject;
 use Dotclear\Helper\Validator\Exception\ValidationException;
 use Dotclear\Helper\Validator\Type\StringValidator;
+use Dotclear\Helper\Validator\Type\TypeInterface;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 
@@ -724,14 +725,14 @@ final class ValidatorTest extends TestCase
         $validator->validate();
     }
 
-    public function testFiltersAreAppliedBeforeRules(): void
+    public function testFiltersAreAppliedAfterRules(): void
     {
         $validator = Validator::create(
             [
                 'name' => [
                     'type'    => 'string',
                     'filters' => ['trim'],
-                    'rules'   => ['max_length' => 5],
+                    'rules'   => ['max_length' => 15],
                 ],
             ],
             ['name' => '  test  ']
@@ -832,5 +833,198 @@ final class ValidatorTest extends TestCase
 
         $result = $validator->validate();
         $this->assertSame('JOHN', $result['name']);
+    }
+
+    public function testFromSuperGlobalSupportsEverySourceAndRequestFallback(): void
+    {
+        $original = [
+            'GET'     => $_GET,
+            'POST'    => $_POST,
+            'REQUEST' => $_REQUEST,
+            'COOKIE'  => $_COOKIE,
+            'SERVER'  => $_SERVER,
+            'FILES'   => $_FILES,
+            'ENV'     => $_ENV,
+        ];
+
+        try {
+            $_GET     = ['source' => 'get'];
+            $_POST    = ['source' => 'post'];
+            $_REQUEST = ['source' => 'request'];
+            $_COOKIE  = ['source' => 'cookie'];
+            $_SERVER  = ['source' => 'server'];
+            $_FILES   = ['source' => 'files'];
+            $_ENV     = ['source' => 'env'];
+
+            foreach ([
+                'GET'    => 'get',
+                'POST'   => 'post',
+                'COOKIE' => 'cookie',
+                'SERVER' => 'server',
+                'FILES'  => 'files',
+                'ENV'    => 'env',
+                'OTHER'  => 'request',
+            ] as $source => $expected) {
+                $validator = Validator::fromSuperGlobal(
+                    ['source' => ['type' => 'string']],
+                    $source
+                );
+
+                $this->assertSame($expected, $validator->getString('source'));
+            }
+        } finally {
+            $_GET     = $original['GET'];
+            $_POST    = $original['POST'];
+            $_REQUEST = $original['REQUEST'];
+            $_COOKIE  = $original['COOKIE'];
+            $_SERVER  = $original['SERVER'];
+            $_FILES   = $original['FILES'];
+            $_ENV     = $original['ENV'];
+        }
+    }
+
+    public function testGetAfterSafeValidationThrowsForInvalidField(): void
+    {
+        $validator = Validator::create(
+            ['age' => ['type' => 'int']],
+            ['age' => 'not-an-int']
+        );
+
+        $result = $validator->validateSafe();
+        $this->assertArrayHasKey('age', $result['errors']);
+
+        $this->expectException(ValidationException::class);
+        $validator->get('age');
+    }
+
+    public function testTypedGettersRejectValuesOfTheWrongRuntimeType(): void
+    {
+        $identity = new class implements TypeInterface {
+            public function validate(
+                mixed $value,
+                mixed $default = null,
+                array $rules = [],
+                array $filters = []
+            ): mixed {
+                return $value;
+            }
+        };
+
+        $validator = Validator::create(
+            [
+                'string' => ['type' => 'string', 'validator' => $identity],
+                'int'    => ['type' => 'int', 'validator' => $identity],
+                'float'  => ['type' => 'float', 'validator' => $identity],
+                'bool'   => ['type' => 'bool', 'validator' => $identity],
+                'array'  => ['type' => 'array', 'validator' => $identity],
+            ],
+            [
+                'string' => 42,
+                'int'    => '42',
+                'float'  => 42,
+                'bool'   => 1,
+                'array'  => 'not-array',
+            ]
+        );
+
+        $validator->validate();
+
+        foreach ([
+            'string' => fn () => $validator->getString('string'),
+            'int'    => fn () => $validator->getInt('int'),
+            'float'  => fn () => $validator->getFloat('float'),
+            'bool'   => fn () => $validator->getBool('bool'),
+            'array'  => fn () => $validator->getArray('array'),
+        ] as $type => $getter) {
+            try {
+                $getter();
+                $this->fail(sprintf('Expected %s getter to reject invalid runtime type', $type));
+            } catch (InvalidArgumentException $exception) {
+                $this->assertStringContainsString('did not return', $exception->getMessage());
+            }
+        }
+    }
+
+    public function testToArrayObjectReturnsExistingArrayObject(): void
+    {
+        $validator = Validator::createAsArrayObject(
+            ['name' => ['type' => 'string']],
+            ['name' => 'John']
+        );
+        $validated = $validator->validate();
+
+        $this->assertSame($validated, $validator->toArrayObject());
+    }
+
+    public function testConversionsBeforeValidationReturnEmptyContainers(): void
+    {
+        $validator = Validator::create(['name' => ['type' => 'string']]);
+
+        $this->assertSame([], $validator->toArray());
+        $this->assertSame([], $validator->toArrayObject()->getArrayCopy());
+    }
+
+    public function testNullValueUsesConfiguredDefault(): void
+    {
+        $validator = Validator::create(
+            ['count' => ['type' => 'int', 'default' => 7]],
+            ['count' => null]
+        );
+
+        $this->assertSame(7, $validator->getInt('count'));
+    }
+
+    public function testAbsentOptionalFieldWithoutDefaultResolvesToNull(): void
+    {
+        $validator = Validator::create(
+            ['name' => ['type' => 'string']],
+            []
+        );
+
+        $this->assertNull($validator->getString('name', true));
+    }
+
+    public function testInvalidCustomDefaultIsPreservedAndReported(): void
+    {
+        $rejectInvalidValues = new class implements TypeInterface {
+            public function validate(
+                mixed $value,
+                mixed $default = null,
+                array $rules = [],
+                array $filters = []
+            ): mixed {
+                if ($value === 'invalid' || $value === 'invalid-default') {
+                    throw new InvalidArgumentException('Custom value rejected');
+                }
+
+                return $value;
+            }
+        };
+
+        $validator = Validator::create(
+            [
+                'value' => [
+                    'type'      => 'string',
+                    'default'   => 'invalid-default',
+                    'validator' => $rejectInvalidValues,
+                ],
+            ],
+            ['value' => 'invalid']
+        );
+
+        $result = $validator->validateSafe();
+        $this->assertSame('invalid-default', $result['validated']['value']);
+        $this->assertSame('Custom value rejected', $result['errors']['value']);
+    }
+
+    public function testRequiredArrayRejectsEmptyArray(): void
+    {
+        $validator = Validator::create(
+            ['items' => ['type' => 'array', 'required' => true]],
+            ['items' => []]
+        );
+
+        $this->expectException(ValidationException::class);
+        $validator->validate();
     }
 }

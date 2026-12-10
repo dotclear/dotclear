@@ -34,8 +34,8 @@ final class IntValidator implements TypeInterface
                 throw new InvalidArgumentException('Expected integer value');
             }
 
-            $digits = ltrim($matches[2], '0');
-            $digits = $digits === '' ? '0' : $digits;
+            $digits     = ltrim($matches[2], '0');
+            $digits     = $digits === '' ? '0' : $digits;
             $normalized = ($matches[1] === '-' ? '-' : '') . $digits;
 
             $validated = filter_var($normalized, FILTER_VALIDATE_INT);
@@ -48,19 +48,17 @@ final class IntValidator implements TypeInterface
             throw new InvalidArgumentException('Expected integer value');
         }
 
-        // Applique les filtres
+        // Applique les règles de validation
+        $intValue = $this->applyRules($intValue, $rules);
+
+        // Applique les filtres de sortie
         /** @var array<string|callable> $filters */
         $result = FilterManager::apply($intValue, $filters);
         if (!is_int($result)) {
             throw new InvalidArgumentException('Expected integer value after filtering');
         }
 
-        $intValue = $result;
-
-        // Applique les règles
-        $this->applyRules($intValue, $rules);
-
-        return $intValue;
+        return $result;
     }
 
     /**
@@ -68,8 +66,22 @@ final class IntValidator implements TypeInterface
      *
      * @param array<string, mixed> $rules
      */
-    private function applyRules(int $value, array $rules): void
+    private function applyRules(int $value, array $rules): int
     {
+        // Règle filter : applique des filtres au préalable
+        if (isset($rules['filter']) && (is_array($rules['filter']) || is_string($rules['filter']))) {
+            /** @var string|array<string|callable> $filters */
+            $filters = $rules['filter'];
+
+            /** @var array<string|callable> $filters */
+            $result = FilterManager::apply($value, $filters);
+            if (!is_int($result)) {
+                throw new InvalidArgumentException('Expected integer value after filtering');
+            }
+
+            $value = $result;
+        }
+
         // Règle in : valeur doit être dans une liste
         if (isset($rules['in']) && is_array($rules['in'])) {
             $inList = $rules['in'];
@@ -119,5 +131,7 @@ final class IntValidator implements TypeInterface
                 );
             }
         }
+
+        return $value;
     }
 }

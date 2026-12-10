@@ -50,6 +50,11 @@ final class IntValidatorTest extends TestCase
         $this->assertSame(5, $this->validator->validate(" \t5\n "));
     }
 
+    public function testWhitespaceOnlyStringUsesDefault(): void
+    {
+        $this->assertSame(9, $this->validator->validate('   ', 9));
+    }
+
     public function testValidateWithDefault(): void
     {
         $result = $this->validator->validate(null, 10);
@@ -196,6 +201,30 @@ final class IntValidatorTest extends TestCase
     {
         $result = $this->validator->validate('-42');
         $this->assertSame(-42, $result);
+    }
+
+    public function testFilterRuleRunsBeforeValidationRules(): void
+    {
+        $result = $this->validator->validate(
+            2,
+            null,
+            [
+                'filter' => [static fn (mixed $value): int => is_int($value) ? $value * 5 : 0],
+                'min'    => 10,
+                'in'     => [10],
+            ]
+        );
+
+        $this->assertSame(10, $result);
+    }
+
+    public function testFilterRuleRejectsNonIntegerResult(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Expected integer value after filtering');
+        $this->validator->validate(5, null, [
+            'filter' => [static fn (mixed $value): string => '5'],
+        ]);
     }
 
     public function testFilterCanChangeTypeToCompatibleInteger(): void

@@ -123,6 +123,29 @@ final class BoolValidatorTest extends TestCase
         $this->validator->validate(true, false, ['false_only' => true]);
     }
 
+    public function testFilterRuleRunsBeforeBooleanRulesAndReturnsFilteredValue(): void
+    {
+        $result = $this->validator->validate(
+            false,
+            null,
+            [
+                'filter'    => [static fn (mixed $value): bool => $value === false],
+                'true_only' => true,
+            ]
+        );
+
+        $this->assertTrue($result);
+    }
+
+    public function testFilterRuleRejectsNonBooleanResult(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Expected boolean value after filtering');
+        $this->validator->validate(false, null, [
+            'filter' => [static fn (mixed $value): int => is_bool($value) ? 1 : 0],
+        ]);
+    }
+
     public function testFilterCanChangeTypeToCompatibleBoolean(): void
     {
         $result = $this->validator->validate(1, null, [], [

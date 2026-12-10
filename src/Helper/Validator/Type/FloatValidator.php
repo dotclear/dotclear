@@ -36,7 +36,10 @@ final class FloatValidator implements TypeInterface
             throw new InvalidArgumentException('Expected float value');
         }
 
-        // Applique les filtres
+        // Applique les règles de validation
+        $floatValue = $this->applyRules($floatValue, $rules);
+
+        // Applique les filtres de sortie
         /** @var array<string|callable> $filters */
         $result = FilterManager::apply($floatValue, $filters);
         if (!is_float($result)) {
@@ -48,9 +51,6 @@ final class FloatValidator implements TypeInterface
             throw new InvalidArgumentException('Expected finite float value');
         }
 
-        // Applique les règles
-        $this->applyRules($floatValue, $rules);
-
         return $floatValue;
     }
 
@@ -59,8 +59,25 @@ final class FloatValidator implements TypeInterface
      *
      * @param array<string, mixed> $rules
      */
-    private function applyRules(float $value, array $rules): void
+    private function applyRules(float $value, array $rules): float
     {
+        // Règle filter : applique des filtres au préalable
+        if (isset($rules['filter']) && (is_array($rules['filter']) || is_string($rules['filter']))) {
+            /** @var string|array<string|callable> $filters */
+            $filters = $rules['filter'];
+
+            /** @var array<string|callable> $filters */
+            $result = FilterManager::apply($value, $filters);
+            if (!is_float($result)) {
+                throw new InvalidArgumentException('Expected float value after filtering');
+            }
+
+            $value = $result;
+            if (!is_finite($value)) {
+                throw new InvalidArgumentException('Expected finite float value');
+            }
+        }
+
         // Règle in : valeur doit être dans une liste
         if (isset($rules['in']) && is_array($rules['in'])) {
             $inList = $rules['in'];
@@ -110,5 +127,7 @@ final class FloatValidator implements TypeInterface
                 );
             }
         }
+
+        return $value;
     }
 }

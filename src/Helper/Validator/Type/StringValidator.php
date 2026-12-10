@@ -18,10 +18,6 @@ final class StringValidator implements TypeInterface
         array $rules = [],
         array $filters = []
     ): mixed {
-        if (isset($rules['not_empty']) && $this->isTruthy($rules['not_empty']) && $value === '') {
-            throw new InvalidArgumentException('String cannot be empty');
-        }
-
         if ($value === null) {
             return $default;
         }
@@ -32,16 +28,16 @@ final class StringValidator implements TypeInterface
 
         $stringValue = (string) $value;
 
-        // Applique les filtres
+        // Applique les règles de validation
+        $stringValue = $this->applyRules($stringValue, $rules);
+
+        // Applique les filtres de sortie
         /** @var array<string|callable> $filters */
         $result = FilterManager::apply($stringValue, $filters);
 
         if (!is_string($result)) {
             throw new InvalidArgumentException('Expected string value');
         }
-
-        // Applique les règles après les filtres
-        $this->applyRules($result, $rules);
 
         return $result;
     }
@@ -51,8 +47,22 @@ final class StringValidator implements TypeInterface
      *
      * @param array<string, mixed> $rules
      */
-    private function applyRules(string $value, array $rules): void
+    private function applyRules(string $value, array $rules): string
     {
+        // Règle filter : applique des filtres au préalable
+        if (isset($rules['filter']) && (is_array($rules['filter']) || is_string($rules['filter']))) {
+            /** @var string|array<string|callable> $filters */
+            $filters = $rules['filter'];
+
+            /** @var array<string|callable> $filters */
+            $result = FilterManager::apply($value, $filters);
+            if (!is_string($result)) {
+                throw new InvalidArgumentException('Expected string value');
+            }
+
+            $value = $result;
+        }
+
         // Règle in : valeur doit être dans une liste
         if (isset($rules['in']) && is_array($rules['in'])) {
             $inList = $rules['in'];
@@ -147,6 +157,8 @@ final class StringValidator implements TypeInterface
                 throw new InvalidArgumentException('Invalid IP address format');
             }
         }
+
+        return $value;
     }
 
     /**

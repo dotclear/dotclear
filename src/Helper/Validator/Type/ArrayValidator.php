@@ -31,7 +31,10 @@ final class ArrayValidator implements TypeInterface
             throw new InvalidArgumentException('Expected array value');
         }
 
-        // Applique les filtres à chaque élément du tableau
+        // Applique les règles de validation
+        $arrayValue = $this->applyRules($arrayValue, $rules);
+
+        // Applique les filtres de sortie à chaque élément du tableau
         if ($filters !== []) {
             /** @var array<array-key, mixed> $arrayValue */
             $arrayValue = array_map(
@@ -39,9 +42,6 @@ final class ArrayValidator implements TypeInterface
                 $arrayValue
             );
         }
-
-        // Applique les règles après les filtres
-        $this->applyRules($arrayValue, $rules);
 
         return $arrayValue;
     }
@@ -51,9 +51,23 @@ final class ArrayValidator implements TypeInterface
      *
      * @param array<array-key, mixed> $value
      * @param array<string, mixed> $rules
+     *
+     * @return array<array-key, mixed>
      */
-    private function applyRules(array $value, array $rules): void
+    private function applyRules(array $value, array $rules): array
     {
+        // Règle filter : applique des filtres au préalable
+        if (isset($rules['filter']) && (is_array($rules['filter']) || is_string($rules['filter']))) {
+            /** @var string|array<string|callable> $filters */
+            $filters = $rules['filter'];
+
+            /** @var array<array-key, mixed> $value */
+            $value = array_map(
+                fn ($item): mixed => FilterManager::apply($item, $filters),
+                $value
+            );
+        }
+
         // Règle in : valeur doit être dans une liste (pour le tableau lui-même)
         if (isset($rules['in']) && is_array($rules['in'])) {
             // Pour un tableau, on vérifie si chaque élément est dans la liste
@@ -108,5 +122,7 @@ final class ArrayValidator implements TypeInterface
                 );
             }
         }
+
+        return $value;
     }
 }
