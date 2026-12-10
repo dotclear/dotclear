@@ -8,26 +8,23 @@ use Dotclear\Helper\Html\Html;
 use Dotclear\Helper\Validator\Exception\SchemaException;
 
 /**
- * Gestionnaire de filtres pour la validation
+ * Filter manager for validation
  *
- * Les filtres se rangent en trois familles :
+ * Filters come in three kinds:
  *
- * - filtres de normalisation (trim, strtolower, strtoupper, mb_strtolower) : ils nettoient
- *   la valeur saisie sans dépendre de l'endroit où elle sera utilisée, on peut les appliquer
- *   en entrée sans risque ;
- * - filtres de retrait du balisage (strip_tags, html_clean) : ils suppriment du texte (tout ce
- *   qui ressemble à une balise, par exemple « a <b » devient « a ») et ne sont pas un
- *   échappement : la valeur doit quand même être échappée à l'affichage ;
- * - filtres de sortie (htmlspecialchars, urlencode, rawurlencode) :
- *   ils préparent la valeur pour un contexte précis (HTML, URL). Appliqués en entrée, la valeur
- *   stockée est déjà transformée : elle sera encodée deux fois si on l'échappe à nouveau à
- *   l'affichage, et mal encodée si elle sert dans un autre contexte (texte brut, JSON, SQL…).
- *   À réserver aux valeurs utilisées tout de suite dans ce seul contexte ; sinon, valider en
- *   entrée et échapper à la sortie (Html::escapeHTML(), Html::escapeURL(), etc.).
+ * - normalisation filters (trim, strtolower, strtoupper, mb_strtolower): they clean the input
+ *   value whatever it will be used for, they are safe to apply on input;
+ * - markup removal filters (strip_tags, html_clean): they remove text (anything looking like
+ *   a tag, e.g. "a <b" becomes "a ") and are not an escaping: the value must still be escaped
+ *   on output;
+ * - output filters (htmlspecialchars, urlencode, rawurlencode): they prepare the value for a
+ *   given context (HTML, URL). Applied on input, the stored value is already transformed: it is
+ *   double encoded if escaped again on output, and wrongly encoded if used in another context
+ *   (plain text, JSON, SQL…). Keep them for values used right away in that single context;
+ *   otherwise validate on input and escape on output (Html::escapeHTML(), Html::escapeURL(), etc.).
  *
- * Il n'y a volontairement pas de filtre addslashes : il ne protège d'aucune injection
- * (SQL, HTML ou JavaScript). Pour la base de données, utiliser les requêtes préparées ou
- * l'échappement du gestionnaire de base de données.
+ * There is deliberately no addslashes filter: it protects against no injection (SQL, HTML or
+ * JavaScript). For the database, use prepared statements or the database handler escaping.
  */
 final class FilterManager
 {
@@ -49,14 +46,14 @@ final class FilterManager
     ];
 
     /**
-     * Liste des filtres
+     * Filters
      *
      * @var array<string, FilterInterface|callable>
      */
     private static array $filters = [];
 
     /**
-     * Initialise les filtres par défaut
+     * Initializes the default filters
      */
     private static function initializeFilters(): void
     {
@@ -123,12 +120,12 @@ final class FilterManager
     }
 
     /**
-     * Applique un ou plusieurs filtres à une valeur
+     * Applies one or more filters to a value
      *
-     * @param mixed                         $value      Valeur à filtrer
-     * @param string|array<string|callable> $filters    Filtre(s) à appliquer
+     * @param mixed                         $value      Value to filter
+     * @param string|array<string|callable> $filters    Filter(s) to apply
      *
-     * @return mixed Valeur filtrée
+     * @return mixed Filtered value
      */
     public static function apply(mixed $value, string|array $filters): mixed
     {
@@ -163,17 +160,17 @@ final class FilterManager
     }
 
     /**
-     * Ajoute un filtre personnalisé
+     * Adds a custom filter
      *
-     * @param string                    $name   Nom du filtre
+     * @param string                    $name   Filter name
      * @param FilterInterface|callable  $filter Instance de FilterInterface ou callable
      */
     public static function addFilter(string $name, FilterInterface|callable $filter): void
     {
         self::initializeFilters();
 
-        // Un filtre existant n'est jamais remplacé : un plugin ne doit pas pouvoir changer
-        // en silence le comportement d'un filtre utilisé par le cœur ou par un autre plugin.
+        // An existing filter is never replaced: a plugin must not be able to silently change
+        // the behaviour of a filter used by the core or by another plugin.
         if (isset(self::$filters[$name])) {
             throw new SchemaException(sprintf('Filter "%s" already exists and cannot be replaced', $name));
         }
@@ -182,13 +179,13 @@ final class FilterManager
     }
 
     /**
-     * Supprime un filtre
+     * Removes a filter
      */
     public static function removeFilter(string $name): void
     {
         self::initializeFilters();
 
-        // Les filtres natifs ne peuvent pas être retirés (sinon on pourrait les remplacer)
+        // Built-in filters cannot be removed (otherwise they could be replaced)
         if (in_array($name, self::BUILTIN_FILTERS, true)) {
             throw new SchemaException(sprintf('Built-in filter "%s" cannot be removed', $name));
         }
@@ -197,7 +194,7 @@ final class FilterManager
     }
 
     /**
-     * Vérifie si un filtre existe
+     * Checks whether a filter exists
      */
     public static function hasFilter(string $name): bool
     {
@@ -207,7 +204,7 @@ final class FilterManager
     }
 
     /**
-     * Récupère la liste des filtres disponibles
+     * Gets the list of available filters
      *
      * @return array<int, string>
      */

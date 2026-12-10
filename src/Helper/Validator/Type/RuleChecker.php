@@ -7,10 +7,10 @@ namespace Dotclear\Helper\Validator\Type;
 use Dotclear\Helper\Validator\Exception\SchemaException;
 
 /**
- * Vérifie les règles d'un schéma avant validation.
+ * Checks the rules of a schema before validation.
  *
- * Une règle inconnue (faute de frappe) ou une valeur de règle mal typée
- * lève une SchemaException au lieu d'être ignorée sans rien dire.
+ * An unknown rule (typo) or a badly typed rule value
+ * throws a SchemaException instead of being silently ignored.
  */
 final class RuleChecker
 {

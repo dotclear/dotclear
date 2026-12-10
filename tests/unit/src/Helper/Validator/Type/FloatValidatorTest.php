@@ -32,6 +32,26 @@ final class FloatValidatorTest extends TestCase
         $this->assertSame(-2.5, $this->validator->validate('-2.5'));
     }
 
+    public function testValidateDecimalComma(): void
+    {
+        $this->assertSame(1.5, $this->validator->validate('1,5'));
+        $this->assertSame(-0.25, $this->validator->validate('-0,25'));
+        $this->assertSame(0.5, $this->validator->validate(',5'));
+        $this->assertSame(3.14, $this->validator->validate(' 3,14 '));
+    }
+
+    public function testDecimalCommaWithThousandsSeparatorIsRejected(): void
+    {
+        foreach (['1,234.5', '1.234,5', '1,2,3', '1,'] as $value) {
+            try {
+                $this->validator->validate($value);
+                $this->fail(sprintf('Expected "%s" to be rejected', $value));
+            } catch (InvalidArgumentException $exception) {
+                $this->assertSame('Expected float value', $exception->getMessage());
+            }
+        }
+    }
+
     public function testValidateInteger(): void
     {
         $result = $this->validator->validate(42);

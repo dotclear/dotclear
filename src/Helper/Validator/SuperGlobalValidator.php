@@ -7,17 +7,17 @@ namespace Dotclear\Helper\Validator;
 use ArrayObject;
 
 /**
- * Validateur spécialisé pour les superglobals ($_GET, $_POST, etc.)
+ * Validator for superglobals ($_GET, $_POST, etc.)
  *
  * @phpstan-import-type TSchema from Validator
  */
 final class SuperGlobalValidator extends Validator
 {
     /**
-     * Crée un validateur pour $_GET
+     * Creates a validator for $_GET
      *
      * @param TSchema   $schema
-     * @param bool      $asArrayObject  Force le retour en ArrayObject
+     * @param bool      $asArrayObject  Forces an ArrayObject result
      */
     public static function fromGET(
         array $schema,
@@ -34,10 +34,10 @@ final class SuperGlobalValidator extends Validator
     }
 
     /**
-     * Crée un validateur pour $_POST
+     * Creates a validator for $_POST
      *
      * @param TSchema   $schema
-     * @param bool      $asArrayObject  Force le retour en ArrayObject
+     * @param bool      $asArrayObject  Forces an ArrayObject result
      */
     public static function fromPOST(
         array $schema,
@@ -54,10 +54,10 @@ final class SuperGlobalValidator extends Validator
     }
 
     /**
-     * Crée un validateur pour $_REQUEST
+     * Creates a validator for $_REQUEST
      *
      * @param TSchema   $schema
-     * @param bool      $asArrayObject  Force le retour en ArrayObject
+     * @param bool      $asArrayObject  Forces an ArrayObject result
      */
     public static function fromREQUEST(
         array $schema,
@@ -74,10 +74,10 @@ final class SuperGlobalValidator extends Validator
     }
 
     /**
-     * Crée un validateur pour $_COOKIE
+     * Creates a validator for $_COOKIE
      *
      * @param TSchema   $schema
-     * @param bool      $asArrayObject  Force le retour en ArrayObject
+     * @param bool      $asArrayObject  Forces an ArrayObject result
      */
     public static function fromCOOKIE(
         array $schema,
@@ -94,10 +94,10 @@ final class SuperGlobalValidator extends Validator
     }
 
     /**
-     * Crée un validateur pour $_SERVER
+     * Creates a validator for $_SERVER
      *
      * @param TSchema   $schema
-     * @param bool      $asArrayObject  Force le retour en ArrayObject
+     * @param bool      $asArrayObject  Forces an ArrayObject result
      */
     public static function fromSERVER(
         array $schema,
@@ -114,10 +114,10 @@ final class SuperGlobalValidator extends Validator
     }
 
     /**
-     * Crée un validateur pour $_FILES
+     * Creates a validator for $_FILES
      *
      * @param TSchema   $schema
-     * @param bool      $asArrayObject  Force le retour en ArrayObject
+     * @param bool      $asArrayObject  Forces an ArrayObject result
      */
     public static function fromFILES(
         array $schema,
@@ -134,10 +134,10 @@ final class SuperGlobalValidator extends Validator
     }
 
     /**
-     * Crée un validateur pour $_ENV
+     * Creates a validator for $_ENV
      *
      * @param TSchema   $schema
-     * @param bool      $asArrayObject  Force le retour en ArrayObject
+     * @param bool      $asArrayObject  Forces an ArrayObject result
      */
     public static function fromENV(
         array $schema,
@@ -154,7 +154,7 @@ final class SuperGlobalValidator extends Validator
     }
 
     /**
-     * Crée un validateur pour un ArrayObject existant
+     * Creates a validator for an existing ArrayObject
      *
      * @param TSchema                       $schema
      * @param ArrayObject<string, mixed>    $data

@@ -9,7 +9,7 @@ use InvalidArgumentException;
 use Dotclear\Helper\Validator\Filter\FilterManager;
 
 /**
- * Validateur pour les array et ArrayObject
+ * Array and ArrayObject validator
  */
 final class ArrayValidator implements TypeInterface
 {
@@ -37,13 +37,13 @@ final class ArrayValidator implements TypeInterface
         } elseif ($value instanceof ArrayObject) {
             $arrayValue = $value->getArrayCopy();
         } else {
-            throw new InvalidArgumentException('Expected array value');
+            throw new InvalidArgumentException(__('Expected array value'));
         }
 
-        // Applique les règles de validation
+        // Applies the validation rules
         $arrayValue = $this->applyRules($arrayValue, $rules);
 
-        // Applique les filtres de sortie à chaque élément du tableau
+        // Applies the output filters to each item of the array
         if ($filters !== []) {
             /** @var array<array-key, mixed> $arrayValue */
             $arrayValue = array_map(
@@ -56,7 +56,7 @@ final class ArrayValidator implements TypeInterface
     }
 
     /**
-     * Applique les règles de validation
+     * Applies the validation rules
      *
      * @param array<array-key, mixed> $value
      * @param array<string, mixed> $rules
@@ -65,7 +65,7 @@ final class ArrayValidator implements TypeInterface
      */
     private function applyRules(array $value, array $rules): array
     {
-        // Règle filter : applique des filtres au préalable
+        // Rule filter: applies filters first
         if (isset($rules['filter']) && (is_array($rules['filter']) || is_string($rules['filter']))) {
             /** @var string|array<string|callable> $filters */
             $filters = $rules['filter'];
@@ -77,15 +77,15 @@ final class ArrayValidator implements TypeInterface
             );
         }
 
-        // Règle in : valeur doit être dans une liste (pour le tableau lui-même)
+        // Rule in: value must be in a list (for the array itself)
         if (isset($rules['in']) && is_array($rules['in'])) {
-            // Pour un tableau, on vérifie si chaque élément est dans la liste
+            // For an array, each item must be in the list
             $inList = $rules['in'];
             foreach ($value as $item) {
                 if (!in_array($item, $inList, true)) {
                     throw new InvalidArgumentException(
                         sprintf(
-                            'All array items must be one of: %s',
+                            __('All array items must be one of: %s'),
                             implode(', ', ValueToString::convertArray($inList))
                         )
                     );
@@ -93,14 +93,14 @@ final class ArrayValidator implements TypeInterface
             }
         }
 
-        // Règle not_in : valeur ne doit PAS être dans une liste
+        // Rule not_in: value must NOT be in a list
         if (isset($rules['not_in']) && is_array($rules['not_in'])) {
             $notInList = $rules['not_in'];
             foreach ($value as $item) {
                 if (in_array($item, $notInList, true)) {
                     throw new InvalidArgumentException(
                         sprintf(
-                            'Array items must not be one of: %s',
+                            __('Array items must not be one of: %s'),
                             implode(', ', ValueToString::convertArray($notInList))
                         )
                     );
@@ -108,26 +108,26 @@ final class ArrayValidator implements TypeInterface
             }
         }
 
-        // Rgèle min_count : le tableau doit avoir un nb minimum d'éléments
+        // Rule min_count: the array must have a minimum number of items
         if (isset($rules['min_count']) && is_int($rules['min_count']) && count($value) < $rules['min_count']) {
             throw new InvalidArgumentException(
-                sprintf('Array must have at least %d elements', $rules['min_count'])
+                sprintf(__('Array must have at least %d elements'), $rules['min_count'])
             );
         }
 
-        // Rgèle max_count : le tableau doit avoir un nb amximum d'éléments
+        // Rule max_count: the array must have a maximum number of items
         if (isset($rules['max_count']) && is_int($rules['max_count']) && count($value) > $rules['max_count']) {
             throw new InvalidArgumentException(
-                sprintf('Array must have at most %d elements', $rules['max_count'])
+                sprintf(__('Array must have at most %d elements'), $rules['max_count'])
             );
         }
 
-        // Rgèle count : le tableau doit avoir un nb d'éléments compris entre deux bornes (comprises)
+        // Rule count: the number of items must be between two bounds (inclusive)
         if (isset($rules['count']) && is_array($rules['count']) && count($rules['count']) === 2) {
             [$min, $max] = $rules['count'];
             if (is_int($min) && is_int($max) && (count($value) < $min || count($value) > $max)) {
                 throw new InvalidArgumentException(
-                    sprintf('Array must have between %d and %d elements', $min, $max)
+                    sprintf(__('Array must have between %d and %d elements'), $min, $max)
                 );
             }
         }

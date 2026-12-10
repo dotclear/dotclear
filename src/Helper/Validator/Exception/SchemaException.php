@@ -7,11 +7,11 @@ namespace Dotclear\Helper\Validator\Exception;
 use LogicException;
 
 /**
- * Exception levée lorsque le schéma de validation est invalide (erreur de programmation).
+ * Exception thrown when the validation schema is invalid (programming error).
  *
- * Contrairement à ValidationException, elle ne concerne pas les données validées :
- * règle inconnue, valeur de règle mal typée, type de validateur inconnu…
- * Elle n'est donc jamais transformée en erreur de champ.
+ * Unlike ValidationException, it is not about the validated data:
+ * unknown rule, badly typed rule value, unknown validator type…
+ * So it is never turned into a field error.
  */
 final class SchemaException extends LogicException
 {

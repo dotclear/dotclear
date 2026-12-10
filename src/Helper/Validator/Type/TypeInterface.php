@@ -5,21 +5,21 @@ declare(strict_types=1);
 namespace Dotclear\Helper\Validator\Type;
 
 /**
- * Interface de base pour les validateurs de type
+ * Base interface of type validators
  */
 interface TypeInterface
 {
     /**
-     * Valide et convertit une valeur
+     * Validates and converts a value
      *
-     * @param mixed                     $value      Valeur à valider
-     * @param mixed                     $default    Valeur par défaut si non définie
-     * @param array<string, mixed>      $rules      Règles de validation (ex: ['min' => 0, 'max' => 100])
-     * @param array<string|callable>    $filters    Filtres à appliquer (ex: ['trim', 'strip_tags'])
+     * @param mixed                     $value      Value to validate
+     * @param mixed                     $default    Default value if not defined
+     * @param array<string, mixed>      $rules      Validation rules (e.g. ['min' => 0, 'max' => 100])
+     * @param array<string|callable>    $filters    Filters to apply (e.g. ['trim', 'strip_tags'])
      *
-     * @return mixed Valeur validée et filtrée
+     * @return mixed Validated and filtered value
      *
-     * @throws \InvalidArgumentException Si la validation échoue
+     * @throws \InvalidArgumentException If validation fails
      */
     public function validate(
         mixed $value,

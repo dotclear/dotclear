@@ -8,7 +8,7 @@ use InvalidArgumentException;
 use Dotclear\Helper\Validator\Filter\FilterManager;
 
 /**
- * Validateur par défaut pour les types non spécifiés
+ * Default validator for unspecified types
  */
 final class MixedValidator implements TypeInterface
 {
@@ -29,10 +29,10 @@ final class MixedValidator implements TypeInterface
 
         $result = $value ?? $default;
 
-        // Applique les règles de validation
+        // Applies the validation rules
         $result = $this->applyRules($result, $rules);
 
-        // Applique les filtres de sortie
+        // Applies the output filters
         if ($filters !== []) {
             $result = FilterManager::apply($result, $filters);
         }
@@ -41,13 +41,13 @@ final class MixedValidator implements TypeInterface
     }
 
     /**
-     * Applique les règles de validation
+     * Applies the validation rules
      *
      * @param array<string, mixed> $rules
      */
     private function applyRules(mixed $value, array $rules): mixed
     {
-        // Règle filter : applique des filtres au préalable
+        // Rule filter: applies filters first
         if (isset($rules['filter']) && (is_array($rules['filter']) || is_string($rules['filter']))) {
             /** @var string|array<string|callable> $filters */
             $filters = $rules['filter'];
@@ -56,26 +56,26 @@ final class MixedValidator implements TypeInterface
             $value = FilterManager::apply($value, $filters);
         }
 
-        // Règle in : valeur doit être dans une liste
+        // Rule in: value must be in a list
         if (isset($rules['in']) && is_array($rules['in']) && $value !== null) {
             $inList = $rules['in'];
             if (!in_array($value, $inList, true)) {
                 throw new InvalidArgumentException(
                     sprintf(
-                        'Value must be one of: %s',
+                        __('Value must be one of: %s'),
                         implode(', ', ValueToString::convertArray($inList))
                     )
                 );
             }
         }
 
-        // Règle not_in : valeur ne doit PAS être dans une liste
+        // Rule not_in: value must NOT be in a list
         if (isset($rules['not_in']) && is_array($rules['not_in']) && $value !== null) {
             $notInList = $rules['not_in'];
             if (in_array($value, $notInList, true)) {
                 throw new InvalidArgumentException(
                     sprintf(
-                        'Value must not be one of: %s',
+                        __('Value must not be one of: %s'),
                         implode(', ', ValueToString::convertArray($notInList))
                     )
                 );

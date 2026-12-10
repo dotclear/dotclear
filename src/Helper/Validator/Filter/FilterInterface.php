@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace Dotclear\Helper\Validator\Filter;
 
 /**
- * Interface de base pour les filtres
+ * Base interface of filters
  */
 interface FilterInterface
 {
     /**
-     * Applique le filtre à une valeur
+     * Applies the filter to a value
      *
-     * @param mixed $value Valeur à filtrer
+     * @param mixed $value Value to filter
      *
-     * @return mixed Valeur filtrée
+     * @return mixed Filtered value
      */
     public function apply(mixed $value): mixed;
 }

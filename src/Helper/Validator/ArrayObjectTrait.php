@@ -7,12 +7,12 @@ namespace Dotclear\Helper\Validator;
 use ArrayObject;
 
 /**
- * Trait pour gérer la compatibilité entre ArrayObject et array
+ * Trait handling compatibility between ArrayObject and array
  */
 trait ArrayObjectTrait
 {
     /**
-     * Vérifie si la valeur est un ArrayObject
+     * Checks whether the value is an ArrayObject
      */
     protected static function isArrayObject(mixed $value): bool
     {
@@ -20,7 +20,7 @@ trait ArrayObjectTrait
     }
 
     /**
-     * Accède à une valeur dans ArrayObject ou array
+     * Gets a value from an ArrayObject or an array
      *
      * @param array<string, mixed>|ArrayObject<string, mixed> $data
      */
@@ -30,7 +30,7 @@ trait ArrayObjectTrait
     }
 
     /**
-     * Définit une valeur dans ArrayObject ou array
+     * Sets a value in an ArrayObject or an array
      *
      * @param array<string, mixed>|ArrayObject<string, mixed> $data
      */
@@ -48,7 +48,7 @@ trait ArrayObjectTrait
     }
 
     /**
-     * Vérifie si une clé existe dans ArrayObject ou array
+     * Checks whether a key exists in an ArrayObject or an array
      *
      * @param array<string, mixed>|ArrayObject<string, mixed> $data
      */

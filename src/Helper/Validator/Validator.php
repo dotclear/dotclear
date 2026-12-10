@@ -11,10 +11,10 @@ use Dotclear\Helper\Validator\Type\TypeInterface;
 use InvalidArgumentException;
 
 /**
- * Validateur générique
+ * Generic validator
  *
- * Permet de valider et filtrer des données selon un schéma défini.
- * Supporte les ArrayObject et les array.
+ * Validates and filters data against a schema.
+ * Supports both ArrayObject and array.
  *
  * @phpstan-type TSchema array<string, array{type?: string, default?: mixed, required?: bool, nullable?: bool, validator?: TypeInterface, rules?: array<string, mixed>, filters?: array<string|callable>}>
  */
@@ -33,19 +33,19 @@ class Validator
     private array $errors = [];
 
     /**
-     * Liste des validateurs typés
+     * Typed validators
      *
      * @var array<string, TypeInterface>
      */
     private static array $typeValidators = [];
 
     /**
-     * @var bool true si les données d'entrée étaient un ArrayObject
+     * @var bool true if the input data was an ArrayObject
      */
     private bool $inputWasArrayObject;
 
     /**
-     * Ne pas utiliser directement, mais plutôt ::create()
+     * Do not use directly, use ::create() instead
      *
      * @param TSchema                                           $schema
      * @param array<string, mixed>|ArrayObject<string, mixed>   $data
@@ -69,7 +69,7 @@ class Validator
     }
 
     /**
-     * Nouveau validateur depuis un tableau superglobals
+     * New validator from a superglobal array
      *
      * @param TSchema   $schema
      * @param string    $source SUPER_GLOBAL constante
@@ -94,7 +94,7 @@ class Validator
     }
 
     /**
-     * Crée un validateur qui retourne un ArrayObject
+     * Creates a validator that returns an ArrayObject
      *
      * @param TSchema                                           $schema
      * @param array<string, mixed>|ArrayObject<string, mixed>   $data
@@ -110,7 +110,7 @@ class Validator
     }
 
     /**
-     * Valide toutes les données selon le schema
+     * Validates all data against the schema
      *
      * @return array<string, mixed>|ArrayObject<string, mixed>
      *
@@ -146,7 +146,7 @@ class Validator
     }
 
     /**
-     * Valide et retourne toutes les données (sans exception)
+     * Validates and returns all data (without exception)
      *
      * @return array{validated: array<string, mixed>|ArrayObject<string, mixed>, errors: array<string, string>}
      */
@@ -171,9 +171,9 @@ class Validator
     }
 
     /**
-     * Récupère une valeur validée
+     * Gets a validated value
      *
-     * @throws ValidationException Si la validation échoue
+     * @throws ValidationException If validation fails
      */
     public function get(string $name): mixed
     {
@@ -200,14 +200,14 @@ class Validator
     }
 
     /**
-     * Récupère une chaîne validée.
+     * Gets a validated string.
      *
-     * @param bool $null_allowed True si null est autorisé en retour
+     * @param bool $null_allowed True if null may be returned
      *
      * @return ($null_allowed is true ? string|null : string)
      *
-     * @throws ValidationException Si la validation échoue
-     * @throws InvalidArgumentException Si le type est incorrect ou que null n'est pas autorisé
+     * @throws ValidationException If validation fails
+     * @throws InvalidArgumentException If the type is wrong or null is not allowed
      */
     public function getString(string $name, bool $null_allowed = false): ?string
     {
@@ -222,7 +222,7 @@ class Validator
     /**
      * Alias de getString().
      *
-     * @param bool $null_allowed True si null est autorisé en retour
+     * @param bool $null_allowed True if null may be returned
      *
      * @return ($null_allowed is true ? string|null : string)
      */
@@ -232,14 +232,14 @@ class Validator
     }
 
     /**
-     * Récupère un entier validé.
+     * Gets a validated integer.
      *
-     * @param bool $null_allowed True si null est autorisé en retour
+     * @param bool $null_allowed True if null may be returned
      *
      * @return ($null_allowed is true ? int|null : int)
      *
-     * @throws ValidationException Si la validation échoue
-     * @throws InvalidArgumentException Si le type est incorrect ou que null n'est pas autorisé
+     * @throws ValidationException If validation fails
+     * @throws InvalidArgumentException If the type is wrong or null is not allowed
      */
     public function getInt(string $name, bool $null_allowed = false): ?int
     {
@@ -252,14 +252,14 @@ class Validator
     }
 
     /**
-     * Récupère un nombre flottant validé.
+     * Gets a validated float.
      *
-     * @param bool $null_allowed True si null est autorisé en retour
+     * @param bool $null_allowed True if null may be returned
      *
      * @return ($null_allowed is true ? float|null : float)
      *
-     * @throws ValidationException Si la validation échoue
-     * @throws InvalidArgumentException Si le type est incorrect ou que null n'est pas autorisé
+     * @throws ValidationException If validation fails
+     * @throws InvalidArgumentException If the type is wrong or null is not allowed
      */
     public function getFloat(string $name, bool $null_allowed = false): ?float
     {
@@ -272,14 +272,14 @@ class Validator
     }
 
     /**
-     * Récupère un booléen validé.
+     * Gets a validated boolean.
      *
-     * @param bool $null_allowed True si null est autorisé en retour
+     * @param bool $null_allowed True if null may be returned
      *
      * @return ($null_allowed is true ? bool|null : bool)
      *
-     * @throws ValidationException Si la validation échoue
-     * @throws InvalidArgumentException Si le type est incorrect ou que null n'est pas autorisé
+     * @throws ValidationException If validation fails
+     * @throws InvalidArgumentException If the type is wrong or null is not allowed
      */
     public function getBool(string $name, bool $null_allowed = false): ?bool
     {
@@ -292,14 +292,14 @@ class Validator
     }
 
     /**
-     * Récupère un tableau validé.
+     * Gets a validated array.
      *
-     * @param bool $null_allowed True si null est autorisé en retour
+     * @param bool $null_allowed True if null may be returned
      *
      * @return ($null_allowed is true ? array<array-key, mixed>|null : array<array-key, mixed>)
      *
-     * @throws ValidationException Si la validation échoue
-     * @throws InvalidArgumentException Si le type est incorrect ou que null n'est pas autorisé
+     * @throws ValidationException If validation fails
+     * @throws InvalidArgumentException If the type is wrong or null is not allowed
      */
     public function getArray(string $name, bool $null_allowed = false): ?array
     {
@@ -312,7 +312,7 @@ class Validator
     }
 
     /**
-     * Récupère une valeur avec une valeur par défaut si non définie
+     * Gets a value, or a fallback if it is not defined
      */
     public function getOr(string $name, mixed $default = null): mixed
     {
@@ -328,7 +328,7 @@ class Validator
     }
 
     /**
-     * Récupère toutes les valeurs validées
+     * Gets all validated values
      *
      * @return array<string, mixed>|ArrayObject<string, mixed>
      */
@@ -345,7 +345,7 @@ class Validator
     }
 
     /**
-     * Vérifie si un champ a des erreurs
+     * Checks whether a field has errors
      */
     public function hasErrors(?string $name = null): bool
     {
@@ -357,7 +357,7 @@ class Validator
     }
 
     /**
-     * Récupère les erreurs
+     * Gets the errors
      *
      * @return array<string, string>|array{}
      */
@@ -371,7 +371,7 @@ class Validator
     }
 
     /**
-     * Retourne true si les données d'entrée étaient un ArrayObject
+     * Returns true if the input data was an ArrayObject
      */
     public function isArrayObjectOutput(): bool
     {
@@ -379,7 +379,7 @@ class Validator
     }
 
     /**
-     * Force le type de sortie (ArrayObject ou array)
+     * Forces the output type (ArrayObject or array)
      */
     public function setArrayObjectOutput(bool $asArrayObject): void
     {
@@ -387,7 +387,7 @@ class Validator
     }
 
     /**
-     * Convertit le résultat en array
+     * Converts the result to an array
      *
      * @return array<string, mixed>
      */
@@ -404,7 +404,7 @@ class Validator
     }
 
     /**
-     * Convertit le résultat en ArrayObject
+     * Converts the result to an ArrayObject
      *
      * @return ArrayObject<string, mixed>
      */
@@ -441,13 +441,13 @@ class Validator
     }
 
     /**
-     * Valide un champ individuel
+     * Validates a single field
      *
      * @param array<string, mixed> $config
      */
     private function validateField(string $name, array $config): mixed
     {
-        // Récupère la valeur depuis les données
+        // Gets the value from the data
         $hasValue = self::hasKey($this->data, $name);
         $value    = self::getValue($this->data, $name);
 
@@ -468,18 +468,18 @@ class Validator
         }
 
         if ($required && (!$hasValue || $this->isEmptyRequiredValue($value))) {
-            throw new InvalidArgumentException("Field '$name' is required");
+            throw new InvalidArgumentException(sprintf(__("Field '%s' is required"), $name));
         }
 
         if ($hasValue && $value === null) {
             if (array_key_exists('default', $config)) {
                 $value = $default;
             } else {
-                throw new InvalidArgumentException("Field '$name' cannot be null");
+                throw new InvalidArgumentException(sprintf(__("Field '%s' cannot be null"), $name));
             }
         }
 
-        // Une valeur absente utilise la valeur par défaut, puis passe par les filtres et règles.
+        // A missing value uses the default value, then goes through filters and rules.
         if (!$hasValue) {
             if (array_key_exists('default', $config)) {
                 $value = $default;
@@ -488,7 +488,7 @@ class Validator
             }
         }
 
-        // Utilise le validateur personnalisé si fourni
+        // Uses the custom validator if given
         if (isset($config['validator']) && $config['validator'] instanceof TypeInterface) {
             return $config['validator']->validate($value, $default, $rules, $filters);
         }
@@ -500,7 +500,7 @@ class Validator
     }
 
     /**
-     * Valide une valeur par défaut comme les autres valeurs du schéma.
+     * Validates a default value like any other value of the schema.
      *
      * @param array<string, mixed> $config
      */
@@ -533,7 +533,7 @@ class Validator
     }
 
     /**
-     * Récupère ou crée un validateur de type
+     * Gets or creates a type validator
      */
     private function getTypeValidator(string $type): TypeInterface
     {
@@ -558,11 +558,11 @@ class Validator
     }
 
     /**
-     * Ajoute un validateur de type personnalisé
+     * Adds a custom type validator
      */
     public static function addTypeValidator(string $type, TypeInterface $validator): void
     {
-        // Un type existant (natif ou déjà ajouté) n'est jamais remplacé
+        // An existing type (built-in or already added) is never replaced
         if (isset(self::$typeValidators[$type]) || self::isBuiltinType($type)) {
             throw new SchemaException("Validator type '$type' already exists and cannot be replaced");
         }
@@ -571,7 +571,7 @@ class Validator
     }
 
     /**
-     * Retire un validateur de type personnalisé (les types natifs ne peuvent pas être retirés)
+     * Removes a custom type validator (built-in types cannot be removed)
      */
     public static function removeTypeValidator(string $type): void
     {
@@ -583,7 +583,7 @@ class Validator
     }
 
     /**
-     * Indique si le type est un type natif (classe Type\<Type>Validator)
+     * Tells whether the type is a built-in one (Type\<Type>Validator class)
      */
     private static function isBuiltinType(string $type): bool
     {

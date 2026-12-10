@@ -8,7 +8,7 @@ use InvalidArgumentException;
 use Dotclear\Helper\Validator\Filter\FilterManager;
 
 /**
- * Validateur pour les entiers
+ * Integer validator
  */
 final class IntValidator implements TypeInterface
 {
@@ -40,7 +40,7 @@ final class IntValidator implements TypeInterface
             }
 
             if (preg_match('/\A([+-]?)([0-9]+)\z/', $integer, $matches) !== 1) {
-                throw new InvalidArgumentException('Expected integer value');
+                throw new InvalidArgumentException(__('Expected integer value'));
             }
 
             $digits     = ltrim($matches[2], '0');
@@ -49,35 +49,35 @@ final class IntValidator implements TypeInterface
 
             $validated = filter_var($normalized, FILTER_VALIDATE_INT);
             if ($validated === false) {
-                throw new InvalidArgumentException('Expected integer value');
+                throw new InvalidArgumentException(__('Expected integer value'));
             }
 
             $intValue = $validated;
         } else {
-            throw new InvalidArgumentException('Expected integer value');
+            throw new InvalidArgumentException(__('Expected integer value'));
         }
 
-        // Applique les règles de validation
+        // Applies the validation rules
         $intValue = $this->applyRules($intValue, $rules);
 
-        // Applique les filtres de sortie
+        // Applies the output filters
         /** @var array<string|callable> $filters */
         $result = FilterManager::apply($intValue, $filters);
         if (!is_int($result)) {
-            throw new InvalidArgumentException('Expected integer value after filtering');
+            throw new InvalidArgumentException(__('Expected integer value after filtering'));
         }
 
         return $result;
     }
 
     /**
-     * Applique les règles de validation
+     * Applies the validation rules
      *
      * @param array<string, mixed> $rules
      */
     private function applyRules(int $value, array $rules): int
     {
-        // Règle filter : applique des filtres au préalable
+        // Rule filter: applies filters first
         if (isset($rules['filter']) && (is_array($rules['filter']) || is_string($rules['filter']))) {
             /** @var string|array<string|callable> $filters */
             $filters = $rules['filter'];
@@ -85,58 +85,58 @@ final class IntValidator implements TypeInterface
             /** @var array<string|callable> $filters */
             $result = FilterManager::apply($value, $filters);
             if (!is_int($result)) {
-                throw new InvalidArgumentException('Expected integer value after filtering');
+                throw new InvalidArgumentException(__('Expected integer value after filtering'));
             }
 
             $value = $result;
         }
 
-        // Règle in : valeur doit être dans une liste
+        // Rule in: value must be in a list
         if (isset($rules['in']) && is_array($rules['in'])) {
             $inList = $rules['in'];
             if (!in_array($value, $inList, true)) {
                 throw new InvalidArgumentException(
                     sprintf(
-                        'Value must be one of: %s',
+                        __('Value must be one of: %s'),
                         implode(', ', ValueToString::convertArray($inList))
                     )
                 );
             }
         }
 
-        // Règle not_in : valeur ne doit PAS être dans une liste
+        // Rule not_in: value must NOT be in a list
         if (isset($rules['not_in']) && is_array($rules['not_in'])) {
             $notInList = $rules['not_in'];
             if (in_array($value, $notInList, true)) {
                 throw new InvalidArgumentException(
                     sprintf(
-                        'Value must not be one of: %s',
+                        __('Value must not be one of: %s'),
                         implode(', ', ValueToString::convertArray($notInList))
                     )
                 );
             }
         }
 
-        // Règle min : valeur doit être supérieure ou égale à la valeur minimale fournie
+        // Rule min: value must be greater than or equal to the given minimum
         if (isset($rules['min']) && is_int($rules['min']) && $value < $rules['min']) {
             throw new InvalidArgumentException(
-                sprintf('Value must be >= %d', $rules['min'])
+                sprintf(__('Value must be >= %d'), $rules['min'])
             );
         }
 
-        // Règle max : valeur doit être inférieure ou égale à la valeur maximale fournie
+        // Rule max: value must be lower than or equal to the given maximum
         if (isset($rules['max']) && is_int($rules['max']) && $value > $rules['max']) {
             throw new InvalidArgumentException(
-                sprintf('Value must be <= %d', $rules['max'])
+                sprintf(__('Value must be <= %d'), $rules['max'])
             );
         }
 
-        // Règle range : valeur doit être comprise entre deux valeurs fournies (bornes incluses)
+        // Rule range: value must be between the two given values (inclusive)
         if (isset($rules['range']) && is_array($rules['range']) && count($rules['range']) === 2) {
             [$min, $max] = $rules['range'];
             if (is_int($min) && is_int($max) && ($value < $min || $value > $max)) {
                 throw new InvalidArgumentException(
-                    sprintf('Value must be between %d and %d', $min, $max)
+                    sprintf(__('Value must be between %d and %d'), $min, $max)
                 );
             }
         }
