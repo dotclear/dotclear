@@ -14,6 +14,10 @@ class FixtureStoreReader extends StoreReader
     public int $responseStatus = 200;
     public string $responseContent = '<modules/>';
     public int $fetchCount = 0;
+
+    /**
+     * @var list<string>
+     */
     public array $logs = [];
 
     protected function getModulesXML(string $url): bool
@@ -38,7 +42,7 @@ class FixtureStoreReader extends StoreReader
      */
     public function requestHeaders(): array
     {
-        return $this->buildRequest();
+        return array_values($this->buildRequest());
     }
 
     public function seedHost(string $host, int $timeout, int $failedAt): void
@@ -59,6 +63,9 @@ class FixtureStoreReader extends StoreReader
 
 class FixtureNetworkStoreReader extends StoreReader
 {
+    /**
+     * @var list<string>
+     */
     public array $logs = [];
 
     protected function log(string $message): void
@@ -110,7 +117,8 @@ class StoreReaderTest extends TestCase
         $this->assertTrue($reader->setCacheDir($this->cacheDirectory));
         $reader->setForce(null);
 
-        $this->assertFalse($reader->parse($url));
+        $missed = $reader->parse($url);
+        $this->assertFalse($missed);
         $this->assertSame(0, $reader->fetchCount);
 
         $parser = new StoreParser('<modules><module id="cached"><name>Cached</name><version>1</version></module></modules>');
@@ -258,6 +266,7 @@ class StoreReaderTest extends TestCase
     private function removeDirectory(string $directory): void
     {
         foreach (new \FilesystemIterator($directory) as $entry) {
+            $this->assertInstanceOf(\SplFileInfo::class, $entry);
             if ($entry->isDir() && !$entry->isLink()) {
                 $this->removeDirectory($entry->getPathname());
             } else {

@@ -81,13 +81,15 @@ class ModuleVariantsTest extends TestCase
         $this->assertNull($plugins->registered);
 
         $plugins->registerAs('array-plugin', ['type' => 'plugin', 'priority' => 3]);
-        $this->assertSame('array-plugin', $plugins->registered?->getId());
-        $this->assertSame('Plugin', $plugins->registered?->get('name'));
-        $this->assertSame(3, $plugins->registered?->get('priority'));
+        $this->assertInstanceOf(ModuleDefine::class, $plugins->registered);
+        $this->assertSame('array-plugin', $plugins->registered->getId());
+        $this->assertSame('Plugin', $plugins->registered->get('name'));
+        $this->assertSame(3, $plugins->registered->get('priority'));
 
         $plugins->registerAs('legacy-plugin', 'read,write');
-        $this->assertSame('read,write', $plugins->registered?->get('permissions'));
-        $this->assertSame(24, $plugins->registered?->get('priority'));
+        $this->assertInstanceOf(ModuleDefine::class, $plugins->registered);
+        $this->assertSame('read,write', $plugins->registered->get('permissions'));
+        $this->assertSame(24, $plugins->registered->get('priority'));
         $this->assertSame(\Dotclear\App::config()->distributedPlugins(), $plugins->getProtectedModules());
     }
 
@@ -95,9 +97,10 @@ class ModuleVariantsTest extends TestCase
     {
         $themes = new FixtureThemes();
         $themes->registerAs('legacy-theme', 'parent-theme');
-        $this->assertSame('parent-theme', $themes->registered?->get('parent'));
-        $this->assertSame(15, $themes->registered?->get('priority'));
-        $this->assertNotEmpty($themes->registered?->get('permissions'));
+        $this->assertInstanceOf(ModuleDefine::class, $themes->registered);
+        $this->assertSame('parent-theme', $themes->registered->get('parent'));
+        $this->assertSame(15, $themes->registered->get('priority'));
+        $this->assertNotEmpty($themes->registered->get('permissions'));
 
         $themeRoot = $this->temporaryDirectory . '/original';
         mkdir($themeRoot);
@@ -140,6 +143,7 @@ class ModuleVariantsTest extends TestCase
     private function removeDirectory(string $directory): void
     {
         foreach (new \FilesystemIterator($directory) as $entry) {
+            $this->assertInstanceOf(\SplFileInfo::class, $entry);
             if ($entry->isDir() && !$entry->isLink()) {
                 $this->removeDirectory($entry->getPathname());
             } else {
