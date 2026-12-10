@@ -5,21 +5,55 @@ declare(strict_types=1);
 namespace Dotclear\Helper\Validator\Filter;
 
 use Dotclear\Helper\Html\Html;
+use Dotclear\Helper\Validator\Exception\SchemaException;
 
 /**
- * Gestionnaire de filtres pour la validation
+ * Filter manager for validation
+ *
+ * Filters come in three kinds:
+ *
+ * - normalisation filters (trim, strtolower, strtoupper, mb_strtolower): they clean the input
+ *   value whatever it will be used for, they are safe to apply on input;
+ * - markup removal filters (strip_tags, html_clean): they remove text (anything looking like
+ *   a tag, e.g. "a <b" becomes "a ") and are not an escaping: the value must still be escaped
+ *   on output;
+ * - output filters (htmlspecialchars, urlencode, rawurlencode): they prepare the value for a
+ *   given context (HTML, URL). Applied on input, the stored value is already transformed: it is
+ *   double encoded if escaped again on output, and wrongly encoded if used in another context
+ *   (plain text, JSON, SQL…). Keep them for values used right away in that single context;
+ *   otherwise validate on input and escape on output (Html::escapeHTML(), Html::escapeURL(), etc.).
+ *
+ * There is deliberately no addslashes filter: it protects against no injection (SQL, HTML or
+ * JavaScript). For the database, use prepared statements or the database handler escaping.
  */
 final class FilterManager
 {
     /**
-     * Liste des filtres
+     * Built-in filters, which can be neither replaced nor removed.
+     *
+     * @var list<string>
+     */
+    public const BUILTIN_FILTERS = [
+        'trim',
+        'strip_tags',
+        'htmlspecialchars',
+        'html_clean',
+        'strtolower',
+        'strtoupper',
+        'mb_strtolower',
+        'rawurlencode',
+        'urlencode',
+    ];
+
+    /**
+     * Filters
      *
      * @var array<string, FilterInterface|callable>
      */
     private static array $filters = [];
 
     /**
-     * Initialise les filtres par défaut
+     * Initializes the default filters
      */
     private static function initializeFilters(): void
     {
@@ -64,12 +98,6 @@ final class FilterManager
                     return is_string($value) ? strtoupper($value) : $value;
                 }
             },
-            'addslashes' => new class () implements FilterInterface {
-                public function apply(mixed $value): mixed
-                {
-                    return is_string($value) ? addslashes($value) : $value;
-                }
-            },
             'mb_strtolower' => new class () implements FilterInterface {
                 public function apply(mixed $value): mixed
                 {
@@ -92,12 +120,12 @@ final class FilterManager
     }
 
     /**
-     * Applique un ou plusieurs filtres à une valeur
+     * Applies one or more filters to a value
      *
-     * @param mixed                         $value      Valeur à filtrer
-     * @param string|array<string|callable> $filters    Filtre(s) à appliquer
+     * @param mixed                         $value      Value to filter
+     * @param string|array<string|callable> $filters    Filter(s) to apply
      *
-     * @return mixed Valeur filtrée
+     * @return mixed Filtered value
      */
     public static function apply(mixed $value, string|array $filters): mixed
     {
@@ -119,7 +147,7 @@ final class FilterManager
                         $value = $filterInstance($value);
                     }
                 } else {
-                    throw new \InvalidArgumentException(sprintf('Unknown filter "%s"', $filter));
+                    throw new SchemaException(sprintf('Unknown filter "%s"', $filter));
                 }
             } else {
                 // $filter is callable here
@@ -132,28 +160,41 @@ final class FilterManager
     }
 
     /**
-     * Ajoute un filtre personnalisé
+     * Adds a custom filter
      *
-     * @param string                    $name   Nom du filtre
+     * @param string                    $name   Filter name
      * @param FilterInterface|callable  $filter Instance de FilterInterface ou callable
      */
     public static function addFilter(string $name, FilterInterface|callable $filter): void
     {
         self::initializeFilters();
+
+        // An existing filter is never replaced: a plugin must not be able to silently change
+        // the behaviour of a filter used by the core or by another plugin.
+        if (isset(self::$filters[$name])) {
+            throw new SchemaException(sprintf('Filter "%s" already exists and cannot be replaced', $name));
+        }
+
         self::$filters[$name] = $filter;
     }
 
     /**
-     * Supprime un filtre
+     * Removes a filter
      */
     public static function removeFilter(string $name): void
     {
         self::initializeFilters();
+
+        // Built-in filters cannot be removed (otherwise they could be replaced)
+        if (in_array($name, self::BUILTIN_FILTERS, true)) {
+            throw new SchemaException(sprintf('Built-in filter "%s" cannot be removed', $name));
+        }
+
         unset(self::$filters[$name]);
     }
 
     /**
-     * Vérifie si un filtre existe
+     * Checks whether a filter exists
      */
     public static function hasFilter(string $name): bool
     {
@@ -163,7 +204,7 @@ final class FilterManager
     }
 
     /**
-     * Récupère la liste des filtres disponibles
+     * Gets the list of available filters
      *
      * @return array<int, string>
      */

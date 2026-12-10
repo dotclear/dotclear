@@ -7,28 +7,28 @@ namespace Dotclear\Helper\Validator\Exception;
 use Exception;
 
 /**
- * Exception levée lorsque la validation échoue
+ * Exception thrown when validation fails
  */
 final class ValidationException extends Exception
 {
     /**
-     * @param array<string, string>     $errors     Tableau des erreurs (clé => message)
-     * @param int                       $code       Code de l'exception
-     * @param Exception                 $previous   Exception précédente
+     * @param array<string, string>     $errors     Errors (key => message)
+     * @param int                       $code       Exception code
+     * @param Exception                 $previous   Previous exception
      */
     public function __construct(private array $errors, int $code = 0, ?Exception $previous = null)
     {
         parent::__construct(
-            'Validation failed: ' . implode(', ', $this->errors),
+            sprintf(__('Validation failed: %s'), implode(', ', $this->errors)),
             $code,
             $previous
         );
     }
 
     /**
-     * Récupère toutes les erreurs
+     * Gets all errors
      *
-     * @return array<string, string> Tableau des erreurs (clé => message)
+     * @return array<string, string> Errors (key => message)
      */
     public function getErrors(): array
     {
@@ -36,7 +36,7 @@ final class ValidationException extends Exception
     }
 
     /**
-     * Récupère la première erreur
+     * Gets the first error
      */
     public function getFirstError(): string
     {
@@ -46,7 +46,7 @@ final class ValidationException extends Exception
     }
 
     /**
-     * Récupère les erreurs pour un champ spécifique
+     * Gets the error of a given field
      */
     public function getError(string $field): string
     {
@@ -54,7 +54,7 @@ final class ValidationException extends Exception
     }
 
     /**
-     * Vérifie si un champ a une erreur
+     * Checks whether a field has an error
      */
     public function hasError(string $field): bool
     {

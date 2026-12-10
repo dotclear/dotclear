@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dotclear\Helper\Validator;
 
 use ArrayObject;
+use Dotclear\Helper\Validator\Exception\SchemaException;
 use Dotclear\Helper\Validator\Exception\ValidationException;
 use Dotclear\Helper\Validator\Type\StringValidator;
 use Dotclear\Helper\Validator\Type\TypeInterface;
@@ -538,12 +539,36 @@ final class ValidatorTest extends TestCase
         $customValidator = new StringValidator();
         Validator::addTypeValidator('custom', $customValidator);
 
-        $schema    = ['name' => ['type' => 'custom']];
-        $data      = ['name' => 'John'];
-        $validator = Validator::create($schema, $data);
+        try {
+            $schema    = ['name' => ['type' => 'custom']];
+            $data      = ['name' => 'John'];
+            $validator = Validator::create($schema, $data);
 
-        $result = $validator->validate();
-        $this->assertSame('John', $result['name']);
+            $result = $validator->validate();
+            $this->assertSame('John', $result['name']);
+
+            // A registered type cannot be replaced
+            $this->expectException(SchemaException::class);
+            Validator::addTypeValidator('custom', new StringValidator());
+        } finally {
+            Validator::removeTypeValidator('custom');
+        }
+    }
+
+    public function testBuiltinTypeCannotBeReplacedOrRemoved(): void
+    {
+        foreach (['string', 'String', 'int', 'uploadedFile'] as $type) {
+            try {
+                Validator::addTypeValidator($type, new StringValidator());
+                $this->fail(sprintf('Expected built-in type "%s" replacement to be rejected', $type));
+            } catch (SchemaException $exception) {
+                $this->assertStringContainsString('cannot be replaced', $exception->getMessage());
+            }
+        }
+
+        $this->expectException(SchemaException::class);
+        $this->expectExceptionMessage("Built-in validator type 'int' cannot be removed");
+        Validator::removeTypeValidator('int');
     }
 
     public function testValidateWithArrayObjectAndRules(): void
@@ -703,25 +728,69 @@ final class ValidatorTest extends TestCase
         $this->assertArrayHasKey('count', $result['errors']);
     }
 
-    public function testUnknownTypeThrowsValidationException(): void
+    public function testUnknownTypeThrowsSchemaException(): void
     {
         $validator = Validator::create(
             ['value' => ['type' => 'intrger']],
             ['value' => 'test']
         );
 
-        $this->expectException(ValidationException::class);
+        // A schema error is a programming error, never a field error
+        $this->expectException(SchemaException::class);
+        $this->expectExceptionMessage("Unknown validator type 'intrger'");
+        $validator->validateSafe();
+    }
+
+    public function testUnknownRuleThrowsSchemaException(): void
+    {
+        $validator = Validator::create(
+            ['name' => ['type' => 'string', 'rules' => ['max_lenght' => 3]]],
+            ['name' => 'abcdef']
+        );
+
+        $this->expectException(SchemaException::class);
+        $this->expectExceptionMessage('Unknown rule "max_lenght" for type "string"');
         $validator->validate();
     }
 
-    public function testUnknownFilterThrowsValidationException(): void
+    public function testInvalidRuleValueThrowsSchemaException(): void
+    {
+        $validator = Validator::create(
+            ['age' => ['type' => 'int', 'rules' => ['max' => '10']]],
+            ['age' => '50']
+        );
+
+        $this->expectException(SchemaException::class);
+        $this->expectExceptionMessage('Invalid value for rule "max" of type "int"');
+        $validator->getOr('age', 0);
+    }
+
+    public function testGetValidFieldDespiteAnotherInvalidField(): void
+    {
+        $schema = [
+            'age'  => ['type' => 'int'],
+            'name' => ['type' => 'string', 'required' => true],
+        ];
+
+        // First call, without a previous validate()
+        $this->assertSame(5, Validator::create($schema, ['age' => '5'])->get('age'));
+        $this->assertSame(5, Validator::create($schema, ['age' => '5'])->getOr('age', 18));
+
+        // The invalid field still throws
+        $validator = Validator::create($schema, ['age' => '5']);
+        $this->assertSame('fallback', $validator->getOr('name', 'fallback'));
+        $this->expectException(ValidationException::class);
+        $validator->get('name');
+    }
+
+    public function testUnknownFilterThrowsSchemaException(): void
     {
         $validator = Validator::create(
             ['name' => ['type' => 'string', 'filters' => ['unknown_filter']]],
             ['name' => 'test']
         );
 
-        $this->expectException(ValidationException::class);
+        $this->expectException(SchemaException::class);
         $validator->validate();
     }
 

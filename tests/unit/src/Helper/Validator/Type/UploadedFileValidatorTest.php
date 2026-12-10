@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dotclear\Helper\Validator\Type;
 
 use ArrayObject;
+use Dotclear\Helper\Validator\Exception\SchemaException;
 use Dotclear\Helper\Validator\Validator;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
@@ -144,13 +145,27 @@ final class UploadedFileValidatorTest extends TestCase
             try {
                 $this->validator->validate($this->upload(), null, ['max_size' => $limit]);
                 $this->fail('Expected invalid max_size rule to be rejected');
-            } catch (InvalidArgumentException $exception) {
-                $this->assertSame(
-                    'Rule max_size must be a non-negative integer',
-                    $exception->getMessage()
-                );
+            } catch (SchemaException $exception) {
+                $this->assertStringContainsString('"max_size"', $exception->getMessage());
             }
         }
+    }
+
+    public function testUnknownRuleIsRejected(): void
+    {
+        $this->expectException(SchemaException::class);
+        $this->expectExceptionMessage('Unknown rule "max_szie"');
+        $this->validator->validate($this->upload(), null, ['max_szie' => 1024]);
+    }
+
+    public function testNoErrorOnlyDisabledAllowsUploadWithError(): void
+    {
+        $upload = [...$this->upload(), 'error' => UPLOAD_ERR_PARTIAL];
+
+        $this->assertSame(
+            $upload,
+            $this->validator->validate($upload, null, ['no_error_only' => false])
+        );
     }
 
     public function testMaximumSizeRuleAcceptsExactLimit(): void
@@ -220,11 +235,16 @@ final class UploadedFileValidatorTest extends TestCase
     {
         $upload    = $this->upload();
         Validator::addTypeValidator('uploadedFileTest', $this->validator);
-        $validator = Validator::create(
-            ['avatar' => ['type' => 'uploadedFileTest']],
-            ['avatar' => $upload]
-        );
 
-        $this->assertSame($upload, $validator->get('avatar'));
+        try {
+            $validator = Validator::create(
+                ['avatar' => ['type' => 'uploadedFileTest']],
+                ['avatar' => $upload]
+            );
+
+            $this->assertSame($upload, $validator->get('avatar'));
+        } finally {
+            Validator::removeTypeValidator('uploadedFileTest');
+        }
     }
 }

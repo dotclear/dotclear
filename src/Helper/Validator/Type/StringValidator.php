@@ -8,48 +8,64 @@ use InvalidArgumentException;
 use Dotclear\Helper\Validator\Filter\FilterManager;
 
 /**
- * Validateur pour les chaînes de caractères
+ * String validator
  */
 final class StringValidator implements TypeInterface
 {
+    /**
+     * Known rules and the expected kind of their value.
+     *
+     * @var array<string, RuleChecker::*>
+     */
+    /**
+     * URL schemes allowed by default by the "url" rule.
+     *
+     * @var list<non-empty-string>
+     */
+    public const URL_SCHEMES = ['http', 'https'];
+
+    public const RULES = ['filter' => RuleChecker::FILTERS, 'in' => RuleChecker::LIST, 'not_in' => RuleChecker::LIST, 'min_length' => RuleChecker::UINT, 'max_length' => RuleChecker::UINT, 'length' => RuleChecker::INT_PAIR, 'regex' => RuleChecker::REGEX, 'not_empty' => RuleChecker::FLAG, 'email' => RuleChecker::FLAG, 'url' => RuleChecker::URL, 'ip' => RuleChecker::IP];
+
     public function validate(
         mixed $value,
         mixed $default = null,
         array $rules = [],
         array $filters = []
     ): mixed {
+        RuleChecker::check($rules, self::RULES, 'string');
+
         if ($value === null) {
             return $default;
         }
 
         if (!is_scalar($value)) {
-            throw new InvalidArgumentException('Expected string value');
+            throw new InvalidArgumentException(__('Expected string value'));
         }
 
         $stringValue = (string) $value;
 
-        // Applique les règles de validation
+        // Applies the validation rules
         $stringValue = $this->applyRules($stringValue, $rules);
 
-        // Applique les filtres de sortie
+        // Applies the output filters
         /** @var array<string|callable> $filters */
         $result = FilterManager::apply($stringValue, $filters);
 
         if (!is_string($result)) {
-            throw new InvalidArgumentException('Expected string value');
+            throw new InvalidArgumentException(__('Expected string value'));
         }
 
         return $result;
     }
 
     /**
-     * Applique les règles de validation
+     * Applies the validation rules
      *
      * @param array<string, mixed> $rules
      */
     private function applyRules(string $value, array $rules): string
     {
-        // Règle filter : applique des filtres au préalable
+        // Rule filter: applies filters first
         if (isset($rules['filter']) && (is_array($rules['filter']) || is_string($rules['filter']))) {
             /** @var string|array<string|callable> $filters */
             $filters = $rules['filter'];
@@ -57,94 +73,101 @@ final class StringValidator implements TypeInterface
             /** @var array<string|callable> $filters */
             $result = FilterManager::apply($value, $filters);
             if (!is_string($result)) {
-                throw new InvalidArgumentException('Expected string value');
+                throw new InvalidArgumentException(__('Expected string value'));
             }
 
             $value = $result;
         }
 
-        // Règle in : valeur doit être dans une liste
+        // Rule in: value must be in a list
         if (isset($rules['in']) && is_array($rules['in'])) {
             $inList = $rules['in'];
             if (!in_array($value, $inList, true)) {
                 throw new InvalidArgumentException(
                     sprintf(
-                        'Value must be one of: %s',
+                        __('Value must be one of: %s'),
                         implode(', ', ValueToString::convertArray($inList))
                     )
                 );
             }
         }
 
-        // Règle not_in : valeur ne doit PAS être dans une liste
+        // Rule not_in: value must NOT be in a list
         if (isset($rules['not_in']) && is_array($rules['not_in'])) {
             $notInList = $rules['not_in'];
             if (in_array($value, $notInList, true)) {
                 throw new InvalidArgumentException(
                     sprintf(
-                        'Value must not be one of: %s',
+                        __('Value must not be one of: %s'),
                         implode(', ', ValueToString::convertArray($notInList))
                     )
                 );
             }
         }
 
-        // Règle min_length : longueur minimale de la valeur
+        // Rule min_length: minimum length of the value
         if (isset($rules['min_length']) && is_int($rules['min_length']) && mb_strlen($value) < $rules['min_length']) {
             throw new InvalidArgumentException(
-                sprintf('String length must be >= %d', $rules['min_length'])
+                sprintf(__('String length must be >= %d'), $rules['min_length'])
             );
         }
 
-        // Règle max_length : longueur maximale de la valeur
+        // Rule max_length: maximum length of the value
         if (isset($rules['max_length']) && is_int($rules['max_length']) && mb_strlen($value) > $rules['max_length']) {
             throw new InvalidArgumentException(
-                sprintf('String length must be <= %d', $rules['max_length'])
+                sprintf(__('String length must be <= %d'), $rules['max_length'])
             );
         }
 
-        // Règle length : longueur comprise entre deux bornes (comprises)
+        // Rule length: length between two bounds (inclusive)
         if (isset($rules['length']) && is_array($rules['length']) && count($rules['length']) === 2) {
             [$min, $max] = $rules['length'];
             if (is_int($min) && is_int($max) && (mb_strlen($value) < $min || mb_strlen($value) > $max)) {
                 throw new InvalidArgumentException(
-                    sprintf('String length must be between %d and %d', $min, $max)
+                    sprintf(__('String length must be between %d and %d'), $min, $max)
                 );
             }
         }
 
-        // Règle regex : valide l'expression régulière
+        // Rule regex: matches the regular expression
         if (isset($rules['regex']) && is_string($rules['regex'])) {
             if (!(bool) preg_match($rules['regex'], $value)) {
-                throw new InvalidArgumentException('String does not match required pattern');
+                throw new InvalidArgumentException(__('String does not match required pattern'));
             }
         }
 
-        // Règle not_empty : non vide
+        // Rule not_empty: not empty
         if (isset($rules['not_empty'])) {
             $notEmpty = $this->isTruthy($rules['not_empty']);
             if ($notEmpty && trim($value) === '') {
-                throw new InvalidArgumentException('String cannot be empty');
+                throw new InvalidArgumentException(__('String cannot be empty'));
             }
         }
 
-        // Règle email : email valide
+        // Rule email: valid email
         if (isset($rules['email'])) {
             $isEmail = $this->isTruthy($rules['email']);
             if ($isEmail && !(bool) filter_var($value, FILTER_VALIDATE_EMAIL)) {
-                throw new InvalidArgumentException('Invalid email format');
+                throw new InvalidArgumentException(__('Invalid email format'));
             }
         }
 
-        // Règle url : url valide
-        if (isset($rules['url'])) {
-            $isUrl = $this->isTruthy($rules['url']);
-            if ($isUrl && !(bool) filter_var($value, FILTER_VALIDATE_URL)) {
-                throw new InvalidArgumentException('Invalid URL format');
+        // Rule url: valid URL with an allowed scheme (http and https by default, or the given list)
+        if (isset($rules['url']) && $rules['url'] !== false) {
+            /** @var true|list<non-empty-string> $schemes */
+            $schemes = $rules['url'];
+            $schemes = $schemes === true ? self::URL_SCHEMES : $schemes;
+            if (!(bool) filter_var($value, FILTER_VALIDATE_URL)) {
+                throw new InvalidArgumentException(__('Invalid URL format'));
+            }
+
+            $scheme = parse_url($value, PHP_URL_SCHEME);
+            if (!is_string($scheme) || !in_array(strtolower($scheme), array_map(strtolower(...), $schemes), true)) {
+                throw new InvalidArgumentException(sprintf(__('URL scheme must be one of: %s'), implode(', ', $schemes)));
             }
         }
 
-        // Règle ip : ip (v4/v6) valide
+        // Rule ip: valid IP (v4/v6)
         if (isset($rules['ip'])) {
             $ipVersion = $rules['ip'];
             $filter    = 0;
@@ -154,7 +177,7 @@ final class StringValidator implements TypeInterface
                 $filter = FILTER_FLAG_IPV4;
             }
             if (!(bool) filter_var($value, FILTER_VALIDATE_IP, $filter)) {
-                throw new InvalidArgumentException('Invalid IP address format');
+                throw new InvalidArgumentException(__('Invalid IP address format'));
             }
         }
 
@@ -162,7 +185,7 @@ final class StringValidator implements TypeInterface
     }
 
     /**
-     * Vérifie si une valeur est truthy (booléen vrai)
+     * Checks whether a value is truthy (boolean true)
      */
     private function isTruthy(mixed $value): bool
     {

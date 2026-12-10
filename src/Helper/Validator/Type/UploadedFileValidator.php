@@ -9,10 +9,17 @@ use Closure;
 use InvalidArgumentException;
 
 /**
- * Valide une des entrées $_FILES (super globale).
+ * Validates one entry of $_FILES (superglobal).
  */
 final readonly class UploadedFileValidator implements TypeInterface
 {
+    /**
+     * Known rules and the expected kind of their value.
+     *
+     * @var array<string, RuleChecker::*>
+     */
+    public const RULES = ['no_error_only' => RuleChecker::FLAG, 'max_size' => RuleChecker::UINT];
+
     /**
      * @var Closure(string): bool
      */
@@ -32,12 +39,14 @@ final readonly class UploadedFileValidator implements TypeInterface
         array $rules = [],
         array $filters = []
     ): mixed {
+        RuleChecker::check($rules, self::RULES, 'uploadedFile');
+
         if ($value === null || $value === '') {
             return $default;
         }
 
         if ($filters !== []) {
-            throw new InvalidArgumentException('Filters cannot be applied to an uploaded file');
+            throw new InvalidArgumentException(__('Filters cannot be applied to an uploaded file'));
         }
 
         if ($value instanceof ArrayObject) {
@@ -45,12 +54,12 @@ final readonly class UploadedFileValidator implements TypeInterface
         }
 
         if (!is_array($value)) {
-            throw new InvalidArgumentException('Expected uploaded file data');
+            throw new InvalidArgumentException(__('Expected uploaded file data'));
         }
 
         foreach (['name', 'type', 'tmp_name', 'error', 'size'] as $key) {
             if (!array_key_exists($key, $value)) {
-                throw new InvalidArgumentException(sprintf('Missing uploaded file field "%s"', $key));
+                throw new InvalidArgumentException(sprintf(__('Missing uploaded file field "%s"'), $key));
             }
         }
 
@@ -60,15 +69,15 @@ final readonly class UploadedFileValidator implements TypeInterface
             || !is_int($value['error'])
             || !is_int($value['size'])
         ) {
-            throw new InvalidArgumentException('Invalid uploaded file field types');
+            throw new InvalidArgumentException(__('Invalid uploaded file field types'));
         }
 
         if (array_key_exists('full_path', $value) && !is_string($value['full_path'])) {
-            throw new InvalidArgumentException('Invalid uploaded file full_path');
+            throw new InvalidArgumentException(__('Invalid uploaded file full_path'));
         }
 
         if ($value['size'] < 0) {
-            throw new InvalidArgumentException('Uploaded file size cannot be negative');
+            throw new InvalidArgumentException(__('Uploaded file size cannot be negative'));
         }
 
         if (!in_array($value['error'], [
@@ -81,14 +90,14 @@ final readonly class UploadedFileValidator implements TypeInterface
             UPLOAD_ERR_CANT_WRITE,
             UPLOAD_ERR_EXTENSION,
         ], true)) {
-            throw new InvalidArgumentException('Invalid uploaded file error code');
+            throw new InvalidArgumentException(__('Invalid uploaded file error code'));
         }
 
         if (!(($this->uploadVerifier)($value['tmp_name']))) {
-            throw new InvalidArgumentException('Invalid uploaded file');
+            throw new InvalidArgumentException(__('Invalid uploaded file'));
         }
 
-        // Applique les règles de validation
+        // Applies the validation rules
 
         /**
          * @var array{name: string, type: string, size: int, tmp_name: string, error?: int, full_path: string}  $file
@@ -112,25 +121,20 @@ final readonly class UploadedFileValidator implements TypeInterface
     }
 
     /**
-     * Applique les règles de validation
+     * Applies the validation rules
      *
      * @param array<string, mixed> $value
      * @param array<string, mixed> $rules
      */
     private function applyRules(array $value, array $rules): void
     {
-        if (isset($rules['no_error_only']) && $value['error'] !== UPLOAD_ERR_OK) {
-            throw new InvalidArgumentException('File uploaded with error');
+        if (($rules['no_error_only'] ?? false) === true && $value['error'] !== UPLOAD_ERR_OK) {
+            throw new InvalidArgumentException(__('File uploaded with error'));
         }
 
-        if (isset($rules['max_size'])) {
-            if (!is_int($rules['max_size']) || $rules['max_size'] < 0) {
-                throw new InvalidArgumentException('Rule max_size must be a non-negative integer');
-            }
-
-            if ($value['size'] > $rules['max_size']) {
-                throw new InvalidArgumentException(sprintf('Uploaded file exceeds maximum size of %d bytes', $rules['max_size']));
-            }
+        // max_size is checked by RuleChecker (non-negative integer)
+        if (isset($rules['max_size']) && is_int($rules['max_size']) && $value['size'] > $rules['max_size']) {
+            throw new InvalidArgumentException(sprintf(__('Uploaded file exceeds maximum size of %d bytes'), $rules['max_size']));
         }
     }
 }

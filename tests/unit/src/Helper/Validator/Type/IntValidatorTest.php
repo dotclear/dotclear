@@ -156,7 +156,7 @@ final class IntValidatorTest extends TestCase
 
     public function testWithFilters(): void
     {
-        // Les filtres sont généralement inutiles pour les entiers, mais testons quand même
+        // Filters are usually useless for integers, but test them anyway
         $result = $this->validator->validate(42, null, [], ['trim']);
         $this->assertSame(42, $result);
     }
