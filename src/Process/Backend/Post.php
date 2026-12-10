@@ -142,6 +142,8 @@ class Post
      */
     protected static array $categories_combo;
 
+    protected static bool $convert_done = false;
+
     public static function init(): bool
     {
         $params = [];
@@ -586,13 +588,19 @@ class Post
             $default_tab = 'trackbacks';
         }
 
+        // Set convert flag to false
+        self::$convert_done = false;
+
         // HTML conversion
         if (!empty($_GET['xconv'])) {
             self::$post_excerpt = self::$post_excerpt_xhtml;
             self::$post_content = self::$post_content_xhtml;
             self::$post_format  = 'xhtml';
 
-            App::backend()->notices()->addMessageNotice(__('Don\'t forget to validate your XHTML conversion by saving your post.'));
+            // Set convert flag to true
+            self::$convert_done = true;
+
+            App::backend()->notices()->addWarningNotice(__('Don\'t forget to validate your XHTML conversion by saving your post.'));
         }
 
         // 3rd party conversion
@@ -617,7 +625,10 @@ class Post
                 self::$post_content = (string) $params['content'];
                 self::$post_format  = (string) $params['format'];
 
-                App::backend()->notices()->addMessageNotice($msg);
+                App::backend()->notices()->addWarningNotice($msg);
+
+                // Set convert flag to true
+                self::$convert_done = true;
             }
         }
 
@@ -1103,6 +1114,7 @@ class Post
                 ->id('edit-entry')
                 ->items([
                     (new Form('entry-form'))
+                        ->class(self::$convert_done ? 'dirty' : '')
                         ->method('post')
                         ->action(App::backend()->url()->get('admin.post'))
                         ->fields([

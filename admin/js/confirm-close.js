@@ -7,6 +7,7 @@ dotclear.confirmClose = class {
   forms_id = [];
   forms = [];
   form_submit = false;
+  document_dirty = false;
 
   constructor(...args) {
     // Add given forms
@@ -43,6 +44,14 @@ dotclear.confirmClose = class {
         }
       }
       this.forms.push(tmpForm);
+
+      if (form.classList.contains('dirty')) {
+        // One form is dirty, set dirty flag on document
+        const target = document.documentElement;
+        target.classList.add('dirty');
+        target.dataset.dirty = '1';
+        this.document_dirty = true;
+      }
 
       form.addEventListener('submit', () => {
         this.form_submit = true;
@@ -184,21 +193,22 @@ globalThis.addEventListener('load', () => {
   const checkDirty = () => {
     //  Add/remove .dirty class/data attribute to document if at least one of monitored forms is dirty
     const target = document.documentElement;
-    if (
-      dotclear.confirmClosePage !== undefined &&
-      !dotclear.confirmClosePage.form_submit &&
-      !dotclear.confirmClosePage.compareForms()
-    ) {
-      target.classList.add('dirty');
-      target.dataset.dirty = '1';
-    } else {
-      target.classList.remove('dirty');
-      target.dataset.dirty = '';
-    }
+    if (!dotclear.confirmClosePage.document_dirty)
+      if (
+        dotclear.confirmClosePage !== undefined &&
+        !dotclear.confirmClosePage.form_submit &&
+        !dotclear.confirmClosePage.compareForms()
+      ) {
+        target.classList.add('dirty');
+        target.dataset.dirty = '1';
+      } else {
+        target.classList.remove('dirty');
+        target.dataset.dirty = '';
+      }
   };
 
   // Add monitor to detect dirty forms every 500 ms (check last about 1ms to 10ms)
-  dotclear.confirmClosePage.dirty = setInterval(checkDirty, 5 * 100);
+  if (!dotclear.confirmClosePage.document_dirty) dotclear.confirmClosePage.dirty = setInterval(checkDirty, 5 * 100);
 });
 
 globalThis.addEventListener('beforeunload', (event) => {
@@ -207,7 +217,7 @@ globalThis.addEventListener('beforeunload', (event) => {
     !dotclear.confirmClosePage.form_submit &&
     !dotclear.confirmClosePage.compareForms()
   )) {
-    return;
+    if (!dotclear.confirmClosePage.document_dirty) return;
   }
   if (dotclear.debug) {
     console.log('Confirmation before exiting is required.');
