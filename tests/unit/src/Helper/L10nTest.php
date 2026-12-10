@@ -27,7 +27,9 @@ class L10nTest extends TestCase
     public function testWithoutTranslation(): void
     {
         $faker = new Faker();
-        $text  = $faker->paragraphs(3);
+        // @phpstan-ignore method.notFound (Faker methods are provided by its extensions through __call())
+        $text = $faker->paragraphs(3);
+        $this->assertIsString($text);
 
         $this->assertEquals(
             $text,
@@ -150,7 +152,9 @@ class L10nTest extends TestCase
     public function testPhpFormatSingular(): void
     {
         $faker = new Faker();
-        $text  = $faker->paragraphs(3);
+        // @phpstan-ignore method.notFound (Faker methods are provided by its extensions through __call())
+        $text = $faker->paragraphs(3);
+        $this->assertIsString($text);
 
         \Dotclear\Helper\L10n::init();
         \Dotclear\Helper\L10n::set(implode(DIRECTORY_SEPARATOR, [$this->l10n_dir, 'fr','php-format']));
@@ -288,8 +292,10 @@ class L10nTest extends TestCase
         \Dotclear\Helper\L10n::init();
         \Dotclear\Helper\L10n::legacy();
 
+        $this->assertIsArray($GLOBALS['__l10n']);
         $GLOBALS['__l10n']['legacy test'] = 'translated';
-        $GLOBALS['__l10n_files'][]        = 'legacy.lang.php';
+        $this->assertIsArray($GLOBALS['__l10n_files']);
+        $GLOBALS['__l10n_files'][] = 'legacy.lang.php';
 
         $this->assertSame('translated', \Dotclear\Helper\L10n::$locales['legacy test']);
         $this->assertContains('legacy.lang.php', \Dotclear\Helper\L10n::$files);
@@ -340,7 +346,7 @@ class L10nTest extends TestCase
             $this->assertIsArray($parsed);
             $this->assertSame('Test continuation', $parsed[0]['Project-Id-Version']);
             $this->assertSame(['singular', 'zero', 'one continued'], $parsed[1][0]['msgstr']);
-            $this->assertSame('items plural', $parsed[1][1]['msgid_plural']);
+            $this->assertSame('items plural', $parsed[1][1]['msgid_plural'] ?? null);
             $this->assertSame(['item continued', 'items'], $parsed[1][1]['msgstr']);
         } finally {
             unlink($file);
@@ -520,42 +526,53 @@ class L10nTest extends TestCase
 
     public function testGetLanguagesDefinitions(): void
     {
-        $getLangDefs = new \ReflectionMethod('\Dotclear\Helper\L10n', 'getLanguagesDefinitions');
-
         $this->assertNotEmpty(
-            $getLangDefs->invokeArgs(null, [0])
+            $this->getLanguagesDefinitions(0)
         );
         $this->assertEmpty(
-            $getLangDefs->invokeArgs(null, [13])
+            $this->getLanguagesDefinitions(13)
         );
         $this->assertContains(
             'fr',
-            $getLangDefs->invokeArgs(null, [0])
+            $this->getLanguagesDefinitions(0)
         );
         $this->assertContains(
             'fre',
-            $getLangDefs->invokeArgs(null, [1])
+            $this->getLanguagesDefinitions(1)
         );
         $this->assertContains(
             'French',
-            $getLangDefs->invokeArgs(null, [2])
+            $this->getLanguagesDefinitions(2)
         );
         $this->assertContains(
             'Français',
-            $getLangDefs->invokeArgs(null, [3])
+            $this->getLanguagesDefinitions(3)
         );
         $this->assertContains(
             'ltr',
-            $getLangDefs->invokeArgs(null, [4])
+            $this->getLanguagesDefinitions(4)
         );
         $this->assertContains(
             2,
-            $getLangDefs->invokeArgs(null, [5])
+            $this->getLanguagesDefinitions(5)
         );
         $this->assertContains(
             'n > 1',
-            $getLangDefs->invokeArgs(null, [6])
+            $this->getLanguagesDefinitions(6)
         );
+    }
+
+    /**
+     * Call protected L10n::getLanguagesDefinitions()
+     *
+     * @return array<mixed>
+     */
+    protected function getLanguagesDefinitions(int $type): array
+    {
+        $definitions = (new \ReflectionMethod('\Dotclear\Helper\L10n', 'getLanguagesDefinitions'))->invokeArgs(null, [$type]);
+        $this->assertIsArray($definitions);
+
+        return $definitions;
     }
 
     protected function tempPoFile(string $content): string|false

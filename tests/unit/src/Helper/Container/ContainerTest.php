@@ -151,8 +151,10 @@ class ContainerTest extends TestCase
         $this->assertSame($target, $container->get(ContainerTestTarget::class));
 
         $withArgument = $container->get(ContainerTestTarget::class, true, name: 'provided');
+        $this->assertInstanceOf(ContainerTestTarget::class, $withArgument);
         $this->assertSame('provided', $withArgument->name);
         $union = $container->get(ContainerTestUnionTarget::class);
+        $this->assertInstanceOf(ContainerTestUnionTarget::class, $union);
         $this->assertInstanceOf(ContainerTestDependency::class, $union->dependency);
 
         $first = $container->get('callback');
