@@ -6,6 +6,9 @@ namespace Dotclear\Tests\Helper\File\Image;
 
 use Dotclear\Helper\File\Image\SvgSanitizer;
 use DOMDocument;
+use DOMNameSpaceNode;
+use DOMNode;
+use DOMNodeList;
 use DOMXPath;
 use PHPUnit\Framework\TestCase;
 
@@ -34,15 +37,20 @@ SVG;
         $clean = $this->sanitizer->sanitize($svg);
 
         self::assertIsString($clean);
+        self::assertTrue($clean !== '');
         $document = new DOMDocument();
         self::assertTrue($document->loadXML($clean));
         $xpath = new DOMXPath($document);
-        self::assertSame(0, $xpath->query('//*[local-name()="script" or local-name()="foreignObject" or local-name()="iframe"]')->length);
-        self::assertSame(0, $xpath->query('//@*[starts-with(translate(name(), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "on")]')->length);
-        self::assertSame(0, $xpath->query('//@*[local-name()="href"]')->length);
-        self::assertSame(1, $xpath->query('//*[local-name()="rect"]')->length);
-        self::assertSame('Cliquez ici', $xpath->query('//*[local-name()="text"]')->item(0)?->textContent);
-        self::assertSame('200', $xpath->query('/*')->item(0)?->attributes?->getNamedItem('width')?->nodeValue);
+        self::assertSame(0, $this->query($xpath, '//*[local-name()="script" or local-name()="foreignObject" or local-name()="iframe"]')->length);
+        self::assertSame(0, $this->query($xpath, '//@*[starts-with(translate(name(), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "on")]')->length);
+        self::assertSame(0, $this->query($xpath, '//@*[local-name()="href"]')->length);
+        self::assertSame(1, $this->query($xpath, '//*[local-name()="rect"]')->length);
+        $text = $this->query($xpath, '//*[local-name()="text"]')->item(0);
+        self::assertInstanceOf(DOMNode::class, $text);
+        self::assertSame('Cliquez ici', $text->textContent);
+        $root = $this->query($xpath, '/*')->item(0);
+        self::assertInstanceOf(DOMNode::class, $root);
+        self::assertSame('200', $root->attributes?->getNamedItem('width')?->nodeValue);
     }
 
     public function testPreservesSafeSvgSourceUnchanged(): void
@@ -53,6 +61,7 @@ SVG;
 
         $clean = $this->sanitizer->sanitize($svg);
         self::assertIsString($clean);
+        self::assertTrue($clean !== '');
         $sourceDocument = new DOMDocument();
         $cleanDocument  = new DOMDocument();
         self::assertTrue($sourceDocument->loadXML($svg));
@@ -79,14 +88,15 @@ SVG;
 SVG;
         $clean = $this->sanitizer->sanitize($svg);
         self::assertIsString($clean);
+        self::assertTrue($clean !== '');
         $document = new DOMDocument();
         self::assertTrue($document->loadXML($clean));
         $xpath = new DOMXPath($document);
-        self::assertSame(1, $xpath->query('//*[@href]')->length);
-        self::assertSame(0, $xpath->query('//*[local-name()="a"]/@href')->length);
-        self::assertSame(0, $xpath->query('//*[local-name()="path"]/@style')->length);
-        self::assertSame(0, $xpath->query('//*[local-name()="style"]')->length);
-        self::assertSame(1, $xpath->query('//*[local-name()="rect"]')->length);
+        self::assertSame(1, $this->query($xpath, '//*[@href]')->length);
+        self::assertSame(0, $this->query($xpath, '//*[local-name()="a"]/@href')->length);
+        self::assertSame(0, $this->query($xpath, '//*[local-name()="path"]/@style')->length);
+        self::assertSame(0, $this->query($xpath, '//*[local-name()="style"]')->length);
+        self::assertSame(1, $this->query($xpath, '//*[local-name()="rect"]')->length);
     }
 
     public function testRemovesAllForbiddenElementsAndExecutableUriSchemes(): void
@@ -103,12 +113,13 @@ SVG;
 SVG;
         $clean = $this->sanitizer->sanitize($svg);
         self::assertIsString($clean);
+        self::assertTrue($clean !== '');
         $document = new DOMDocument();
         self::assertTrue($document->loadXML($clean));
         $xpath = new DOMXPath($document);
-        self::assertSame(0, $xpath->query('//*[local-name()="script" or local-name()="iframe" or local-name()="object" or local-name()="embed" or local-name()="applet" or local-name()="meta" or local-name()="link" or local-name()="base" or local-name()="foreignObject"]')->length);
-        self::assertSame(0, $xpath->query('//@href | //@src | //@action | //@formaction | //@data | //@poster | //@style')->length);
-        self::assertSame(0, $xpath->query('//*[local-name()="style"]')->length);
+        self::assertSame(0, $this->query($xpath, '//*[local-name()="script" or local-name()="iframe" or local-name()="object" or local-name()="embed" or local-name()="applet" or local-name()="meta" or local-name()="link" or local-name()="base" or local-name()="foreignObject"]')->length);
+        self::assertSame(0, $this->query($xpath, '//@href | //@src | //@action | //@formaction | //@data | //@poster | //@style')->length);
+        self::assertSame(0, $this->query($xpath, '//*[local-name()="style"]')->length);
     }
 
     public function testSanitizeFileAndNewPath(): void
@@ -133,5 +144,18 @@ SVG;
             @unlink($target);
             @rmdir($directory);
         }
+    }
+
+    /**
+     * Run an XPath query and check that it is valid.
+     *
+     * @return DOMNodeList<DOMNameSpaceNode|DOMNode>
+     */
+    private function query(DOMXPath $xpath, string $expression): DOMNodeList
+    {
+        $nodes = $xpath->query($expression);
+        self::assertInstanceOf(DOMNodeList::class, $nodes);
+
+        return $nodes;
     }
 }

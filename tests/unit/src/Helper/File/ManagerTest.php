@@ -9,42 +9,58 @@ namespace Dotclear\Helper\File {
 
     function move_uploaded_file(string $from, string $to): bool
     {
-        return MoveUploadedFileMock::$callback
+        return MoveUploadedFileMock::$callback instanceof Closure
             ? (MoveUploadedFileMock::$callback)($from, $to)
             : \move_uploaded_file($from, $to); // fallback to real function
     }
 
+    /**
+     * @param  resource|null  $context
+     */
     function rename(string $from, string $to, mixed $context = null): bool
     {
-        return RenameMock::$callback
+        return RenameMock::$callback instanceof Closure
             ? (RenameMock::$callback)($from, $to, $context)
             : \rename($from, $to, $context); // fallback to real function
     }
 
+    /**
+     * @param  resource|null  $context
+     */
     function unlink(string $filename, mixed $context = null): bool
     {
-        return UnlinkMock::$callback
+        return UnlinkMock::$callback instanceof Closure
             ? (UnlinkMock::$callback)($filename, $context)
             : \unlink($filename, $context); // fallback to real function
     }
 
+    /**
+     * @param  resource|null  $context
+     */
     function rmdir(string $filename, mixed $context = null): bool
     {
-        return RmdirMock::$callback
+        return RmdirMock::$callback instanceof Closure
             ? (RmdirMock::$callback)($filename, $context)
             : \rmdir($filename, $context); // fallback to real function
     }
 
     function is_writable(string $filename): bool
     {
-        return IsWritableMock::$callback
+        return IsWritableMock::$callback instanceof Closure
             ? (IsWritableMock::$callback)($filename)
             : \is_writable($filename); // fallback to real function
     }
 
     final class MoveUploadedFileMock
     {
+        /**
+         * @var null|Closure(string, string): bool
+         */
         public static ?Closure $callback = null;
+
+        /**
+         * @param  null|Closure(string, string): bool  $callback
+         */
         public static function set(?Closure $callback): void
         {
             self::$callback = $callback;
@@ -53,7 +69,14 @@ namespace Dotclear\Helper\File {
 
     final class RenameMock
     {
+        /**
+         * @var null|Closure(string, string, resource|null): bool
+         */
         public static ?Closure $callback = null;
+
+        /**
+         * @param  null|Closure(string, string, resource|null): bool  $callback
+         */
         public static function set(?Closure $callback): void
         {
             self::$callback = $callback;
@@ -62,7 +85,14 @@ namespace Dotclear\Helper\File {
 
     final class UnlinkMock
     {
+        /**
+         * @var null|Closure(string, resource|null): bool
+         */
         public static ?Closure $callback = null;
+
+        /**
+         * @param  null|Closure(string, resource|null): bool  $callback
+         */
         public static function set(?Closure $callback): void
         {
             self::$callback = $callback;
@@ -71,7 +101,14 @@ namespace Dotclear\Helper\File {
 
     final class RmdirMock
     {
+        /**
+         * @var null|Closure(string, resource|null): bool
+         */
         public static ?Closure $callback = null;
+
+        /**
+         * @param  null|Closure(string, resource|null): bool  $callback
+         */
         public static function set(?Closure $callback): void
         {
             self::$callback = $callback;
@@ -80,7 +117,14 @@ namespace Dotclear\Helper\File {
 
     final class IsWritableMock
     {
+        /**
+         * @var null|Closure(string): bool
+         */
         public static ?Closure $callback = null;
+
+        /**
+         * @param  null|Closure(string): bool  $callback
+         */
         public static function set(?Closure $callback): void
         {
             self::$callback = $callback;
@@ -159,7 +203,7 @@ namespace Dotclear\Tests\Helper\File {
             $this->expectException(Exception::class);
             $this->expectExceptionMessage('Invalid root directory.');
 
-            $manager = new \Dotclear\Helper\File\Manager($this->root . DIRECTORY_SEPARATOR . 'unknown');
+            new \Dotclear\Helper\File\Manager($this->root . DIRECTORY_SEPARATOR . 'unknown');
         }
 
         #[Depends('testUnknown')]
