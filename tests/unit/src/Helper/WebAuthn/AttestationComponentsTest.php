@@ -49,8 +49,8 @@ class AttestationComponentsTest extends TestCase
         try {
             $auth->fromBinary('short');
             $this->fail('Short data must be rejected');
-        } catch (AuthenticatorException $exception) {
-            $this->assertSame('Invalid authenticator input', $exception->getMessage());
+        } catch (AuthenticatorException $authenticatorException) {
+            $this->assertSame('Invalid authenticator input', $authenticatorException->getMessage());
         }
 
         $this->expectException(AuthenticatorException::class);
@@ -121,8 +121,8 @@ class AttestationComponentsTest extends TestCase
         try {
             $key->getU2F();
             $this->fail('Non-EC keys have no U2F representation');
-        } catch (AuthenticatorException $exception) {
-            $this->assertSame('signature algorithm not ES256', $exception->getMessage());
+        } catch (AuthenticatorException $authenticatorException) {
+            $this->assertSame('signature algorithm not ES256', $authenticatorException->getMessage());
         }
 
         $key->fromCbor([1 => 3, 3 => -257, -1 => ByteBuffer::fromBinary(str_repeat("\x01", 256)), -2 => ByteBuffer::fromBinary("\x01\x00\x01")]);
@@ -168,8 +168,8 @@ class AttestationComponentsTest extends TestCase
         try {
             (new CredentialPublicKey($this->createStub(CborDecoderInterface::class), new DerEncoder()))->fromCbor($coseKey);
             $this->fail('Invalid COSE key must be rejected');
-        } catch (AuthenticatorException $exception) {
-            $this->assertSame($message, $exception->getMessage());
+        } catch (AuthenticatorException $authenticatorException) {
+            $this->assertSame($message, $authenticatorException->getMessage());
         }
     }
 

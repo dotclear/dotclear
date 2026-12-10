@@ -49,8 +49,8 @@ class AttestationTest extends TestCase
         try {
             $this->attestation($validShape, $auth)->fromResponse('', ['unsupported']);
             $this->fail('Unknown formats must be rejected');
-        } catch (AttestationException $exception) {
-            $this->assertStringContainsString('unsupported atttestation format', $exception->getMessage());
+        } catch (AttestationException $attestationException) {
+            $this->assertStringContainsString('unsupported atttestation format', $attestationException->getMessage());
         }
     }
 
@@ -65,8 +65,8 @@ class AttestationTest extends TestCase
         try {
             $this->attestation($decoded, $auth)->fromResponse('', []);
             $this->fail('Formats absent from the allow-list must be rejected');
-        } catch (AttestationException $exception) {
-            $this->assertSame('invalid atttestation format: none', $exception->getMessage());
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('invalid atttestation format: none', $attestationException->getMessage());
         }
 
         $decoder = new \Dotclear\Helper\WebAuthn\Util\CborDecoder(new ByteBuffer());

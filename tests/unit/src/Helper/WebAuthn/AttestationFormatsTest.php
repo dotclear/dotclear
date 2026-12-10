@@ -152,8 +152,8 @@ class AttestationFormatsTest extends TestCase
         try {
             $android->validateAttestation('hash');
             $this->fail('Invalid local certificate must fail validation');
-        } catch (AttestationException $exception) {
-            $this->assertStringContainsString('invalid public key', $exception->getMessage());
+        } catch (AttestationException $attestationException) {
+            $this->assertStringContainsString('invalid public key', $attestationException->getMessage());
         }
         $apple = new Apple($this->authenticator());
         $apple->initFormat(['attStmt' => ['x5c' => [$certificate, $chain]]]);
@@ -161,8 +161,8 @@ class AttestationFormatsTest extends TestCase
         try {
             $apple->validateAttestation('hash');
             $this->fail('Invalid local certificate must fail validation');
-        } catch (AttestationException $exception) {
-            $this->assertStringContainsString('invalid public key', $exception->getMessage());
+        } catch (AttestationException $attestationException) {
+            $this->assertStringContainsString('invalid public key', $attestationException->getMessage());
         }
     }
 
@@ -190,8 +190,8 @@ class AttestationFormatsTest extends TestCase
         try {
             $badNonce->validateAttestation($clientHash);
             $this->fail('Apple nonce mismatch must be rejected');
-        } catch (AttestationException $exception) {
-            $this->assertSame('nonce doesn\'t equal the value of the extension with OID 1.2.840.113635.100.8.2', $exception->getMessage());
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('nonce doesn\'t equal the value of the extension with OID 1.2.840.113635.100.8.2', $attestationException->getMessage());
         }
 
         $otherKey = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
@@ -289,8 +289,8 @@ class AttestationFormatsTest extends TestCase
         try {
             $format->initFormat(['attStmt' => ['ver' => '1.0', 'response' => ByteBuffer::fromBinary('bad')]]);
             $this->fail('Malformed JWS must fail');
-        } catch (AttestationException $exception) {
-            $this->assertSame('invalid JWS data', $exception->getMessage());
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('invalid JWS data', $attestationException->getMessage());
         }
 
         $encode = static fn (string $value): string => rtrim(strtr(base64_encode($value), '+/', '-_'), '=');
@@ -306,8 +306,8 @@ class AttestationFormatsTest extends TestCase
         try {
             $format->validateAttestation('hash');
             $this->fail('SafetyNet payload without a nonce must fail');
-        } catch (AttestationException $exception) {
-            $this->assertSame('invalid nonce in JWS payload', $exception->getMessage());
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('invalid nonce in JWS payload', $attestationException->getMessage());
         }
     }
 
@@ -317,8 +317,8 @@ class AttestationFormatsTest extends TestCase
         try {
             $packed->initFormat(['attStmt' => ['alg' => 999, 'sig' => ByteBuffer::fromBinary('sig')]]);
             $this->fail('Unsupported packed algorithms must fail');
-        } catch (AttestationException $exception) {
-            $this->assertSame('unsupported alg: 999', $exception->getMessage());
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('unsupported alg: 999', $attestationException->getMessage());
         }
         $packed->initFormat(['attStmt' => [
             'alg' => -7, 'sig' => ByteBuffer::fromBinary('sig'),
@@ -328,16 +328,16 @@ class AttestationFormatsTest extends TestCase
         try {
             $packed->validateAttestation('hash');
             $this->fail('Invalid local certificate must fail validation');
-        } catch (AttestationException $exception) {
-            $this->assertStringContainsString('invalid public key', $exception->getMessage());
+        } catch (AttestationException $attestationException) {
+            $this->assertStringContainsString('invalid public key', $attestationException->getMessage());
         }
 
         $tpm = new Tpm($this->authenticator(), new ByteBuffer());
         try {
             $tpm->initFormat(['attStmt' => ['ver' => '1.2']]);
             $this->fail('Unexpected TPM version must fail');
-        } catch (AttestationException $exception) {
-            $this->assertSame('invalid tpm version: 1.2', $exception->getMessage());
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('invalid tpm version: 1.2', $attestationException->getMessage());
         }
         try {
             $tpm->initFormat(['attStmt' => [
@@ -345,8 +345,8 @@ class AttestationFormatsTest extends TestCase
                 'certInfo' => ByteBuffer::fromBinary('info'), 'pubArea' => ByteBuffer::fromBinary('area'),
             ]]);
             $this->fail('TPM attestation without x5c must fail');
-        } catch (AttestationException $exception) {
-            $this->assertSame('no x5c certificate found', $exception->getMessage());
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('no x5c certificate found', $attestationException->getMessage());
         }
     }
 
@@ -433,8 +433,8 @@ class AttestationFormatsTest extends TestCase
         try {
             $format->validateAttestation('wrong-hash');
             $this->fail('TPM attestation hash mismatch must be rejected');
-        } catch (AttestationException $exception) {
-            $this->assertSame('certInfo:extraData not hash of attToBeSigned', $exception->getMessage());
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('certInfo:extraData not hash of attToBeSigned', $attestationException->getMessage());
         }
         $this->assertFalse($format->validateRootCertificate([]));
 
@@ -462,16 +462,16 @@ class AttestationFormatsTest extends TestCase
         try {
             $format->initFormat(['attStmt' => ['alg' => -257]]);
             $this->fail('U2F must reject non-ES256 algorithms');
-        } catch (AttestationException $exception) {
-            $this->assertStringContainsString('only accepts algorithm -7', $exception->getMessage());
+        } catch (AttestationException $attestationException) {
+            $this->assertStringContainsString('only accepts algorithm -7', $attestationException->getMessage());
         }
         $format->initFormat(['attStmt' => ['sig' => ByteBuffer::fromBinary('sig'), 'x5c' => [ByteBuffer::fromBinary('cert')]]]);
         $this->assertStringContainsString('BEGIN CERTIFICATE', $format->getCertificatePem());
         try {
             $format->validateAttestation('hash');
             $this->fail('Invalid local certificate must fail validation');
-        } catch (AttestationException $exception) {
-            $this->assertStringContainsString('invalid public key', $exception->getMessage());
+        } catch (AttestationException $attestationException) {
+            $this->assertStringContainsString('invalid public key', $attestationException->getMessage());
         }
     }
 
