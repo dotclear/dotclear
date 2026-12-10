@@ -9,6 +9,25 @@ use Dotclear\Helper\Validator\Exception\SchemaException;
 
 /**
  * Gestionnaire de filtres pour la validation
+ *
+ * Les filtres se rangent en trois familles :
+ *
+ * - filtres de normalisation (trim, strtolower, strtoupper, mb_strtolower) : ils nettoient
+ *   la valeur saisie sans dépendre de l'endroit où elle sera utilisée, on peut les appliquer
+ *   en entrée sans risque ;
+ * - filtres de retrait du balisage (strip_tags, html_clean) : ils suppriment du texte (tout ce
+ *   qui ressemble à une balise, par exemple « a <b » devient « a ») et ne sont pas un
+ *   échappement : la valeur doit quand même être échappée à l'affichage ;
+ * - filtres de sortie (htmlspecialchars, urlencode, rawurlencode) :
+ *   ils préparent la valeur pour un contexte précis (HTML, URL). Appliqués en entrée, la valeur
+ *   stockée est déjà transformée : elle sera encodée deux fois si on l'échappe à nouveau à
+ *   l'affichage, et mal encodée si elle sert dans un autre contexte (texte brut, JSON, SQL…).
+ *   À réserver aux valeurs utilisées tout de suite dans ce seul contexte ; sinon, valider en
+ *   entrée et échapper à la sortie (Html::escapeHTML(), Html::escapeURL(), etc.).
+ *
+ * Il n'y a volontairement pas de filtre addslashes : il ne protège d'aucune injection
+ * (SQL, HTML ou JavaScript). Pour la base de données, utiliser les requêtes préparées ou
+ * l'échappement du gestionnaire de base de données.
  */
 final class FilterManager
 {
@@ -24,7 +43,6 @@ final class FilterManager
         'html_clean',
         'strtolower',
         'strtoupper',
-        'addslashes',
         'mb_strtolower',
         'rawurlencode',
         'urlencode',
@@ -81,12 +99,6 @@ final class FilterManager
                 public function apply(mixed $value): mixed
                 {
                     return is_string($value) ? strtoupper($value) : $value;
-                }
-            },
-            'addslashes' => new class () implements FilterInterface {
-                public function apply(mixed $value): mixed
-                {
-                    return is_string($value) ? addslashes($value) : $value;
                 }
             },
             'mb_strtolower' => new class () implements FilterInterface {

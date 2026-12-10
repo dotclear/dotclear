@@ -65,10 +65,13 @@ final class FilterManagerTest extends TestCase
         $this->assertSame('HELLO', FilterManager::apply('hello', 'strtoupper'));
     }
 
-    public function testAddslashesFilter(): void
+    public function testAddslashesFilterIsNotAvailable(): void
     {
-        $result = FilterManager::apply("test'quote", 'addslashes');
-        $this->assertStringContainsString("\\'", $result);
+        // addslashes protects against no injection, it is deliberately not provided
+        $this->assertFalse(FilterManager::hasFilter('addslashes'));
+
+        $this->expectException(SchemaException::class);
+        FilterManager::apply("test'quote", 'addslashes');
     }
 
     public function testMbStrtolowerFilter(): void
