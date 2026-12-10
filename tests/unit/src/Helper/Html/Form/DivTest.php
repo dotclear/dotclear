@@ -1679,6 +1679,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->extra([]);
+
         $withEmptyArray = $component->renderCommonAttributes();
 
         $component->extra('');

@@ -142,7 +142,7 @@ class TemplateTest extends TestCase
             throw new \Exception(sprintf('Test "%s" is not valid.', str_replace($fixtures . '/', '', $file)));
         }
 
-        $ret = [
+        return [
             'name'      => str_replace($fixtures . '/', '', $file),
             'msg'       => $message,
             'condition' => $condition,
@@ -151,8 +151,6 @@ class TemplateTest extends TestCase
             'path'      => $path,
             'outputs'   => $outputs,
         ];
-
-        return $ret;
     }
 
     /**
@@ -320,9 +318,9 @@ class mockTemplates
 {
     public static function register(\Dotclear\Helper\Html\Template\Template $tpl): void
     {
-        $tpl->addValue('echo', [self::class, 'tplecho']);
-        $tpl->addBlock('loop', [self::class, 'tplloop']);
-        $tpl->addBlock('entity', [self::class, 'tplentity']);
+        $tpl->addValue('echo', self::tplecho(...));
+        $tpl->addBlock('loop', self::tplloop(...));
+        $tpl->addBlock('entity', self::tplentity(...));
     }
 
     /**
@@ -354,8 +352,8 @@ class mockTemplates
         foreach ($attr as $k => $v) {
             $txt[] = '"' . $k . '":"' . (is_string($v) ? $v : '') . '"';
         }
-        if (!empty($txt)) {
-            $ret .= '{' . join(',', $txt) . '}';
+        if ($txt !== []) {
+            $ret .= '{' . implode(',', $txt) . '}';
         }
         if ($attr->count() === 0) {
             $ret .= '[' . $str . ']';
@@ -390,6 +388,6 @@ class mockTemplates
 
     public static function trimHereDoc(string $t): string
     {
-        return trim(implode("\n", array_map('trim', explode("\n", $t))));
+        return trim(implode("\n", array_map(trim(...), explode("\n", $t))));
     }
 }
