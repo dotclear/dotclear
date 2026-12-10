@@ -12,6 +12,7 @@ use PHPUnit\Framework\TestCase;
 class ReaderTest extends TestCase
 {
     private string $cacheDirectory;
+
     private string $feed;
 
     protected function setUp(): void
@@ -50,6 +51,7 @@ class ReaderTest extends TestCase
         $url    = 'https://example.test/cached';
         $reader = new ReaderTester();
         $reader->setCacheDir($this->cacheDirectory);
+
         $cacheFile = $this->cacheFile($url);
 
         file_put_contents($cacheFile, $this->feed);
@@ -129,8 +131,11 @@ class ReaderTest extends TestCase
 class ReaderTester extends Reader
 {
     public bool $connected = true;
+
     public int $responseStatus = 200;
+
     public string $responseContent = '';
+
     public int $requestCount = 0;
 
     /**
@@ -163,13 +168,18 @@ class ReaderTester extends Reader
 class ReaderTransportTester extends Reader
 {
     public string $requestedHost = '';
+
     public int $requestedPort = 0;
+
     public string $requestedPath = '';
+
     public bool $requestedSSL = false;
+
     public string $requestedUsername = '';
+
     public string $requestedPassword = '';
 
-    public function __construct(private string $responseContent)
+    public function __construct(private readonly string $responseContent)
     {
         parent::__construct();
     }

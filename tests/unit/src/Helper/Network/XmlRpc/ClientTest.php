@@ -56,7 +56,9 @@ class ClientTest extends TestCase
 class ClientTester extends \Dotclear\Helper\Network\XmlRpc\Client
 {
     public int $responseStatus = 200;
+
     public string $responseMessage = 'OK';
+
     public string $responseContent = '';
 
     /**

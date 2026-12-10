@@ -64,8 +64,8 @@ class IntrospectionServerTest extends TestCase
         try {
             $server->invoke('sample.integer', ['not an integer']);
             $this->fail('Expected invalid argument error.');
-        } catch (XmlRpcException $exception) {
-            $this->assertSame('Server error. Invalid method parameters', $exception->getMessage());
+        } catch (XmlRpcException $xmlRpcException) {
+            $this->assertSame('Server error. Invalid method parameters', $xmlRpcException->getMessage());
         }
 
         $this->expectException(XmlRpcException::class);

@@ -48,7 +48,7 @@ class UrlHandlerTest extends TestCase
     {
         $url = new \Dotclear\Helper\Network\UrlHandler();
 
-        $typeHandler = function (string $type, ?string $args = null) use ($url) {
+        $typeHandler = function (string $type, ?string $args = null) use ($url): string|false {
             ob_start();
             $url->callHandler($type, $args);
             $output = ob_get_contents();
@@ -57,7 +57,7 @@ class UrlHandlerTest extends TestCase
             return $output;
         };
 
-        $defaultHandler = function (?string $args = null) use ($url) {
+        $defaultHandler = function (?string $args = null) use ($url): string|false {
             ob_start();
             $url->callDefaultHandler($args);
             $output = ob_get_contents();
@@ -68,21 +68,21 @@ class UrlHandlerTest extends TestCase
 
         $this->expectException(Exception::class);
 
-        $url->registerDefault([$this::class, 'defaultHandler']);
+        $url->registerDefault([static::class, 'defaultHandler']);
 
         $this->assertEquals(
             'urlHandler:default:',
             $defaultHandler()
         );
 
-        $url->register('my', '', '.*', [$this::class, 'myHandler']);
+        $url->register('my', '', '.*', [static::class, 'myHandler']);
 
         $this->assertEquals(
             'urlHandler:my:',
             $typeHandler('my')
         );
 
-        $url->register('alt', '', '.*', [$this::class, 'altHandler']);
+        $url->register('alt', '', '.*', [static::class, 'altHandler']);
 
         $this->assertEquals(
             'urlHandler:alt:',
@@ -97,7 +97,7 @@ class UrlHandlerTest extends TestCase
             array_keys($url->getTypes())
         );
 
-        $url->register('exception', '', '.*', [$this::class, 'exceptionHandler']);
+        $url->register('exception', '', '.*', [static::class, 'exceptionHandler']);
 
         $this->expectException(Exception::class);
         $this->expectExceptionMessage(
@@ -106,7 +106,7 @@ class UrlHandlerTest extends TestCase
 
         $typeHandler('exception');
 
-        $url->registerError([$this::class, 'catchHandler']);
+        $url->registerError([static::class, 'catchHandler']);
 
         $this->assertEquals(
             'urlHandler:exception:',
@@ -152,10 +152,10 @@ class UrlHandlerTest extends TestCase
     public function testGetBase(): void
     {
         $url = new \Dotclear\Helper\Network\UrlHandler();
-        $url->registerDefault([$this::class, 'defaultHandler']);
-        $url->register('lang', '', 'lang', [$this::class, 'myHandler']);
-        $url->register('post', 'post', '^post/(.+)$', [$this::class, 'altHandler']);
-        $url->registerError([$this::class, 'catchHandler']);
+        $url->registerDefault([static::class, 'defaultHandler']);
+        $url->register('lang', '', 'lang', [static::class, 'myHandler']);
+        $url->register('post', 'post', '^post/(.+)$', [static::class, 'altHandler']);
+        $url->registerError([static::class, 'catchHandler']);
 
         $this->assertEquals(
             '',
@@ -179,10 +179,10 @@ class UrlHandlerTest extends TestCase
     public function testGetArgs(): void
     {
         $url = new \Dotclear\Helper\Network\UrlHandler();
-        $url->registerDefault([$this::class, 'defaultHandler']);
-        $url->register('lang', '', 'lang', [$this::class, 'myHandler']);
-        $url->register('post', 'post', '^post/(.+)$', [$this::class, 'altHandler']);
-        $url->registerError([$this::class, 'catchHandler']);
+        $url->registerDefault([static::class, 'defaultHandler']);
+        $url->register('lang', '', 'lang', [static::class, 'myHandler']);
+        $url->register('post', 'post', '^post/(.+)$', [static::class, 'altHandler']);
+        $url->registerError([static::class, 'catchHandler']);
 
         $_SERVER['QUERY_STRING'] = '';
         $_SERVER['REQUEST_URI']  = 'https://example.com/index.php';
@@ -247,10 +247,10 @@ class UrlHandlerTest extends TestCase
     public function testGetArgsQueryString(): void
     {
         $url = new \Dotclear\Helper\Network\UrlHandler('query_string');
-        $url->registerDefault([$this::class, 'defaultHandler']);
-        $url->register('lang', '', '^([a-zA-Z]{2}(?:-[a-z]{2})?(?:/page/[0-9]+)?)$', [$this::class, 'myHandler']);
-        $url->register('post', 'post', '^post/(.+)$', [$this::class, 'altHandler']);
-        $url->registerError([$this::class, 'catchHandler']);
+        $url->registerDefault([static::class, 'defaultHandler']);
+        $url->register('lang', '', '^([a-zA-Z]{2}(?:-[a-z]{2})?(?:/page/[0-9]+)?)$', [static::class, 'myHandler']);
+        $url->register('post', 'post', '^post/(.+)$', [static::class, 'altHandler']);
+        $url->registerError([static::class, 'catchHandler']);
 
         $_SERVER['QUERY_STRING'] = 'post/2023/03/26/mypost&pub=1';
         $_SERVER['REQUEST_URI']  = 'https://example.com/index.php?post/2023/03/26/mypost&pub=1';
@@ -278,10 +278,10 @@ class UrlHandlerTest extends TestCase
     public function testGetArgsPathInfo(): void
     {
         $url = new \Dotclear\Helper\Network\UrlHandler('path_info');
-        $url->registerDefault([$this::class, 'defaultHandler']);
-        $url->register('lang', '', '^([a-zA-Z]{2}(?:-[a-z]{2})?(?:/page/[0-9]+)?)$', [$this::class, 'myHandler']);
-        $url->register('post', 'post', '^post/(.+)$', [$this::class, 'altHandler']);
-        $url->registerError([$this::class, 'catchHandler']);
+        $url->registerDefault([static::class, 'defaultHandler']);
+        $url->register('lang', '', '^([a-zA-Z]{2}(?:-[a-z]{2})?(?:/page/[0-9]+)?)$', [static::class, 'myHandler']);
+        $url->register('post', 'post', '^post/(.+)$', [static::class, 'altHandler']);
+        $url->registerError([static::class, 'catchHandler']);
 
         $_SERVER['QUERY_STRING'] = 'post/2023/03/26/mypost&pub=1';
         $_SERVER['REQUEST_URI']  = 'https://example.com/index.php/post/2023/03/26/mypost&pub=1';
@@ -310,12 +310,12 @@ class UrlHandlerTest extends TestCase
     public function testGetDocumentQueryString(): void
     {
         $url = new \Dotclear\Helper\Network\UrlHandler('query_string');
-        $url->registerDefault([$this::class, 'defaultHandler']);
-        $url->register('lang', '', '^([a-zA-Z]{2}(?:-[a-z]{2})?(?:/page/[0-9]+)?)$', [$this::class, 'myHandler']);
-        $url->register('post', 'post', '^post/(.+)$', [$this::class, 'altHandler']);
-        $url->registerError([$this::class, 'catchHandler']);
+        $url->registerDefault([static::class, 'defaultHandler']);
+        $url->register('lang', '', '^([a-zA-Z]{2}(?:-[a-z]{2})?(?:/page/[0-9]+)?)$', [static::class, 'myHandler']);
+        $url->register('post', 'post', '^post/(.+)$', [static::class, 'altHandler']);
+        $url->registerError([static::class, 'catchHandler']);
 
-        $getDocument = function () use ($url) {
+        $getDocument = function () use ($url): string|false {
             ob_start();
             $url->getDocument();
             $output = ob_get_contents();
@@ -351,12 +351,12 @@ class UrlHandlerTest extends TestCase
     public function testGetDocumentPathInfo(): void
     {
         $url = new \Dotclear\Helper\Network\UrlHandler('path_info');
-        $url->registerDefault([$this::class, 'defaultHandler']);
-        $url->register('lang', '', '^([a-zA-Z]{2}(?:-[a-z]{2})?(?:/page/[0-9]+)?)$', [$this::class, 'myHandler']);
-        $url->register('post', 'post', '^post/(.+)$', [$this::class, 'altHandler']);
-        $url->registerError([$this::class, 'catchHandler']);
+        $url->registerDefault([static::class, 'defaultHandler']);
+        $url->register('lang', '', '^([a-zA-Z]{2}(?:-[a-z]{2})?(?:/page/[0-9]+)?)$', [static::class, 'myHandler']);
+        $url->register('post', 'post', '^post/(.+)$', [static::class, 'altHandler']);
+        $url->registerError([static::class, 'catchHandler']);
 
-        $getDocument = function () use ($url) {
+        $getDocument = function () use ($url): string|false {
             ob_start();
             $url->getDocument();
             $output = ob_get_contents();
@@ -393,12 +393,12 @@ class UrlHandlerTest extends TestCase
     public function testGetDocumentDefault(): void
     {
         $url = new \Dotclear\Helper\Network\UrlHandler('query_string');
-        $url->registerDefault([$this::class, 'defaultHandler']);
-        $url->register('lang', '', '^([a-zA-Z]{2}(?:-[a-z]{2})?(?:/page/[0-9]+)?)$', [$this::class, 'myHandler']);
-        $url->register('post', 'post', '^post/(.+)$', [$this::class, 'altHandler']);
-        $url->registerError([$this::class, 'catchHandler']);
+        $url->registerDefault([static::class, 'defaultHandler']);
+        $url->register('lang', '', '^([a-zA-Z]{2}(?:-[a-z]{2})?(?:/page/[0-9]+)?)$', [static::class, 'myHandler']);
+        $url->register('post', 'post', '^post/(.+)$', [static::class, 'altHandler']);
+        $url->registerError([static::class, 'catchHandler']);
 
-        $getDocument = function () use ($url) {
+        $getDocument = function () use ($url): string|false {
             ob_start();
             $url->getDocument();
             $output = ob_get_contents();

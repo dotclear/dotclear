@@ -38,13 +38,18 @@ namespace Dotclear\Tests\Helper\Network\Mail {
     class MailSocketTest extends TestCase
     {
         private static string $output;
+
         private static int $fgets_counter;
+
         /**
          * @var list<string>
          */
         private static array $fgets_socket;
+
         private static string $commands;
+
         private static mixed $handle;
+
         private static bool $nosocket;
 
         protected function setUp(): void
