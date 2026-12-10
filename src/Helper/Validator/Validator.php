@@ -562,6 +562,33 @@ class Validator
      */
     public static function addTypeValidator(string $type, TypeInterface $validator): void
     {
+        // Un type existant (natif ou déjà ajouté) n'est jamais remplacé
+        if (isset(self::$typeValidators[$type]) || self::isBuiltinType($type)) {
+            throw new SchemaException("Validator type '$type' already exists and cannot be replaced");
+        }
+
         self::$typeValidators[$type] = $validator;
+    }
+
+    /**
+     * Retire un validateur de type personnalisé (les types natifs ne peuvent pas être retirés)
+     */
+    public static function removeTypeValidator(string $type): void
+    {
+        if (self::isBuiltinType($type)) {
+            throw new SchemaException("Built-in validator type '$type' cannot be removed");
+        }
+
+        unset(self::$typeValidators[$type]);
+    }
+
+    /**
+     * Indique si le type est un type natif (classe Type\<Type>Validator)
+     */
+    private static function isBuiltinType(string $type): bool
+    {
+        $className = __NAMESPACE__ . '\\Type\\' . ucfirst($type) . 'Validator';
+
+        return class_exists($className) && is_subclass_of($className, TypeInterface::class);
     }
 }

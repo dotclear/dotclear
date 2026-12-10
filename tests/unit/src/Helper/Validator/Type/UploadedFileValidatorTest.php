@@ -235,11 +235,16 @@ final class UploadedFileValidatorTest extends TestCase
     {
         $upload    = $this->upload();
         Validator::addTypeValidator('uploadedFileTest', $this->validator);
-        $validator = Validator::create(
-            ['avatar' => ['type' => 'uploadedFileTest']],
-            ['avatar' => $upload]
-        );
 
-        $this->assertSame($upload, $validator->get('avatar'));
+        try {
+            $validator = Validator::create(
+                ['avatar' => ['type' => 'uploadedFileTest']],
+                ['avatar' => $upload]
+            );
+
+            $this->assertSame($upload, $validator->get('avatar'));
+        } finally {
+            Validator::removeTypeValidator('uploadedFileTest');
+        }
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Dotclear\Helper\Validator\Filter;
 
+use Dotclear\Helper\Validator\Exception\SchemaException;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -89,7 +90,7 @@ final class FilterManagerTest extends TestCase
 
     public function testInvalidFilter(): void
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(SchemaException::class);
         $this->expectExceptionMessage('Unknown filter "nonexistent_filter"');
         FilterManager::apply('test', 'nonexistent_filter');
     }
@@ -112,6 +113,39 @@ final class FilterManagerTest extends TestCase
 
         FilterManager::removeFilter('temp_filter');
         $this->assertFalse(FilterManager::hasFilter('temp_filter'));
+    }
+
+    public function testExistingFilterCannotBeReplaced(): void
+    {
+        $this->expectException(SchemaException::class);
+        $this->expectExceptionMessage('Filter "trim" already exists and cannot be replaced');
+        FilterManager::addFilter('trim', fn ($v) => $v);
+    }
+
+    public function testCustomFilterCannotBeReplaced(): void
+    {
+        FilterManager::addFilter('custom_once', fn ($v) => $v);
+
+        try {
+            FilterManager::addFilter('custom_once', fn ($v) => 'other');
+            $this->fail('Expected custom filter replacement to be rejected');
+        } catch (SchemaException) {
+            $this->assertSame('value', FilterManager::apply('value', 'custom_once'));
+        } finally {
+            FilterManager::removeFilter('custom_once');
+        }
+    }
+
+    public function testBuiltinFilterCannotBeRemoved(): void
+    {
+        foreach (FilterManager::BUILTIN_FILTERS as $name) {
+            try {
+                FilterManager::removeFilter($name);
+                $this->fail(sprintf('Expected built-in filter "%s" removal to be rejected', $name));
+            } catch (SchemaException) {
+                $this->assertTrue(FilterManager::hasFilter($name));
+            }
+        }
     }
 
     public function testHasFilter(): void
