@@ -12,10 +12,15 @@ class ZipTest extends TestCase
     public const ZIP_LEGACY = 'legacy.zip';
 
     public const ZIP_FOLDER    = 'dotclear-temp-zip';
+
     public const ZIP_SUBFOLDER = 'subfolder';
+
     public const ZIP_FILE_1    = 'file_1.txt';
+
     public const ZIP_FILE_2    = 'file_2.txt';
+
     public const ZIP_SECRET_1  = 'secret.notyours';
+
     public const ZIP_SECRET_2  = 'secret.notmine';
 
     public const ZIP_NAME = 'dotclear';
@@ -94,7 +99,7 @@ class ZipTest extends TestCase
         $fp  = null;
         $zip = $this->openArchive($archive, $fp);
 
-        if ($zip !== null) {
+        if ($zip instanceof \Dotclear\Helper\File\Zip\Zip) {
             $zip->addExclusion('/(notmine|notyours)$/');
             $zip->addExclusion(self::ZIP_EXCLUDE);
             $zip->addDirectory($rootzip, self::ZIP_NAME, true);
@@ -140,7 +145,7 @@ class ZipTest extends TestCase
         $fp  = null;
         $zip = $this->openArchive('php://output', $fp);
 
-        if ($zip !== null) {
+        if ($zip instanceof \Dotclear\Helper\File\Zip\Zip) {
             $zip->addExclusion('/(notmine|notyours)$/');
             $zip->addExclusion(self::ZIP_EXCLUDE);
             $zip->addDirectory($rootzip, self::ZIP_NAME, true);

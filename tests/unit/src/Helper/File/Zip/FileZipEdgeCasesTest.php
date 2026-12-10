@@ -155,7 +155,7 @@ class FileZipEdgeCasesTest extends TestCase
 
         $this->assertExceptionMessage(
             'Unable to write destination file.',
-            fn () => $unzip->uncompress('plain', 0, 5, $this->directory)
+            fn (): true => $unzip->uncompress('plain', 0, 5, $this->directory)
         );
         $this->expectException(Exception::class);
         $unzip->uncompress('invalid', 12, 8);

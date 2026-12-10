@@ -11,6 +11,7 @@ use PHPUnit\Framework\TestCase;
 class FileTest extends TestCase
 {
     private string $root;
+
     private string $url;
 
     protected function setUp(): void

@@ -13,6 +13,7 @@ use PHPUnit\Framework\TestCase;
 class PathTest extends TestCase
 {
     private string $testDirectory;
+
     private string $rootDirectory;
 
     protected function setUp(): void
