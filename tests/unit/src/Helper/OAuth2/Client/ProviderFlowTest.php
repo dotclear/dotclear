@@ -152,8 +152,8 @@ class ProviderFlowTest extends TestCase
         try {
             $provider->requestAccessToken(['error' => 'access_denied']);
             $this->fail('Expected an OAuth error response to be rejected');
-        } catch (Unauthorized $exception) {
-            $this->assertStringContainsString('access_denied', $exception->getMessage());
+        } catch (Unauthorized $unauthorized) {
+            $this->assertStringContainsString('access_denied', $unauthorized->getMessage());
         }
 
         foreach ([
@@ -192,24 +192,24 @@ class ProviderFlowTest extends TestCase
         try {
             $provider->getAccessToken([], []);
             $this->fail('Expected a non-string response body to be rejected');
-        } catch (InvalidResponse $exception) {
-            $this->assertSame('Invalid response content.', $exception->getMessage());
+        } catch (InvalidResponse $invalidResponse) {
+            $this->assertSame('Invalid response content.', $invalidResponse->getMessage());
         }
 
         $http->responses[] = ['content' => ''];
         try {
             $provider->getRefreshToken([], []);
             $this->fail('Expected an empty refresh response to be rejected');
-        } catch (InvalidResponse $exception) {
-            $this->assertSame('Invalid response content.', $exception->getMessage());
+        } catch (InvalidResponse $invalidResponse) {
+            $this->assertSame('Invalid response content.', $invalidResponse->getMessage());
         }
 
         $http->responses[] = ['content' => null];
         try {
             $provider->request(Methods::GET, 'users', [], new Token());
             $this->fail('Expected an empty API response to be rejected');
-        } catch (InvalidResponse $exception) {
-            $this->assertSame('Invalid response content.', $exception->getMessage());
+        } catch (InvalidResponse $invalidResponse) {
+            $this->assertSame('Invalid response content.', $invalidResponse->getMessage());
         }
     }
 

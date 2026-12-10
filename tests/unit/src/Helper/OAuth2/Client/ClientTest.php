@@ -39,6 +39,7 @@ class ClientTest extends TestCase
         $this->registerProviders();
         $store = new OAuth2UnitStore('https://site.test/oauth/callback');
         $store->setConsumer(OAuth2UnitProvider::PROVIDER_ID, 'client', 'secret');
+
         $client = new OAuth2UnitClient($store);
 
         $this->assertSame($store, $client->store());

@@ -49,8 +49,8 @@ class ServicesTest extends TestCase
         try {
             $services->getProvider($consumer);
             $this->fail('Expected a disabled provider to be rejected');
-        } catch (InvalidService $exception) {
-            $this->assertSame('Failed to load provider "oauth2unit".', $exception->getMessage());
+        } catch (InvalidService $invalidService) {
+            $this->assertSame('Failed to load provider "oauth2unit".', $invalidService->getMessage());
         }
     }
 

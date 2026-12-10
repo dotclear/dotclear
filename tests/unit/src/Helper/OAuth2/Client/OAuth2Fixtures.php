@@ -29,7 +29,7 @@ class OAuth2UnitHttp extends Http
 
     public function request(Methods $method, string $url, string|array $parameters = [], array $headers = []): array
     {
-        $this->requests[] = compact('method', 'url', 'parameters', 'headers');
+        $this->requests[] = ['method' => $method, 'url' => $url, 'parameters' => $parameters, 'headers' => $headers];
 
         return array_shift($this->responses) ?? ['content' => '{"access_token":"access"}'];
     }
@@ -38,15 +38,25 @@ class OAuth2UnitHttp extends Http
 class OAuth2UnitProvider extends Provider
 {
     public const PROVIDER_ID          = 'oauth2unit';
+
     public const PROVIDER_NAME        = 'OAuth2 Unit';
+
     public const PROVIDER_DESCRIPTION = 'Provider for %s';
+
     public const PROVIDER_PROTOCOL    = Protocols::OAUTH2;
+
     public const CONSOLE_URL          = 'https://provider.test/console';
+
     public const AUTHORIZE_URL        = 'https://provider.test/authorize';
+
     public const ACCESS_TOKEN_URL     = 'https://provider.test/token';
+
     public const REVOKE_TOKEN_URL     = 'https://provider.test/revoke';
+
     public const REQUEST_URL          = 'https://provider.test/api/';
+
     public const DEFAULT_SCOPE        = ['profile'];
+
     public const SCOPE_DELIMITER      = ' ';
 
     public function httpInstance(): Http
@@ -63,10 +73,15 @@ class OAuth2UnitProvider extends Provider
 class OAuth2UnitDomainProvider extends OAuth2UnitProvider
 {
     public const PROVIDER_ID   = 'oauth2unitdomain';
+
     public const AUTHORIZE_URL = '/authorize';
+
     public const ACCESS_TOKEN_URL = '/token';
+
     public const REVOKE_TOKEN_URL = '/revoke';
+
     public const REQUEST_URL = '/api/';
+
     public const REQUIRE_DOMAIN = true;
 }
 
@@ -97,6 +112,7 @@ class OAuth2UnitClientFlowProvider extends OAuth2UnitProvider
 class OAuth2UnitChallengeProvider extends OAuth2UnitProvider
 {
     public const PROVIDER_ID       = 'oauth2unitchallenge';
+
     public const REQUIRE_CHALLENGE = true;
 }
 
@@ -213,8 +229,8 @@ class OAuth2UnitStore extends Store
 
     public function setConsumer(string $provider, string $key = '', string $secret = '', string $domain = ''): void
     {
-        $this->consumerWrites[] = compact('provider', 'key', 'secret', 'domain');
-        $this->consumers[$provider] = new Consumer(compact('provider', 'key', 'secret', 'domain'));
+        $this->consumerWrites[] = ['provider' => $provider, 'key' => $key, 'secret' => $secret, 'domain' => $domain];
+        $this->consumers[$provider] = new Consumer(['provider' => $provider, 'key' => $key, 'secret' => $secret, 'domain' => $domain]);
     }
 
     public function getToken(string $provider, string $user): Token
@@ -224,15 +240,15 @@ class OAuth2UnitStore extends Store
 
     public function setToken(string $provider, string $user_id, ?Token $token = null): void
     {
-        $this->tokenWrites[] = compact('provider', 'user_id', 'token');
-        if ($token !== null) {
+        $this->tokenWrites[] = ['provider' => $provider, 'user_id' => $user_id, 'token' => $token];
+        if ($token instanceof \Dotclear\Helper\OAuth2\Client\Token) {
             $this->tokens[$provider . ':' . $user_id] = $token;
         }
     }
 
     public function delToken(string $provider, string $user_id): void
     {
-        $this->tokenDeletes[] = compact('provider', 'user_id');
+        $this->tokenDeletes[] = ['provider' => $provider, 'user_id' => $user_id];
         unset($this->tokens[$provider . ':' . $user_id]);
     }
 
@@ -243,7 +259,7 @@ class OAuth2UnitStore extends Store
 
     public function setUser(string $provider, User $user, string $user_id): void
     {
-        $this->userWrites[] = compact('provider', 'user', 'user_id');
+        $this->userWrites[] = ['provider' => $provider, 'user' => $user, 'user_id' => $user_id];
         $uid = $user->get('uid');
         if (is_string($uid)) {
             $this->users[$provider . ':' . $uid] = new User([
@@ -258,7 +274,7 @@ class OAuth2UnitStore extends Store
 
     public function delUser(string $provider, string $user_id): void
     {
-        $this->userDeletes[] = compact('provider', 'user_id');
+        $this->userDeletes[] = ['provider' => $provider, 'user_id' => $user_id];
     }
 
     public function linkUser(string $provider, string $uid, string $user_id): void
