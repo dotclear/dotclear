@@ -54,9 +54,11 @@ class StoreTest extends TestCase
             $this->assertSame('https://site.test/callback', $store->getRedir());
 
             $store->setState('provider', 'replacement');
+            $container = $_SESSION[OAuth2UnitStore::CONTAINER_ID];
+            $this->assertIsArray($container);
             $this->assertSame(
                 ['bad' => 42, 'replacement' => 'provider'],
-                $_SESSION[OAuth2UnitStore::CONTAINER_ID]['state']
+                $container['state']
             );
             $store->setRedir('/replacement');
             $this->assertSame('/replacement', $store->getRedir());

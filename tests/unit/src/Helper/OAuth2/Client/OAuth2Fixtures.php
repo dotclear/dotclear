@@ -23,7 +23,7 @@ class OAuth2UnitHttp extends Http
     public array $responses = [];
 
     /**
-     * @var list<array{method: Methods, url: string, parameters: string|array, headers: array}>
+     * @var list<array{method: Methods, url: string, parameters: string|array<string, mixed>, headers: array<string, mixed>}>
      */
     public array $requests = [];
 
@@ -104,7 +104,7 @@ class OAuth2UnitBadConstructorProvider extends OAuth2UnitProvider
 {
     public const PROVIDER_ID = 'oauth2unitbad';
 
-    public function __construct(Consumer $consumer, array $config, Http $http)
+    public function __construct()
     {
         throw new Exception('Provider cannot be constructed.');
     }

@@ -89,7 +89,7 @@ class ClientTest extends TestCase
     {
         $this->registerProviders();
         $client = new OAuth2UnitClient(new OAuth2UnitStore('https://site.test/callback'));
-        $previousRequest = $_REQUEST ?? null;
+        $previousRequest = $_REQUEST;
         $previousSession = $_SESSION ?? null;
 
         try {
@@ -115,11 +115,7 @@ class ClientTest extends TestCase
             if (session_status() === PHP_SESSION_ACTIVE) {
                 session_write_close();
             }
-            if ($previousRequest === null) {
-                unset($_REQUEST);
-            } else {
-                $_REQUEST = $previousRequest;
-            }
+            $_REQUEST = $previousRequest;
             if ($previousSession === null) {
                 unset($_SESSION);
             } else {
@@ -164,7 +160,7 @@ class ClientTest extends TestCase
     public function testAuthorizationAccessRefreshAndRevokeActions(): void
     {
         $this->registerProviders();
-        $previousRequest = $_REQUEST ?? null;
+        $previousRequest = $_REQUEST;
         $previousSession = $_SESSION ?? null;
         if (session_status() !== PHP_SESSION_ACTIVE) {
             session_start();
@@ -274,11 +270,7 @@ class ClientTest extends TestCase
             if (session_status() === PHP_SESSION_ACTIVE) {
                 session_write_close();
             }
-            if ($previousRequest === null) {
-                unset($_REQUEST);
-            } else {
-                $_REQUEST = $previousRequest;
-            }
+            $_REQUEST = $previousRequest;
             if ($previousSession === null) {
                 unset($_SESSION);
             } else {
@@ -311,7 +303,7 @@ class ClientTest extends TestCase
     public function testRefreshAccessToken(string $stored, string $response, ?string $expected, bool $hasExpiry, array $scope): void
     {
         $this->registerProviders();
-        $previousRequest = $_REQUEST ?? null;
+        $previousRequest = $_REQUEST;
         $previousSession = $_SESSION ?? null;
         if (session_status() !== PHP_SESSION_ACTIVE) {
             session_start();
@@ -369,11 +361,7 @@ class ClientTest extends TestCase
             if (session_status() === PHP_SESSION_ACTIVE) {
                 session_write_close();
             }
-            if ($previousRequest === null) {
-                unset($_REQUEST);
-            } else {
-                $_REQUEST = $previousRequest;
-            }
+            $_REQUEST = $previousRequest;
             if ($previousSession === null) {
                 unset($_SESSION);
             } else {
@@ -385,7 +373,7 @@ class ClientTest extends TestCase
     public function testAccessActionRejectsInvalidProviderUserData(): void
     {
         $this->registerProviders();
-        $previousRequest = $_REQUEST ?? null;
+        $previousRequest = $_REQUEST;
         $previousSession = $_SESSION ?? null;
         if (session_status() !== PHP_SESSION_ACTIVE) {
             session_start();
@@ -413,11 +401,7 @@ class ClientTest extends TestCase
             if (session_status() === PHP_SESSION_ACTIVE) {
                 session_write_close();
             }
-            if ($previousRequest === null) {
-                unset($_REQUEST);
-            } else {
-                $_REQUEST = $previousRequest;
-            }
+            $_REQUEST = $previousRequest;
             if ($previousSession === null) {
                 unset($_SESSION);
             } else {

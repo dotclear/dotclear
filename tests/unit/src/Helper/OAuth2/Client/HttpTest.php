@@ -13,14 +13,24 @@ class OAuth2InspectableHttp extends Http
     public function parseHeader(string $header): int
     {
         $handler = curl_init();
+        TestCase::assertInstanceOf(\CurlHandle::class, $handler);
+
         return $this->parseHeaders($handler, $header);
     }
 
+    /**
+     * @param array<string, mixed> $headers
+     *
+     * @return string[]
+     */
     public function linearize(array $headers): array
     {
         return $this->linearizeHeaders($headers);
     }
 
+    /**
+     * @return array<string, string[]>
+     */
     public function headers(): array
     {
         return $this->headers;

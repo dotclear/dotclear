@@ -40,15 +40,19 @@ class ProviderFlowTest extends TestCase
         $this->assertSame(['profile', 'email'], $token->get('scope'));
         $this->assertSame(Methods::POST, $http->requests[0]['method']);
         $this->assertSame('https://provider.test/token', $http->requests[0]['url']);
-        $this->assertSame('authorization_code', $http->requests[0]['parameters']['grant_type']);
-        $this->assertSame('auth-code', $http->requests[0]['parameters']['code']);
+        $parameters = $http->requests[0]['parameters'];
+        $this->assertIsArray($parameters);
+        $this->assertSame('authorization_code', $parameters['grant_type']);
+        $this->assertSame('auth-code', $parameters['code']);
         $this->assertSame(['Accept' => 'application/json'], $http->requests[0]['headers']);
 
         $http->responses[] = ['content' => '{"access_token":"renewed","refresh_token":"next"}'];
         $refreshed = $provider->requestRefreshToken($token);
         $this->assertSame('renewed', $refreshed->get('access_token'));
-        $this->assertSame('refresh_token', $http->requests[1]['parameters']['grant_type']);
-        $this->assertSame('refresh', $http->requests[1]['parameters']['refresh_token']);
+        $parameters = $http->requests[1]['parameters'];
+        $this->assertIsArray($parameters);
+        $this->assertSame('refresh_token', $parameters['grant_type']);
+        $this->assertSame('refresh', $parameters['refresh_token']);
 
         $provider->requestRevokeToken($refreshed);
         $this->assertSame('https://provider.test/revoke', $http->requests[2]['url']);
@@ -161,8 +165,8 @@ class ProviderFlowTest extends TestCase
             try {
                 $provider->requestAccessToken($response);
                 $this->fail('Expected an invalid authorization response to be rejected');
-            } catch (InvalidResponse) {
-                $this->assertTrue(true);
+            } catch (InvalidResponse $exception) {
+                $this->assertNotSame('', $exception->getMessage());
             }
         }
 
@@ -242,7 +246,9 @@ class ProviderFlowTest extends TestCase
             $http->responses[] = ['content' => '{"access_token":"pkce-access"}'];
             $pkceToken = $challenge->requestAccessToken(['state' => 'pkce-state', 'code' => 'pkce-code']);
             $this->assertSame('pkce-access', $pkceToken->get('access_token'));
-            $this->assertNotSame('', $http->requests[0]['parameters']['code_verifier']);
+            $parameters = $http->requests[0]['parameters'];
+            $this->assertIsArray($parameters);
+            $this->assertNotSame('', $parameters['code_verifier']);
             $this->assertSame('', $challenge->codeVerifierForTesting());
 
             $withoutVerifier = new OAuth2UnitChallengeProvider(
