@@ -231,6 +231,7 @@ class FilterTest extends TestCase
     {
         $filter = new \Dotclear\Helper\Stack\Filter('filter_id');
         $filter->param();
+
         $callback = $filter->getParams()[0][1];
         $this->assertIsCallable($callback);
 

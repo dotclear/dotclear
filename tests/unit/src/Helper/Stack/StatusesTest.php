@@ -101,7 +101,7 @@ class StatusesTest extends TestCase
             $statuses->dump()
         );
         $this->assertEquals(
-            array_filter($list, fn ($status) => !$status->hidden()),
+            array_filter($list, fn (\Dotclear\Helper\Stack\Status $status): bool => !$status->hidden()),
             $statuses->dump(false)
         );
         $filter = $statuses->filter();

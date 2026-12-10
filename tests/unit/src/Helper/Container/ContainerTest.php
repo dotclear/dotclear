@@ -52,12 +52,14 @@ abstract class ContainerTestNotInstantiable
 class ContainerTestContainer extends Container
 {
     public const CONTAINER_ID        = 'unit_container_test';
+
     public const CONTAINER_SINGLETON = false;
 }
 
 class ContainerTestDefaultServices extends Container
 {
     public const CONTAINER_ID        = 'unit_container_defaults';
+
     public const CONTAINER_SINGLETON = false;
 
     public function getDefaultServices(): array
@@ -79,6 +81,7 @@ class ContainerTestSingleton extends Container
 class ContainerTestServicesContainer extends Container
 {
     public const CONTAINER_ID        = 'service';
+
     public const CONTAINER_SINGLETON = false;
 }
 
@@ -132,6 +135,7 @@ class ContainerTest extends TestCase
         $factory->set(ContainerTestTarget::class, ContainerTestTarget::class);
         $factory->set(ContainerTestUnionTarget::class, ContainerTestUnionTarget::class);
         $factory->set(ContainerTestUnionDependency::class, ContainerTestUnionDependency::class);
+
         $calls = 0;
         $factory->set('callback', static function () use (&$calls): object {
             ++$calls;
@@ -196,6 +200,7 @@ class ContainerTest extends TestCase
         $service = 'unit-statistics-' . bin2hex(random_bytes(6));
         $factory = new Factory(ContainerTestServicesContainer::CONTAINER_ID);
         $factory->set($service, static fn (): object => new \stdClass());
+
         $container = new ContainerTestServicesContainer($factory);
 
         $container->get($service);
@@ -209,8 +214,8 @@ class ContainerTest extends TestCase
         try {
             new ContainerTestContainer(new Factory('wrong-container-id'));
             $this->fail('Expected a factory ID mismatch to be rejected');
-        } catch (ContainerException $exception) {
-            $this->assertSame('Container is loaded with wrong factory.', $exception->getMessage());
+        } catch (ContainerException $containerException) {
+            $this->assertSame('Container is loaded with wrong factory.', $containerException->getMessage());
         }
 
         $container = new ContainerTestContainer(new Factory(ContainerTestContainer::CONTAINER_ID));
@@ -229,6 +234,7 @@ class ContainerTest extends TestCase
         $factory->set('missing-class', 'ContainerTestMissingClass');
         $factory->set('abstract', ContainerTestNotInstantiable::class);
         $factory->set(ContainerTestNotInstantiable::class, ContainerTestNotInstantiable::class);
+
         $container = new ContainerTestContainer($factory);
 
         foreach ([
