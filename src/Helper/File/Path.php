@@ -119,8 +119,11 @@ class Path
      * The .. (parent folder) names will be reduce if possible by removing their's previous item
      * Ex: path(['main', 'sub', '..', 'inc']) will return 'main/inc'
      *
-     * @param   string[]        $elements   The elements
-     * @param   string          $separator  The separator
+     * Elements may be nested arrays of strings, they are flattened recursively first
+     * Ex: path([['main', 'sub'], '..', 'inc']) will return 'main/inc'
+     *
+     * @param   array<string|array<mixed>>  $elements   The elements (strings or nested arrays of strings)
+     * @param   string                      $separator  The separator
      */
     public static function reduce(array $elements, string $separator = DIRECTORY_SEPARATOR): string
     {

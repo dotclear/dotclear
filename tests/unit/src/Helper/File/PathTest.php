@@ -168,7 +168,6 @@ class PathTest extends TestCase
         );
         $this->assertSame(
             'a/c',
-            // @phpstan-ignore argument.type (reduce() flattens nested arrays on purpose; its PHPDoc only declares string[])
             \Dotclear\Helper\File\Path::reduce([['a', 'b'], '..', '.', 'c'])
         );
         $this->assertSame(
