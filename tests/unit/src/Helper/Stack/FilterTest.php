@@ -35,7 +35,7 @@ class FilterTest extends TestCase
         $filter
             ->form('none')
             ->title('title')
-            ->options(['one' => 1, 'two' => 2])
+            ->options(['one' => '1', 'two' => '2'])
             ->value(42)
             ->prime(true)
             ->html('<p></p>')
@@ -53,8 +53,8 @@ class FilterTest extends TestCase
         );
         $this->assertEquals(
             [
-                'one' => 1,
-                'two' => 2,
+                'one' => '1',
+                'two' => '2',
             ],
             $filter->options
         );
@@ -98,7 +98,7 @@ class FilterTest extends TestCase
         // Param without value
         $filter->param('param_three');
         $this->assertIsCallable(
-            $filter->params[3][1]
+            $filter->getParams()[3][1]
         );
     }
 
@@ -116,7 +116,7 @@ class FilterTest extends TestCase
         $filter
             ->form('select')
             ->title('title')
-            ->options(['one' => 1, 'two' => 2])
+            ->options(['one' => '1', 'two' => '2'])
         ;
 
         $this->assertEquals(
@@ -129,8 +129,8 @@ class FilterTest extends TestCase
         );
         $this->assertEquals(
             [
-                'one' => 1,
-                'two' => 2,
+                'one' => '1',
+                'two' => '2',
             ],
             $filter->options
         );
@@ -231,7 +231,9 @@ class FilterTest extends TestCase
     {
         $filter = new \Dotclear\Helper\Stack\Filter('filter_id');
         $filter->param();
+
         $callback = $filter->getParams()[0][1];
+        $this->assertIsCallable($callback);
 
         $this->assertSame('first', $callback(['first', 'second']));
         $this->assertSame('plain', $callback('plain'));

@@ -13,7 +13,9 @@ class TextTest extends TestCase
     public function testIsEmail(): void
     {
         $faker = new Faker();
-        $text  = $faker->email();
+        // @phpstan-ignore method.notFound (Faker methods are provided by its extensions through __call())
+        $text = $faker->email();
+        $this->assertIsString($text);
 
         $this->assertTrue(
             \Dotclear\Helper\Text::isEmail($text)
@@ -318,6 +320,7 @@ class TextTest extends TestCase
             ['test@Bücher.ch', false], // [279] true)
         ];
 
+        // @phpstan-ignore return.type (more than 256 entries: PHPStan generalizes such a constant array and loses its shape)
         return $emailTest;
     }
 
@@ -380,7 +383,9 @@ class TextTest extends TestCase
     public function testcutString(): void
     {
         $faker = new Faker();
-        $text  = $faker->paragraphs(3);
+        // @phpstan-ignore method.notFound (Faker methods are provided by its extensions through __call())
+        $text = $faker->paragraphs(3);
+        $this->assertIsString($text);
 
         $this->assertLessThanOrEqual(
             200,
@@ -450,7 +455,7 @@ class TextTest extends TestCase
     }
 
     /**
-     * @return array<array<string, bool|int>>
+     * @return list<array{0: string, 1: false|int}>
      */
     public static function dataProviderUtf8badFind(): array
     {
@@ -462,13 +467,13 @@ class TextTest extends TestCase
             ["\u{1F600}", false],
             ['こんにちは', false],
             // error position
-            [hex2bin('FF'), 0],
-            [hex2bin('C080'), 0],
-            ['A' . hex2bin('C080') . 'B', 1],
-            ['€' . hex2bin('FF'), 3],
-            ['ASCII' . '你' . hex2bin('FF') . 'tail', 8],
-            ['ASCII' . mb_convert_encoding('你', 'UTF-8', 'UTF-8') . hex2bin('FF') . 'tail', 8],
-            [hex2bin('E228A1'), 0],
+            ["\xFF", 0],
+            ["\xC0\x80", 0],
+            ['A' . "\xC0\x80" . 'B', 1],
+            ['€' . "\xFF", 3],
+            ['ASCII' . '你' . "\xFF" . 'tail', 8],
+            ['ASCII' . mb_convert_encoding('你', 'UTF-8', 'UTF-8') . "\xFF" . 'tail', 8],
+            ["\xE2\x28\xA1", 0],
             [str_repeat('x', 100) . '漢字', false],
         ];
     }
