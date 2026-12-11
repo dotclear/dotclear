@@ -264,6 +264,9 @@ class HtmlFilterTest extends TestCase
         );
     }
 
+    /**
+     * @return Generator<int, array{title: string, payload: string, expected: string}>
+     */
     public static function dataProviderTestAll(): Generator
     {
         // See: https://github.com/cure53/DOMPurify/blob/main/test/fixtures/expect.mjs

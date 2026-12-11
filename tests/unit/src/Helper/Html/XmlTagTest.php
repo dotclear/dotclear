@@ -92,6 +92,7 @@ class XmlTagTest extends TestCase
     {
         $this->expectException(\TypeError::class);
 
+        // @phpstan-ignore argument.type (int key tested on purpose: it must throw a TypeError)
         $xml = new \Dotclear\Helper\Html\XmlTag(null, ['mystring' => 13, 'myvalue' => 42, -1]);
 
         $this->assertEquals(
