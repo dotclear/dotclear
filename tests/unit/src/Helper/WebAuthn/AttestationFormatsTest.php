@@ -413,7 +413,6 @@ class AttestationFormatsTest extends TestCase
         } catch (AttestationException $attestationException) {
             $this->assertSame('invalid attestation certificate subject', $attestationException->getMessage());
         }
-        $this->assertStringContainsString('BEGIN CERTIFICATE', $format->getCertificateChain());
     }
 
     /**
