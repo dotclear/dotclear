@@ -6,7 +6,6 @@ namespace Dotclear\Tests\Helper\Html;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Xefi\Faker\Faker;
 
 class WikiToHtmlTest extends TestCase
 {
@@ -261,8 +260,7 @@ class WikiToHtmlTest extends TestCase
     {
         $wiki = new \Dotclear\Helper\Html\WikiToHtml();
 
-        $faker  = new Faker();
-        $phrase = $faker->sentences(1);
+        $phrase = 'Facti Augusti per calumnias pater mortalis Augusti insontibus fratris maritus.';
 
         $this->assertSame(
             sprintf('<p>Before <%1$s>%2$s</%1$s> After</p>', $tag, $phrase),
@@ -279,12 +277,10 @@ class WikiToHtmlTest extends TestCase
     {
         $wiki = new \Dotclear\Helper\Html\WikiToHtml();
 
-        $faker = new Faker();
-
         $lang  = 'fr';
-        $title = $faker->sentences(1);
-        $label = $faker->words(1);
-        $url   = $faker->url();
+        $title = 'Facti Augusti per calumnias pater mortalis Augusti insontibus fratris maritus.';
+        $label = 'Per aucupium est vidimus per.';
+        $url   = 'https://dotclear.org/';
 
         $this->assertSame(
             sprintf('<p><a href="%1$s">%2$s</a></p>', $url, $label),
@@ -346,12 +342,10 @@ class WikiToHtmlTest extends TestCase
     {
         $wiki = new \Dotclear\Helper\Html\WikiToHtml();
 
-        $faker = new Faker();
-
-        $title  = $faker->sentences(1);
-        $alt    = $faker->words(2);
-        $url    = $faker->url();
-        $legend = $faker->sentences(1);
+        $title  = 'Facti Augusti per calumnias pater mortalis Augusti insontibus fratris maritus.';
+        $alt    = 'Per aucupium est vidimus per.';
+        $url    = 'https://dotclear.org';
+        $legend = 'Verum ad istam omnem orationem brevis est defensio.';
 
         $this->assertSame(
             sprintf('<p><img src="%s" alt="%s"></p>', $url, $alt),
@@ -602,11 +596,11 @@ class WikiToHtmlTest extends TestCase
     {
         $wiki = new \Dotclear\Helper\Html\WikiToHtml();
 
-        $faker = new Faker();
-
-        $url  = $faker->url();
-        $word = $faker->words(1);
+        $url  = 'https://dotclear.org';
+        $word = 'dotclear';
         $lang = 'fr';
+
+        $words = ['dotclear', 'blog', 'quolity', 'accessibility', 'internet'];
 
         $search  = ['%url%', '%lang%', '%word%'];
         $replace = [$url, $lang, $word];
@@ -614,10 +608,10 @@ class WikiToHtmlTest extends TestCase
         $in  = str_replace($search, $replace, $in);
         $out = str_replace($search, $replace, $out);
 
-        if (preg_match('/%(\d\$)*s/', $in)) {
+        if ((bool) preg_match('/%(\d\$)*s/', $in)) {
             $phrase = [];
             for ($n = 1; $n <= $count; $n++) {
-                $phrase[$n] = $faker->words(1);
+                $phrase[$n] = $words[($n - 1) % 5];
             }
 
             $in  = vsprintf($in, $phrase);
@@ -631,12 +625,18 @@ class WikiToHtmlTest extends TestCase
 
     public function testAutoBR(): void
     {
-        $wiki  = new \Dotclear\Helper\Html\WikiToHtml();
-        $faker = new Faker();
-        $text  = $faker->sentences(3);
-        if (!is_array($text)) {
-            $text = [$text];
-        }
+        $wiki = new \Dotclear\Helper\Html\WikiToHtml();
+
+        $text   = [];
+        $text[] = <<<'TEXT'
+            Ardeo, mihi credite, Patres conscripti (id quod vosmet de me existimatis et facitis ipsi) incredibili quodam amore patriae, qui me amor et subvenire olim impendentibus periculis maximis cum dimicatione capitis, et rursum, cum omnia tela undique esse intenta in patriam viderem, subire coegit atque excipere unum pro universis. Hic me meus in rem publicam animus pristinus ac perennis cum C. Caesare reducit, reconciliat, restituit in gratiam.
+            TEXT;
+        $text[] = <<<'TEXT'
+            Cuius acerbitati uxor grave accesserat incentivum, germanitate Augusti turgida supra modum, quam Hannibaliano regi fratris filio antehac Constantinus iunxerat pater, Megaera quaedam mortalis, inflammatrix saevientis adsidua, humani cruoris avida nihil mitius quam maritus; qui paulatim eruditiores facti processu temporis ad nocendum per clandestinos versutosque rumigerulos conpertis leviter addere quaedam male suetos falsa et placentia sibi discentes, adfectati regni vel artium nefandarum calumnias insontibus adfligebant.
+            TEXT;
+        $text[] = <<<'TEXT'
+            Verum ad istam omnem orationem brevis est defensio. Nam quoad aetas M. Caeli dare potuit isti suspicioni locum, fuit primum ipsius pudore, deinde etiam patris diligentia disciplinaque munita. Qui ut huic virilem togam deditšnihil dicam hoc loco de me; tantum sit, quantum vos existimatis; hoc dicam, hunc a patre continuo ad me esse deductum; nemo hunc M. Caelium in illo aetatis flore vidit nisi aut cum patre aut mecum aut in M. Crassi castissima domo, cum artibus honestissimis erudiretur.
+            TEXT;
 
         $this->assertSame(
             '<p>' . implode("\n", $text) . '</p>',
@@ -672,9 +672,7 @@ class WikiToHtmlTest extends TestCase
             $wiki->transform($in)
         );
 
-        $wiki->registerFunction('macro:dummy-macro', fn ($s) => "[[$s]]");
-        // @phpstan-ignore method.alreadyNarrowedType
-        $this->assertIsCallable($wiki->functions['macro:dummy-macro']);
+        $wiki->registerFunction('macro:dummy-macro', fn (string $s) => "[[$s]]");
 
         $this->assertSame(
             $out,
@@ -723,7 +721,7 @@ class WikiToHtmlTest extends TestCase
             $wiki->transform($in_html)
         );
 
-        $wiki->registerFunction('wikiword', fn ($str) => strtolower($str));
+        $wiki->registerFunction('wikiword', fn (string $str) => strtolower($str));
         $this->assertSame(
             $out_html_acronyms,
             $wiki->transform($in_html)
@@ -743,7 +741,7 @@ class WikiToHtmlTest extends TestCase
             $wiki->transform($in_html)
         );
 
-        $wiki->registerFunction('url:wiki', fn ($url, $content) => ['url' => 'https://example.org/wiki/' . substr($url, 5), 'content' => $content, 'title' => 'Wiki']);
+        $wiki->registerFunction('url:wiki', fn (string $url, string $content) => ['url' => 'https://example.org/wiki/' . substr($url, 5), 'content' => $content, 'title' => 'Wiki']);
         $this->assertSame(
             $out_html_special,
             $wiki->transform($in_html)
