@@ -52,7 +52,6 @@ class ParserTest extends TestCase
             '',
             $parser->pubdate
         );
-        // @phpstan-ignore method.impossibleType
         $this->assertEquals(
             '',
             $parser->generator

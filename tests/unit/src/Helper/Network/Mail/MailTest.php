@@ -21,7 +21,11 @@ namespace Dotclear\Helper\Network\Mail {
         return MailTest::mail($to, $subject, $message, $additional_headers, $additional_params);
     }
 
-    function getmxrr(string $hostname, &$hosts, &$weights): bool
+    /**
+     * @param-out list<string>  $hosts
+     * @param-out list<int>     $weights
+     */
+    function getmxrr(string $hostname, mixed &$hosts, mixed &$weights): bool
     {
         return MailTest::getMXRecords($hostname, $hosts, $weights);
     }
@@ -35,7 +39,11 @@ namespace Dotclear\Tests\Helper\Network\Mail {
     {
         private static bool $failMail = false;
 
-        public static function getMXRecords(string $hostname, &$hosts, &$weights): bool
+        /**
+         * @param-out list<string>  $hosts
+         * @param-out list<int>     $weights
+         */
+        public static function getMXRecords(string $hostname, mixed &$hosts, mixed &$weights): bool
         {
             if ($hostname === 'localhost') {
                 $hosts   = [];

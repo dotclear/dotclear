@@ -28,7 +28,7 @@ namespace Dotclear\Tests\Helper\Network\XmlRpc {
 
             $_SERVER['REQUEST_METHOD'] = 'GET';
 
-            $server = new \Dotclear\Helper\Network\XmlRpc\BasicServer();
+            new \Dotclear\Helper\Network\XmlRpc\BasicServer();
 
             $this->expectExceptionMessage(
                 'XML-RPC server accepts POST requests only.'
@@ -53,9 +53,13 @@ namespace Dotclear\Tests\Helper\Network\XmlRpc {
                 ['methodName' => 42, 'params' => 'not-an-array'],
             ]]);
 
+            $this->assertIsArray($results);
             $this->assertSame(['called'], $results[0]);
+            $this->assertIsArray($results[1]);
             $this->assertSame(-32601, $results[1]['faultCode']);
+            $this->assertIsArray($results[2]);
             $this->assertSame(-32600, $results[2]['faultCode']);
+            $this->assertIsArray($results[3]);
             $this->assertSame(-32601, $results[3]['faultCode']);
         }
 
@@ -135,16 +139,25 @@ namespace Dotclear\Tests\Helper\Network\XmlRpc {
             $this->setCallbacks();
         }
 
+        /**
+         * @return array<string, array<string, mixed>>
+         */
         public function capabilities(): array
         {
             return $this->getCapabilities();
         }
 
+        /**
+         * @return array<string>
+         */
         public function methods(): array
         {
             return $this->listMethods();
         }
 
+        /**
+         * @param array<int|string, mixed> $args
+         */
         public function invoke(string $method, array $args): mixed
         {
             return $this->call($method, $args);

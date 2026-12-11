@@ -26,6 +26,8 @@ namespace Dotclear\Helper\Network {
     }
 
     /**
+     * @param resource $stream
+     *
      * @return array<string, mixed>
      */
     function stream_get_meta_data(mixed $stream): array
@@ -47,12 +49,18 @@ namespace Dotclear\Helper\Network\Socket {
         return HttpClientTest::fsockopen($hostname, $port, $error_code, $error_message, $timeout);
     }
 
+    /**
+     * @param resource          $stream
+     * @param int<0, max>|null  $length
+     */
     function fwrite(mixed $stream, string $data, ?int $length = null): int|false
     {
         return HttpClientTest::socketWrite($stream, $data, $length);
     }
 
     /**
+     * @param resource $stream
+     *
      * @return array<string, mixed>
      */
     function stream_get_meta_data(mixed $stream): array
@@ -73,9 +81,13 @@ namespace Dotclear\Tests\Helper\Network {
     class HttpClientTest extends TestCase
     {
         private static bool $no_ssl = false;
+
         private static bool $simulate_timeout = false;
+
         private static bool $mock_enabled = false;
+
         private static mixed $mock_handle = null;
+
         /**
          * @var list<string>
          */
@@ -92,7 +104,7 @@ namespace Dotclear\Tests\Helper\Network {
         /**
          * @param list<string> $responses
          */
-        private static function setResponses(array $responses): void
+        private function setResponses(array $responses): void
         {
             self::$responses = $responses;
         }
@@ -124,6 +136,10 @@ namespace Dotclear\Tests\Helper\Network {
             return $handle;
         }
 
+        /**
+         * @param resource      $stream
+         * @param int<0, max>|null  $length
+         */
         public static function socketWrite(mixed $stream, string $data, ?int $length = null): int|false
         {
             if ($stream === self::$mock_handle) {
@@ -144,6 +160,8 @@ namespace Dotclear\Tests\Helper\Network {
         }
 
         /**
+         * @param resource $stream
+         *
          * @return array<string, mixed>
          */
         public static function stream_get_meta_data(mixed $stream): array
@@ -152,10 +170,8 @@ namespace Dotclear\Tests\Helper\Network {
                 return ['timed_out' => true];
             }
 
-            $metadata = \stream_get_meta_data($stream);
-            $metadata['timed_out'] ??= false;
-
-            return $metadata;
+            // Mocked sockets are php://temp streams, which have no 'timed_out' key (unlike real sockets)
+            return \stream_get_meta_data($stream) + ['timed_out' => false];
         }
 
         /**
@@ -338,7 +354,7 @@ namespace Dotclear\Tests\Helper\Network {
 
         public function testProperties(): void
         {
-            self::setResponses([
+            $this->setResponses([
                 self::httpResponse(200, 'OK', '{"message":"Request recorded","status":"success"}', ['Content-Type: application/json']),
             ]);
             $client = new \Dotclear\Helper\Network\HttpClient('example.com', 80);
@@ -415,7 +431,8 @@ namespace Dotclear\Tests\Helper\Network {
         public function testCompressedResponseAndCookies(): void
         {
             $compressed = gzencode('compressed fixture');
-            self::setResponses([
+            $this->assertIsString($compressed);
+            $this->setResponses([
                 self::httpResponse(200, 'OK', $compressed, [
                     'Content-Type: text/plain',
                     'Content-Encoding: gzip',
@@ -459,7 +476,7 @@ namespace Dotclear\Tests\Helper\Network {
 
         public function testRedirect(): void
         {
-            self::setResponses([
+            $this->setResponses([
                 self::httpResponse(302, 'Found', '', [
                     'Location: https://example.com/redirected',
                     'Location: https://ignored.example/second',
@@ -476,7 +493,7 @@ namespace Dotclear\Tests\Helper\Network {
 
         public function testHandlerRedirect(): void
         {
-            self::setResponses([
+            $this->setResponses([
                 self::httpResponse(404, 'Not Found', 'missing', ['Content-Type: text/plain']),
             ]);
             $client = new \Dotclear\Helper\Network\HttpClient('example.net', 80);
@@ -515,7 +532,7 @@ namespace Dotclear\Tests\Helper\Network {
 
         public function testInvalidStatusLine(): void
         {
-            self::setResponses(["not an HTTP status\r\n\r\n"]);
+            $this->setResponses(["not an HTTP status\r\n\r\n"]);
             $client = new \Dotclear\Helper\Network\HttpClient('example.com', 80);
 
             $this->expectException(Exception::class);

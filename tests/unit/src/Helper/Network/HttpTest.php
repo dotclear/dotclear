@@ -384,9 +384,9 @@ class HttpTest extends TestCase
 
         $arr = \Dotclear\Helper\File\Files::getDirList($this->testDirectory);
         $fl  = [];
-        if ($arr) {
+        if ($arr !== null) {
             foreach ($arr['files'] as $file) {
-                if ($file != '.' && $file != '..') {
+                if ($file !== '.' && $file !== '..') {
                     $fl[] = $file;
                 }
             }
@@ -435,25 +435,28 @@ class HttpTest extends TestCase
             'trim_single',
             $_GET['trim_single']
         );
+        $multiple = $_GET['multiple'];
+        $this->assertIsArray($multiple);
         $this->assertEquals(
             'one',
-            $_GET['multiple'][0]
+            $multiple[0]
         );
         $this->assertEquals(
             'two',
-            $_GET['multiple'][1]
+            $multiple[1]
         );
         $this->assertEquals(
             'three',
-            $_GET['multiple'][2]
+            $multiple[2]
         );
         $this->assertEquals(
             'four',
-            $_GET['multiple'][3]
+            $multiple[3]
         );
+        $this->assertIsArray($multiple[4]);
         $this->assertEquals(
             'five',
-            $_GET['multiple'][4][0]
+            $multiple[4][0]
         );
 
         $this->assertEquals(
@@ -512,8 +515,9 @@ class HttpTest extends TestCase
     {
         $file = tempnam(sys_get_temp_dir(), 'http-cache-');
         $this->assertNotFalse($file);
-        file_put_contents((string) $file, 'cache');
+        file_put_contents($file, 'cache');
         $time = filemtime($file);
+        $this->assertNotFalse($time);
         $_SERVER['HTTP_IF_MODIFIED_SINCE'] = gmdate('D, d M Y H:i:s', $time) . ' GMT';
 
         try {
@@ -534,7 +538,7 @@ class HttpTest extends TestCase
                 $this->assertSame('Exit application', $exception->getMessage());
             }
         } finally {
-            unlink((string) $file);
+            unlink($file);
         }
     }
 }
