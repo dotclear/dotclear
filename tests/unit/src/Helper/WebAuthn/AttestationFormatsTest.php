@@ -368,8 +368,6 @@ class AttestationFormatsTest extends TestCase
         $format->initFormat(['attStmt' => ['alg' => -257, 'sig' => ByteBuffer::fromBinary($signature)]]);
 
         $this->assertSame('', $format->getCertificatePem());
-        // Certificate chain is available without root certificate validation
-        $this->assertStringContainsString('BEGIN CERTIFICATE', $format->getCertificateChain());
         $this->assertTrue($format->validateAttestation($clientHash));
         $this->assertFalse($format->validateAttestation('wrong-hash'));
         $this->assertFalse($format->validateRootCertificate([]));
@@ -403,6 +401,8 @@ class AttestationFormatsTest extends TestCase
             'x5c' => [ByteBuffer::fromBinary($certificate), ByteBuffer::fromBinary($chainDer)],
         ]]);
 
+        // Certificate chain is available without root certificate validation
+        $this->assertStringContainsString('BEGIN CERTIFICATE', $format->getCertificateChain());
         $this->assertTrue($format->validateAttestation($clientHash));
         $this->assertFalse($format->validateAttestation('wrong-hash'));
         $this->assertFalse($format->validateRootCertificate([]));
