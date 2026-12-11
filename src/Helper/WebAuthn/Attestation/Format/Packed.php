@@ -28,6 +28,13 @@ class Packed extends FormatBase implements FormatPackedInterface
 
     private string $_x5c = '';
 
+    /**
+     * FIDO AAGUID certificate extension OID (id-fido-gen-ce-aaguid).
+     *
+     * @since   2.41
+     */
+    public const AAGUID_EXTENSION_OID = '1.3.6.1.4.1.45724.1.1.4';
+
     public function initFormat(array $attestation): void
     {
         $this->attestation = $attestation;
@@ -102,6 +109,9 @@ class Packed extends FormatBase implements FormatPackedInterface
             return false;
         }
 
+        // Attestation certificate must meet packed requirements before being trusted
+        $this->_checkCertificateRequirements();
+
         $chainC = $this->_createX5cChainFile();
         if (!empty($chainC)) {
             $rootCas[] = $chainC;
@@ -160,5 +170,53 @@ class Packed extends FormatBase implements FormatPackedInterface
 
         // check certificate
         return openssl_verify($dataToVerify, $this->_signature, $publicKey, OPENSSL_ALGO_SHA256) === 1;
+    }
+
+    /**
+     * Check packed attestation certificate requirements.
+     *
+     * @see     https://www.w3.org/TR/webauthn/#sctn-packed-attestation-cert-requirements
+     *
+     * @since   2.41
+     *
+     * @throws  AttestationException
+     */
+    protected function _checkCertificateRequirements(): void
+    {
+        $info = openssl_x509_parse($this->getCertificatePem());
+        if (!is_array($info)) {
+            throw new AttestationException('invalid attestation certificate');
+        }
+
+        // Version MUST be set to 3 (which is indicated by an ASN.1 INTEGER with value 2)
+        if (($info['version'] ?? null) !== 2) {
+            throw new AttestationException('invalid attestation certificate version');
+        }
+
+        // Subject field MUST be set to: country (ISO 3166 code), vendor name, "Authenticator Attestation", and a vendor chosen string
+        $subject = is_array($info['subject'] ?? null) ? $info['subject'] : [];
+        if (!is_string($subject['C'] ?? null) || preg_match('/^[A-Z]{2}$/', $subject['C']) !== 1
+            || !is_string($subject['O'] ?? null) || trim($subject['O']) === ''
+            || ($subject['OU'] ?? null) !== 'Authenticator Attestation'
+            || !is_string($subject['CN'] ?? null) || trim($subject['CN']) === ''
+        ) {
+            throw new AttestationException('invalid attestation certificate subject');
+        }
+
+        $extensions = is_array($info['extensions'] ?? null) ? $info['extensions'] : [];
+
+        // The Basic Constraints extension MUST have the CA component set to false
+        if (!is_string($extensions['basicConstraints'] ?? null) || !str_contains($extensions['basicConstraints'], 'CA:FALSE')) {
+            throw new AttestationException('invalid attestation certificate basic constraints');
+        }
+
+        // If certificate contains AAGUID extension, it MUST match the AAGUID of authenticator data
+        if (isset($extensions[self::AAGUID_EXTENSION_OID])) {
+            // Extension value is an OCTET STRING (0x04) of 16 bytes (0x10)
+            $aaguid = is_string($extensions[self::AAGUID_EXTENSION_OID]) ? $extensions[self::AAGUID_EXTENSION_OID] : '';
+            if (strlen($aaguid) !== 18 || !str_starts_with($aaguid, "\x04\x10") || substr($aaguid, 2) !== $this->authenticator->getAAGUID()) {
+                throw new AttestationException('invalid attestation certificate AAGUID');
+            }
+        }
     }
 }
