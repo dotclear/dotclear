@@ -136,7 +136,12 @@ class OptionTest extends TestCase
         $defaultTimeout = (new TimeoutOption())->configure(['timeout' => 'bad']);
         $get = new stdClass();
         $defaultTimeout->parseCredentialTypeOptions(CredentialMethodEnum::GET, $get);
-        $this->assertSame(30000, $get->timeout);
+        $this->assertSame(TimeoutOption::DEFAULT_TIMEOUT * 1000, $get->timeout);
+        foreach ([0 => TimeoutOption::DEFAULT_TIMEOUT, -5 => TimeoutOption::DEFAULT_TIMEOUT, 3600 => TimeoutOption::MAX_TIMEOUT] as $value => $expected) {
+            $args = new stdClass();
+            (new TimeoutOption())->configure(['timeout' => $value])->parseCredentialTypeOptions(CredentialMethodEnum::CREATE, $args);
+            $this->assertSame($expected * 1000, $args->timeout);
+        }
 
         $extensions = (new ExtensionsOption())->configure();
         $args = new stdClass();
