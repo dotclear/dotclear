@@ -19,6 +19,17 @@ class StateTest extends TestCase
         $this->assertFalse(
             $state->check('ABCD')
         );
+
+        $this->assertFalse(
+            $state->check('')
+        );
+
+        // A generated state is 16 random bytes, hex encoded
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{32}$/', $state->state);
+
+        $this->assertTrue(
+            $state->check($state->state)
+        );
     }
 
     public function testFull(): void
@@ -31,6 +42,14 @@ class StateTest extends TestCase
 
         $this->assertFalse(
             $state->check('abcd')
+        );
+
+        $this->assertFalse(
+            $state->check('')
+        );
+
+        $this->assertFalse(
+            $state->check('ABCDE')
         );
 
         $this->assertTrue(

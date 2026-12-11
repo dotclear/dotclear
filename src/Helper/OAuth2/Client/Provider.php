@@ -225,11 +225,13 @@ abstract class Provider
     /**
      * Generate a PKCE code verifier.
      *
+     * 32 random bytes give a 43 chars base64url string (RFC 7636 §4.1: 43 to 128 chars).
+     *
      * @return  string  The code
      */
     public static function getPKCEVerifier(): string
     {
-        return rtrim(strtr(base64_encode(random_bytes(128)), '+/', '-_'), '=');
+        return rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
     }
 
     /**

@@ -40,15 +40,19 @@ class ProviderFlowTest extends TestCase
         $this->assertSame(['profile', 'email'], $token->get('scope'));
         $this->assertSame(Methods::POST, $http->requests[0]['method']);
         $this->assertSame('https://provider.test/token', $http->requests[0]['url']);
-        $this->assertSame('authorization_code', $http->requests[0]['parameters']['grant_type']);
-        $this->assertSame('auth-code', $http->requests[0]['parameters']['code']);
+        $parameters = $http->requests[0]['parameters'];
+        $this->assertIsArray($parameters);
+        $this->assertSame('authorization_code', $parameters['grant_type']);
+        $this->assertSame('auth-code', $parameters['code']);
         $this->assertSame(['Accept' => 'application/json'], $http->requests[0]['headers']);
 
         $http->responses[] = ['content' => '{"access_token":"renewed","refresh_token":"next"}'];
         $refreshed = $provider->requestRefreshToken($token);
         $this->assertSame('renewed', $refreshed->get('access_token'));
-        $this->assertSame('refresh_token', $http->requests[1]['parameters']['grant_type']);
-        $this->assertSame('refresh', $http->requests[1]['parameters']['refresh_token']);
+        $parameters = $http->requests[1]['parameters'];
+        $this->assertIsArray($parameters);
+        $this->assertSame('refresh_token', $parameters['grant_type']);
+        $this->assertSame('refresh', $parameters['refresh_token']);
 
         $provider->requestRevokeToken($refreshed);
         $this->assertSame('https://provider.test/revoke', $http->requests[2]['url']);
@@ -148,8 +152,8 @@ class ProviderFlowTest extends TestCase
         try {
             $provider->requestAccessToken(['error' => 'access_denied']);
             $this->fail('Expected an OAuth error response to be rejected');
-        } catch (Unauthorized $exception) {
-            $this->assertStringContainsString('access_denied', $exception->getMessage());
+        } catch (Unauthorized $unauthorized) {
+            $this->assertStringContainsString('access_denied', $unauthorized->getMessage());
         }
 
         foreach ([
@@ -161,8 +165,8 @@ class ProviderFlowTest extends TestCase
             try {
                 $provider->requestAccessToken($response);
                 $this->fail('Expected an invalid authorization response to be rejected');
-            } catch (InvalidResponse) {
-                $this->assertTrue(true);
+            } catch (InvalidResponse $exception) {
+                $this->assertNotSame('', $exception->getMessage());
             }
         }
 
@@ -188,24 +192,24 @@ class ProviderFlowTest extends TestCase
         try {
             $provider->getAccessToken([], []);
             $this->fail('Expected a non-string response body to be rejected');
-        } catch (InvalidResponse $exception) {
-            $this->assertSame('Invalid response content.', $exception->getMessage());
+        } catch (InvalidResponse $invalidResponse) {
+            $this->assertSame('Invalid response content.', $invalidResponse->getMessage());
         }
 
         $http->responses[] = ['content' => ''];
         try {
             $provider->getRefreshToken([], []);
             $this->fail('Expected an empty refresh response to be rejected');
-        } catch (InvalidResponse $exception) {
-            $this->assertSame('Invalid response content.', $exception->getMessage());
+        } catch (InvalidResponse $invalidResponse) {
+            $this->assertSame('Invalid response content.', $invalidResponse->getMessage());
         }
 
         $http->responses[] = ['content' => null];
         try {
             $provider->request(Methods::GET, 'users', [], new Token());
             $this->fail('Expected an empty API response to be rejected');
-        } catch (InvalidResponse $exception) {
-            $this->assertSame('Invalid response content.', $exception->getMessage());
+        } catch (InvalidResponse $invalidResponse) {
+            $this->assertSame('Invalid response content.', $invalidResponse->getMessage());
         }
     }
 
@@ -242,7 +246,9 @@ class ProviderFlowTest extends TestCase
             $http->responses[] = ['content' => '{"access_token":"pkce-access"}'];
             $pkceToken = $challenge->requestAccessToken(['state' => 'pkce-state', 'code' => 'pkce-code']);
             $this->assertSame('pkce-access', $pkceToken->get('access_token'));
-            $this->assertNotSame('', $http->requests[0]['parameters']['code_verifier']);
+            $parameters = $http->requests[0]['parameters'];
+            $this->assertIsArray($parameters);
+            $this->assertNotSame('', $parameters['code_verifier']);
             $this->assertSame('', $challenge->codeVerifierForTesting());
 
             $withoutVerifier = new OAuth2UnitChallengeProvider(
@@ -256,6 +262,37 @@ class ProviderFlowTest extends TestCase
             } catch (InvalidResponse $exception) {
                 $this->assertSame('PKCE code verifier not found', $exception->getMessage());
             }
+        } finally {
+            if ($previousSession === null) {
+                unset($_SESSION);
+            } else {
+                $_SESSION = $previousSession;
+            }
+        }
+    }
+
+    public function testPkceChallengeMethodIsS256(): void
+    {
+        $previousSession = $_SESSION ?? null;
+        $_SESSION        = [];
+        try {
+            $provider = new OAuth2UnitChallengeProvider(
+                new Consumer(['provider' => OAuth2UnitChallengeProvider::PROVIDER_ID, 'key' => 'client']),
+                ['state' => 'pkce-state'],
+                new OAuth2UnitHttp()
+            );
+
+            $query = parse_url($provider->buildAuthorizeUrl(), PHP_URL_QUERY);
+            $this->assertIsString($query);
+            parse_str($query, $parameters);
+
+            // Only S256 is emitted, never plain (RFC 7636 §4.2)
+            $this->assertSame('S256', $parameters['code_challenge_method'] ?? null);
+            $this->assertSame(
+                OAuth2UnitChallengeProvider::getPKCEChallenge($provider->codeVerifierForTesting()),
+                $parameters['code_challenge'] ?? null
+            );
+            $this->assertNotSame($provider->codeVerifierForTesting(), $parameters['code_challenge']);
         } finally {
             if ($previousSession === null) {
                 unset($_SESSION);

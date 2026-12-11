@@ -66,8 +66,9 @@ class AbstractProviderTest extends TestCase
             $provider->requireDomain()
         );
 
+        // 32 random bytes, base64url encoded without padding
         $this->assertSame(
-            171,
+            43,
             strlen($provider->getPKCEVerifier())
         );
 
@@ -127,6 +128,21 @@ class AbstractProviderTest extends TestCase
         $this->assertSame(
             '',
             $provider->getRequestUrl()
+        );
+    }
+
+    public function testPKCEVerifierFollowsRfc7636(): void
+    {
+        $verifier = AbstractProviderTester::getPKCEVerifier();
+
+        // RFC 7636 §4.1: code_verifier = 43*128unreserved
+        $this->assertGreaterThanOrEqual(43, strlen($verifier));
+        $this->assertLessThanOrEqual(128, strlen($verifier));
+        $this->assertMatchesRegularExpression('/^[A-Za-z0-9\-._~]+$/', $verifier);
+
+        $this->assertNotSame(
+            $verifier,
+            AbstractProviderTester::getPKCEVerifier()
         );
     }
 }

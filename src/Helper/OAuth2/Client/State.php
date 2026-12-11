@@ -36,7 +36,7 @@ class State
     }
 
     /**
-     * Compare states.
+     * Compare states (timing safe).
      *
      * @param   null|string     $state  The state
      *
@@ -44,6 +44,6 @@ class State
      */
     public function check(?string $state): bool
     {
-        return $this->state === $state;
+        return is_string($state) && hash_equals($this->state, $state);
     }
 }
