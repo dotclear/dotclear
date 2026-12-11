@@ -57,11 +57,8 @@ abstract class FormatBase implements FormatBaseInterface
 
     public function getCertificateChain(): string
     {
-        if ($this->_x5c_tempFile !== null && is_file($this->_x5c_tempFile)) {
-            return (string) file_get_contents($this->_x5c_tempFile);
-        }
-
-        return '';
+        // Chain is built from attestation statement, it does not depend on root certificate validation
+        return $this->_createX5cChainPem();
     }
 
     public function getCertificatePem(): string
@@ -97,6 +94,25 @@ abstract class FormatBase implements FormatBaseInterface
      * Creates a PEM encoded chain file.
      */
     protected function _createX5cChainFile(): null|string
+    {
+        $content = $this->_createX5cChainPem();
+
+        if ($content !== '') {
+            $this->_x5c_tempFile = (string) tempnam(sys_get_temp_dir(), 'x5c_');
+            if (file_put_contents($this->_x5c_tempFile, $content) !== false) {
+                return $this->_x5c_tempFile;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Creates a PEM encoded chain, without self signed certificates.
+     *
+     * @since   2.41
+     */
+    protected function _createX5cChainPem(): string
     {
         $content = '';
         foreach ($this->_x5c_chain as $x5c) {
@@ -146,14 +162,7 @@ abstract class FormatBase implements FormatBaseInterface
             }
         }
 
-        if ($content !== '') {
-            $this->_x5c_tempFile = (string) tempnam(sys_get_temp_dir(), 'x5c_');
-            if (file_put_contents($this->_x5c_tempFile, $content) !== false) {
-                return $this->_x5c_tempFile;
-            }
-        }
-
-        return null;
+        return $content;
     }
 
     /**
