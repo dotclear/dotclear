@@ -66,7 +66,7 @@ class NoteTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Note();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Note',
+            \Dotclear\Helper\Html\Form\Note::class,
             $component->getType()
         );
         $this->assertEquals(

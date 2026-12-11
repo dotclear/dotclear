@@ -672,7 +672,7 @@ class WikiToHtmlTest extends TestCase
             $wiki->transform($in)
         );
 
-        $wiki->registerFunction('macro:dummy-macro', fn (string $s) => "[[$s]]");
+        $wiki->registerFunction('macro:dummy-macro', fn (string $s): string => "[[$s]]");
 
         $this->assertSame(
             $out,
@@ -721,7 +721,7 @@ class WikiToHtmlTest extends TestCase
             $wiki->transform($in_html)
         );
 
-        $wiki->registerFunction('wikiword', fn (string $str) => strtolower($str));
+        $wiki->registerFunction('wikiword', fn (string $str): string => strtolower($str));
         $this->assertSame(
             $out_html_acronyms,
             $wiki->transform($in_html)
@@ -741,7 +741,7 @@ class WikiToHtmlTest extends TestCase
             $wiki->transform($in_html)
         );
 
-        $wiki->registerFunction('url:wiki', fn (string $url, string $content) => ['url' => 'https://example.org/wiki/' . substr($url, 5), 'content' => $content, 'title' => 'Wiki']);
+        $wiki->registerFunction('url:wiki', fn (string $url, string $content): array => ['url' => 'https://example.org/wiki/' . substr($url, 5), 'content' => $content, 'title' => 'Wiki']);
         $this->assertSame(
             $out_html_special,
             $wiki->transform($in_html)

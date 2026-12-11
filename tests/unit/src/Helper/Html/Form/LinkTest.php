@@ -175,7 +175,7 @@ class LinkTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Link();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Link',
+            \Dotclear\Helper\Html\Form\Link::class,
             $component->getType()
         );
         $this->assertEquals(

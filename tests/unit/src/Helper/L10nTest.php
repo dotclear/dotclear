@@ -574,7 +574,7 @@ class L10nTest extends TestCase
      */
     protected function getLanguagesDefinitions(int $type): array
     {
-        $definitions = (new \ReflectionMethod('\Dotclear\Helper\L10n', 'getLanguagesDefinitions'))->invokeArgs(null, [$type]);
+        $definitions = (new \ReflectionMethod(\Dotclear\Helper\L10n::class, 'getLanguagesDefinitions'))->invokeArgs(null, [$type]);
         $this->assertIsArray($definitions);
 
         return $definitions;

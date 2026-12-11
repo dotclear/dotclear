@@ -27,12 +27,10 @@ class RestServerTest extends TestCase
      */
     public static function restJsonFn(): array
     {
-        $ret = [
+        return [
             'check' => false,
             'ret'   => true,
         ];
-
-        return $ret;
     }
 
     /**
@@ -55,11 +53,7 @@ class RestServerTest extends TestCase
 
     public static function restTrueFnParam(mixed $param = null): bool
     {
-        if ($param !== null) {
-            return false;
-        }
-
-        return true;
+        return $param === null;
     }
 
     /**
@@ -227,6 +221,7 @@ class RestServerTest extends TestCase
     {
         $rest = new \Dotclear\Helper\RestServer();
         $rest->addFunction('ArrayFn', self::restArrayFn(...));
+
         $res = '';
 
         $ret = $this->runServer($rest, 'ArrayFn', $res, 'UTF-8', \Dotclear\Helper\RestServer::XML_RESPONSE);

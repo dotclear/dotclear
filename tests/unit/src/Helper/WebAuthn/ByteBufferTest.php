@@ -99,19 +99,19 @@ class ByteBufferTest extends TestCase
     public static function invalidReads(): array
     {
         return [
-            'bytes negative offset' => [fn () => (new ByteBuffer('abc'))->getBytes(-1, 1)],
-            'bytes negative length' => [fn () => (new ByteBuffer('abc'))->getBytes(0, -1)],
-            'bytes past end' => [fn () => (new ByteBuffer('abc'))->getBytes(2, 2)],
-            'byte past end' => [fn () => (new ByteBuffer(''))->getByteVal(0)],
-            'uint16 past end' => [fn () => (new ByteBuffer('x'))->getUint16Val(0)],
-            'uint32 past end' => [fn () => (new ByteBuffer('x'))->getUint32Val(0)],
-            'uint64 past end' => [fn () => (new ByteBuffer('x'))->getUint64Val(0)],
-            'uint64 overflow' => [fn () => (new ByteBuffer("\x80" . str_repeat("\0", 7)))->getUint64Val(0)],
-            'float past end' => [fn () => (new ByteBuffer('x'))->getFloatVal(0)],
-            'double past end' => [fn () => (new ByteBuffer('x'))->getDoubleVal(0)],
-            'bad base64' => [fn () => ByteBuffer::fromBase64Url('!')],
-            'bad hex' => [fn () => ByteBuffer::fromHex('not-hex')],
-            'bad json' => [fn () => (new ByteBuffer('{'))->getJson()],
+            'bytes negative offset' => [fn (): string => (new ByteBuffer('abc'))->getBytes(-1, 1)],
+            'bytes negative length' => [fn (): string => (new ByteBuffer('abc'))->getBytes(0, -1)],
+            'bytes past end' => [fn (): string => (new ByteBuffer('abc'))->getBytes(2, 2)],
+            'byte past end' => [fn (): int => (new ByteBuffer(''))->getByteVal(0)],
+            'uint16 past end' => [fn (): int => (new ByteBuffer('x'))->getUint16Val(0)],
+            'uint32 past end' => [fn (): int => (new ByteBuffer('x'))->getUint32Val(0)],
+            'uint64 past end' => [fn (): int => (new ByteBuffer('x'))->getUint64Val(0)],
+            'uint64 overflow' => [fn (): int => (new ByteBuffer("\x80" . str_repeat("\0", 7)))->getUint64Val(0)],
+            'float past end' => [fn (): float => (new ByteBuffer('x'))->getFloatVal(0)],
+            'double past end' => [fn (): float => (new ByteBuffer('x'))->getDoubleVal(0)],
+            'bad base64' => [fn (): \Dotclear\Interface\Helper\WebAuthn\Util\ByteBufferInterface => ByteBuffer::fromBase64Url('!')],
+            'bad hex' => [fn (): \Dotclear\Interface\Helper\WebAuthn\Util\ByteBufferInterface => ByteBuffer::fromHex('not-hex')],
+            'bad json' => [fn (): mixed => (new ByteBuffer('{'))->getJson()],
         ];
     }
 

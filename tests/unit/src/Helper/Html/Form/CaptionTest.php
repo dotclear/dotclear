@@ -85,7 +85,7 @@ class CaptionTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Caption('My Caption');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Caption',
+            \Dotclear\Helper\Html\Form\Caption::class,
             $component->getType()
         );
         $this->assertEquals(

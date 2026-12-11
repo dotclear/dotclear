@@ -15,11 +15,7 @@ class AbstractProcessTester extends \Dotclear\Helper\Process\AbstractProcess
 
     public static function process(): bool
     {
-        if (!self::status()) {
-            return false;
-        }
-
-        return true;
+        return self::status();
     }
 
     public static function render(): void

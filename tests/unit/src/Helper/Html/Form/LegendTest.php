@@ -85,7 +85,7 @@ class LegendTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Legend('My Legend');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Legend',
+            \Dotclear\Helper\Html\Form\Legend::class,
             $component->getType()
         );
         $this->assertEquals(

@@ -98,7 +98,7 @@ class TbodyTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Tbody();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Tbody',
+            \Dotclear\Helper\Html\Form\Tbody::class,
             $component->getType()
         );
         $this->assertEquals(

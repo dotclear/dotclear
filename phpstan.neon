@@ -72,6 +72,8 @@ parameters:
     - themes/berlin
     - themes/customCSS
     - themes/Ductile2026
+    # PHPUnit
+    - tests/unit
 
   excludePaths:
     - inc/config.php (?)

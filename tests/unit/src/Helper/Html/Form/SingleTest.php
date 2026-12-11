@@ -66,7 +66,7 @@ class SingleTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Single('');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Single',
+            \Dotclear\Helper\Html\Form\Single::class,
             $component->getType()
         );
         $this->assertEquals(

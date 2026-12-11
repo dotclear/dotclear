@@ -98,7 +98,7 @@ class TFootTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Tfoot();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Tfoot',
+            \Dotclear\Helper\Html\Form\Tfoot::class,
             $component->getType()
         );
         $this->assertEquals(

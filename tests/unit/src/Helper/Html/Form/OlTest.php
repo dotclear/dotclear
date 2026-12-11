@@ -116,7 +116,7 @@ class OlTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Ol();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Ol',
+            \Dotclear\Helper\Html\Form\Ol::class,
             $component->getType()
         );
         $this->assertEquals(

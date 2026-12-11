@@ -47,8 +47,8 @@ class AbstractUtilityTest extends TestCase
         try {
             new AbstractUtilityTester();
             $this->fail('Expected construction outside the utility context to be rejected');
-        } catch (ContextException $exception) {
-            $this->assertSame('Application is not in unit_utility_test context.', $exception->getMessage());
+        } catch (ContextException $contextException) {
+            $this->assertSame('Application is not in unit_utility_test context.', $contextException->getMessage());
         }
 
         \Dotclear\App::task()->addContext(AbstractUtilityTester::CONTAINER_ID);

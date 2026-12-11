@@ -65,7 +65,7 @@ class DetailsTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Details('my');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Details',
+            \Dotclear\Helper\Html\Form\Details::class,
             $component->getType()
         );
         $this->assertEquals(

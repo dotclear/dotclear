@@ -130,7 +130,7 @@ class OptionTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Option('My option', 'value');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Option',
+            \Dotclear\Helper\Html\Form\Option::class,
             $component->getType()
         );
         $this->assertEquals(

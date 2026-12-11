@@ -100,11 +100,11 @@ class FileZipEdgeCasesTest extends TestCase
 
         $this->assertExceptionMessage(
             'File missing.txt is not compressed in the zip.',
-            fn () => $unzip->unzip('missing.txt')
+            fn (): string|true|null => $unzip->unzip('missing.txt')
         );
         $this->assertExceptionMessage(
             'Trying to unzip a folder name folder/.',
-            fn () => $unzip->unzip('folder/')
+            fn (): string|true|null => $unzip->unzip('folder/')
         );
 
         $unzip->setExcludePattern('/file\.txt$/');
@@ -127,17 +127,17 @@ class FileZipEdgeCasesTest extends TestCase
     public static function dataProviderUnsupportedCompression(): array
     {
         return [
-            'shrunk' => [1, 'Shrunk mode is not supported.'],
-            'factor one' => [2, 'Compression factor 1 is not supported.'],
-            'factor two' => [3, 'Compression factor 2 is not supported.'],
-            'factor three' => [4, 'Compression factor 3 is not supported.'],
-            'factor four' => [5, 'Compression factor 4 is not supported.'],
-            'implode' => [6, 'Implode is not supported.'],
-            'tokenizing' => [7, 'Tokenizing compression algorithm is not supported.'],
+            'shrunk'           => [1, 'Shrunk mode is not supported.'],
+            'factor one'       => [2, 'Compression factor 1 is not supported.'],
+            'factor two'       => [3, 'Compression factor 2 is not supported.'],
+            'factor three'     => [4, 'Compression factor 3 is not supported.'],
+            'factor four'      => [5, 'Compression factor 4 is not supported.'],
+            'implode'          => [6, 'Implode is not supported.'],
+            'tokenizing'       => [7, 'Tokenizing compression algorithm is not supported.'],
             'enhanced deflate' => [9, 'Enhanced Deflating is not supported.'],
-            'pkware' => [10, 'PKWARE Date Compression Library Impoloding is not supported.'],
-            'ibm terse' => [18, 'IBM TERSE is not supported.'],
-            'unknown' => [99, 'Unknown uncompress method'],
+            'pkware'           => [10, 'PKWARE Date Compression Library Impoloding is not supported.'],
+            'ibm terse'        => [18, 'IBM TERSE is not supported.'],
+            'unknown'          => [99, 'Unknown uncompress method'],
         ];
     }
 

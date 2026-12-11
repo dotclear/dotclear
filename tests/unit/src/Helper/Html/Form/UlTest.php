@@ -53,7 +53,7 @@ class UlTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Ul();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Ul',
+            \Dotclear\Helper\Html\Form\Ul::class,
             $component->getType()
         );
         $this->assertEquals(

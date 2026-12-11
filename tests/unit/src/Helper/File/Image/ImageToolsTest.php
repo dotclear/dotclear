@@ -261,7 +261,7 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $tool->output('png', implode(DIRECTORY_SEPARATOR, [$this->root, 'file.png']))
             );
             $this->assertTrue(
-                $tool->output('png', null)
+                $tool->output('png')
             );
             $this->assertFileExists(
                 implode(DIRECTORY_SEPARATOR, [$this->root, 'file.png'])
@@ -393,7 +393,7 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $tool->output('gif', implode(DIRECTORY_SEPARATOR, [$this->root, 'file.gif']))
             );
             $this->assertTrue(
-                $tool->output('gif', null)
+                $tool->output('gif')
             );
             $this->assertFileExists(
                 implode(DIRECTORY_SEPARATOR, [$this->root, 'file.gif'])
@@ -525,7 +525,7 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $tool->output('avif', implode(DIRECTORY_SEPARATOR, [$this->root, 'file.avif']), 90)
             );
             $this->assertTrue(
-                $tool->output('avif', null)
+                $tool->output('avif')
             );
             $this->assertFileExists(
                 implode(DIRECTORY_SEPARATOR, [$this->root, 'file.avif'])

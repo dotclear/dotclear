@@ -102,6 +102,7 @@ class AutoloaderTest extends TestCase
 
         $autoloader->addNamespace($prefix, $first);
         $autoloader->addNamespace($prefix, $second);
+
         $loadsBefore    = $autoloader->getLoadsCount();
         $requestsBefore = $autoloader->getRequestsCount();
 

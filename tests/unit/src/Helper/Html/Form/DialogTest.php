@@ -65,7 +65,7 @@ class DialogTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Dialog('my');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Dialog',
+            \Dotclear\Helper\Html\Form\Dialog::class,
             $component->getType()
         );
         $this->assertEquals(

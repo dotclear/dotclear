@@ -98,7 +98,7 @@ class TheadTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Thead();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Thead',
+            \Dotclear\Helper\Html\Form\Thead::class,
             $component->getType()
         );
         $this->assertEquals(

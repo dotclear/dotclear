@@ -163,7 +163,7 @@ class BtnTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Btn('My Btn');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Btn',
+            \Dotclear\Helper\Html\Form\Btn::class,
             $component->getType()
         );
         $this->assertEquals(

@@ -120,7 +120,7 @@ class DatalistTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Datalist('My datalist');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Datalist',
+            \Dotclear\Helper\Html\Form\Datalist::class,
             $component->getType()
         );
         $this->assertEquals(

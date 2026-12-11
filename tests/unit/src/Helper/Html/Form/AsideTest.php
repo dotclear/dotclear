@@ -120,7 +120,7 @@ class AsideTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Aside();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Aside',
+            \Dotclear\Helper\Html\Form\Aside::class,
             $component->getType()
         );
         $this->assertEquals(

@@ -746,23 +746,23 @@ namespace Dotclear\Tests\Helper\File {
             $manager->addExcludePattern('/blocked\.md$/');
             $this->assertExceptionMessage(
                 'Uploading this file is not allowed.',
-                fn () => $manager->uploadFile($this->root . DIRECTORY_SEPARATOR . 'valid.md', 'blocked.md')
+                fn (): string => $manager->uploadFile($this->root . DIRECTORY_SEPARATOR . 'valid.md', 'blocked.md')
             );
 
             $this->assertExceptionMessage(
                 'File already exists.',
-                fn () => $manager->uploadFile($this->root . DIRECTORY_SEPARATOR . 'valid.md', 'valid.md')
+                fn (): string => $manager->uploadFile($this->root . DIRECTORY_SEPARATOR . 'valid.md', 'valid.md')
             );
 
             IsWritableMock::set(static fn (string $filename): bool => false);
             try {
                 $this->assertExceptionMessage(
                     'Cannot write in this directory.',
-                    fn () => $manager->uploadFile($this->root . DIRECTORY_SEPARATOR . 'valid.md', 'new.md')
+                    fn (): string => $manager->uploadFile($this->root . DIRECTORY_SEPARATOR . 'valid.md', 'new.md')
                 );
                 $this->assertExceptionMessage(
                     'Cannot write in this directory.',
-                    fn () => $manager->uploadBits('new.md', 'content')
+                    fn (): string => $manager->uploadBits('new.md', 'content')
                 );
                 $this->assertExceptionMessage(
                     'Destination directory is not writable.',
@@ -774,14 +774,14 @@ namespace Dotclear\Tests\Helper\File {
 
             $this->assertExceptionMessage(
                 'An error occurred while writing the file.',
-                fn () => $manager->uploadBits('sub', 'content')
+                fn (): string => $manager->uploadBits('sub', 'content')
             );
 
             MoveUploadedFileMock::set(static fn (string $from, string $to): bool => false);
             try {
                 $this->assertExceptionMessage(
                     'An error occurred while writing the file.',
-                    fn () => $manager->uploadFile($this->root . DIRECTORY_SEPARATOR . 'valid.md', 'new.md')
+                    fn (): string => $manager->uploadFile($this->root . DIRECTORY_SEPARATOR . 'valid.md', 'new.md')
                 );
             } finally {
                 MoveUploadedFileMock::set(null);
@@ -800,11 +800,11 @@ namespace Dotclear\Tests\Helper\File {
             $this->assertFalse($manager->isPathInJail('/tmp'));
             $this->assertExceptionMessage(
                 'Destination directory is not in jail.',
-                fn () => $manager->uploadFile($this->root . DIRECTORY_SEPARATOR . 'valid.md', 'outside.md')
+                fn (): string => $manager->uploadFile($this->root . DIRECTORY_SEPARATOR . 'valid.md', 'outside.md')
             );
             $this->assertExceptionMessage(
                 'Destination directory is not in jail.',
-                fn () => $manager->uploadBits('outside.md', 'content')
+                fn (): string => $manager->uploadBits('outside.md', 'content')
             );
         }
 

@@ -128,7 +128,7 @@ class LabelTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Label('My Label');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Label',
+            \Dotclear\Helper\Html\Form\Label::class,
             $component->getType()
         );
         $this->assertEquals(

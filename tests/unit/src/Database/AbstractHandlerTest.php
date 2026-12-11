@@ -118,12 +118,12 @@ class DatabaseTestAbstractHandler extends AbstractHandler
 
     public bool $fetchResult = true;
 
-    public function db_connect(string $host, string $user, string $password, string $database)
+    public function db_connect(string $host, string $user, string $password, string $database): object
     {
         return (object) ['host' => $host, 'database' => $database];
     }
 
-    public function db_pconnect(string $host, string $user, string $password, string $database)
+    public function db_pconnect(string $host, string $user, string $password, string $database): object
     {
         $this->persistent = true;
 
@@ -145,14 +145,14 @@ class DatabaseTestAbstractHandler extends AbstractHandler
         return 'searched_' . $path;
     }
 
-    public function db_query($handle, string $query)
+    public function db_query($handle, string $query): \Dotclear\Tests\Database\DatabaseTestResult
     {
         $this->queries[] = $query;
 
         return new DatabaseTestResult([['id' => 7]], ['id']);
     }
 
-    public function db_exec($handle, string $query)
+    public function db_exec($handle, string $query): bool
     {
         $this->queries[] = $query;
 

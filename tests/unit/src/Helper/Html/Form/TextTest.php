@@ -63,7 +63,7 @@ class TextTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Text();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Text',
+            \Dotclear\Helper\Html\Form\Text::class,
             $component->getType()
         );
         $this->assertEquals(

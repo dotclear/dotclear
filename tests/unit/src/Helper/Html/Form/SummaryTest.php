@@ -85,7 +85,7 @@ class SummaryTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Summary('My summary');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Summary',
+            \Dotclear\Helper\Html\Form\Summary::class,
             $component->getType()
         );
         $this->assertEquals(

@@ -145,7 +145,7 @@ class ThTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Th();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Th',
+            \Dotclear\Helper\Html\Form\Th::class,
             $component->getType()
         );
         $this->assertEquals(

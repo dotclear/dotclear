@@ -73,7 +73,7 @@ class CaptureTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Capture($this->echoing(...));
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Capture',
+            \Dotclear\Helper\Html\Form\Capture::class,
             $component->getType()
         );
         $this->assertEquals(

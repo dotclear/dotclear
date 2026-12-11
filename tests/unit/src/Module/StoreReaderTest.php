@@ -109,7 +109,7 @@ class StoreReaderTest extends TestCase
 
         $parsed = $reader->parse('https://repository.example.test/dcstore.xml');
         $this->assertInstanceOf(StoreParser::class, $parsed);
-        $this->assertSame(['sample'], array_map(static fn ($define): string => $define->getId(), $parsed->getDefines()));
+        $this->assertSame(['sample'], array_map(static fn (\Dotclear\Module\ModuleDefine $define): string => $define->getId(), $parsed->getDefines()));
         $this->assertSame(1, $reader->fetchCount);
         $this->assertSame(StoreReader::READ_FROM_SOURCE, StoreReader::readCode());
     }

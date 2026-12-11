@@ -157,7 +157,7 @@ class DivTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Div('my');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Div',
+            \Dotclear\Helper\Html\Form\Div::class,
             $component->getType()
         );
         $this->assertEquals(
@@ -172,7 +172,7 @@ class DivTest extends TestCase
         $component->setType(\Dotclear\Helper\Html\Form\Text::class);
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Text',
+            \Dotclear\Helper\Html\Form\Text::class,
             $component->getType()
         );
         $this->assertEquals(
@@ -240,7 +240,7 @@ class DivTest extends TestCase
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel');
         $component->attachLabel($label);
-        $component->attachLabel(null);
+        $component->attachLabel();
 
         $rendered = $component->render();
 

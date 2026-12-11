@@ -21,7 +21,7 @@ class HelperDateTest extends TestCase
 
     public function testStrftimeWithNullTimestamp(): void
     {
-        $result = \Dotclear\Helper\Date::strftime('%Y', null);
+        $result = \Dotclear\Helper\Date::strftime('%Y');
         $this->assertMatchesRegularExpression('/^\d{4}$/', $result);
     }
 

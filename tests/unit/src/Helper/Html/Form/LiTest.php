@@ -83,7 +83,7 @@ class LiTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Li();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Li',
+            \Dotclear\Helper\Html\Form\Li::class,
             $component->getType()
         );
         $this->assertEquals(

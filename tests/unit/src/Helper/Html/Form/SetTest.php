@@ -100,7 +100,7 @@ class SetTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Set();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Set',
+            \Dotclear\Helper\Html\Form\Set::class,
             $component->getType()
         );
         $this->assertEquals(

@@ -120,7 +120,7 @@ class NavTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Nav();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Nav',
+            \Dotclear\Helper\Html\Form\Nav::class,
             $component->getType()
         );
         $this->assertEquals(

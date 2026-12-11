@@ -120,7 +120,7 @@ class ParaTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Para();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Para',
+            \Dotclear\Helper\Html\Form\Para::class,
             $component->getType()
         );
         $this->assertEquals(

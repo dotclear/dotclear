@@ -30,7 +30,7 @@ class ScopeTest extends TestCase
         $this->assertSame(['one', 'two'], $scope->scope);
         $this->assertSame('onetwo', $scope->toString());
         $this->assertSame(['one', 'two'], $scope->toArray('one,two'));
-        $this->assertSame([], $scope->toArray(null));
+        $this->assertSame([], $scope->toArray());
         $this->assertTrue($scope->inRequiredScope('one,two'));
         $this->assertTrue($scope->inScope('one,two'));
     }

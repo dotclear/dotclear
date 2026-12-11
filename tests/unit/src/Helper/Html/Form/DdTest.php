@@ -66,7 +66,7 @@ class DdTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Dd();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Dd',
+            \Dotclear\Helper\Html\Form\Dd::class,
             $component->getType()
         );
         $this->assertEquals(

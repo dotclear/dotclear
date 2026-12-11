@@ -83,7 +83,7 @@ class TimestampTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Timestamp('My timestamp');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Timestamp',
+            \Dotclear\Helper\Html\Form\Timestamp::class,
             $component->getType()
         );
         $this->assertEquals(

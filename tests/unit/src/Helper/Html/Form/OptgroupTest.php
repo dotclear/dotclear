@@ -159,7 +159,7 @@ class OptgroupTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Optgroup('My Group');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Optgroup',
+            \Dotclear\Helper\Html\Form\Optgroup::class,
             $component->getType()
         );
         $this->assertEquals(

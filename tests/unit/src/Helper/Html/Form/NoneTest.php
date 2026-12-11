@@ -34,7 +34,7 @@ class NoneTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\None();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\None',
+            \Dotclear\Helper\Html\Form\None::class,
             $component->getType()
         );
         $this->assertEquals(

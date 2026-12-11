@@ -278,7 +278,7 @@ class SelectTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Select('myid');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Select',
+            \Dotclear\Helper\Html\Form\Select::class,
             $component->getType()
         );
         $this->assertEquals(

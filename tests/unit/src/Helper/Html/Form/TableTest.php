@@ -61,7 +61,7 @@ class TableTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Table('my');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Table',
+            \Dotclear\Helper\Html\Form\Table::class,
             $component->getType()
         );
         $this->assertEquals(

@@ -98,7 +98,7 @@ class TrTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Tr();
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Tr',
+            \Dotclear\Helper\Html\Form\Tr::class,
             $component->getType()
         );
         $this->assertEquals(

@@ -61,7 +61,7 @@ class FieldsetTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Fieldset('my');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Fieldset',
+            \Dotclear\Helper\Html\Form\Fieldset::class,
             $component->getType()
         );
         $this->assertEquals(

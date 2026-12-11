@@ -10,9 +10,11 @@ use Random\Randomizer;
 class CryptTest extends TestCase
 {
     public const BIG_KEY_SIZE = 200;
+
     public const DATA_SIZE    = 50;
 
     private string $big_key;
+
     private string $data;
 
     protected function setUp(): void

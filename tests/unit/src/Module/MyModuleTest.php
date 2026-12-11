@@ -214,7 +214,7 @@ class FixtureUnconfiguredModule extends MyModule
     protected static function define(): ModuleDefine
     {
         return (new ModuleDefine('unconfigured'))
-            ->set('name', null)
-            ->set('root', null);
+            ->set('name')
+            ->set('root');
     }
 }

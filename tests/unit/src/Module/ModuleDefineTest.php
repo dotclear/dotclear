@@ -79,7 +79,7 @@ class ModuleDefineTest extends TestCase
     {
         $define = new ModuleDefine('sample');
 
-        $define->set('name', null);
+        $define->set('name');
         $this->assertSame('undefined', $define->name);
         $this->assertFalse(isset($define->name));
         $this->assertSame('undefined', $define->get('name'));

@@ -27,6 +27,8 @@ return RectorConfig::configure()
         __DIR__ . '/plugins',
         __DIR__ . '/src',
         __DIR__ . '/themes',
+        // PHPUnit
+        __DIR__ . '/tests/unit',
     ])
     // PHP sets
     ->withPhpSets()

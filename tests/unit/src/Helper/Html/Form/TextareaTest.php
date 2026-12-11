@@ -159,7 +159,7 @@ class TextareaTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Textarea('myid');
 
         $this->assertEquals(
-            'Dotclear\Helper\Html\Form\Textarea',
+            \Dotclear\Helper\Html\Form\Textarea::class,
             $component->getType()
         );
         $this->assertEquals(

@@ -547,6 +547,6 @@ class ModulesTest extends TestCase
         $this->assertStringContainsString('style.css?theme=dark', $css);
         $this->assertStringContainsString('<script ', $modules->jsLoad('script.js', null, true, true));
         $this->assertStringContainsString('type="module" defer', $modules->jsLoad('script', 'v1', true, true));
-        $this->assertSame("<script src=\"script.js\"></script>\n", $modules->jsLoad('script.js', null));
+        $this->assertSame("<script src=\"script.js\"></script>\n", $modules->jsLoad('script.js'));
     }
 }

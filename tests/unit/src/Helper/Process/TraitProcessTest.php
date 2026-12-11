@@ -17,11 +17,7 @@ class TraitProcessTester
 
     public static function process(): bool
     {
-        if (!self::status()) {
-            return false;
-        }
-
-        return true;
+        return self::status();
     }
 
     public static function render(): void

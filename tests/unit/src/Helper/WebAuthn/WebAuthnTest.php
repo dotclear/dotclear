@@ -44,8 +44,8 @@ class WebAuthnTest extends TestCase
     private function configuredWebAuthn(): WebAuthn
     {
         $this->registerStore();
-        Factories::addService(WebAuthnContainer::CONTAINER_ID, RpOptionInterface::class, fn () => (new RpOption())->configure(['id' => 'example.test', 'name' => 'Example']));
-        Factories::addService(WebAuthnContainer::CONTAINER_ID, UserOptionInterface::class, fn () => (new UserOption(new ByteBuffer()))->configure(['id' => 'user', 'name' => 'user', 'displayname' => 'User']));
+        Factories::addService(WebAuthnContainer::CONTAINER_ID, RpOptionInterface::class, fn (): \Dotclear\Helper\WebAuthn\Credentials\Option\RpOption => (new RpOption())->configure(['id' => 'example.test', 'name' => 'Example']));
+        Factories::addService(WebAuthnContainer::CONTAINER_ID, UserOptionInterface::class, fn (): \Dotclear\Helper\WebAuthn\Credentials\Option\UserOption => (new UserOption(new ByteBuffer()))->configure(['id' => 'user', 'name' => 'user', 'displayname' => 'User']));
 
         return new WebAuthn();
     }
@@ -79,7 +79,7 @@ class WebAuthnTest extends TestCase
         Factories::addService(
             WebAuthnContainer::CONTAINER_ID,
             AuthenticatorSelectionOptionInterface::class,
-            fn () => (new AuthenticatorSelectionOption())->configure([
+            fn (): \Dotclear\Helper\WebAuthn\Credentials\Option\AuthenticatorSelectionOption => (new AuthenticatorSelectionOption())->configure([
                 'resident_key' => $residentKey,
                 'user_verification' => $verification,
             ])
