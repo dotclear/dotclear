@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\Html\Form;
@@ -35,9 +36,9 @@ abstract class Component
      *
      * @var ?Iterable<array-key, Component> $items
      *
-     * @todo switch to protected and use $this->hasItems(), $this->getItems()
+     * @deprecated since 2.41 its protected now so use $this->hasItems(), $this->getItems()
      */
-    public ?Iterable $items = null;
+    protected ?Iterable $items = null;
 
     /**
      * List of fields (form and fieldset)
@@ -614,7 +615,7 @@ abstract class Component
 
             // Identifier
             ($this->name !== null ?
-                 ' name="' . $this->name . '"' : '') .
+                ' name="' . $this->name . '"' : '') .
             ($this->id !== null ?
                 ' id="' . $this->id . '"' : '') .
 
@@ -681,7 +682,7 @@ abstract class Component
             ($this->translate !== null ?
                 ' translate="' . ($this->translate ? 'yes' : 'no') . '"' : '') .
 
-        '';
+            '';
 
         if ($this->data !== null) {
             // Data attributes
@@ -713,7 +714,7 @@ abstract class Component
             ($this->ariaLabelledby !== null && $this->ariaLabelledby !== '' ?
                 ' aria-labelledby="' . $this->ariaLabelledby . '"' : '') .
 
-        '';
+            '';
 
         return $render;
     }

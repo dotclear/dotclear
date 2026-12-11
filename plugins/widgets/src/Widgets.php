@@ -448,9 +448,9 @@ class Widgets
                             (new Link())
                                 ->href(App::blog()->url() . App::url()->getURLFor('category', $cat_url))
                                 ->text(Html::escapeHTML($cat_title)),
-                            (bool) $widget->get('postcount') ?
-                                (new Span('(' . ((bool) $widget->get('subcatscount') ? $nb_total : $nb_post) . ')')) :
-                                (new None()),
+                            (bool) $widget->get('postcount')
+                                ? (new Span('(' . ((bool) $widget->get('subcatscount') ? $nb_total : $nb_post) . ')'))
+                                : (new None()),
                         ]),
                 ]);
 
@@ -459,9 +459,9 @@ class Widgets
             /**
              * @var array<Li|Ul>
              */
-            $items                    = $stack[$level - 1]->items;
-            $items[]                  = $li;
-            $stack[$level - 1]->items = $items;
+            $items   = $stack[$level - 1]->getItems();
+            $items[] = $li;
+            $stack[$level - 1]->items($items);
 
             $last_child[$level] = $li;
 
@@ -473,7 +473,7 @@ class Widgets
                 /**
                  * @var array<Li|Ul>
                  */
-                $items   = $li->items;
+                $items   = $li->getItems();
                 $items[] = $ul;
                 $li->items($items);
 

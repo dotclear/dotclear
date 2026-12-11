@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Backend;
@@ -69,7 +70,7 @@ class UserPrefFilter
 
     protected function findValueInOptGroup(string $needle, Optgroup $optgroup): bool
     {
-        $items = $optgroup->items;
+        $items = $optgroup->getItems();
         if ($items === null) {
             // No items in this OptGroup
             return false;
