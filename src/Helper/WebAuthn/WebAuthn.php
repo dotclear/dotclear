@@ -307,8 +307,8 @@ class WebAuthn extends WebAuthnContainer
     {
         $data = $authenticator . $hash;
 
-        // Use Sodium to verify EdDSA 25519 as its not yet supported by openssl
-        if (function_exists('sodium_crypto_sign_verify_detached') && !in_array('ed25519', openssl_get_curve_names() ?: [], true)) {
+        // Use Sodium to verify EdDSA 25519 if available (OpenSSL supports it only since PHP 8.4)
+        if (function_exists('sodium_crypto_sign_verify_detached')) {
             $parts = [];
             if ((bool) preg_match('/BEGIN PUBLIC KEY\-+(?:\s|\n|\r)+([^\-]+)(?:\s|\n|\r)*\-+END PUBLIC KEY/i', $public_key, $parts)) {
                 $raw = (string) base64_decode($parts[1], true);
@@ -316,7 +316,7 @@ class WebAuthn extends WebAuthnContainer
                 // 30        = der sequence
                 // 2a        = length 42 byte
                 // 30        = der sequence
-                // 05        = lenght 5 byte
+                // 05        = length 5 byte
                 // 06        = der OID
                 // 03        = OID length 3 byte
                 // 2b 65 70  = OID 1.3.101.112 curveEd25519 (EdDSA 25519 signature algorithm)
@@ -340,6 +340,15 @@ class WebAuthn extends WebAuthnContainer
             throw new AuthenticatorException('invalid public key');
         }
 
-        return openssl_verify($data, $signature, $key, OPENSSL_ALGO_SHA256) === 1;
+        // EdDSA has a built-in hash, OpenSSL (PHP 8.4+) requires no digest algorithm for Ed25519 keys
+        $algo = OPENSSL_ALGO_SHA256;
+        if (defined('OPENSSL_KEYTYPE_ED25519')) {
+            $details = openssl_pkey_get_details($key);
+            if (is_array($details) && ($details['type'] ?? null) === constant('OPENSSL_KEYTYPE_ED25519')) {
+                $algo = 0;
+            }
+        }
+
+        return openssl_verify($data, $signature, $key, $algo) === 1;
     }
 }
