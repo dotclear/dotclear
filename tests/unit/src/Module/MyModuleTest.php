@@ -20,11 +20,9 @@ class FixtureMyModule extends MyModule
 
     protected static function define(): ModuleDefine
     {
-        if (self::$definition === null) {
-            self::$definition = (new ModuleDefine('fixture'))
-            ->set('name', 'Fixture')
-            ->set('root', '/tmp/fixture-module');
-        }
+        self::$definition ??= (new ModuleDefine('fixture'))
+        ->set('name', 'Fixture')
+        ->set('root', '/tmp/fixture-module');
 
         return self::$definition;
     }
@@ -96,10 +94,13 @@ class MyModuleTest extends TestCase
             MyModule::WIDGETS,
             MyModule::UNINSTALL,
             MyModule::MODULE,
-            999,
         ] as $context) {
-            $this->assertIsBool(FixtureMyModule::checkContext($context));
+            // Results depend on application state (config, auth, blog): only check that each context is evaluated
+            FixtureMyModule::checkContext($context);
         }
+
+        // Unknown context falls back to the default branch
+        $this->assertFalse(FixtureMyModule::checkContext(999));
     }
 
     public function testModuleLocaleAndResourceHelpersUseTheirPublicDefaults(): void

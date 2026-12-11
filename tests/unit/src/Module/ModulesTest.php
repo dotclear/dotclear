@@ -27,10 +27,10 @@ class FixtureModules extends Modules
         $this->id = $id;
         $this->mroot = $root;
         $this->registerModule(
-            (string) ($properties['name'] ?? $id),
-            (string) ($properties['desc'] ?? ''),
-            (string) ($properties['author'] ?? ''),
-            (string) ($properties['version'] ?? '1.0'),
+            $this->stringProperty($properties, 'name', $id),
+            $this->stringProperty($properties, 'desc', ''),
+            $this->stringProperty($properties, 'author', ''),
+            $this->stringProperty($properties, 'version', '1.0'),
             $properties
         );
         $this->id = null;
@@ -38,6 +38,18 @@ class FixtureModules extends Modules
     }
 
     /**
+     * @param array<string, mixed> $properties
+     */
+    private function stringProperty(array $properties, string $key, string $default): string
+    {
+        $value = $properties[$key] ?? $default;
+
+        return is_string($value) ? $value : $default;
+    }
+
+    /**
+     * @param array<int, string> $paths
+     *
      * @return array<string, array<int, string>>
      */
     public function scan(array $paths): array
@@ -79,6 +91,7 @@ class ModulesTest extends TestCase
     private function removeDirectory(string $directory): void
     {
         foreach (new \FilesystemIterator($directory) as $entry) {
+            $this->assertInstanceOf(\SplFileInfo::class, $entry);
             if ($entry->isDir() && !$entry->isLink()) {
                 $this->removeDirectory($entry->getPathname());
             } else {
@@ -143,6 +156,7 @@ class ModulesTest extends TestCase
         $dependent = new ModuleDefine('another');
         $dependent->set('requires', [['dependency']]);
         $dependent->set('state', ModuleDefine::STATE_ENABLED);
+
         $modules->checkDependencies($dependent);
         $this->assertStringContainsString('disabled', $dependent->getMissing()['dependency']);
 
@@ -327,6 +341,7 @@ class ModulesTest extends TestCase
         file_put_contents($failureRoot . '/_install.php', "<?php\nthrow new RuntimeException('install failed');\n");
         $modules->add('failed', $failureRoot, ['name' => 'Failed', 'version' => '1.0']);
         $modules->throwOnInstall = true;
+
         $message = '';
         $this->assertFalse($modules->installModule('failed', $message));
         $this->assertSame('install failed', $message);
@@ -368,6 +383,8 @@ class ModulesTest extends TestCase
         $this->assertSame(Modules::PACKAGE_INSTALLED, Modules::installPackage($archive, $modules));
         $this->assertFileExists($this->temporaryDirectory . '/fresh/_define.php');
         $this->assertFileDoesNotExist($archive);
+        // installPackage() takes $modules by reference, typed ModulesInterface
+        $this->assertInstanceOf(FixtureModules::class, $modules);
 
         $upgradeRoot = $this->temporaryDirectory . '/upgradeable';
         mkdir($upgradeRoot);
