@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\File\Image;
@@ -70,7 +71,12 @@ class ImageTools
             throw new Exception('Image doest not exists');
         }
 
-        if (($info = @getimagesize($filename)) !== false) {
+        $imageinfo = null;
+        /**
+         * @var false|array{0: int, 1: int, 2: int, channels?: int} $info
+         */
+        $info = @getimagesize($filename, $imageinfo);
+        if ($info !== false) {
             $this->memoryAllocate(
                 $info[0],
                 $info[1],
@@ -174,7 +180,8 @@ class ImageTools
     {
         $mem_used  = function_exists('memory_get_usage') ? @memory_get_usage() : 4_000_000;
         $mem_limit = @ini_get('memory_limit');
-        if (!empty($mem_limit)
+        if (
+            !empty($mem_limit)
             && trim($mem_limit)             === '-1'
             || Files::str2bytes($mem_limit) === 0.0
         ) {

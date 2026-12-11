@@ -32,12 +32,33 @@ use GdImage;
  *     pr?:int,
  *     pb?:int,
  *     bc?:string,
+ *     dc?:string,
  *     fc?:string,
  *     md?:float,
  *     wq?:int,
  *     wm?:int,
  *     s?:string
  * }
+ *
+ * @property int|null    $w
+ * @property int|null    $h
+ * @property int|null    $sf
+ * @property int|null    $sx
+ * @property int|null    $sy
+ * @property int|null    $p
+ * @property int|null    $pv
+ * @property int|null    $ph
+ * @property int|null    $pt
+ * @property int|null    $pl
+ * @property int|null    $pr
+ * @property int|null    $pb
+ * @property string|null $bc
+ * @property string|null $dc
+ * @property string|null $fc
+ * @property float|null  $md
+ * @property int|null    $wq
+ * @property int|null    $wm
+ * @property string|null $s
  */
 class QRCode
 {

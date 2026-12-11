@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\Network\Mail;
@@ -73,6 +74,7 @@ class MailSocket
 
         if ($mx !== false) {
             foreach (array_keys($mx) as $mx_host) {
+                // @phpstan-ignore assign.propertyType (false positive? fsockopen returns false|resource)
                 self::$fp = @fsockopen($mx_host, 25, $errno, $errstr, self::$timeout);
 
                 if (self::$fp !== false) {
@@ -201,6 +203,7 @@ class MailSocket
     {
         $buffer = '';
         if ((bool) self::$fp) {
+            // @phpstan-ignore function.resultUnused
             stream_set_timeout(self::$fp, 2);
 
             for ($i = 0; $i < 2; $i++) {

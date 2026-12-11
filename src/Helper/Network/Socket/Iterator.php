@@ -69,7 +69,7 @@ class Iterator implements \Iterator
             return false;
         }
 
-        return !stream_get_meta_data($this->_handle)['timed_out'];
+        return !(bool) stream_get_meta_data($this->_handle)['timed_out'];
     }
 
     /**

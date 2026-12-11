@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\Network\XmlRpc;
@@ -109,7 +110,8 @@ class BasicServer
                     }
 
                     # Check CONTENT_TYPE
-                    if (!isset($_SERVER['CONTENT_TYPE'])
+                    if (
+                        !isset($_SERVER['CONTENT_TYPE'])
                         || !is_string($_SERVER['CONTENT_TYPE'])
                         || !str_starts_with($_SERVER['CONTENT_TYPE'], 'text/xml')
                     ) {
@@ -117,7 +119,8 @@ class BasicServer
                     }
 
                     # Check CONTENT_LENGTH
-                    if (!isset($_SERVER['CONTENT_LENGTH'])
+                    if (
+                        !isset($_SERVER['CONTENT_LENGTH'])
                         || $_SERVER['CONTENT_LENGTH'] !== strlen($data)
                     ) {
                         throw new Exception('Invalid Content-Lenth', 400);
@@ -138,7 +141,7 @@ class BasicServer
             }
         }
 
-        $this->message = new Message($data);
+        $this->message = new Message((string) $data);
 
         try {
             $this->message->parse();
@@ -222,21 +225,21 @@ class BasicServer
     {
         $this->output(
             "<methodResponse>\n" .
-            "  <fault>\n" .
-            "    <value>\n" .
-            "      <struct>\n" .
-            "        <member>\n" .
-            "          <name>faultCode</name>\n" .
-            '          <value><int>' . $e->getCode() . "</int></value>\n" .
-            "        </member>\n" .
-            "        <member>\n" .
-            "          <name>faultString</name>\n" .
-            '          <value><string>' . $e->getMessage() . "</string></value>\n" .
-            "        </member>\n" .
-            "      </struct>\n" .
-            "    </value>\n" .
-            "  </fault>\n" .
-            "</methodResponse>\n"
+                "  <fault>\n" .
+                "    <value>\n" .
+                "      <struct>\n" .
+                "        <member>\n" .
+                "          <name>faultCode</name>\n" .
+                '          <value><int>' . $e->getCode() . "</int></value>\n" .
+                "        </member>\n" .
+                "        <member>\n" .
+                "          <name>faultString</name>\n" .
+                '          <value><string>' . $e->getMessage() . "</string></value>\n" .
+                "        </member>\n" .
+                "      </struct>\n" .
+                "    </value>\n" .
+                "  </fault>\n" .
+                "</methodResponse>\n"
         );
     }
 
@@ -260,6 +263,9 @@ class BasicServer
         echo $xml;
 
         dotclear_exit();
+
+        // False exit for PHPStan
+        exit;
     }
 
     /**

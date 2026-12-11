@@ -190,6 +190,9 @@ class Http
         header('Location: ' . self::prepareRedirect($relative_url));
 
         dotclear_exit();
+
+        // Fake return (for PHPStan)
+        return '';
     }
 
     /**

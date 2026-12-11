@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\Network\Socket;
@@ -222,9 +223,11 @@ class Socket
             throw new Exception('Socket error: ' . $errstr . ' (' . $errno . ') ' . $this->_transport . $this->_host);
         }
 
+        // @phpstan-ignore assign.propertyType (false positive? $handle is resource)
         $this->_handle = $handle;
 
         if ($this->_stream_timeout !== null) {
+            // @phpstan-ignore argument.type
             stream_set_timeout($handle, $this->_stream_timeout);
         }
 

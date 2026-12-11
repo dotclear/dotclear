@@ -526,7 +526,7 @@ class HttpClient extends Socket
             }
         }
 
-        $timed_out = is_resource($this->_handle) && stream_get_meta_data($this->_handle)['timed_out'];
+        $timed_out = is_resource($this->_handle) && (bool) stream_get_meta_data($this->_handle)['timed_out'];
 
         $this->close();
         $this->outputClose();
