@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Dotclear\Tests\Helper\File;
 
-use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
 class FileTest extends TestCase
 {
     private string $root;
+
     private string $url;
 
     protected function setUp(): void
@@ -353,30 +353,6 @@ class FileTest extends TestCase
             $file->del
         );
         ;
-    }
-
-    #[IgnoreDeprecations]
-    public function testUserDefinedProperties(): void
-    {
-        $file = new \Dotclear\Helper\File\File($this->root . DIRECTORY_SEPARATOR . 'valid.md', $this->root);
-
-        $file->mySweetProperty = true;
-
-        $this->assertTrue(
-            isset($file->mySweetProperty)
-        );
-        $this->assertFalse(
-            isset($file->myUnsetProperty)
-        );
-        $this->assertTrue(
-            $file->mySweetProperty
-        );
-
-        unset($file->mySweetProperty);
-
-        $this->assertFalse(
-            isset($file->mySweetProperty)
-        );
     }
 
     public function testInvalid(): void

@@ -690,20 +690,16 @@ class FilesTest extends TestCase
         );
         $this->assertArrayHasKey(
             'files',
-            // @phpstan-ignore argument.type
             $arr
         );
         $this->assertArrayHasKey(
             'dirs',
-            // @phpstan-ignore argument.type
             $arr
         );
         $this->assertNotEmpty(
-            // @phpstan-ignore offsetAccess.notFound
             $arr['files']
         );
         $this->assertNotEmpty(
-            // @phpstan-ignore offsetAccess.notFound
             $arr['dirs']
         );
 
@@ -713,7 +709,6 @@ class FilesTest extends TestCase
         \Dotclear\Helper\File\Files::getDirList(implode(DIRECTORY_SEPARATOR, [$dir, 'testGetDirList']), $arr);
 
         $this->assertNotEmpty(
-            // @phpstan-ignore offsetAccess.notFound
             $arr['dirs']
         );
 

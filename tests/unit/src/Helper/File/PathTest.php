@@ -13,6 +13,7 @@ use PHPUnit\Framework\TestCase;
 class PathTest extends TestCase
 {
     private string $testDirectory;
+
     private string $rootDirectory;
 
     protected function setUp(): void
@@ -29,15 +30,15 @@ class PathTest extends TestCase
             // Hack to make it works under Windows
             $this->assertEquals(
                 $this->testDirectory,
-                str_replace('/', '\\', (string) \Dotclear\Helper\File\Path::real(__DIR__ . '/../../../fixtures/src/Helper/File', false))
+                str_replace('/', '\\', \Dotclear\Helper\File\Path::real(__DIR__ . '/../../../fixtures/src/Helper/File', false))
             );
             $this->assertEquals(
                 '/tests/unit/fixtures/src/Helper/File',
-                str_replace('/', '\\', (string) \Dotclear\Helper\File\Path::real('tests/unit/fixtures/files', false))
+                str_replace('/', '\\', \Dotclear\Helper\File\Path::real('tests/unit/fixtures/files', false))
             );
             $this->assertEquals(
                 '/tests/unit/fixtures/src/Helper/File',
-                str_replace('/', '\\', (string) \Dotclear\Helper\File\Path::real('tests/./unit/fixtures/files', false))
+                str_replace('/', '\\', \Dotclear\Helper\File\Path::real('tests/./unit/fixtures/files', false))
             );
         } else {
             $this->assertEquals(

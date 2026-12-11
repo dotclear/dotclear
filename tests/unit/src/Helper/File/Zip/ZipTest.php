@@ -12,10 +12,15 @@ class ZipTest extends TestCase
     public const ZIP_LEGACY = 'legacy.zip';
 
     public const ZIP_FOLDER    = 'dotclear-temp-zip';
+
     public const ZIP_SUBFOLDER = 'subfolder';
+
     public const ZIP_FILE_1    = 'file_1.txt';
+
     public const ZIP_FILE_2    = 'file_2.txt';
+
     public const ZIP_SECRET_1  = 'secret.notyours';
+
     public const ZIP_SECRET_2  = 'secret.notmine';
 
     public const ZIP_NAME = 'dotclear';
@@ -25,7 +30,7 @@ class ZipTest extends TestCase
     private static function fillFile(string $filename, int $timeOffset = 0): void
     {
         $fp = fopen($filename, 'wb');
-        if ($fp) {
+        if ($fp !== false) {
             fwrite($fp, (string) file_get_contents(__FILE__));
             fclose($fp);
         }
@@ -73,6 +78,7 @@ class ZipTest extends TestCase
         if ($write) {
             $zip->write();
         }
+        $this->assertIsResource($fp);
         fclose($fp);
         $zip->close();
     }
@@ -93,7 +99,7 @@ class ZipTest extends TestCase
         $fp  = null;
         $zip = $this->openArchive($archive, $fp);
 
-        if ($zip) {
+        if ($zip instanceof \Dotclear\Helper\File\Zip\Zip) {
             $zip->addExclusion('/(notmine|notyours)$/');
             $zip->addExclusion(self::ZIP_EXCLUDE);
             $zip->addDirectory($rootzip, self::ZIP_NAME, true);
@@ -107,7 +113,7 @@ class ZipTest extends TestCase
 
         $ret = $sts;
         if ((bool) $ret) {
-            $sts = (int) $sts['mtime'];
+            $sts = $sts['mtime'];
         }
 
         $this->assertNotFalse(
@@ -139,7 +145,7 @@ class ZipTest extends TestCase
         $fp  = null;
         $zip = $this->openArchive('php://output', $fp);
 
-        if ($zip) {
+        if ($zip instanceof \Dotclear\Helper\File\Zip\Zip) {
             $zip->addExclusion('/(notmine|notyours)$/');
             $zip->addExclusion(self::ZIP_EXCLUDE);
             $zip->addDirectory($rootzip, self::ZIP_NAME, true);

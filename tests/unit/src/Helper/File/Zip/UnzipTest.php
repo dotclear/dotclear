@@ -11,10 +11,15 @@ class UnzipTest extends TestCase
     public const ZIP_LEGACY = 'legacy.zip';
 
     public const ZIP_FOLDER    = 'dotclear-temp-unzip';
+
     public const ZIP_SUBFOLDER = 'subfolder';
+
     public const ZIP_FILE_1    = 'file_1.txt';
+
     public const ZIP_FILE_2    = 'file_2.txt';
+
     public const ZIP_SECRET_1  = 'secret.notyours';
+
     public const ZIP_SECRET_2  = 'secret.notmine';
 
     public const ZIP_NAME = 'dotclear';
@@ -24,7 +29,7 @@ class UnzipTest extends TestCase
     private static function fillFile(string $filename, int $timeOffset = 0): void
     {
         $fp = fopen($filename, 'wb');
-        if ($fp) {
+        if ($fp !== false) {
             fwrite($fp, (string) file_get_contents(__FILE__));
             fclose($fp);
         }
@@ -152,26 +157,20 @@ class UnzipTest extends TestCase
         $unzip    = new \Dotclear\Helper\File\Zip\Unzip($archive);
         $manifest = $unzip->getList(false, '/(notmine|notyours)$/');
 
-        if ($manifest) {
-            $this->assertCount(
-                6,
-                $manifest
-            );
-        } else {
-            $this->fail();
-        }
+        $this->assertIsArray($manifest);
+        $this->assertCount(
+            6,
+            $manifest
+        );
 
         // Check if the list is always the same
         $manifest = $unzip->getList(false, '/(notmine|notyours)$/');
 
-        if ($manifest) {
-            $this->assertCount(
-                6,
-                $manifest
-            );
-        } else {
-            $this->fail();
-        }
+        $this->assertIsArray($manifest);
+        $this->assertCount(
+            6,
+            $manifest
+        );
     }
 
     public function testGetListLegacyWithoutExclusion(): void
@@ -188,26 +187,20 @@ class UnzipTest extends TestCase
         $unzip    = new \Dotclear\Helper\File\Zip\Unzip($archive);
         $manifest = $unzip->getList(false, false);
 
-        if ($manifest) {
-            $this->assertCount(
-                8,
-                $manifest
-            );
-        } else {
-            $this->fail();
-        }
+        $this->assertIsArray($manifest);
+        $this->assertCount(
+            8,
+            $manifest
+        );
 
         // Check if the list is always the same
         $manifest = $unzip->getList(false, false);
 
-        if ($manifest) {
-            $this->assertCount(
-                8,
-                $manifest
-            );
-        } else {
-            $this->fail();
-        }
+        $this->assertIsArray($manifest);
+        $this->assertCount(
+            8,
+            $manifest
+        );
 
         $unzip->close();
     }
@@ -232,9 +225,11 @@ class UnzipTest extends TestCase
             'dotclear/file_2.txt',
             'dotclear/secret.notyours',
         ];
-        $this->assertEquals(
-            sort($expected),
-            sort($manifest)
+        sort($expected);
+        sort($manifest);
+        $this->assertSame(
+            $expected,
+            $manifest
         );
         $this->assertCount(
             6,
@@ -252,9 +247,11 @@ class UnzipTest extends TestCase
             'dotclear/file_2.txt',
             'dotclear/secret.notyours',
         ];
-        $this->assertEquals(
-            sort($expected),
-            sort($manifest)
+        sort($expected);
+        sort($manifest);
+        $this->assertSame(
+            $expected,
+            $manifest
         );
         $this->assertCount(
             6,
@@ -280,9 +277,11 @@ class UnzipTest extends TestCase
             'dotclear',
             'dotclear/subfolder',
         ];
-        $this->assertEquals(
-            sort($expected),
-            sort($manifest)
+        sort($expected);
+        sort($manifest);
+        $this->assertSame(
+            $expected,
+            $manifest
         );
         $this->assertCount(
             2,
@@ -296,9 +295,11 @@ class UnzipTest extends TestCase
             'dotclear',
             'dotclear/subfolder',
         ];
-        $this->assertEquals(
-            sort($expected),
-            sort($manifest)
+        sort($expected);
+        sort($manifest);
+        $this->assertSame(
+            $expected,
+            $manifest
         );
         $this->assertCount(
             2,
@@ -370,9 +371,11 @@ class UnzipTest extends TestCase
             implode(DIRECTORY_SEPARATOR, [$tmpdir, self::ZIP_FOLDER, self::ZIP_FILE_2]),
             implode(DIRECTORY_SEPARATOR, [$tmpdir, self::ZIP_FOLDER, self::ZIP_SECRET_1]),
         ];
-        $this->assertEquals(
-            sort($expected),
-            sort($manifest)
+        sort($expected);
+        sort($manifest);
+        $this->assertSame(
+            $expected,
+            $manifest
         );
 
         $unzip->close();

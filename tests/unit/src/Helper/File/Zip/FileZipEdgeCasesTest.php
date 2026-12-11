@@ -29,12 +29,13 @@ class FileZipEdgeCasesTest extends TestCase
     public function testZipValidationAndNameHelpers(): void
     {
         $stream = fopen('php://temp', 'w+b');
-        $zip    = new FileZipEdgeCasesZipTester($stream);
+        $this->assertIsResource($stream);
+        $zip = new FileZipEdgeCasesZipTester($stream);
 
         $this->assertSame('', $zip->format(null));
         $this->assertSame('folder/file.txt', $zip->format('/folder/file.txt'));
         $this->assertSame('folder/file.txt', $zip->format('folder/file.txt'));
-        $this->assertSame(33, $zip->date((int) strtotime('1970-01-01 UTC')));
+        $this->assertSame(33, $zip->date(strtotime('1970-01-01 UTC')));
 
         $zip->addExclusion('/secret/');
         $this->assertFalse($zip->excluded(null));
@@ -48,7 +49,8 @@ class FileZipEdgeCasesTest extends TestCase
     public function testZipRejectsMissingInputs(): void
     {
         $stream = fopen('php://temp', 'w+b');
-        $zip    = new Zip($stream);
+        $this->assertIsResource($stream);
+        $zip = new Zip($stream);
 
         try {
             $zip->addFile($this->directory . '/missing.txt');
@@ -144,12 +146,16 @@ class FileZipEdgeCasesTest extends TestCase
         $unzip = new FileZipEdgeCasesUnzipTester($this->directory . '/unused.zip');
 
         $this->assertSame('plain', $unzip->uncompress('plain', 0, 5));
-        $this->assertSame('deflated', $unzip->uncompress(gzdeflate('deflated'), 8, 8));
-        $this->assertSame('bzip', $unzip->uncompress(bzcompress('bzip'), 12, 4));
+        $deflated = gzdeflate('deflated');
+        $this->assertIsString($deflated);
+        $this->assertSame('deflated', $unzip->uncompress($deflated, 8, 8));
+        $bzip = bzcompress('bzip');
+        $this->assertIsString($bzip);
+        $this->assertSame('bzip', $unzip->uncompress($bzip, 12, 4));
 
         $this->assertExceptionMessage(
             'Unable to write destination file.',
-            fn () => $unzip->uncompress('plain', 0, 5, $this->directory)
+            fn (): true => $unzip->uncompress('plain', 0, 5, $this->directory)
         );
         $this->expectException(Exception::class);
         $unzip->uncompress('invalid', 12, 8);
@@ -178,7 +184,8 @@ class FileZipEdgeCasesTest extends TestCase
 
         $archive = $this->directory . '/archive.zip';
         $stream  = fopen($archive, 'wb');
-        $zip     = new Zip($stream);
+        $this->assertIsResource($stream);
+        $zip = new Zip($stream);
         $zip->addDirectory($this->directory, 'folder');
         $zip->addFile($source, 'folder/file.txt');
         $zip->addFile($this->directory . '/empty.txt', 'folder/empty.txt');
