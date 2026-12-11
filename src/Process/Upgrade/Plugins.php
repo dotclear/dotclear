@@ -7,6 +7,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Process\Upgrade;
@@ -115,7 +116,7 @@ class Plugins
                                         array_map(fn (string $item): Li => (new Li())->text($item), $success)
                                     ),
                             ])
-                        ->render(),
+                            ->render(),
                         false,
                         true
                     );
@@ -138,7 +139,7 @@ class Plugins
                                         array_map(fn (string $item): Li => (new Li())->text($item), $failure)
                                     ),
                             ])
-                        ->render(),
+                            ->render(),
                         false,
                         true
                     );
@@ -167,8 +168,8 @@ class Plugins
                 empty($_GET['nocache']) && empty($_GET['showupdate']) ?
                 App::upgrade()->page()->jsJson('module_update_url', App::upgrade()->url()->get('upgrade.plugins', ['showupdate' => 1]) . '#update') : ''
             ) .
-            App::upgrade()->page()->jsLoad('js/_plugins.js') .
-            App::upgrade()->page()->jsPageTabs(),
+                App::upgrade()->page()->jsLoad('js/_plugins.js') .
+                App::upgrade()->page()->jsPageTabs(),
             App::upgrade()->page()->breadcrumb(
                 [
                     __('Dotclear update')    => '',
@@ -281,13 +282,13 @@ class Plugins
                     ->method('get')
                     ->fields([
                         (new Para())
-                        ->items([
-                            (new Hidden('nocache', '1')),
-                            (new Hidden(['process'], 'Plugins')),
-                            (new Submit('force-checking-update', __('Force checking update of plugins'))),
-                        ]),
+                            ->items([
+                                (new Hidden('nocache', '1')),
+                                (new Hidden(['process'], 'Plugins')),
+                                (new Submit('force-checking-update', __('Force checking update of plugins'))),
+                            ]),
                     ]),
-                ... $parts,
+                ...$parts,
             ]);
 
         // Check all Modules except from ditrib
@@ -348,14 +349,14 @@ class Plugins
 
         echo (new Set())
             ->items($multi_parts)
-        ->render();
+            ->render();
 
         # -- Notice for super admin --
         if (!App::upgrade()->pluginsList()->isWritablePath()) {
             echo (new Note())
                 ->class('warning')
                 ->text(__('Some functions are disabled, please give write access to your plugins directory to enable them.'))
-            ->render();
+                ->render();
         }
 
         App::upgrade()->page()->helpBlock('core_plugins');
@@ -409,8 +410,6 @@ class Plugins
 
     /**
      * Display next store list
-     *
-     * @todo    Documentation about the purpose of this method should be refine, in particular what is next store?
      *
      * @param   array<string,ModuleDefine>     $modules     The known modules
      * @param   array<int,ModuleDefine>        $repos       The repository modules
