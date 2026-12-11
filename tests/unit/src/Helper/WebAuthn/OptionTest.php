@@ -168,6 +168,7 @@ class OptionTest extends TestCase
 
         $credential = $this->createStub(CredentialInterface::class);
         $credential->method('credentialId')->willReturn('cred');
+        $credential->method('transports')->willReturn([TransportsEnum::INTERNAL->value, TransportsEnum::HYBRID->value]);
         $store->method('getCredentials')->willReturn([$credential]);
         $allow = (new AllowCredentialsOption($store, $buffer))->configure(['credentials' => ['a', '', 3]]);
         $args  = new stdClass();
@@ -175,7 +176,8 @@ class OptionTest extends TestCase
         $this->assertIsArray($args->allowCredentials);
         $this->assertCount(1, $args->allowCredentials);
         $this->assertSame(['a'], $this->credentialIds($args->allowCredentials));
-        $this->assertSame(TransportsEnum::values(), $this->firstCredential($args->allowCredentials)->transports);
+        // Transports are unknown for credentials given by ID, browser tries all of them
+        $this->assertObjectNotHasProperty('transports', $this->firstCredential($args->allowCredentials));
         $this->assertObjectNotHasProperty('allowCredentials', (object) []);
 
         $emptyCredential = $this->createStub(CredentialInterface::class);
@@ -185,6 +187,7 @@ class OptionTest extends TestCase
         $args = new stdClass();
         $allowForUser->parseCredentialTypeOptions(CredentialMethodEnum::GET, $args);
         $this->assertSame(['cred'], $this->credentialIds($args->allowCredentials));
+        $this->assertSame(['internal', 'hybrid'], $this->firstCredential($args->allowCredentials)->transports);
 
         $user = $this->createStub(\Dotclear\Interface\Helper\WebAuthn\Credentials\Option\UserOptionInterface::class);
         $user->method('id')->willReturn('user');
@@ -196,5 +199,20 @@ class OptionTest extends TestCase
         $this->assertInstanceOf(ByteBufferInterface::class, $excluded->id);
         $this->assertSame('cred', $excluded->id->getBinaryString());
         $this->assertSame('public-key', $excluded->type);
+        $this->assertSame(['internal', 'hybrid'], $excluded->transports);
+
+        // Credential without known transports (created before 2.41)
+        $oldCredential = $this->createStub(CredentialInterface::class);
+        $oldCredential->method('credentialId')->willReturn('old');
+        $oldCredential->method('transports')->willReturn([]);
+        $oldStore = $this->createStub(StoreInterface::class);
+        $oldStore->method('getUser')->willReturn($user);
+        $oldStore->method('getCredentials')->willReturn([$oldCredential]);
+        $args = new stdClass();
+        (new ExcludeCredentialsOption($oldStore, $buffer))->configure()->parseCredentialTypeOptions(CredentialMethodEnum::CREATE, $args);
+        $this->assertObjectNotHasProperty('transports', $this->firstCredential($args->excludeCredentials));
+        $args = new stdClass();
+        (new AllowCredentialsOption($oldStore, $buffer))->configure(['user_id' => 'user'])->parseCredentialTypeOptions(CredentialMethodEnum::GET, $args);
+        $this->assertObjectNotHasProperty('transports', $this->firstCredential($args->allowCredentials));
     }
 }

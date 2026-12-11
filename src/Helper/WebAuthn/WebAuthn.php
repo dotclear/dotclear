@@ -124,7 +124,7 @@ class WebAuthn extends WebAuthnContainer
      *
      * @param   string  $client         Binary client data from browser
      * @param   string  $attestation    Binary attestation data from browser
-     * @param   string  $transports     Binary transports data from browser
+     * @param   string  $transports     JSON encoded transports list from browser
      * @param   string  $label          The passkey friendly name
      *
      * @return  bool    True on success
@@ -184,7 +184,7 @@ class WebAuthn extends WebAuthnContainer
         }
 
         // Store data for futur login
-        $this->credential()->fromAttestation($this->attestation(), $label);
+        $this->credential()->fromAttestation($this->attestation(), $label, $transports);
         $this->store()->setCredential($this->credential());
 
         return true;

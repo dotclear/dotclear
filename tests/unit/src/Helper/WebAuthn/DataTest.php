@@ -124,6 +124,8 @@ class DataTest extends TestCase
         $this->assertTrue($credential->userVerified());
         $this->assertTrue($credential->isBackupEligible());
         $this->assertTrue($credential->isBackedUp());
+        $this->assertSame([], $credential->transports());
+        $this->assertSame(['usb', 'nfc'], $credential->newFromArray(['transports' => 'usb, unknown,nfc,usb'])->transports());
 
         $authenticator = $this->createStub(\Dotclear\Interface\Helper\WebAuthn\Attestation\AuthenticatorInterface::class);
         $authenticator->method('getCredentialId')->willReturn('attested-id');
@@ -142,13 +144,19 @@ class DataTest extends TestCase
         $attestation->method('getCertificateIssuer')->willReturn('');
         $attestation->method('getCertificateSubject')->willReturn('');
         $imported = new Credential($rp);
-        $imported->fromAttestation($attestation, '  imported  ');
+        $imported->fromAttestation($attestation, '  imported  ', '["internal","hybrid","smart-card","internal",3]');
         $this->assertSame('imported', $imported->label());
         $this->assertSame('rp.example', $imported->rpId());
         $this->assertSame('attested-id', $imported->credentialId());
         $this->assertSame(4, $imported->signatureCounter());
         $this->assertTrue($imported->isBackupEligible());
         $this->assertFalse($imported->isBackedUp());
+        $this->assertSame(['internal', 'hybrid'], $imported->transports());
+        $this->assertSame('internal,hybrid', $imported->getData()['transports']);
+
+        $invalid = new Credential($rp);
+        $invalid->fromAttestation($attestation, '', 'not json');
+        $this->assertSame([], $invalid->transports());
     }
 
     public function testStoreEncodingAndSessionChallenges(): void

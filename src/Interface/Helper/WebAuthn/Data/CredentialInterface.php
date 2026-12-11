@@ -23,10 +23,14 @@ interface CredentialInterface
     /**
      * Parse data from Attestation Object from response.
      *
+     * Since 2.41, the transports given by the browser (JSON encoded list from
+     * AuthenticatorAttestationResponse.getTransports()) can be stored with the credential.
+     *
      * @param   AttestationInterface    $attestation    The attestation intance
      * @param   string                  $label          The key friendly name
+     * @param   string                  $transports     The JSON encoded transports list from browser
      */
-    public function fromAttestation(AttestationInterface $attestation, string $label = ''): void;
+    public function fromAttestation(AttestationInterface $attestation, string $label = '', string $transports = ''): void;
 
     /**
      * Parse data from an array.
@@ -169,4 +173,16 @@ interface CredentialInterface
      * @return  bool    If backuped
      */
     public function isBackedUp(): bool;
+
+    /**
+     * Get credential transports.
+     *
+     * Transports are the ones given by the browser on credential creation.
+     * An empty list means that transports are unknown (credential created before 2.41).
+     *
+     * @since   2.41
+     *
+     * @return  list<string>    The transports values
+     */
+    public function transports(): array;
 }
