@@ -10,6 +10,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\DotclearWatch;
@@ -58,7 +59,7 @@ class Backend
         App::behavior()->addBehaviors([
             // Add JS for asynchronous report sending
             'adminDashboardHeaders' => fn (): string => My::jsLoad('service', App::version()->getVersion(My::id())) .
-                    (My::checkContext(My::MANAGE) ? My::cssLoad('manage') : ''),
+                (My::checkContext(My::MANAGE) ? My::cssLoad('manage') : ''),
 
             // Compatibility audit on dashboard (super admin, once rules are received)
             'adminDashboardItemsV2' => function (ArrayObject $__dashboard_items): void {
@@ -72,27 +73,25 @@ class Backend
                 $php    = Audit::checkPhp();
 
                 $box = (new Div(My::id() . '_audit'))
-                ->class('box small dc-box')
-                ->items([
-                    (new Text('h3', (new Img(My::icons()[0]))->class('icon-small')->render() . ' ' . sprintf(__('Compatibility with Dotclear %s'), $next))),
-                    $php !== null ?
-                        (new Text('p', sprintf(__('PHP %s required, this server uses PHP %s.'), $rules['dotclear']['php_min'] ?? '', PHP_VERSION)))->class('warn') :
-                        (new None()),
-                    $result === null ?
-                        (new Text('p', __('Modules have not been checked yet.'))) :
+                    ->class('box small dc-box')
+                    ->items([
+                        (new Text('h3', (new Img(My::icons()[0]))->class('icon-small')->alt('')->render() . ' ' . sprintf(__('Compatibility with Dotclear %s'), $next))),
+                        $php !== null ?
+                            (new Text('p', sprintf(__('PHP %s required, this server uses PHP %s.'), $rules['dotclear']['php_min'] ?? '', PHP_VERSION)))->class('warn') : (new None()),
+                        $result === null ?
+                            (new Text('p', __('Modules have not been checked yet.'))) : (new Para())->items([
+                                Manage::badge($result['alerts'] > 0 ? Audit::ALERT : ($result['notices'] > 0 ? Audit::NOTICE : 'ok')),
+                                (new Text(null, ' ' . sprintf(__('%d module with alerts', '%d modules with alerts', $result['alerts']), $result['alerts']) . ', ' . sprintf(__('%d with notices.', '%d with notices.', $result['notices']), $result['notices']))),
+                                (new Text(null, '<br>' . sprintf(__('Checked on %s.'), Date::str(__('%Y-%m-%d %H:%M'), $result['date'], $tz)))),
+                                (new Text(null, $result['outdated'] ? ' <strong>' . __('Check again.') . '</strong>' : '')),
+                            ]),
                         (new Para())->items([
-                            Manage::badge($result['alerts'] > 0 ? Audit::ALERT : ($result['notices'] > 0 ? Audit::NOTICE : 'ok')),
-                            (new Text(null, ' ' . sprintf(__('%d module with alerts', '%d modules with alerts', $result['alerts']), $result['alerts']) . ', ' . sprintf(__('%d with notices.', '%d with notices.', $result['notices']), $result['notices']))),
-                            (new Text(null, '<br>' . sprintf(__('Checked on %s.'), Date::str(__('%Y-%m-%d %H:%M'), $result['date'], $tz)))),
-                            (new Text(null, $result['outdated'] ? ' <strong>' . __('Check again.') . '</strong>' : '')),
+                            (new Link())
+                                ->href(My::manageUrl())
+                                ->text($result === null ? __('Check modules') : __('See details')),
                         ]),
-                    (new Para())->items([
-                        (new Link())
-                            ->href(My::manageUrl())
-                            ->text($result === null ? __('Check modules') : __('See details')),
-                    ]),
-                ])
-                ->render();
+                    ])
+                    ->render();
 
                 // Another module may have replaced the ArrayObject by an array
                 if ($__dashboard_items[0] instanceof ArrayObject) {
