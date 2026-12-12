@@ -25,9 +25,7 @@ class StructureCoverageTest extends TestCase
         $schema->method('getReferences')->willReturnCallback(static fn (string $table): array => $table === 'dc_credential' ? [
             ['name' => 'dc_fk_credential_user', 'c_cols' => ['user_id'], 'p_table' => 'dc_user', 'p_cols' => ['user_id'], 'update' => 'cascade', 'delete' => 'cascade'],
         ] : []);
-        $schema->method('dbt2udt')->willReturnCallback(static function (string $type, int &$len, mixed &$default): string {
-            return $type;
-        });
+        $schema->method('dbt2udt')->willReturnCallback(static fn (string $type, int &$len, mixed &$default): string => $type);
         $schema->expects($this->never())->method('alterField');
 
         $con = $this->createStub(ConnectionInterface::class);
