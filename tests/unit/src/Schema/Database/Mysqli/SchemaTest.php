@@ -70,6 +70,7 @@ class SchemaTest extends TestCase
             StaticRecord::newFromArray([
                 ['Field' => ' name ', 'Type' => 'varchar(20)', 'Null' => 'YES', 'Default' => 'NULL'],
                 ['Field' => 'created', 'Type' => 'timestamp', 'Null' => 'NO', 'Default' => 'CURRENT_TIMESTAMP'],
+                ['Field' => 'empty_default', 'Type' => 'varchar(20)', 'Null' => 'NO', 'Default' => ''],
             ]),
             StaticRecord::newFromArray([
                 ['Key_name' => 'PRIMARY', 'Non_unique' => 0, 'Seq_in_index' => 1, 'Column_name' => 'id'],
@@ -100,6 +101,7 @@ class SchemaTest extends TestCase
         $this->assertSame([
             'name'    => ['type' => 'varchar', 'len' => 20, 'null' => true, 'default' => null],
             'created' => ['type' => 'timestamp', 'len' => 0, 'null' => false, 'default' => "'CURRENT_TIMESTAMP'"],
+            'empty_default' => ['type' => 'varchar', 'len' => 20, 'null' => false, 'default' => "''"],
         ], $schema->getColumns('items'));
         $this->assertSame([
             ['name' => 'PRIMARY', 'primary' => true, 'unique' => true, 'cols' => ['id']],

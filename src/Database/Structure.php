@@ -377,7 +377,7 @@ class Structure
 
         return $d_type !== $s_type
         || $d_len      !== $s_len
-        || $d_default  !== $s_default
+        || ($d_default ?? '') !== ($s_default ?? '')
         || $d_null     !== $s_null;
     }
 

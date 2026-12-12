@@ -11,6 +11,40 @@ use PHPUnit\Framework\TestCase;
 
 class StructureCoverageTest extends TestCase
 {
+    public function testNoDefaultColumnsDoNotTriggerAlter(): void
+    {
+        $columns = [
+            'user_id' => ['type' => 'varchar', 'len' => 32, 'null' => false, 'default' => null],
+        ];
+
+        $schema = $this->createMock(SchemaInterface::class);
+        $schema->method('getTables')->willReturn(['dc_user', 'dc_credential']);
+        $schema->method('getColumns')->willReturn($columns);
+        $schema->method('getKeys')->willReturn([]);
+        $schema->method('getIndexes')->willReturn([]);
+        $schema->method('getReferences')->willReturnCallback(static fn (string $table): array => $table === 'dc_credential' ? [
+            ['name' => 'dc_fk_credential_user', 'c_cols' => ['user_id'], 'p_table' => 'dc_user', 'p_cols' => ['user_id'], 'update' => 'cascade', 'delete' => 'cascade'],
+        ] : []);
+        $schema->method('dbt2udt')->willReturnCallback(static function (string $type, int &$len, mixed &$default): string {
+            return $type;
+        });
+        $schema->expects($this->never())->method('alterField');
+
+        $con = $this->createStub(ConnectionInterface::class);
+        $con->method('driver')->willReturn('mysqlimb4');
+        $con->method('syntax')->willReturn('mysql');
+        $con->method('schema')->willReturn($schema);
+
+        $current = new Structure($con, 'dc_');
+        $target  = new Structure($con, 'dc_');
+        $target->table('user')->field('user_id', 'varchar', 32, false);
+        $target->table('credential')
+            ->field('user_id', 'varchar', 32, false)
+            ->reference('fk_credential_user', 'user_id', 'user', 'user_id', 'cascade', 'cascade');
+
+        $this->assertSame(0, $current->synchronize($target));
+    }
+
     public function testReverseAndSynchronizeExistingTables(): void
     {
         $schema = $this->createMock(SchemaInterface::class);

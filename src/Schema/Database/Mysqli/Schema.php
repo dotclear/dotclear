@@ -134,7 +134,7 @@ class Schema extends AbstractSchema
             // $default from db is a string and is NULL in schema so upgrade failed.
             if (is_string($default) && strtoupper($default) === 'NULL') {
                 $default = null;
-            } elseif (is_string($default) && $default !== '' && !is_numeric($default)) {
+            } elseif (is_string($default) && !is_numeric($default)) {
                 $default = "'" . $default . "'";
             }
 
