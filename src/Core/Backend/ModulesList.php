@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Backend;
@@ -436,15 +437,14 @@ class ModulesList
                     ]),
                 $query !== null ?
                     (new Note())
-                        ->class('message')
-                        ->text(sprintf(
-                            __('Found one result for search "%2$s":', 'Found %1$d results for search "%2$s":', count($this->defines)),
-                            count($this->defines),
-                            Html::escapeHTML($query)
-                        )) :
-                    (new None()),
+                    ->class('message')
+                    ->text(sprintf(
+                        __('Found one result for search "%2$s":', 'Found %1$d results for search "%2$s":', count($this->defines)),
+                        count($this->defines),
+                        Html::escapeHTML($query)
+                    )) : (new None()),
             ])
-        ->render();
+            ->render();
 
         return $this;
     }
@@ -555,7 +555,7 @@ class ModulesList
                 (new Ul())
                     ->items($buttons),
             ])
-        ->render();
+            ->render();
 
         return $this;
     }
@@ -1004,7 +1004,8 @@ class ModulesList
                 ->items($data_items);
 
             # Display score only for debug purpose
-            if (in_array('score', $cols, true)
+            if (
+                in_array('score', $cols, true)
                 && $this->getSearch() !== null
                 && App::config()->debugMode()
             ) {
@@ -1072,10 +1073,9 @@ class ModulesList
                     ->class(['module-desc', 'maximal'])
                     ->items([
                         count($infos) > 0 ?
-                        (new Details())
+                            (new Details())
                             ->summary((new Summary(Html::escapeHTML(__($desc)))))
-                            ->items($infos) :
-                        (new Text(null, Html::escapeHTML(__($desc)))),
+                            ->items($infos) : (new Text(null, Html::escapeHTML(__($desc)))),
                     ]);
             }
 
@@ -1092,8 +1092,7 @@ class ModulesList
                     ->class('module-distrib')
                     ->items([
                         (bool) $define->get('distributed') ?
-                        (new Img('images/dotclear-leaf.svg'))->alt(__('Plugin from official distribution')) :
-                        ($git ? (new Img('images/git-branch.svg'))->alt(__('Plugin in development')) : (new None())),
+                            (new Img('images/dotclear-leaf.svg'))->alt(__('Plugin from official distribution')) : ($git ? (new Img('images/git-branch.svg'))->alt(__('Plugin in development')) : (new None())),
                     ]);
             }
 
@@ -1170,12 +1169,13 @@ class ModulesList
                     ]);
                 }
 
-                if (static::hasFileOrClass($id, $this->modules::MODULE_CLASS_CONFIG, $this->modules::MODULE_FILE_CONFIG)
-                 || static::hasFileOrClass($id, $this->modules::MODULE_CLASS_MANAGE, $this->modules::MODULE_FILE_MANAGE)
-                 || !empty($define->get('section'))
-                 || !empty($define->get('tags'))
-                 || !empty($define->get('settings'))   && $define->get('state') === ModuleDefine::STATE_ENABLED
-                 || !empty($define->get('repository')) && App::config()->debugMode() && App::config()->allowRepositories()
+                if (
+                    static::hasFileOrClass($id, $this->modules::MODULE_CLASS_CONFIG, $this->modules::MODULE_FILE_CONFIG)
+                    || static::hasFileOrClass($id, $this->modules::MODULE_CLASS_MANAGE, $this->modules::MODULE_FILE_MANAGE)
+                    || !empty($define->get('section'))
+                    || !empty($define->get('tags'))
+                    || !empty($define->get('settings'))   && $define->get('state') === ModuleDefine::STATE_ENABLED
+                    || !empty($define->get('repository')) && App::config()->debugMode() && App::config()->allowRepositories()
                 ) {
                     $lines = [];
 
@@ -1280,7 +1280,7 @@ class ModulesList
                 ...$bottom,
                 App::nonce()->formNonce(),
             ])
-        ->render();
+            ->render();
 
         echo $form;
 
@@ -1318,7 +1318,8 @@ class ModulesList
         $manage = static::hasFileOrClass($id, App::plugins()::MODULE_CLASS_MANAGE, App::plugins()::MODULE_FILE_MANAGE);
 
         $settings = App::plugins()->moduleInfo($id, 'settings');
-        if ($self
+        if (
+            $self
             && is_array($settings)
             && isset($settings['self'])
             && $settings['self'] === false
@@ -1337,11 +1338,10 @@ class ModulesList
 
                 $index                 = $keys ? 'config' : count($settings_urls);
                 $settings_urls[$index] = $url_only ?
-                    App::backend()->url()->get('admin.plugins', $params) :
-                    (new Link())
-                        ->href(App::backend()->url()->get('admin.plugins', $params))
-                        ->class('module-config')
-                        ->text(__('Configure plugin'))
+                    App::backend()->url()->get('admin.plugins', $params) : (new Link())
+                    ->href(App::backend()->url()->get('admin.plugins', $params))
+                    ->class('module-config')
+                    ->text(__('Configure plugin'))
                     ->render();
             }
 
@@ -1356,11 +1356,10 @@ class ModulesList
                             ]), App::blog()->id())) {
                                 $index                 = $keys ? 'blog' : count($settings_urls);
                                 $settings_urls[$index] = $url_only ?
-                                    App::backend()->url()->get('admin.blog.pref') . $sv :
-                                    (new Link())
-                                        ->href(App::backend()->url()->get('admin.blog.pref') . $sv)
-                                        ->class('module-config')
-                                        ->text(__('Plugin settings (in blog parameters)'))
+                                    App::backend()->url()->get('admin.blog.pref') . $sv : (new Link())
+                                    ->href(App::backend()->url()->get('admin.blog.pref') . $sv)
+                                    ->class('module-config')
+                                    ->text(__('Plugin settings (in blog parameters)'))
                                     ->render();
                             }
 
@@ -1372,11 +1371,10 @@ class ModulesList
                             ]), App::blog()->id())) {
                                 $index                 = $keys ? 'pref' : count($settings_urls);
                                 $settings_urls[$index] = $url_only ?
-                                    App::backend()->url()->get('admin.user.preferences') . $sv :
-                                    (new Link())
-                                        ->href(App::backend()->url()->get('admin.user.preferences') . $sv)
-                                        ->class('module-config')
-                                        ->text(__('Plugin settings (in user preferences)'))
+                                    App::backend()->url()->get('admin.user.preferences') . $sv : (new Link())
+                                    ->href(App::backend()->url()->get('admin.user.preferences') . $sv)
+                                    ->class('module-config')
+                                    ->text(__('Plugin settings (in user preferences)'))
                                     ->render();
                             }
 
@@ -1386,11 +1384,10 @@ class ModulesList
                                 if (!$check || App::auth()->isSuperAdmin() || App::auth()->check($permissions, App::blog()->id())) {
                                     $index                 = $keys ? 'self' : count($settings_urls);
                                     $settings_urls[$index] = $url_only ?
-                                        App::backend()->url()->get('admin.plugin.' . $id) . $sv :
-                                        (new Link())
-                                            ->href(App::backend()->url()->get('admin.plugin.' . $id) . $sv)
-                                            ->class('module-config')
-                                            ->text(__('Plugin settings'))
+                                        App::backend()->url()->get('admin.plugin.' . $id) . $sv : (new Link())
+                                        ->href(App::backend()->url()->get('admin.plugin.' . $id) . $sv)
+                                        ->class('module-config')
+                                        ->text(__('Plugin settings'))
                                         ->render();
                                 }
                             }
@@ -1400,11 +1397,10 @@ class ModulesList
                             if (!$check || App::auth()->isSuperAdmin() || App::auth()->check($permissions, App::blog()->id())) {
                                 $index                 = $keys ? 'other' : count($settings_urls);
                                 $settings_urls[$index] = $url_only ?
-                                    $sv :
-                                    (new Link())
-                                        ->href($sv)
-                                        ->class('module-config')
-                                        ->text(__('Plugin settings'))
+                                    $sv : (new Link())
+                                    ->href($sv)
+                                    ->class('module-config')
+                                    ->text(__('Plugin settings'))
                                     ->render();
                             }
 
@@ -1416,11 +1412,10 @@ class ModulesList
             if ($manage && $self && (!$check || App::auth()->isSuperAdmin() || App::auth()->check($permissions, App::blog()->id()))) {
                 $index                 = $keys ? 'manage' : count($settings_urls);
                 $settings_urls[$index] = $url_only ?
-                    App::backend()->url()->get('admin.plugin.' . $id) :
-                    (new Link())
-                        ->href(App::backend()->url()->get('admin.plugin.' . $id))
-                        ->class('module-config')
-                        ->text(__('Plugin main page'))
+                    App::backend()->url()->get('admin.plugin.' . $id) : (new Link())
+                    ->href(App::backend()->url()->get('admin.plugin.' . $id))
+                    ->class('module-config')
+                    ->text(__('Plugin main page'))
                     ->render();
             }
         }
@@ -1444,7 +1439,7 @@ class ModulesList
         // mark module state
         if ($define->get('state') !== ModuleDefine::STATE_ENABLED) {
             $submits[] = (new Hidden(['disabled[' . Html::escapeHTML($id) . ']'], '1'))
-            ->render();
+                ->render();
         }
 
         $root = is_string($root = $define->get('root')) ? $root : '';
@@ -1466,13 +1461,14 @@ class ModulesList
 
                     // do not allow activation of duplicate modules already activated
                     $multi = !self::$allow_multi_install && $this->modules->getDefines(['id' => $id, 'state' => ModuleDefine::STATE_ENABLED]) !== [];
-                    if (App::auth()->isSuperAdmin()
+                    if (
+                        App::auth()->isSuperAdmin()
                         && (bool) $define->get('root_writable')
                         && $define->getMissing() === []
                         && !$multi
                     ) {
                         $submits[] = (new Submit(['activate[' . Html::escapeHTML($id) . ']'], __('Activate')))
-                        ->render();
+                            ->render();
                     }
 
                     break;
@@ -1489,13 +1485,14 @@ class ModulesList
                         break;
                     }
 
-                    if (App::auth()->isSuperAdmin()
+                    if (
+                        App::auth()->isSuperAdmin()
                         && (bool) $define->get('root_writable')
                         && $define->getUsing() === []
                     ) {
                         $submits[] = (new Submit(['deactivate[' . Html::escapeHTML($id) . ']'], __('Deactivate')))
                             ->class('reset')
-                        ->render();
+                            ->render();
                     }
 
                     break;
@@ -1507,7 +1504,8 @@ class ModulesList
                         break;
                     }
 
-                    if (App::auth()->isSuperAdmin()
+                    if (
+                        App::auth()->isSuperAdmin()
                         && !(bool) $define->distributed
                         && $this->isDeletablePath($root)
                         && $define->getUsing() === []
@@ -1515,7 +1513,7 @@ class ModulesList
                         $dev       = !(bool) preg_match('!^' . $this->path_pattern . '!', $root) && App::config()->devMode() ? ' debug' : '';
                         $submits[] = (new Submit(['delete[' . Html::escapeHTML($id) . ']'], __('Delete')))
                             ->class(array_filter(['delete', $dev]))
-                        ->render();
+                            ->render();
                     }
 
                     break;
@@ -1530,7 +1528,7 @@ class ModulesList
                     if (App::auth()->isSuperAdmin() && $this->path_writable) {
                         $submits[] = (new Submit(['clone[' . Html::escapeHTML($id) . ']'], __('Clone')))
                             ->class('clone')
-                        ->render();
+                            ->render();
                     }
 
                     break;
@@ -1539,7 +1537,7 @@ class ModulesList
                 case 'install':
                     if (App::auth()->isSuperAdmin() && $this->path_writable) {
                         $submits[] = (new Submit(['install[' . Html::escapeHTML($id) . ']'], __('Install')))
-                        ->render();
+                            ->render();
                     }
 
                     break;
@@ -1548,7 +1546,7 @@ class ModulesList
                 case 'update':
                     if (App::auth()->isSuperAdmin() && $this->path_writable) {
                         $submits[] = (new Submit(['update[' . Html::escapeHTML($id) . ']'], __('Update')))
-                        ->render();
+                            ->render();
                     }
 
                     break;
@@ -1591,7 +1589,7 @@ class ModulesList
                         $submits[] = (new Submit(['activate'], $with_selection ?
                             __('Activate selected plugins') :
                             __('Activate all plugins from this list')))
-                        ->render();
+                            ->render();
                     }
 
                     break;
@@ -1602,7 +1600,7 @@ class ModulesList
                         $submits[] = (new Submit(['deactivate'], $with_selection ?
                             __('Deactivate selected plugins') :
                             __('Deactivate all plugins from this list')))
-                        ->render();
+                            ->render();
                     }
 
                     break;
@@ -1613,7 +1611,7 @@ class ModulesList
                         $submits[] = (new Submit(['update'], $with_selection ?
                             __('Update selected plugins') :
                             __('Update all plugins from this list')))
-                        ->render();
+                            ->render();
                     }
 
                     break;
@@ -1644,8 +1642,10 @@ class ModulesList
      */
     public function doActions(): void
     {
-        if ($_POST === [] || !empty($_REQUEST['conf'])
-                          || !$this->isWritablePath()) {
+        if (
+            $_POST === [] || !empty($_REQUEST['conf'])
+                          || !$this->isWritablePath()
+        ) {
             return;
         }
 
@@ -1879,8 +1879,10 @@ class ModulesList
         }
 
         # Manual actions
-        elseif (!empty($_POST['upload_pkg']) && !empty($_FILES['pkg_file'])
-            || !empty($_POST['fetch_pkg'])   && !empty($_POST['pkg_url'])) {
+        elseif (
+            !empty($_POST['upload_pkg'])   && !empty($_FILES['pkg_file'])
+            || !empty($_POST['fetch_pkg']) && !empty($_POST['pkg_url'])
+        ) {
             $your_pwd = isset($_POST['your_pwd']) && is_string($your_pwd = $_POST['your_pwd']) ? $your_pwd : '';
             if (!App::backend()->auth()->checkPassword($your_pwd)) {
                 throw new Exception(__('Password verification failed.'));
@@ -1921,8 +1923,8 @@ class ModulesList
 
             App::backend()->notices()->addSuccessNotice(
                 $ret_code === $this->modules::PACKAGE_UPDATED ?
-                __('The plugin has been successfully updated.') :
-                __('The plugin has been successfully installed.')
+                    __('The plugin has been successfully updated.') :
+                    __('The plugin has been successfully installed.')
             );
             Http::redirect($this->getURL('', true, 'plugins'));
         } else {
@@ -1985,7 +1987,7 @@ class ModulesList
                             ]),
                     ]),
             ])
-        ->render();
+            ->render();
 
         // 'Fetch module' form
         echo (new Form())
@@ -2035,7 +2037,7 @@ class ModulesList
                             ]),
                     ]),
             ])
-        ->render();
+            ->render();
 
         return $this;
     }
@@ -2114,7 +2116,8 @@ class ModulesList
         }
 
         $permissions = is_string($permissions = App::plugins()->moduleInfo($id, 'permissions')) ? $permissions : null;
-        if (!App::auth()->isSuperAdmin()
+        if (
+            !App::auth()->isSuperAdmin()
             && !App::auth()->check($permissions, App::blog()->id())
         ) {
             App::error()->add(__('Insufficient permissions.'));
@@ -2186,7 +2189,8 @@ class ModulesList
      */
     public function displayConfiguration(): ModulesList
     {
-        if ($this->config_define instanceof ModuleDefine
+        if (
+            $this->config_define instanceof ModuleDefine
             && ($this->config_class !== '' || $this->config_file !== '')
         ) {
             $items = [
@@ -2200,7 +2204,8 @@ class ModulesList
                 (new Text(null, $this->config_content)),
             ];
 
-            if (!(bool) $this->config_define->get('standalone_config')
+            if (
+                !(bool) $this->config_define->get('standalone_config')
                 && !(bool) $this->config_define->get('information_config')
             ) {
                 // Module config is not standalone or only informative so it must be encapsulated in a form
@@ -2212,7 +2217,7 @@ class ModulesList
                     ->items([
                         ...$items,
                         (new Para())
-                            ->class('clear')
+                            ->class(['clear', 'config-save'])
                             ->items([
                                 (new Submit(['save'], __('Save'))),
                                 (new Hidden('module', $this->config_define->getId())),
@@ -2220,13 +2225,13 @@ class ModulesList
                                 App::nonce()->formNonce(),
                             ]),
                     ])
-                ->render();
+                    ->render();
                 // Add form monitoring
                 echo App::backend()->page()->jsConfirmClose('module_config');
             } else {
                 echo (new Set())
                     ->items($items)
-                ->render();
+                    ->render();
             }
         }
 
