@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\File;
@@ -14,6 +15,8 @@ use Exception;
 
 /**
  * @class Path
+ *
+ * @phpstan-type TStrings string[]|TStrings[]
  *
  * Path manipulation utilities
  */
@@ -122,8 +125,8 @@ class Path
      * Elements may be nested arrays of strings, they are flattened recursively first
      * Ex: path([['main', 'sub'], '..', 'inc']) will return 'main/inc'
      *
-     * @param   array<string|array<mixed>>  $elements   The elements (strings or nested arrays of strings)
-     * @param   string                      $separator  The separator
+     * @param   TStrings     $elements   The elements (strings or nested arrays of strings)
+     * @param   string       $separator  The separator
      */
     public static function reduce(array $elements, string $separator = DIRECTORY_SEPARATOR): string
     {
@@ -146,7 +149,7 @@ class Path
             /** @var string[] $flat */
             $list = [];
             foreach ($flat as $value) {
-                array_push($list, ... explode($separator, $value));
+                array_push($list, ...explode($separator, $value));
             }
         } else {
             $list = $flat;
