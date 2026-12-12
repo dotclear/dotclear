@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core;
@@ -500,10 +501,12 @@ class Media extends MediaManager implements MediaInterface
             $fi->media_image   = false;
             $fi->media_preview = false;
 
-            if (!$this->core->auth()->check($this->core->auth()->makePermissions([
-                $this->core->auth()::PERMISSION_MEDIA_ADMIN,
-            ]), $this->core->blog()->id())
-                && $this->core->auth()->userID() !== $fi->media_user) {
+            if (
+                !$this->core->auth()->check($this->core->auth()->makePermissions([
+                    $this->core->auth()::PERMISSION_MEDIA_ADMIN,
+                ]), $this->core->blog()->id())
+                && $this->core->auth()->userID() !== $fi->media_user
+            ) {
                 $fi->del      = false;
                 $fi->editable = false;
             }
@@ -908,7 +911,8 @@ class Media extends MediaManager implements MediaInterface
                 }
 
                 // Warning a file may exist in DB but in private mode for the user, so we don't have to recreate it
-                if (!isset($f_reg[$f->relname])
+                if (
+                    !isset($f_reg[$f->relname])
                     && !in_array($f->relname, $privates, true)
                 ) {
                     $id = $this->createFile($f->basename, null, false, null, false);
@@ -1087,7 +1091,8 @@ class Media extends MediaManager implements MediaInterface
     public function getMediaTitle(MediaFile|stdClass $file, bool $fallback = true, bool $no_filename = true): string
     {
         if (is_string($file->media_title) && $file->media_title !== '') {
-            if ($no_filename
+            if (
+                $no_filename
                 && $file->media_title                      !== $file->basename
                 && Files::tidyFileName($file->media_title) !== $file->basename
             ) {
@@ -1098,7 +1103,8 @@ class Media extends MediaManager implements MediaInterface
         }
 
         // Use metadata AltText if present
-        if ($fallback
+        if (
+            $fallback
             && is_countable($file->media_meta)
             && count($file->media_meta) > 0
             && is_iterable($file->media_meta)
@@ -1116,7 +1122,8 @@ class Media extends MediaManager implements MediaInterface
     public function getMediaAlt(MediaFile|stdClass $file, bool $fallback = true, bool $no_filename = true): string
     {
         // Use metadata AltText if present
-        if (is_countable($file->media_meta)
+        if (
+            is_countable($file->media_meta)
             && count($file->media_meta) > 0
             && is_iterable($file->media_meta)
         ) {
@@ -1129,7 +1136,8 @@ class Media extends MediaManager implements MediaInterface
 
         // Fallback to title if present
         if ($fallback && is_string($file->media_title) && $file->media_title !== '') {
-            if ($no_filename
+            if (
+                $no_filename
                 && (
                     $file->media_title                         === $file->basename
                     || Files::tidyFileName($file->media_title) === $file->basename
@@ -1167,12 +1175,14 @@ class Media extends MediaManager implements MediaInterface
                 $media_meta = $file->media_meta->{$v};
 
                 if ($v === 'Title' || $v === 'Description') { // Keep Title for compatibility purpose (since 2.29)
-                    if (is_countable($file->media_meta)
+                    if (
+                        is_countable($file->media_meta)
                         && count($file->media_meta) > 0
                         && is_iterable($file->media_meta)
                     ) {
                         foreach ($file->media_meta as $meta_key => $meta_value) {
-                            if ($meta_key === 'Description'
+                            if (
+                                $meta_key === 'Description'
                                 && $meta_value instanceof SimpleXMLElement
                                 && $meta_value->__toString() !== ''
                             ) {
@@ -1197,7 +1207,8 @@ class Media extends MediaManager implements MediaInterface
                     $res[] = $media_meta;
                     $items++;
                 } elseif ((bool) preg_match('/^Date\((.+?)\)$/u', $v, $m)) {
-                    if ($dto_first
+                    if (
+                        $dto_first
                         && $file->media_meta instanceof SimpleXMLElement
                         && property_exists($file->media_meta, 'DateTimeOriginal')
                         // @phpstan-ignore notEqual.notAllowed
@@ -1211,7 +1222,8 @@ class Media extends MediaManager implements MediaInterface
 
                     $items++;
                     $dates++;
-                } elseif ((bool) preg_match('/^DateTimeOriginal\((.+?)\)$/u', $v, $m)
+                } elseif (
+                    (bool) preg_match('/^DateTimeOriginal\((.+?)\)$/u', $v, $m)
                     && $file->media_meta instanceof SimpleXMLElement
                     && property_exists($file->media_meta, 'DateTimeOriginal')
                     && $file->media_meta->DateTimeOriginal !== null
@@ -1480,10 +1492,12 @@ class Media extends MediaManager implements MediaInterface
             throw new BadRequestException('No file ID');
         }
 
-        if (!$this->core->auth()->check($this->core->auth()->makePermissions([
-            $this->core->auth()::PERMISSION_MEDIA_ADMIN,
-        ]), $this->core->blog()->id())
-            && $this->core->auth()->userID() !== $file->media_user) {
+        if (
+            !$this->core->auth()->check($this->core->auth()->makePermissions([
+                $this->core->auth()::PERMISSION_MEDIA_ADMIN,
+            ]), $this->core->blog()->id())
+            && $this->core->auth()->userID() !== $file->media_user
+        ) {
             throw new UnauthorizedException(__('You are not the file owner.'));
         }
 
@@ -1684,19 +1698,21 @@ class Media extends MediaManager implements MediaInterface
 
             return (string) preg_replace('/[^A-Za-z0-9._\-\/]/u', '_', $n);
         };
+
         if ($list !== false) {
             foreach ($list as $zk => $zv) {
                 // Check if extracted file exists
                 $zf = $target . '/' . $zk;
                 if (!(bool) $zv['is_dir'] && file_exists($zf)) {
-                    // Check if file is excluded
-                    if ($this->isFileExclude($zf)) {
+                    $zt = $clean($zf);
+
+                    // Check if file (or cleaned file) is excluded
+                    if ($this->isFileExclude($zf) || $this->isFileExclude($zt)) {
                         unlink($zf);
 
                         continue;
                     }
 
-                    $zt = $clean($zf);
                     if ($zt !== $zf) {
                         rename($zf, $zt);
                     }
@@ -1902,7 +1918,8 @@ class Media extends MediaManager implements MediaInterface
         // - or the current media title si equal to the filename
         // then use it instead for media title
 
-        if (isset($meta['Title'])
+        if (
+            isset($meta['Title'])
             && is_string($meta['Title'])
             && $meta['Title'] !== ''
             && is_string($cur->strField('media_title', true))
@@ -1940,10 +1957,10 @@ class Media extends MediaManager implements MediaInterface
         $description = $descr !== '' ? '<p>' . $descr . '</p>' : '';
 
         return
-        '<audio controls preload="' . ($preload ? 'auto' : 'none') . '"' . $aria_label . '>' .
-        '<source src="' . $url . '">' .
-        $description .
-        '</audio>';
+            '<audio controls preload="' . ($preload ? 'auto' : 'none') . '"' . $aria_label . '>' .
+            '<source src="' . $url . '">' .
+            $description .
+            '</audio>';
     }
 
     public static function videoPlayer(string $type, string $url, ?string $player = null, $args = null, bool $fallback = false, bool $preload = true, string $alt = '', string $descr = ''): string
