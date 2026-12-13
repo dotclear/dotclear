@@ -7,6 +7,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Backend\Action;
@@ -81,15 +82,24 @@ class ActionsPostsDefault
             ]],
             self::doChangePostLang(...)
         );
+
         if (App::auth()->check(App::auth()->makePermissions([
             App::auth()::PERMISSION_ADMIN,
         ]), App::blog()->id())) {
             $ap->addAction(
                 [__('Change') => [
-                    __('Change author') => 'author', ]],
+                    __('Change author') => 'author',
+                ]],
                 self::doChangePostAuthor(...)
             );
         }
+
+        $ap->addAction(
+            [__('Convert') => [
+                __('Convert to HTML') => 'tohtml',
+            ]],
+            self::doConvertToHtmlPost(...)
+        );
 
         if (App::auth()->check(App::auth()->makePermissions([
             App::auth()::PERMISSION_DELETE,
@@ -97,7 +107,8 @@ class ActionsPostsDefault
         ]), App::blog()->id())) {
             $ap->addAction(
                 [__('Delete') => [
-                    __('Delete') => 'delete', ]],
+                    __('Delete') => 'delete',
+                ]],
                 self::doDeletePost(...)
             );
         }
@@ -272,6 +283,38 @@ class ActionsPostsDefault
                 __(
                     'One entry has been successfully deleted.',
                     '%d entries have been successfully deleted.',
+                    count($ids)
+                ),
+                count($ids)
+            )
+        );
+
+        $ap->redirect(false);
+    }
+
+    /**
+     * Does a conversion from non-HTML to HTML
+     *
+     * @param   ActionsPosts    $ap     The ActionsPosts instance
+     *
+     * @throws  Exception
+     */
+    public static function doConvertToHtmlPost(ActionsPosts $ap): void
+    {
+        $ids = $ap->getIDs();
+        if ($ids === []) {
+            throw new Exception(__('No entry selected.'));
+        }
+
+        # --BEHAVIOR-- adminBeforePostsDelete -- array<int,string>
+        App::behavior()->callBehavior('adminBeforePostsConvertToHtml', $ids);
+
+        App::blog()->convertPostsToHtml($ids);
+        App::backend()->notices()->addSuccessNotice(
+            sprintf(
+                __(
+                    'One entry has been successfully converted to HTML.',
+                    '%d entries have been successfully converted to HTML.',
                     count($ids)
                 ),
                 count($ids)
@@ -484,10 +527,11 @@ class ActionsPostsDefault
                     [
                         Html::escapeHTML(App::blog()->name())  => '',
                         $ap->getCallerTitle()                  => $ap->getRedirection(true),
-                        __('Change author for this selection') => '', ]
+                        __('Change author for this selection') => '',
+                    ]
                 ),
                 App::backend()->page()->jsLoad('js/jquery/jquery.autocomplete.js') .
-                App::backend()->page()->jsJson('users_list', $usersList)
+                    App::backend()->page()->jsJson('users_list', $usersList)
             );
 
             echo (new Form('dochangepostauthor'))

@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Interface\Core;
@@ -707,6 +708,15 @@ interface BlogInterface
      * @param   mixed   $new_cat_id     The new cat identifier
      */
     public function changePostsCategory($old_cat_id, $new_cat_id): void;
+
+    /**
+     * Convert posts to HTML.
+     *
+     * @throws  \Dotclear\Exception\UnauthorizedException
+     *
+     * @param   mixed   $ids        The identifiers
+     */
+    public function convertPostsToHtml($ids): void;
 
     /**
      * Deletes a post.

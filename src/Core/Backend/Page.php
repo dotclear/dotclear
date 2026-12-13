@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Backend;
@@ -169,9 +170,8 @@ class Page
                     (new Strong(Html::escapeHTML(App::blog()->name())))->title(Html::escapeHTML(App::blog()->url())),
                     App::auth()->getBlogCount() > $maxblogs ?
                         (new Link())
-                            ->href(App::backend()->url()->get('admin.blogs'))
-                            ->text(__('Change blog')) :
-                        (new None()),
+                        ->href(App::backend()->url()->get('admin.blogs'))
+                        ->text(__('Change blog')) : (new None()),
                 ]);
         } else {
             $rs_blogs      = App::blogs()->getBlogs(['order' => 'blog_status DESC, LOWER(blog_name) ASC', 'limit' => $maxblogs]);
@@ -316,13 +316,13 @@ class Page
 
         echo
         '<!DOCTYPE html>' .
-        '<html lang="' . $user_lang . '" dir="' . $dir_lang . '"' . ' data-theme="' . $data_theme . '">' . "\n" .
-        "<head>\n" .
-        '<meta charset="UTF-8">' . "\n" .
-        '<meta name="ROBOTS" content="NOARCHIVE,NOINDEX,NOFOLLOW">' . "\n" .
-        '<meta name="GOOGLEBOT" content="NOSNIPPET">' . "\n" .
-        '<meta name="viewport" content="width=device-width, initial-scale=1.0">' . "\n" .
-        '<title>' . implode(' - ', $title_fragments) . '</title>' . "\n";
+            '<html lang="' . $user_lang . '" dir="' . $dir_lang . '"' . ' data-theme="' . $data_theme . '">' . "\n" .
+            "<head>\n" .
+            '<meta charset="UTF-8">' . "\n" .
+            '<meta name="ROBOTS" content="NOARCHIVE,NOINDEX,NOFOLLOW">' . "\n" .
+            '<meta name="GOOGLEBOT" content="NOSNIPPET">' . "\n" .
+            '<meta name="viewport" content="width=device-width, initial-scale=1.0">' . "\n" .
+            '<title>' . implode(' - ', $title_fragments) . '</title>' . "\n";
 
         echo static::cssLoad('style/default.css');
 
@@ -333,9 +333,9 @@ class Page
         if (!App::auth()->prefs()->get('interface')->getBool('hide_std_favicon', false)) {
             echo
             '<link rel="icon" type="image/png" href="images/favicon.png">' . "\n" .
-            '<link rel="icon" type="image/svg+xml" href="images/favicon.svg" />' . "\n" .
-            '<link rel="apple-touch-icon" type="image/png" href="images/favicon.png">' . "\n" .
-            '<link rel="apple-touch-icon" type="image/svg+xml" href="images/favicon.svg" />' . "\n";
+                '<link rel="icon" type="image/svg+xml" href="images/favicon.svg" />' . "\n" .
+                '<link rel="apple-touch-icon" type="image/png" href="images/favicon.png">' . "\n" .
+                '<link rel="apple-touch-icon" type="image/svg+xml" href="images/favicon.svg" />' . "\n";
         }
 
         if (App::auth()->prefs()->get('interface')->getStr('htmlfontsize', false) !== '') {
@@ -371,8 +371,8 @@ class Page
 
         echo
         static::jsCommon() .
-        static::jsToggles() .
-        $head;
+            static::jsToggles() .
+            $head;
 
         # --BEHAVIOR-- adminPageHTMLHead -- bool true = main, false = popup
         App::behavior()->callBehavior('adminPageHTMLHead', true);
@@ -385,9 +385,9 @@ class Page
             ->items([
                 $notices > 0
                     ? (new Li())
-                        ->items([
-                            (new Link())->href('#alerts')->text(__('Go to notices')),
-                        ])
+                    ->items([
+                        (new Link())->href('#alerts')->text(__('Go to notices')),
+                    ])
                     : (new None()),
                 (new Li())
                     ->items([
@@ -405,11 +405,11 @@ class Page
 
         echo
         '<body id="dotclear-admin" class="no-js' .
-        ($rtl ? ' rtl ' : '') .
-        ($safe_mode ? ' safe-mode' : '') .
-        (App::config()->debugMode() ? ' debug-mode' : '') .
-        '">' . "\n" .
-        $prelude->render();
+            ($rtl ? ' rtl ' : '') .
+            ($safe_mode ? ' safe-mode' : '') .
+            (App::config()->debugMode() ? ' debug-mode' : '') .
+            '">' . "\n" .
+            $prelude->render();
 
         // Header
         $logout_label = sprintf(__('Logout %s'), App::auth()->userID());
@@ -419,17 +419,17 @@ class Page
             ->role('banner')
             ->items([
                 (new Text('h1', (new Link())
-                        ->href(App::backend()->url()->get('admin.home'))
-                        ->title(__('My dashboard'))
-                        ->items([
-                            (new Span(App::config()->vendorName()))->class('hidden'),
-                        ])
+                    ->href(App::backend()->url()->get('admin.home'))
+                    ->title(__('My dashboard'))
+                    ->items([
+                        (new Span(App::config()->vendorName()))->class('hidden'),
+                    ])
                     ->render())),
                 (App::config()->debugMode()
                     ? (new Btn('debug-btn', 'ⓘ'))
-                        ->title('Debug information')
-                        ->popovertarget('debug')
-                        ->class('debug-anchor')
+                    ->title('Debug information')
+                    ->popovertarget('debug')
+                    ->class('debug-anchor')
                     : (new None())),
                 (new Form())
                     ->method('post')
@@ -457,7 +457,8 @@ class Page
                                 (new Link())
                                     ->class(array_filter([
                                         'smallscreen',
-                                        (bool) preg_match('/' . preg_quote(App::backend()->url()->get('admin.user.preferences'), '/') . '(\?.*)?$/', $request_uri) ? ' active' : '']))
+                                        (bool) preg_match('/' . preg_quote(App::backend()->url()->get('admin.user.preferences'), '/') . '(\?.*)?$/', $request_uri) ? ' active' : '',
+                                    ]))
                                     ->href(App::backend()->url()->get('admin.user.preferences'))
                                     ->text(__('Preferences')),
                             ]),
@@ -476,7 +477,7 @@ class Page
                             ]),
                     ]),
             ])
-        ->render();
+            ->render();
 
         $content_class_extra = App::auth()->prefs()->get('interface')->getBool('hide_collapser_btn', false) ? ' hide_collapser_btn' : '';
 
@@ -488,35 +489,33 @@ class Page
                     ->id('collapser')
                     ->class(['void-btn', $content_class_extra])
                     ->text((new Set())
-                            ->items([
-                                (new Img('images/hide.svg'))
-                                    ->class(['collapse-mm', 'visually-hidden'])
-                                    ->alt(__('Hide main menu')),
-                                (new Img('images/expand.svg'))
-                                    ->class(['expand-mm', 'visually-hidden'])
-                                    ->alt(__('Show main menu')),
-                            ])
+                        ->items([
+                            (new Img('images/hide.svg'))
+                                ->class(['collapse-mm', 'visually-hidden'])
+                                ->alt(__('Hide main menu')),
+                            (new Img('images/expand.svg'))
+                                ->class(['expand-mm', 'visually-hidden'])
+                                ->alt(__('Show main menu')),
+                        ])
                         ->render()),
             ]);
 
         $expander_btn = App::auth()->prefs()->get('interface')->getBool('hide_collapser_btn', false) ?
-            (new None()) :
-            (new Btn('collapser_btn', __('Hide menu')));
+            (new None()) : (new Btn('collapser_btn', __('Hide menu')));
 
         echo
         '<div id="wrapper" class="clearfix">' . "\n" .
-        $expander->render() .
-        $expander_btn->render() .
-        '<main id="main" role="main">' . "\n" .
-        '<div id="content" class="clearfix' . $content_class_extra . '">' . "\n";
+            $expander->render() .
+            $expander_btn->render() .
+            '<main id="main" role="main">' . "\n" .
+            '<div id="content" class="clearfix' . $content_class_extra . '">' . "\n";
 
         // Display breadcrumb (if given) before any error messages
         echo $breadcrumb;
 
         // Safe mode
         if ($safe_mode) {
-            echo
-            (new Div())
+            echo (new Div())
                 ->class('warning')
                 ->role('alert')
                 ->items([
@@ -524,7 +523,7 @@ class Page
                     (new Note())
                         ->text(__('You are in safe mode. All plugins have been temporarily disabled. Remind to log out then log in again normally to get back all functionalities.')),
                 ])
-            ->render();
+                ->render();
         }
 
         // Display notices and errors
@@ -545,7 +544,7 @@ class Page
                         ->title(__('Global help'))
                         ->text(__('Global help')),
                 ])
-            ->render();
+                ->render();
         }
 
         // Prepare datalist for quick menu access
@@ -581,9 +580,9 @@ class Page
 
         echo
         "</div>\n" .  // End of #content
-        "</main>\n" . // End of #main
+            "</main>\n" . // End of #main
 
-        '<nav id="main-menu" role="navigation" aria-label="' . __('Main menu') . '"' . (App::auth()->prefs()->get('interface')->getBool('stickymenu', false) ? ' class="sticky"' : '') . '>' . "\n";
+            '<nav id="main-menu" role="navigation" aria-label="' . __('Main menu') . '"' . (App::auth()->prefs()->get('interface')->getBool('stickymenu', false) ? ' class="sticky"' : '') . '>' . "\n";
 
         echo $search->render();
 
@@ -622,8 +621,8 @@ class Page
 
         echo
         "</nav>\n" . // End of #main-menu
-        "</div>\n" . // End of #wrapper
-        $gototop->render();
+            "</div>\n" . // End of #wrapper
+            $gototop->render();
 
         $figure = <<<'FIGURE'
               _^_
@@ -669,8 +668,8 @@ class Page
 
         echo
         '<footer id="footer" role="contentinfo">' .
-        $logo->render() .
-        '</footer>' . "\n";
+            $logo->render() .
+            '</footer>' . "\n";
 
         if (App::config()->devMode()) {
             echo static::debugInfo();
@@ -727,13 +726,13 @@ class Page
 
         echo
         '<!DOCTYPE html>' .
-        '<html lang="' . $user_lang . '" dir="' . $dir_lang . '"' . ' data-theme="' . $data_theme . '">' . "\n" .
-        "<head>\n" .
-        '<meta charset="UTF-8">' . "\n" .
-        '<meta name="ROBOTS" content="NOARCHIVE,NOINDEX,NOFOLLOW">' . "\n" .
-        '<meta name="GOOGLEBOT" content="NOSNIPPET">' . "\n" .
-        '<meta name="viewport" content="width=device-width, initial-scale=1.0">' . "\n" .
-        '<title>' . implode(' - ', $title_fragments) . '</title>' . "\n";
+            '<html lang="' . $user_lang . '" dir="' . $dir_lang . '"' . ' data-theme="' . $data_theme . '">' . "\n" .
+            "<head>\n" .
+            '<meta charset="UTF-8">' . "\n" .
+            '<meta name="ROBOTS" content="NOARCHIVE,NOINDEX,NOFOLLOW">' . "\n" .
+            '<meta name="GOOGLEBOT" content="NOSNIPPET">' . "\n" .
+            '<meta name="viewport" content="width=device-width, initial-scale=1.0">' . "\n" .
+            '<title>' . implode(' - ', $title_fragments) . '</title>' . "\n";
 
         echo static::cssLoad('style/default.css');
 
@@ -769,7 +768,7 @@ class Page
 
         echo
         static::jsCommon() .
-        static::jsToggles() .
+            static::jsToggles() .
             $head;
 
         # --BEHAVIOR-- adminPageHTMLHead -- bool true = main, false = popup
@@ -777,17 +776,17 @@ class Page
 
         echo
         "</head>\n" .
-        '<body id="dotclear-admin" class="popup' .
-        ($rtl ? 'rtl' : '') .
-        ($safe_mode ? ' safe-mode' : '') .
-        (App::config()->debugMode() ? ' debug-mode' : '') .
-        '">' . "\n" .
-        '<h1>' . App::config()->vendorName() . '</h1>' . "\n";
+            '<body id="dotclear-admin" class="popup' .
+            ($rtl ? 'rtl' : '') .
+            ($safe_mode ? ' safe-mode' : '') .
+            (App::config()->debugMode() ? ' debug-mode' : '') .
+            '">' . "\n" .
+            '<h1>' . App::config()->vendorName() . '</h1>' . "\n";
 
         echo
         '<div id="wrapper">' . "\n" .
-        '<main id="main" role="main">' . "\n" .
-        '<div id="content">' . "\n";
+            '<main id="main" role="main">' . "\n" .
+            '<div id="content">' . "\n";
 
         // display breadcrumb if given
         echo $breadcrumb;
@@ -817,10 +816,10 @@ class Page
 
         echo
         "</div>\n" .  // End of #content
-        "</main>\n" . // End of #main
-        "</div>\n" .  // End of #wrapper
-        $gototop->render() . "\n" .
-        '<footer id="footer" role="contentinfo"><p>&nbsp;</p></footer>' . "\n";
+            "</main>\n" . // End of #main
+            "</div>\n" .  // End of #wrapper
+            $gototop->render() . "\n" .
+            '<footer id="footer" role="contentinfo"><p>&nbsp;</p></footer>' . "\n";
 
         # --BEHAVIOR-- adminPageHTMLBody -- bool true = main, false = popup
         App::behavior()->callBehavior('adminPageHTMLBody', false);
@@ -1016,7 +1015,7 @@ class Page
 
         // First item of array elements should be blog's name, System or Plugins
         $home = (bool) $with_home_link ?
-        (new Link())
+            (new Link())
             ->class('go_home')
             ->href(App::backend()->url()->get('admin.home'))
             ->items([
@@ -1026,8 +1025,7 @@ class Page
                 (new Img('style/dashboard-dark.svg'))
                     ->class(['go_home', 'dark-only'])
                     ->alt(__('Go to dashboard')),
-            ]) :
-        (new Set())
+            ]) : (new Set())
             ->items([
                 (new Img('style/dashboard-alt.svg'))
                     ->alt('')
@@ -1035,8 +1033,7 @@ class Page
                 (new Img('style/dashboard-alt-dark.svg'))
                     ->alt('')
                     ->class(['go_home', 'dark-only']),
-            ])
-        ;
+            ]);
 
         // Next items
         $links = [];
@@ -1056,12 +1053,10 @@ class Page
                 }
 
                 $links[] = $url !== '' ?
-                (new Link())
+                    (new Link())
                     ->href($url)
-                    ->items([$label]) :
-                (new Set())
-                    ->items([$label])
-                ;
+                    ->items([$label]) : (new Set())
+                    ->items([$label]);
                 $index++;
             }
         }
@@ -1079,7 +1074,7 @@ class Page
                 $home,
                 $next,
             ])
-        ->render();
+            ->render();
     }
 
     /**
@@ -1139,7 +1134,8 @@ class Page
                 (new Strong(Files::size(memory_get_peak_usage()))),
             ]);
 
-        if (self::isXdebugStackAvailable()
+        if (
+            self::isXdebugStackAvailable()
             && function_exists('xdebug_time_index')
             && function_exists('xdebug_get_profiler_filename')
         ) {
@@ -1260,7 +1256,7 @@ class Page
                 (new Div())
                     ->items($items),
             ])
-        ->render();
+            ->render();
     }
 
     /**
@@ -1332,8 +1328,7 @@ class Page
             ->items([
                 (new Single('hr')), // Will be removed by JS script (see common.js)
                 $no_content ?
-                (new None()) :
-                (new Set())
+                    (new None()) : (new Set())
                     ->items([
                         (new Div())
                             ->class(['help-content', 'clear'])
@@ -1356,7 +1351,7 @@ class Page
                             )),
                     ]),
             ])
-        ->render();
+            ->render();
     }
 
     /**
@@ -1467,8 +1462,8 @@ class Page
         }
 
         return
-        static::jsJson('dotclear_toggles', $js) .
-        static::jsLoad('js/toggles.js');
+            static::jsJson('dotclear_toggles', $js) .
+            static::jsLoad('js/toggles.js');
     }
 
     /**
@@ -1541,6 +1536,7 @@ class Page
             'warning_validate_no_save_content'     => __('Attention: an audit of a content not yet registered.'),
             'confirm_change_post_format'           => __('You have unsaved changes. Switch post format will loose these changes. Proceed anyway?'),
             'confirm_change_post_format_noconvert' => __('Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?'),
+            'confirm_convert_posts'                => __('Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible.'),
             'load_enhanced_uploader'               => __('Loading enhanced uploader, please wait.'),
 
             'module_author'  => __('Author:'),
@@ -1572,26 +1568,26 @@ class Page
         $oldies = App::config()->modern() || !App::config()->dotclearMigrate() ? '' : static::jsLoad('js/dotclear-migrate.js');
 
         return
-        static::jsLoad('js/prepend.js') .
-        static::jsLoad('js/jquery/jquery.js') .
-        $oldies .
-        (
-            App::config()->debugMode() ?
-            static::jsJson('dotclear_jquery', [
-                'mute' => (!App::blog()->isDefined() || App::blog()->settings()->get('system')->getBool('jquery_migrate_mute', false)),
-            ]) .
-            static::jsLoad('js/jquery-mute.js') .
-            static::jsLoad('js/jquery/jquery-migrate.js') :
-            ''
-        ) .
+            static::jsLoad('js/prepend.js') .
+            static::jsLoad('js/jquery/jquery.js') .
+            $oldies .
+            (
+                App::config()->debugMode() ?
+                static::jsJson('dotclear_jquery', [
+                    'mute' => (!App::blog()->isDefined() || App::blog()->settings()->get('system')->getBool('jquery_migrate_mute', false)),
+                ]) .
+                static::jsLoad('js/jquery-mute.js') .
+                static::jsLoad('js/jquery/jquery-migrate.js') :
+                ''
+            ) .
 
-        static::jsJson('dotclear', $js) .
-        static::jsJson('dotclear_msg', $js_msg) .
+            static::jsJson('dotclear', $js) .
+            static::jsJson('dotclear_msg', $js_msg) .
 
-        static::jsLoad('js/common.js') .
-        static::jsLoad('js/legacy.js') .
-        static::jsLoad('js/services.js') .
-        static::jsLoad('js/prelude.js');
+            static::jsLoad('js/common.js') .
+            static::jsLoad('js/legacy.js') .
+            static::jsLoad('js/services.js') .
+            static::jsLoad('js/prelude.js');
     }
 
     /**
@@ -1626,8 +1622,8 @@ class Page
         ];
 
         return
-        static::jsJson('confirm_close', $js) .
-        static::jsLoad('js/confirm-close.js');
+            static::jsJson('confirm_close', $js) .
+            static::jsLoad('js/confirm-close.js');
     }
 
     /**
@@ -1649,16 +1645,16 @@ class Page
         }
 
         return
-        static::jsJson('webauthn_verify', [
-            'fields'    => array_values($fields),
-            'name'      => Auth::VERIFY_FIELD,
-            'button'    => __('Use my passkey'),
-            'help'      => __('You can also use your passkey instead.'),
-            'verified'  => __('Passkey verified, password is not needed.'),
-            'failed'    => __('Failed to authenticate with passkey.'),
-            'cancelled' => __('Passkey authentication was cancelled or has timed out.'),
-        ]) .
-        static::jsLoad('js/webauthn-verify.js');
+            static::jsJson('webauthn_verify', [
+                'fields'    => array_values($fields),
+                'name'      => Auth::VERIFY_FIELD,
+                'button'    => __('Use my passkey'),
+                'help'      => __('You can also use your passkey instead.'),
+                'verified'  => __('Passkey verified, password is not needed.'),
+                'failed'    => __('Failed to authenticate with passkey.'),
+                'cancelled' => __('Passkey authentication was cancelled or has timed out.'),
+            ]) .
+            static::jsLoad('js/webauthn-verify.js');
     }
 
     /**
@@ -1673,9 +1669,9 @@ class Page
         ];
 
         return
-        static::jsJson('page_tabs', $js) .
-        static::jsLoad('js/page-tabs-helper.js') .
-        static::jsLoad('js/page-tabs.js');
+            static::jsJson('page_tabs', $js) .
+            static::jsLoad('js/page-tabs-helper.js') .
+            static::jsLoad('js/page-tabs.js');
     }
 
     /**
@@ -1684,7 +1680,7 @@ class Page
     public static function jsModal(): string
     {
         return
-        static::jsLoad('js/jquery/jquery.magnific-popup.js');
+            static::jsLoad('js/jquery/jquery.magnific-popup.js');
     }
 
     /**
@@ -1722,19 +1718,19 @@ class Page
         ];
 
         return
-        static::jsJson('file_upload', $js) .
-        static::jsJson('file_upload_msg', $js_msg) .
-        static::jsLoad('js/file-upload.js') .
-        static::jsLoad('js/jquery/jquery-ui.custom.js') .
-        static::jsLoad('js/jsUpload/tmpl.js') .
-        static::jsLoad('js/jsUpload/template-upload.js') .
-        static::jsLoad('js/jsUpload/template-download.js') .
-        static::jsLoad('js/jsUpload/load-image.js') .
-        static::jsLoad('js/jsUpload/jquery.iframe-transport.js') .
-        static::jsLoad('js/jsUpload/jquery.fileupload.js') .
-        static::jsLoad('js/jsUpload/jquery.fileupload-process.js') .
-        static::jsLoad('js/jsUpload/jquery.fileupload-resize.js') .
-        static::jsLoad('js/jsUpload/jquery.fileupload-ui.js');
+            static::jsJson('file_upload', $js) .
+            static::jsJson('file_upload_msg', $js_msg) .
+            static::jsLoad('js/file-upload.js') .
+            static::jsLoad('js/jquery/jquery-ui.custom.js') .
+            static::jsLoad('js/jsUpload/tmpl.js') .
+            static::jsLoad('js/jsUpload/template-upload.js') .
+            static::jsLoad('js/jsUpload/template-download.js') .
+            static::jsLoad('js/jsUpload/load-image.js') .
+            static::jsLoad('js/jsUpload/jquery.iframe-transport.js') .
+            static::jsLoad('js/jsUpload/jquery.fileupload.js') .
+            static::jsLoad('js/jsUpload/jquery.fileupload-process.js') .
+            static::jsLoad('js/jsUpload/jquery.fileupload-resize.js') .
+            static::jsLoad('js/jsUpload/jquery.fileupload-ui.js');
     }
 
     /**
@@ -1759,9 +1755,9 @@ class Page
         ];
 
         return
-        static::jsJson('filter_controls', $js) .
-        static::jsJson('filter_options', ['auto_filter' => App::auth()->prefs()->get('interface')->getBool('auto_filter', false)]) .
-        static::jsLoad('js/filter-controls.js');
+            static::jsJson('filter_controls', $js) .
+            static::jsJson('filter_options', ['auto_filter' => App::auth()->prefs()->get('interface')->getBool('auto_filter', false)]) .
+            static::jsLoad('js/filter-controls.js');
     }
 
     /**
@@ -1774,7 +1770,7 @@ class Page
     public static function jsLoadCodeMirror(string $theme = '', bool $multi = true, array $modes = ['css', 'htmlmixed', 'javascript', 'php', 'xml', 'clike']): string
     {
         $ret = static::cssLoad('js/codemirror/lib/codemirror.css') .
-        static::jsLoad('js/codemirror/lib/codemirror.js');
+            static::jsLoad('js/codemirror/lib/codemirror.js');
 
         /**
          * Allow 3rd party plugin to add their own textarea, the given ArrayObject should be completed with the
@@ -1803,9 +1799,9 @@ class Page
         }
 
         $ret .= static::jsLoad('js/codemirror/addon/edit/closebrackets.js') .
-        static::jsLoad('js/codemirror/addon/edit/matchbrackets.js') .
-        static::cssLoad('js/codemirror/addon/display/fullscreen.css') .
-        static::jsLoad('js/codemirror/addon/display/fullscreen.js');
+            static::jsLoad('js/codemirror/addon/edit/matchbrackets.js') .
+            static::cssLoad('js/codemirror/addon/display/fullscreen.css') .
+            static::jsLoad('js/codemirror/addon/display/fullscreen.js');
         if ($theme !== '' && $theme !== 'default') {
             $ret .= static::cssLoad('js/codemirror/theme/' . $theme . '.css');
         }
@@ -1863,8 +1859,8 @@ class Page
         }
 
         return
-        static::jsJson('codemirror', $js) .
-        static::jsLoad('js/codemirror.js');
+            static::jsJson('codemirror', $js) .
+            static::jsLoad('js/codemirror.js');
     }
 
     /**
@@ -1880,7 +1876,7 @@ class Page
         $themes_list_dark  = [];
         $themes_list_light = [];
 
-        $themes_root = implode(DIRECTORY_SEPARATOR, [__DIR__,  '..', '..', '..', 'admin', 'js','codemirror','theme']);
+        $themes_root = implode(DIRECTORY_SEPARATOR, [__DIR__,  '..', '..', '..', 'admin', 'js', 'codemirror', 'theme']);
         if (is_dir($themes_root) && is_readable($themes_root) && ($d = @dir($themes_root)) !== false) {
             $isBrightColor = function (
                 string $color,  // Must be in hexadecimal form (ex: #ab65c3), with or without # prefix ; may be shorten (ex: #fff)

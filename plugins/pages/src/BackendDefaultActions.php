@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\pages;
@@ -57,8 +58,20 @@ class BackendDefaultActions
         ]), App::blog()->id())) {
             $ap->addAction(
                 [__('Change') => [
-                    __('Change author') => 'author', ]],
+                    __('Change author') => 'author',
+                ]],
                 ActionsPostsDefault::doChangePostAuthor(...)
+            );
+        }
+
+        if (App::auth()->check(App::auth()->makePermissions([
+            App::auth()::PERMISSION_ADMIN,
+        ]), App::blog()->id())) {
+            $ap->addAction(
+                [__('Convert') => [
+                    __('Convert to HTML') => 'tohtml',
+                ]],
+                ActionsPostsDefault::doConvertToHtmlPost(...)
             );
         }
 
@@ -68,14 +81,16 @@ class BackendDefaultActions
         ]), App::blog()->id())) {
             $ap->addAction(
                 [__('Delete') => [
-                    __('Delete') => 'delete', ]],
+                    __('Delete') => 'delete',
+                ]],
                 ActionsPostsDefault::doDeletePost(...)
             );
         }
 
         $ap->addAction(
             [__('Order') => [
-                __('Save order') => 'reorder', ]],
+                __('Save order') => 'reorder',
+            ]],
             self::doReorderPages(...)
         );
     }

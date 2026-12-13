@@ -777,28 +777,45 @@ dotclear.checkboxesHelpers = (area, target, checkboxes, submit) => {
  *
  * @since 2.41
  */
-dotclear.confirmBulkDelete = (formId, inputName, msgKey) => {
+dotclear.confirmBulkAction = (formId, inputName, actions) => {
   document.getElementById(formId)?.addEventListener('submit', function (event) {
-    if (this.querySelector('select[name="action"]')?.value === 'delete') {
-      const nb = this.querySelectorAll(`input[name="${inputName}"]:checked`)?.length;
-      if (nb) {
-        if (globalThis.confirm(dotclear.msg[msgKey].replace('%s', nb))) return true;
-        event.preventDefault();
-        return false;
-      }
+    const nb = this.querySelectorAll(`input[name="${inputName}"]:checked`)?.length;
+    const value = this.querySelector('select[name="action"]')?.value;
+    if (nb && value) {
+      for (const [action, msgKey] of Object.entries(actions)) {
+        if (value === action) {
+          if (globalThis.confirm(dotclear.msg[msgKey].replace('%s', nb))) return true;
+          event.preventDefault();
+          return false;
+        }
+      };
     }
   });
 };
 
 /**
- * Ask confirmation before destructive operation (posts deletion)
+ * Ask confirmation before destructive operation (posts deletion/conversion)
  */
-dotclear.postsActionsHelper = () => dotclear.confirmBulkDelete('form-entries', 'entries[]', 'confirm_delete_posts');
+dotclear.postsActionsHelper = () => dotclear.confirmBulkAction(
+  'form-entries',
+  'entries[]',
+  {
+    'delete': 'confirm_delete_posts',
+    'tohtml': 'confirm_convert_posts'
+  },
+);
+
 
 /**
  * Ask confirmation before destructive operation (comments deletion)
  */
-dotclear.commentsActionsHelper = () => dotclear.confirmBulkDelete('form-comments', 'comments[]', 'confirm_delete_comments');
+dotclear.commentsActionsHelper = () => dotclear.confirmBulkAction(
+  'form-comments',
+  'comments[]',
+  {
+    'delete': 'confirm_delete_comments'
+  }
+);
 
 /**
  * Add outgoing link indicators

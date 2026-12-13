@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core;
@@ -356,7 +357,8 @@ class Blog implements BlogInterface
         if ($version === '') {
             // Version not set, use default one
             $version = $this->core->config()->defaultJQuery(); // defined in src/App.php
-        } elseif (!$this->settings()->get('system')->getBool('jquery_allow_old_version', false)
+        } elseif (
+            !$this->settings()->get('system')->getBool('jquery_allow_old_version', false)
             && version_compare($version, $this->core->config()->defaultJQuery(), '<')
         ) {
             // Use the blog defined version only if more recent than default
@@ -1384,7 +1386,8 @@ class Blog implements BlogInterface
         $sql->group('post_lang');
 
         $order = 'desc';
-        if (!empty($params['order'])
+        if (
+            !empty($params['order'])
             && is_string($params['order'])
             && (bool) preg_match('/^(desc|asc)$/i', $params['order'])
         ) {
@@ -1392,7 +1395,8 @@ class Blog implements BlogInterface
         }
 
         $order_by = 'post_lang';
-        if (!empty($params['order_by'])
+        if (
+            !empty($params['order_by'])
             && is_string($params['order_by'])
             && in_array($params['order_by'], ['nb_post', 'post_lang'], true)
         ) {
@@ -1442,7 +1446,8 @@ class Blog implements BlogInterface
 
         $this->getPostsAddingParameters($params, $sql);
 
-        if (isset($params['cat_id'])
+        if (
+            isset($params['cat_id'])
             && is_numeric($params['cat_id'])
         ) {
             $sql->and('P.cat_id = ' . (int) $params['cat_id']);
@@ -1496,9 +1501,11 @@ class Blog implements BlogInterface
         }
 
         $order = 'desc';
-        if (!empty($params['order'])
+        if (
+            !empty($params['order'])
             && is_string($params['order'])
-            && (bool) preg_match('/^(desc|asc)$/i', $params['order'])) {
+            && (bool) preg_match('/^(desc|asc)$/i', $params['order'])
+        ) {
             $order = $params['order'];
         }
 
@@ -1819,6 +1826,41 @@ class Blog implements BlogInterface
         $cur->setStrField('post_upddt', date('Y-m-d H:i:s'));
 
         $sql->update($cur);
+        $this->triggerBlog();
+    }
+
+    public function convertPostsToHtml($ids): void
+    {
+        if (!$this->core->auth()->check($this->core->auth()->makePermissions([
+            $this->core->auth()::PERMISSION_USAGE,
+            $this->core->auth()::PERMISSION_CONTENT_ADMIN,
+        ]), $this->id)) {
+            throw new UnauthorizedException(__('You are not allowed to convert entries.'));
+        }
+
+        $posts_ids = $this->cleanIds($ids);
+
+        $sql = new UpdateStatement();
+        $sql
+            ->ref($this->prefix . self::POST_TABLE_NAME)
+            ->where('blog_id = ' . $sql->quote($this->id))
+            ->and('post_id' . $sql->in($posts_ids));
+
+        # If user is only usage, we need to check the post's owner
+        if (!$this->core->auth()->check($this->core->auth()->makePermissions([
+            $this->core->auth()::PERMISSION_CONTENT_ADMIN,
+        ]), $this->id)) {
+            $sql->and('user_id = ' . $sql->quote($this->core->auth()->userID()));
+        }
+
+        $sql
+            ->setExpression('post_excerpt', 'post_excerpt_xhtml')
+            ->setExpression('post_content', 'post_content_xhtml')
+            ->setExpression('post_format', $sql->quote('xhtml'))
+            ->setExpression('post_upddt', $sql->quote(date('Y-m-d H:i:s')));
+
+        //ptrace(__METHOD__, __LINE__, $sql->statement());
+        $sql->update();
         $this->triggerBlog();
     }
 

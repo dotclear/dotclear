@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dotclear 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,7 +40,7 @@ msgstr ""
 #: src/Core/Backend/Action/ActionsPosts.php:72
 #: src/Core/Backend/Favorites.php:534 src/Core/Backend/Menus.php:186
 #: src/Core/Backend/UserPref.php:53 src/Core/Backend/UserPref.php:334
-#: src/Process/Backend/Post.php:688 src/Process/Backend/Post.php:706
+#: src/Process/Backend/Post.php:699 src/Process/Backend/Post.php:717
 #: src/Process/Backend/Posts.php:95 src/Process/Backend/Posts.php:100
 msgid "Posts"
 msgstr ""
@@ -142,7 +142,7 @@ msgstr ""
 #: src/Core/Backend/Combos.php:338 src/Core/Backend/Listing/ListingPosts.php:81
 #: src/Core/Backend/Listing/ListingPostsMini.php:63
 #: src/Core/Backend/UserPref.php:377 src/Process/Backend/Home.php:579
-#: src/Process/Backend/MediaItem.php:1209 src/Process/Backend/Post.php:955
+#: src/Process/Backend/MediaItem.php:1209 src/Process/Backend/Post.php:966
 msgid "Title"
 msgstr ""
 
@@ -181,7 +181,7 @@ msgstr ""
 
 #: src/Core/Backend/Action/ActionsBlogsDefault.php:35
 #: src/Core/Backend/Action/ActionsCommentsDefault.php:36
-#: src/Core/Backend/Action/ActionsPostsDefault.php:47
+#: src/Core/Backend/Action/ActionsPostsDefault.php:48
 #: src/Core/Backend/Combos.php:341 src/Core/Backend/Combos.php:370
 #: src/Core/Backend/Combos.php:407
 #: src/Core/Backend/Listing/ListingBlogs.php:105
@@ -190,8 +190,8 @@ msgstr ""
 #: src/Core/Backend/Listing/ListingPostsMini.php:75
 #: src/Core/Backend/Listing/ListingUsers.php:102
 #: src/Core/Backend/UserPref.php:67 src/Core/Backend/UserPref.php:83
-#: src/Core/Backend/UserPref.php:95 src/Process/Backend/Post.php:775
-#: src/Process/Backend/Post.php:1528 src/Process/Backend/Users.php:96
+#: src/Core/Backend/UserPref.php:95 src/Process/Backend/Post.php:786
+#: src/Process/Backend/Post.php:1540 src/Process/Backend/Users.php:96
 #: src/Process/Backend/UsersActions.php:434
 msgid "Status"
 msgstr ""
@@ -200,13 +200,13 @@ msgstr ""
 #: src/Core/Backend/Action/ActionsBlogsDefault.php:40
 #: src/Core/Backend/Action/ActionsCommentsDefault.php:46
 #: src/Core/Backend/Action/ActionsCommentsDefault.php:47
-#: src/Core/Backend/Action/ActionsPostsDefault.php:99
-#: src/Core/Backend/Action/ActionsPostsDefault.php:100
+#: src/Core/Backend/Action/ActionsPostsDefault.php:109
+#: src/Core/Backend/Action/ActionsPostsDefault.php:110
 #: src/Core/Backend/Listing/ListingMedia.php:360
 #: src/Core/Backend/Listing/ListingMedia.php:363
-#: src/Core/Backend/ModulesList.php:1516 src/Core/Upgrade/PluginsList.php:144
+#: src/Core/Backend/ModulesList.php:1514 src/Core/Upgrade/PluginsList.php:144
 #: src/Process/Backend/Comment.php:385 src/Process/Backend/Langs.php:263
-#: src/Process/Backend/Post.php:1085
+#: src/Process/Backend/Post.php:1096
 #: src/Process/Backend/UserPreferences.php:971 src/Process/Backend/Users.php:97
 #: src/Process/Upgrade/Langs.php:309
 msgid "Delete"
@@ -225,7 +225,7 @@ msgid "No blog selected."
 msgstr ""
 
 #: src/Core/Backend/Action/ActionsBlogsDefault.php:105
-#: src/Core/Backend/ModulesList.php:1886 src/Core/Backend/ThemesList.php:846
+#: src/Core/Backend/ModulesList.php:1888 src/Core/Backend/ThemesList.php:846
 #: src/Core/Upgrade/PluginsList.php:430 src/Process/Backend/BlogDel.php:78
 #: src/Process/Backend/Langs.php:139 src/Process/Backend/Langs.php:186
 #: src/Process/Backend/User.php:184 src/Process/Backend/UsersActions.php:221
@@ -254,8 +254,8 @@ msgstr[1] ""
 #: src/Core/Backend/Listing/ListingPosts.php:103
 #: src/Core/Backend/Listing/ListingPosts.php:104 src/Core/Backend/Menus.php:173
 #: src/Core/Backend/UserPref.php:58 src/Core/Backend/UserPref.php:63
-#: src/Core/Backend/UserPref.php:343 src/Process/Backend/Post.php:1162
-#: src/Process/Backend/Post.php:1194
+#: src/Core/Backend/UserPref.php:343 src/Process/Backend/Post.php:1174
+#: src/Process/Backend/Post.php:1206
 msgid "Comments"
 msgstr ""
 
@@ -273,8 +273,8 @@ msgstr ""
 #: src/Core/Backend/Listing/ListingPosts.php:93
 #: src/Core/Backend/Listing/ListingPostsMini.php:71
 #: src/Core/Backend/UserPref.php:57 src/Core/Backend/UserPref.php:66
-#: src/Process/Backend/Comment.php:322 src/Process/Backend/Post.php:1229
-#: src/Process/Backend/Post.php:1518
+#: src/Process/Backend/Comment.php:322 src/Process/Backend/Post.php:1241
+#: src/Process/Backend/Post.php:1530
 msgid "Author"
 msgstr ""
 
@@ -287,7 +287,7 @@ msgid "Blocklist IP (global)"
 msgstr ""
 
 #: src/Core/Backend/Action/ActionsCommentsDefault.php:71
-#: src/Process/Backend/Post.php:1524
+#: src/Process/Backend/Post.php:1536
 msgid "IP address"
 msgstr ""
 
@@ -319,196 +319,213 @@ msgstr ""
 msgid "Posts actions"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:57
+#: src/Core/Backend/Action/ActionsPostsDefault.php:58
 msgid "First publication"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:58
-#: src/Core/Backend/Action/ActionsPostsDefault.php:195
+#: src/Core/Backend/Action/ActionsPostsDefault.php:59
+#: src/Core/Backend/Action/ActionsPostsDefault.php:206
 msgid "Never published"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:59
-#: src/Core/Backend/Action/ActionsPostsDefault.php:195
+#: src/Core/Backend/Action/ActionsPostsDefault.php:60
+#: src/Core/Backend/Action/ActionsPostsDefault.php:206
 msgid "Already published"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:66
+#: src/Core/Backend/Action/ActionsPostsDefault.php:67
 msgid "Mark"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:67
+#: src/Core/Backend/Action/ActionsPostsDefault.php:68
 msgid "Mark as selected"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:68
+#: src/Core/Backend/Action/ActionsPostsDefault.php:69
 msgid "Mark as unselected"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:73
-#: src/Core/Backend/Action/ActionsPostsDefault.php:79
-#: src/Core/Backend/Action/ActionsPostsDefault.php:88
+#: src/Core/Backend/Action/ActionsPostsDefault.php:74
+#: src/Core/Backend/Action/ActionsPostsDefault.php:80
+#: src/Core/Backend/Action/ActionsPostsDefault.php:90
 msgid "Change"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:74
+#: src/Core/Backend/Action/ActionsPostsDefault.php:75
 msgid "Change category"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:80
+#: src/Core/Backend/Action/ActionsPostsDefault.php:81
 msgid "Change language"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:89
+#: src/Core/Backend/Action/ActionsPostsDefault.php:91
 msgid "Change author"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:122
-#: src/Core/Backend/Action/ActionsPostsDefault.php:181
-#: src/Core/Backend/Action/ActionsPostsDefault.php:214
-#: src/Core/Backend/Action/ActionsPostsDefault.php:257
-#: src/Core/Backend/Action/ActionsPostsDefault.php:297
-#: src/Core/Backend/Action/ActionsPostsDefault.php:435
-#: src/Core/Backend/Action/ActionsPostsDefault.php:535
+#: src/Core/Backend/Action/ActionsPostsDefault.php:98
+msgid "Convert"
+msgstr ""
+
+#: src/Core/Backend/Action/ActionsPostsDefault.php:99
+#: src/Process/Backend/Post.php:825
+msgid "Convert to HTML"
+msgstr ""
+
+#: src/Core/Backend/Action/ActionsPostsDefault.php:133
+#: src/Core/Backend/Action/ActionsPostsDefault.php:192
+#: src/Core/Backend/Action/ActionsPostsDefault.php:225
+#: src/Core/Backend/Action/ActionsPostsDefault.php:268
+#: src/Core/Backend/Action/ActionsPostsDefault.php:306
+#: src/Core/Backend/Action/ActionsPostsDefault.php:340
+#: src/Core/Backend/Action/ActionsPostsDefault.php:478
+#: src/Core/Backend/Action/ActionsPostsDefault.php:579
 msgid "No entry selected."
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:143
+#: src/Core/Backend/Action/ActionsPostsDefault.php:154
 msgid "Published entries cannot be set to scheduled."
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:152
+#: src/Core/Backend/Action/ActionsPostsDefault.php:163
 #, php-format
 msgid "One entry has been successfully updated to status : \"%2$s\"."
 msgid_plural "%1$d entries have been successfully updated to status : \"%2$s\"."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:190
+#: src/Core/Backend/Action/ActionsPostsDefault.php:201
 #, php-format
 msgid "One entry has been successfully updated as: \"%2$s\"."
 msgid_plural "%1$d entries have been successfully updated as: \"%2$s\"."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:223
+#: src/Core/Backend/Action/ActionsPostsDefault.php:234
 #, php-format
 msgid "One entry has been successfully marked as selected."
 msgid_plural "%d entries have been successfully marked as selected."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:234
+#: src/Core/Backend/Action/ActionsPostsDefault.php:245
 #, php-format
 msgid "One entry has been successfully marked as unselected."
 msgid_plural "%d entries have been successfully marked as unselected."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:273
+#: src/Core/Backend/Action/ActionsPostsDefault.php:284
 #, php-format
 msgid "One entry has been successfully deleted."
 msgid_plural "%d entries have been successfully deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:322
+#: src/Core/Backend/Action/ActionsPostsDefault.php:316
+#, php-format
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Core/Backend/Action/ActionsPostsDefault.php:365
 #: src/Core/Backend/Combos.php:42 src/Core/Backend/Filter/FilterPosts.php:118
 #: src/Core/Backend/Listing/ListingPosts.php:283
 msgid "(No cat)"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:330
+#: src/Core/Backend/Action/ActionsPostsDefault.php:373
 #, php-format
 msgid "One entry has been successfully moved to category \"%2$s\"."
 msgid_plural "%1$d entries have been successfully moved to category \"%2$s\"."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:346
+#: src/Core/Backend/Action/ActionsPostsDefault.php:389
 msgid "Change category for this selection"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:360
+#: src/Core/Backend/Action/ActionsPostsDefault.php:403
 #: src/Core/Backend/Filter/FilterPosts.php:130 src/Process/Backend/Home.php:605
-#: src/Process/Backend/Post.php:840
+#: src/Process/Backend/Post.php:851
 msgid "Category:"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:374
+#: src/Core/Backend/Action/ActionsPostsDefault.php:417
 msgid "Create a new category for the post(s)"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:378
+#: src/Core/Backend/Action/ActionsPostsDefault.php:421
 #: src/Process/Backend/Home.php:583 src/Process/Backend/Home.php:617
 #: src/Process/Backend/Media.php:855 src/Process/Backend/MediaItem.php:1355
-#: src/Process/Backend/Post.php:854 src/Process/Backend/Post.php:960
+#: src/Process/Backend/Post.php:865 src/Process/Backend/Post.php:971
 msgid "Title:"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:387
+#: src/Core/Backend/Action/ActionsPostsDefault.php:430
 #: src/Process/Backend/Category.php:308 src/Process/Backend/Category.php:366
-#: src/Process/Backend/Home.php:624 src/Process/Backend/Post.php:861
+#: src/Process/Backend/Home.php:624 src/Process/Backend/Post.php:872
 msgid "Parent:"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:402
-#: src/Core/Backend/Action/ActionsPostsDefault.php:513
-#: src/Core/Backend/Action/ActionsPostsDefault.php:603
-#: src/Core/Backend/ModulesList.php:2217 src/Process/Backend/BlogPref.php:1320
+#: src/Core/Backend/Action/ActionsPostsDefault.php:445
+#: src/Core/Backend/Action/ActionsPostsDefault.php:557
+#: src/Core/Backend/Action/ActionsPostsDefault.php:647
+#: src/Core/Backend/ModulesList.php:2222 src/Process/Backend/BlogPref.php:1320
 #: src/Process/Backend/Category.php:338 src/Process/Backend/Category.php:377
 #: src/Process/Backend/Category.php:413 src/Process/Backend/Comment.php:380
 #: src/Process/Backend/Home.php:634 src/Process/Backend/Home.php:690
-#: src/Process/Backend/MediaItem.php:1395 src/Process/Backend/Post.php:1045
-#: src/Process/Backend/Post.php:1273 src/Process/Backend/User.php:632
+#: src/Process/Backend/MediaItem.php:1395 src/Process/Backend/Post.php:1056
+#: src/Process/Backend/Post.php:1285 src/Process/Backend/User.php:632
 #: src/Process/Backend/UsersActions.php:572 src/Process/Install/Install.php:562
 msgid "Save"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:430
+#: src/Core/Backend/Action/ActionsPostsDefault.php:473
 msgid "New user not selected."
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:439
+#: src/Core/Backend/Action/ActionsPostsDefault.php:482
 msgid "This user does not exist."
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:453
+#: src/Core/Backend/Action/ActionsPostsDefault.php:496
 #, php-format
 msgid "One entry has been successfully set to user \"%2$s\"."
 msgid_plural "%1$d entries have been successfully set to user \"%2$s\"."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:487
+#: src/Core/Backend/Action/ActionsPostsDefault.php:530
 msgid "Change author for this selection"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:500
+#: src/Core/Backend/Action/ActionsPostsDefault.php:544
 msgid "New author (author ID):"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:541
+#: src/Core/Backend/Action/ActionsPostsDefault.php:585
 msgid "New language not selected."
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:555
+#: src/Core/Backend/Action/ActionsPostsDefault.php:599
 #, php-format
 msgid "One entry has been successfully set to language \"%2$s\"."
 msgid_plural "%1$d entries have been successfully set to language \"%2$s\"."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:570
+#: src/Core/Backend/Action/ActionsPostsDefault.php:614
 msgid "Change language for this selection"
 msgstr ""
 
-#: src/Core/Backend/Action/ActionsPostsDefault.php:591
+#: src/Core/Backend/Action/ActionsPostsDefault.php:635
 msgid "Entry language:"
 msgstr ""
 
 #: src/Core/Backend/Auth/OAuth2Client.php:77
-#: src/Core/Backend/ModulesList.php:2120 src/Process/Backend/Auth.php:450
+#: src/Core/Backend/ModulesList.php:2123 src/Process/Backend/Auth.php:450
 #: src/Process/Upgrade/Auth.php:163 src/Process/Upgrade/Auth.php:238
 msgid "Insufficient permissions."
 msgstr ""
@@ -548,12 +565,12 @@ msgstr ""
 #: src/Core/Backend/Listing/ListingPosts.php:85
 #: src/Core/Backend/Listing/ListingPostsMini.php:67
 #: src/Core/Backend/UserPref.php:55 src/Core/Backend/UserPref.php:65
-#: src/Core/Backend/UserPref.php:375 src/Process/Backend/Post.php:1520
+#: src/Core/Backend/UserPref.php:375 src/Process/Backend/Post.php:1532
 msgid "Date"
 msgstr ""
 
 #: src/Core/Backend/Combos.php:339 src/Core/Backend/Listing/ListingPosts.php:89
-#: src/Core/Backend/UserPref.php:56 src/Process/Backend/Post.php:832
+#: src/Core/Backend/UserPref.php:56 src/Process/Backend/Post.php:843
 msgid "Category"
 msgstr ""
 
@@ -644,15 +661,15 @@ msgid "My favorites"
 msgstr ""
 
 #: src/Core/Backend/Favorites.php:515 src/Core/Backend/Menus.php:213
-#: src/Core/Backend/Page.php:462 src/Process/Backend/Media.php:874
+#: src/Core/Backend/Page.php:463 src/Process/Backend/Media.php:874
 #: src/Process/Backend/UserPreferences.php:834
 #: src/Process/Backend/UserPreferences.php:861
 msgid "Preferences"
 msgstr ""
 
 #: src/Core/Backend/Favorites.php:522 src/Core/Backend/Menus.php:199
-#: src/Process/Backend/Home.php:568 src/Process/Backend/Post.php:174
-#: src/Process/Backend/Post.php:1093 src/Process/Backend/Posts.php:117
+#: src/Process/Backend/Home.php:568 src/Process/Backend/Post.php:176
+#: src/Process/Backend/Post.php:1104 src/Process/Backend/Posts.php:117
 msgid "New post"
 msgstr ""
 
@@ -717,7 +734,7 @@ msgstr ""
 #: src/Core/Backend/Favorites.php:636 src/Core/Backend/Menus.php:243
 #: src/Process/Backend/Plugins.php:108 src/Process/Backend/Plugins.php:122
 #: src/Process/Backend/Plugins.php:396 src/Process/Backend/Plugins.php:403
-#: src/Process/Upgrade/Plugins.php:165 src/Process/Upgrade/Plugins.php:175
+#: src/Process/Upgrade/Plugins.php:166 src/Process/Upgrade/Plugins.php:176
 msgid "Plugins management"
 msgstr ""
 
@@ -731,29 +748,29 @@ msgstr ""
 msgid "Languages"
 msgstr ""
 
-#: src/Core/Backend/Favorites.php:657 src/Core/Backend/Page.php:545
-#: src/Core/Backend/Page.php:546 src/Process/Backend/Help.php:121
+#: src/Core/Backend/Favorites.php:657 src/Core/Backend/Page.php:544
+#: src/Core/Backend/Page.php:545 src/Process/Backend/Help.php:121
 #: src/Process/Backend/Help.php:128 src/Process/Backend/Help.php:134
 msgid "Global help"
 msgstr ""
 
-#: src/Core/Backend/Filter/FilterComments.php:36 src/Core/Backend/Page.php:1505
+#: src/Core/Backend/Filter/FilterComments.php:36 src/Core/Backend/Page.php:1500
 #: src/Process/Backend/Auth.php:589 src/Process/Backend/BlogPref.php:1503
-#: src/Process/Backend/Comment.php:336 src/Process/Backend/Post.php:1242
+#: src/Process/Backend/Comment.php:336 src/Process/Backend/Post.php:1254
 #: src/Process/Backend/User.php:525
 #: src/Process/Backend/UserPreferences.php:1138
 #: src/Process/Install/Install.php:516
 msgid "Email:"
 msgstr ""
 
-#: src/Core/Backend/Filter/FilterComments.php:37 src/Core/Backend/Page.php:1504
-#: src/Process/Backend/Comment.php:352 src/Process/Backend/Post.php:1251
+#: src/Core/Backend/Filter/FilterComments.php:37 src/Core/Backend/Page.php:1499
+#: src/Process/Backend/Comment.php:352 src/Process/Backend/Post.php:1263
 msgid "Web site:"
 msgstr ""
 
 #: src/Core/Backend/Filter/FilterComments.php:58
 #: src/Core/Backend/Filter/FilterPosts.php:90
-#: src/Core/Backend/ModulesList.php:1130 src/Core/Backend/Page.php:1546
+#: src/Core/Backend/ModulesList.php:1129 src/Core/Backend/Page.php:1542
 #: src/Process/Backend/Comment.php:325
 msgid "Author:"
 msgstr ""
@@ -763,7 +780,7 @@ msgid "Type:"
 msgstr ""
 
 #: src/Core/Backend/Filter/FilterComments.php:73
-#: src/Process/Backend/Post.php:1261 src/Process/Backend/Post.php:1264
+#: src/Process/Backend/Post.php:1273 src/Process/Backend/Post.php:1276
 msgid "Comment"
 msgstr ""
 
@@ -772,7 +789,7 @@ msgid "Trackback"
 msgstr ""
 
 #: src/Core/Backend/Filter/FilterComments.php:109
-#: src/Core/Backend/Page.php:1506 src/Process/Backend/Comment.php:300
+#: src/Core/Backend/Page.php:1501 src/Process/Backend/Comment.php:300
 msgid "IP address:"
 msgstr ""
 
@@ -885,7 +902,7 @@ msgstr ""
 msgid "Display options"
 msgstr ""
 
-#: src/Core/Backend/Filter/Filters.php:498 src/Core/Backend/Page.php:1757
+#: src/Core/Backend/Filter/Filters.php:498 src/Core/Backend/Page.php:1753
 msgid "Show filters and display options"
 msgstr ""
 
@@ -894,7 +911,7 @@ msgid "Apply filters and display options"
 msgstr ""
 
 #: src/Core/Backend/Filter/FiltersLibrary.php:93
-#: src/Core/Backend/MediaPage.php:476 src/Core/Backend/Page.php:573
+#: src/Core/Backend/MediaPage.php:476 src/Core/Backend/Page.php:572
 msgid "Search:"
 msgstr ""
 
@@ -916,7 +933,7 @@ msgid "No blog matches the filter"
 msgstr ""
 
 #: src/Core/Backend/Listing/ListingBlogs.php:91
-#: src/Core/Backend/ModulesList.php:2010 src/Core/Backend/UserPref.php:92
+#: src/Core/Backend/ModulesList.php:2012 src/Core/Backend/UserPref.php:92
 #: src/Process/Backend/LinkPopup.php:102
 #: src/Process/Backend/UsersActions.php:428
 msgid "URL"
@@ -938,7 +955,7 @@ msgstr[1] ""
 #: src/Core/Backend/Listing/ListingComments.php:187
 #: src/Core/Backend/Listing/ListingPosts.php:212
 #: src/Core/Backend/Listing/ListingUsers.php:165
-#: src/Process/Backend/Post.php:1544
+#: src/Process/Backend/Post.php:1556
 msgid "Legend: "
 msgstr ""
 
@@ -958,7 +975,7 @@ msgid "Switch to blog %s"
 msgstr ""
 
 #: src/Core/Backend/Listing/ListingComments.php:58
-#: src/Process/Backend/Comment.php:168 src/Process/Backend/Post.php:1166
+#: src/Process/Backend/Comment.php:168 src/Process/Backend/Post.php:1178
 msgid "No comments"
 msgstr ""
 
@@ -1009,7 +1026,7 @@ msgstr ""
 
 #: src/Core/Backend/Listing/ListingComments.php:254
 #: src/Core/Backend/Listing/ListingComments.php:257
-#: src/Process/Backend/Post.php:1501 src/Process/Backend/Post.php:1530
+#: src/Process/Backend/Post.php:1513 src/Process/Backend/Post.php:1542
 msgid "Edit"
 msgstr ""
 
@@ -1040,7 +1057,7 @@ msgstr ""
 
 #: src/Core/Backend/Listing/ListingMedia.php:142
 #: src/Core/Backend/ModulesList.php:859 src/Core/Backend/UserPref.php:374
-#: src/Process/Backend/Category.php:296 src/Process/Upgrade/Plugins.php:503
+#: src/Process/Backend/Category.php:296 src/Process/Upgrade/Plugins.php:502
 msgid "Name"
 msgstr ""
 
@@ -1089,8 +1106,8 @@ msgstr ""
 #: src/Core/Backend/Listing/ListingPosts.php:113
 #: src/Core/Backend/Listing/ListingPosts.php:116
 #: src/Core/Backend/Listing/ListingPosts.php:117
-#: src/Core/Backend/UserPref.php:59 src/Process/Backend/Post.php:1299
-#: src/Process/Backend/Post.php:1347
+#: src/Core/Backend/UserPref.php:59 src/Process/Backend/Post.php:1311
+#: src/Process/Backend/Post.php:1359
 msgid "Trackbacks"
 msgstr ""
 
@@ -1224,34 +1241,34 @@ msgstr ""
 msgid "Plugins"
 msgstr ""
 
-#: src/Core/Backend/Menus.php:223 src/Core/Backend/ModulesList.php:1550
+#: src/Core/Backend/Menus.php:223 src/Core/Backend/ModulesList.php:1548
 #: src/Core/Upgrade/PluginsList.php:163 src/Core/Upgrade/Utility.php:394
 #: src/Process/Upgrade/Upgrade.php:60 src/Process/Upgrade/Upgrade.php:85
 #: src/Process/Upgrade/Upgrade.php:324
 msgid "Update"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:204 src/Core/Upgrade/PluginsList.php:69
+#: src/Core/Backend/ModulesList.php:205 src/Core/Upgrade/PluginsList.php:69
 msgid "other"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:428
+#: src/Core/Backend/ModulesList.php:429
 msgid "Search in repository:"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:429 src/Core/Backend/Page.php:577
+#: src/Core/Backend/ModulesList.php:430 src/Core/Backend/Page.php:576
 msgid "OK"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:431
+#: src/Core/Backend/ModulesList.php:432
 msgid "Reset search"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:435
+#: src/Core/Backend/ModulesList.php:436
 msgid "Search is allowed on multiple terms longer than 2 chars, terms must be separated by space."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:441
+#: src/Core/Backend/ModulesList.php:442
 #, php-format
 msgid "Found one result for search \"%2$s\":"
 msgid_plural "Found %1$d results for search \"%2$s\":"
@@ -1285,17 +1302,17 @@ msgstr ""
 msgid "Version"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:882 src/Process/Upgrade/Plugins.php:507
+#: src/Core/Backend/ModulesList.php:882 src/Process/Upgrade/Plugins.php:506
 msgid "Current version"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:889 src/Core/Backend/ModulesList.php:1150
-#: src/Core/Backend/Page.php:1547 src/Core/Backend/ThemesList.php:293
+#: src/Core/Backend/ModulesList.php:889 src/Core/Backend/ModulesList.php:1149
+#: src/Core/Backend/Page.php:1543 src/Core/Backend/ThemesList.php:293
 #: src/Core/Backend/ThemesList.php:373
 msgid "Details"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:896 src/Process/Upgrade/Plugins.php:519
+#: src/Core/Backend/ModulesList.php:896 src/Process/Upgrade/Plugins.php:518
 msgid "Repository"
 msgstr ""
 
@@ -1304,27 +1321,27 @@ msgstr ""
 msgid "Action"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:988 src/Process/Upgrade/Plugins.php:452
+#: src/Core/Backend/ModulesList.php:988 src/Process/Upgrade/Plugins.php:451
 #, php-format
 msgid " (%s)"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1051
+#: src/Core/Backend/ModulesList.php:1052
 #, php-format
 msgid "This module cannot be disabled nor deleted, since the following modules are also enabled : %s."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1066
+#: src/Core/Backend/ModulesList.php:1067
 msgid "This module cannot be enabled, because of the following reasons :"
 msgstr ""
 
 #: src/Core/Backend/ModulesList.php:1086 src/Core/Backend/ThemesList.php:280
-#: src/Process/Upgrade/Plugins.php:472
+#: src/Process/Upgrade/Plugins.php:471
 msgid "Official repository"
 msgstr ""
 
 #: src/Core/Backend/ModulesList.php:1086 src/Core/Backend/ModulesList.php:1207
-#: src/Core/Backend/ThemesList.php:280 src/Process/Upgrade/Plugins.php:472
+#: src/Core/Backend/ThemesList.php:280 src/Process/Upgrade/Plugins.php:471
 msgid "Third-party repository"
 msgstr ""
 
@@ -1332,24 +1349,24 @@ msgstr ""
 msgid "Plugin from official distribution"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1096
+#: src/Core/Backend/ModulesList.php:1095
 msgid "Plugin in development"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1140
+#: src/Core/Backend/ModulesList.php:1139
 msgid "Release date:"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1159 src/Core/Backend/Page.php:1548
+#: src/Core/Backend/ModulesList.php:1158 src/Core/Backend/Page.php:1544
 #: src/Core/Backend/ThemesList.php:303
 msgid "Support"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1216 src/Core/Backend/Page.php:1550
+#: src/Core/Backend/ModulesList.php:1216 src/Core/Backend/Page.php:1546
 msgid "Section:"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1224 src/Core/Backend/Page.php:1551
+#: src/Core/Backend/ModulesList.php:1224 src/Core/Backend/Page.php:1547
 msgid "Tags:"
 msgstr ""
 
@@ -1365,59 +1382,59 @@ msgstr ""
 msgid "Configure plugin"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1363
+#: src/Core/Backend/ModulesList.php:1362
 msgid "Plugin settings (in blog parameters)"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1379
+#: src/Core/Backend/ModulesList.php:1377
 msgid "Plugin settings (in user preferences)"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1393 src/Core/Backend/ModulesList.php:1407
+#: src/Core/Backend/ModulesList.php:1390 src/Core/Backend/ModulesList.php:1403
 msgid "Plugin settings"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1423
+#: src/Core/Backend/ModulesList.php:1418
 msgid "Plugin main page"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1474 src/Core/Upgrade/PluginsList.php:117
+#: src/Core/Backend/ModulesList.php:1470 src/Core/Upgrade/PluginsList.php:117
 msgid "Activate"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1496 src/Core/Upgrade/PluginsList.php:128
+#: src/Core/Backend/ModulesList.php:1493 src/Core/Upgrade/PluginsList.php:128
 msgid "Deactivate"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1531
+#: src/Core/Backend/ModulesList.php:1529
 msgid "Clone"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1541 src/Core/Upgrade/PluginsList.php:154
+#: src/Core/Backend/ModulesList.php:1539 src/Core/Upgrade/PluginsList.php:154
 msgid "Install"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1592 src/Core/Upgrade/PluginsList.php:193
+#: src/Core/Backend/ModulesList.php:1590 src/Core/Upgrade/PluginsList.php:193
 msgid "Activate selected plugins"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1593 src/Core/Upgrade/PluginsList.php:194
+#: src/Core/Backend/ModulesList.php:1591 src/Core/Upgrade/PluginsList.php:194
 msgid "Activate all plugins from this list"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1603 src/Core/Upgrade/PluginsList.php:204
+#: src/Core/Backend/ModulesList.php:1601 src/Core/Upgrade/PluginsList.php:204
 msgid "Deactivate selected plugins"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1604 src/Core/Upgrade/PluginsList.php:205
+#: src/Core/Backend/ModulesList.php:1602 src/Core/Upgrade/PluginsList.php:205
 msgid "Deactivate all plugins from this list"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1614 src/Core/Upgrade/PluginsList.php:215
+#: src/Core/Backend/ModulesList.php:1612 src/Core/Upgrade/PluginsList.php:215
 msgid "Update selected plugins"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1615 src/Core/Upgrade/PluginsList.php:216
+#: src/Core/Backend/ModulesList.php:1613 src/Core/Upgrade/PluginsList.php:216
 msgid "Update all plugins from this list"
 msgstr ""
 
@@ -1475,91 +1492,91 @@ msgid_plural "Plugins have been successfully updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Core/Backend/ModulesList.php:1899 src/Core/Backend/ThemesList.php:859
+#: src/Core/Backend/ModulesList.php:1901 src/Core/Backend/ThemesList.php:859
 #: src/Core/Upgrade/PluginsList.php:442 src/Process/Backend/Langs.php:196
 #: src/Process/Upgrade/Langs.php:234
 msgid "Unable to move uploaded file."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1911 src/Core/Backend/ThemesList.php:871
+#: src/Core/Backend/ModulesList.php:1913 src/Core/Backend/ThemesList.php:871
 msgid "Upload or download error."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1924 src/Core/Upgrade/PluginsList.php:455
+#: src/Core/Backend/ModulesList.php:1926 src/Core/Upgrade/PluginsList.php:455
 msgid "The plugin has been successfully updated."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1925 src/Core/Upgrade/PluginsList.php:456
+#: src/Core/Backend/ModulesList.php:1927 src/Core/Upgrade/PluginsList.php:456
 msgid "The plugin has been successfully installed."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1951 src/Process/Backend/Langs.php:412
+#: src/Core/Backend/ModulesList.php:1953 src/Process/Backend/Langs.php:412
 msgid "Upload a zip file"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1955 src/Core/Backend/ModulesList.php:2002
+#: src/Core/Backend/ModulesList.php:1957 src/Core/Backend/ModulesList.php:2004
 #: src/Process/Backend/Blog.php:132 src/Process/Backend/BlogPref.php:651
 #: src/Process/Backend/BlogPref.php:1144 src/Process/Backend/Category.php:288
 #: src/Process/Backend/Comment.php:314 src/Process/Backend/Home.php:571
 #: src/Process/Backend/Langs.php:365 src/Process/Backend/Langs.php:415
-#: src/Process/Backend/LinkPopup.php:95 src/Process/Backend/Post.php:1122
-#: src/Process/Backend/Post.php:1218 src/Process/Backend/User.php:396
+#: src/Process/Backend/LinkPopup.php:95 src/Process/Backend/Post.php:1134
+#: src/Process/Backend/Post.php:1230 src/Process/Backend/User.php:396
 #: src/Process/Backend/UsersActions.php:551 src/Process/Install/Install.php:525
 #: src/Process/Install/Wizard.php:399 src/Process/Upgrade/Langs.php:416
 #, php-format
 msgid "Fields preceded by %s are mandatory."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1962
+#: src/Core/Backend/ModulesList.php:1964
 msgid "Zip file path:"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1973 src/Core/Backend/ModulesList.php:2023
+#: src/Core/Backend/ModulesList.php:1975 src/Core/Backend/ModulesList.php:2025
 #: src/Process/Backend/Langs.php:387 src/Process/Backend/Langs.php:436
-#: src/Process/Backend/Post.php:920 src/Process/Backend/User.php:433
+#: src/Process/Backend/Post.php:931 src/Process/Backend/User.php:433
 #: src/Process/Backend/User.php:457 src/Process/Backend/User.php:625
 #: src/Process/Backend/UsersActions.php:558 src/Process/Install/Install.php:547
 #: src/Process/Install/Install.php:559 src/Process/Upgrade/Langs.php:440
 msgid "Password"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1976 src/Core/Backend/ModulesList.php:2026
+#: src/Core/Backend/ModulesList.php:1978 src/Core/Backend/ModulesList.php:2028
 #: src/Process/Backend/BlogDel.php:139 src/Process/Backend/Langs.php:390
 #: src/Process/Backend/Langs.php:440 src/Process/Upgrade/Langs.php:389
 #: src/Process/Upgrade/Langs.php:395 src/Process/Upgrade/Langs.php:444
 msgid "Your password:"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1984 src/Core/Backend/Page.php:1713
+#: src/Core/Backend/ModulesList.php:1986 src/Core/Backend/Page.php:1709
 #: src/Process/Backend/Media.php:887
 msgid "Upload"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:1998
+#: src/Core/Backend/ModulesList.php:2000
 msgid "Download a zip file"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:2012
+#: src/Core/Backend/ModulesList.php:2014
 msgid "Zip file URL:"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:2034
+#: src/Core/Backend/ModulesList.php:2036
 msgid "Download"
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:2090
+#: src/Core/Backend/ModulesList.php:2092
 msgid "Unknown plugin ID."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:2103 src/Core/Backend/ModulesList.php:2111
+#: src/Core/Backend/ModulesList.php:2105 src/Core/Backend/ModulesList.php:2113
 msgid "This plugin has no configuration file."
 msgstr ""
 
-#: src/Core/Backend/ModulesList.php:2198 src/Process/Backend/Blog.php:212
+#: src/Core/Backend/ModulesList.php:2202 src/Process/Backend/Blog.php:212
 #: src/Process/Backend/BlogDel.php:151 src/Process/Backend/BlogPref.php:1322
 #: src/Process/Backend/Category.php:341 src/Process/Backend/Comment.php:382
 #: src/Process/Backend/Media.php:949 src/Process/Backend/MediaItem.php:1486
-#: src/Process/Backend/Post.php:1075 src/Process/Backend/Search.php:216
+#: src/Process/Backend/Post.php:1086 src/Process/Backend/Search.php:216
 #: src/Process/Backend/User.php:643
 #: src/Process/Backend/UserPreferences.php:1202
 #: src/Process/Backend/UserPreferences.php:1619
@@ -1567,8 +1584,8 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
-#: src/Core/Backend/Notices.php:126 src/Core/Backend/Page.php:1507
-#: src/Core/Backend/Page.php:1708 src/Core/Upgrade/Notices.php:50
+#: src/Core/Backend/Notices.php:126 src/Core/Backend/Page.php:1502
+#: src/Core/Backend/Page.php:1704 src/Core/Upgrade/Notices.php:50
 #: src/Process/Backend/Home.php:342
 msgid "Error:"
 msgstr ""
@@ -1584,23 +1601,23 @@ msgid "%H:%M:%S"
 msgstr ""
 
 #: src/Core/Backend/Notices.php:434 src/Core/Backend/Notices.php:479
-#: src/Core/Backend/Notices.php:490 src/Core/Backend/Page.php:1553
-#: src/Process/Backend/Categories.php:414 src/Process/Backend/Post.php:1181
-#: src/Process/Backend/Post.php:1318 src/Process/Backend/PostsPopup.php:151
+#: src/Core/Backend/Notices.php:490 src/Core/Backend/Page.php:1549
+#: src/Process/Backend/Categories.php:414 src/Process/Backend/Post.php:1193
+#: src/Process/Backend/Post.php:1330 src/Process/Backend/PostsPopup.php:151
 msgid "Ok"
 msgstr ""
 
 #: src/Core/Backend/Notices.php:436 src/Core/Backend/Notices.php:481
-#: src/Core/Backend/Notices.php:492 src/Core/Backend/Page.php:1554
+#: src/Core/Backend/Notices.php:492 src/Core/Backend/Page.php:1550
 msgid "Close the notice"
 msgstr ""
 
-#: src/Core/Backend/Page.php:168 src/Process/Backend/User.php:682
+#: src/Core/Backend/Page.php:169 src/Process/Backend/User.php:682
 #: src/Process/Backend/UsersActions.php:528
 msgid "Blog:"
 msgstr ""
 
-#: src/Core/Backend/Page.php:173
+#: src/Core/Backend/Page.php:174
 msgid "Change blog"
 msgstr ""
 
@@ -1608,7 +1625,7 @@ msgstr ""
 msgid "Blogs:"
 msgstr ""
 
-#: src/Core/Backend/Page.php:307 src/Core/Backend/Page.php:718
+#: src/Core/Backend/Page.php:307 src/Core/Backend/Page.php:717
 #: src/Core/Upgrade/Page.php:104
 #, php-format
 msgid "(%1$d notice) %2$s"
@@ -1647,401 +1664,406 @@ msgstr ""
 msgid "Go to site"
 msgstr ""
 
-#: src/Core/Backend/Page.php:494 src/Core/Upgrade/Page.php:266
+#: src/Core/Backend/Page.php:495 src/Core/Upgrade/Page.php:266
 msgid "Hide main menu"
 msgstr ""
 
-#: src/Core/Backend/Page.php:497 src/Core/Upgrade/Page.php:269
+#: src/Core/Backend/Page.php:498 src/Core/Upgrade/Page.php:269
 msgid "Show main menu"
 msgstr ""
 
-#: src/Core/Backend/Page.php:504 src/Core/Backend/Page.php:1490
+#: src/Core/Backend/Page.php:504 src/Core/Backend/Page.php:1485
 msgid "Hide menu"
 msgstr ""
 
-#: src/Core/Backend/Page.php:523
+#: src/Core/Backend/Page.php:522
 msgid "Safe mode"
 msgstr ""
 
-#: src/Core/Backend/Page.php:525
+#: src/Core/Backend/Page.php:524
 msgid "You are in safe mode. All plugins have been temporarily disabled. Remind to log out then log in again normally to get back all functionalities."
 msgstr ""
 
-#: src/Core/Backend/Page.php:586 src/Core/Upgrade/Page.php:296
+#: src/Core/Backend/Page.php:585 src/Core/Upgrade/Page.php:296
 msgid "Main menu"
 msgstr ""
 
-#: src/Core/Backend/Page.php:594 src/Core/Backend/Page.php:647
+#: src/Core/Backend/Page.php:593 src/Core/Backend/Page.php:646
 #: src/Core/Upgrade/Page.php:302 src/Core/Upgrade/Page.php:348
 #, php-format
 msgid "Thank you for using %s."
 msgstr ""
 
-#: src/Core/Backend/Page.php:612 src/Core/Backend/Page.php:616
-#: src/Core/Backend/Page.php:618 src/Core/Backend/Page.php:811
-#: src/Core/Backend/Page.php:813 src/Core/Upgrade/Page.php:313
+#: src/Core/Backend/Page.php:611 src/Core/Backend/Page.php:615
+#: src/Core/Backend/Page.php:617 src/Core/Backend/Page.php:810
+#: src/Core/Backend/Page.php:812 src/Core/Upgrade/Page.php:313
 #: src/Core/Upgrade/Page.php:317 src/Core/Upgrade/Page.php:319
 msgid "Page top"
 msgstr ""
 
-#: src/Core/Backend/Page.php:663 src/Core/Backend/Page.php:666
+#: src/Core/Backend/Page.php:662 src/Core/Backend/Page.php:665
 #: src/Core/Upgrade/Page.php:364 src/Core/Upgrade/Page.php:367
 msgid "Dotclear logo"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1025 src/Core/Backend/Page.php:1028
+#: src/Core/Backend/Page.php:1024 src/Core/Backend/Page.php:1027
 #: src/Core/Upgrade/Page.php:405 src/Core/Upgrade/Page.php:408
 msgid "Go to dashboard"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1076 src/Core/Upgrade/Page.php:458
+#: src/Core/Backend/Page.php:1071 src/Core/Upgrade/Page.php:458
 msgid "Breadcrumb"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1341 src/Core/Upgrade/Page.php:533
+#: src/Core/Backend/Page.php:1336 src/Core/Upgrade/Page.php:533
 msgid "Help about this page"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1351 src/Core/Upgrade/Page.php:542
+#: src/Core/Backend/Page.php:1346 src/Core/Upgrade/Page.php:542
 #, php-format
 msgid "See also %s"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1354 src/Core/Upgrade/Page.php:545
+#: src/Core/Backend/Page.php:1349 src/Core/Upgrade/Page.php:545
 msgid "the global help"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1484
+#: src/Core/Backend/Page.php:1479
 msgid "uncover"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1488
+#: src/Core/Backend/Page.php:1483
 msgid "hide"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1491
+#: src/Core/Backend/Page.php:1486
 msgid "Show menu"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1497
+#: src/Core/Backend/Page.php:1492
 msgid "Need help?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1498
+#: src/Core/Backend/Page.php:1493
 msgid "new window"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1499
+#: src/Core/Backend/Page.php:1494
 msgid "Hide"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1500
+#: src/Core/Backend/Page.php:1495
 msgid "Select:"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1501
+#: src/Core/Backend/Page.php:1496
 msgid "No selection"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1502
+#: src/Core/Backend/Page.php:1497
 msgid "Select all"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1503
+#: src/Core/Backend/Page.php:1498
 msgid "Invert selection"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1508 src/Process/Backend/Post.php:557
-#: src/Process/Backend/Post.php:718
+#: src/Core/Backend/Page.php:1503 src/Process/Backend/Post.php:559
+#: src/Process/Backend/Post.php:729
 msgid "Entry has been successfully created."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1509
+#: src/Core/Backend/Page.php:1504
 msgid "Edit entry"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1510
+#: src/Core/Backend/Page.php:1505
 msgid "view entry"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1511
+#: src/Core/Backend/Page.php:1506
 #, php-format
 msgid "Are you sure you want to delete selected entries (%s)?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1512
+#: src/Core/Backend/Page.php:1507
 #, php-format
 msgid "Are you sure you want to delete selected medias (%d)?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1513
+#: src/Core/Backend/Page.php:1508
 #, php-format
 msgid "Are you sure you want to delete selected categories (%s)?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1514
+#: src/Core/Backend/Page.php:1509
 msgid "Are you sure you want to delete this entry?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1515
+#: src/Core/Backend/Page.php:1510
 msgid "Click here to unlock the field"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1516
+#: src/Core/Backend/Page.php:1511
 msgid "Are you sure you want to delete all spams?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1517
+#: src/Core/Backend/Page.php:1512
 #, php-format
 msgid "Are you sure you want to delete selected comments (%s)?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1518
+#: src/Core/Backend/Page.php:1513
 msgid "Are you sure you want to delete this comment?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1519
+#: src/Core/Backend/Page.php:1514
 msgid "Users with posts cannot be deleted."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1520
+#: src/Core/Backend/Page.php:1515
 #, php-format
 msgid "Are you sure you want to delete selected users (%s)?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1521
+#: src/Core/Backend/Page.php:1516
 #, php-format
 msgid "Are you sure you want to delete selected blogs (%s)?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1522
+#: src/Core/Backend/Page.php:1517
 #, php-format
 msgid "Are you sure you want to delete category \"%s\"?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1523
+#: src/Core/Backend/Page.php:1518
 msgid "Are you sure you want to reorder all categories?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1524
+#: src/Core/Backend/Page.php:1519
 #, php-format
 msgid "Are you sure you want to remove media \"%s\"?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1525
+#: src/Core/Backend/Page.php:1520
 #, php-format
 msgid "Are you sure you want to remove directory \"%s\"?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1526
+#: src/Core/Backend/Page.php:1521
 msgid "Are you sure you want to extract archive in current directory?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1527
+#: src/Core/Backend/Page.php:1522
 #, php-format
 msgid "Are you sure you want to remove attachment \"%s\"?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1528
+#: src/Core/Backend/Page.php:1523
 #, php-format
 msgid "Are you sure you want to delete \"%s\" language?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1529
+#: src/Core/Backend/Page.php:1524
 #, php-format
 msgid "Are you sure you want to delete \"%s\" plugin?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1530
+#: src/Core/Backend/Page.php:1525
 msgid "Are you sure you want to delete selected plugins?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1531
+#: src/Core/Backend/Page.php:1526
 msgid "Use this theme"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1532
+#: src/Core/Backend/Page.php:1527
 msgid "Remove this theme"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1533
+#: src/Core/Backend/Page.php:1528
 #, php-format
 msgid "Are you sure you want to delete \"%s\" theme?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1534
+#: src/Core/Backend/Page.php:1529
 msgid "Are you sure you want to delete selected themes?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1535
+#: src/Core/Backend/Page.php:1530
 msgid "Are you sure you want to delete this backup?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1536
+#: src/Core/Backend/Page.php:1531
 msgid "Are you sure you want to revert to this backup?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1537
+#: src/Core/Backend/Page.php:1532
 msgid "Zip file content"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1538
+#: src/Core/Backend/Page.php:1533
 msgid "HTML markup validator"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1539
+#: src/Core/Backend/Page.php:1534
 msgid "HTML content is valid."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1540
+#: src/Core/Backend/Page.php:1535
 msgid "There are HTML markup errors."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1541
+#: src/Core/Backend/Page.php:1536
 msgid "Attention: an audit of a content not yet registered."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1542
+#: src/Core/Backend/Page.php:1537
 msgid "You have unsaved changes. Switch post format will loose these changes. Proceed anyway?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1543
+#: src/Core/Backend/Page.php:1538
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1544
+#: src/Core/Backend/Page.php:1539
+#, php-format
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr ""
+
+#: src/Core/Backend/Page.php:1540
 msgid "Loading enhanced uploader, please wait."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1549
+#: src/Core/Backend/Page.php:1545
 msgid "Help:"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1556
+#: src/Core/Backend/Page.php:1552
 msgid "Show password"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1557
+#: src/Core/Backend/Page.php:1553
 msgid "Hide password"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1559
+#: src/Core/Backend/Page.php:1555
 msgid "Reset to now"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1560
+#: src/Core/Backend/Page.php:1556
 msgid "The publication date has changed. Reset the base name of the entry URL?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1561
+#: src/Core/Backend/Page.php:1557
 msgid "The publication title has changed. Reset the base name of the entry URL?"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1563
+#: src/Core/Backend/Page.php:1559
 msgid "An ad blocker has been detected on this Dotclear dashboard (Ghostery, Adblock plus, uBlock origin, …) and it may interfere with some features. In this case you should disable it. Note that this detection may be disabled in your preferences."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1567
+#: src/Core/Backend/Page.php:1563
 msgid "Dotclear update available"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1623
+#: src/Core/Backend/Page.php:1619
 msgid "You have unsaved changes."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1624
+#: src/Core/Backend/Page.php:1620
 msgid "your battery charge seems low (%d%) and you have unsaved changes, you should save them."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1655
+#: src/Core/Backend/Page.php:1651
 msgid "Use my passkey"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1656
+#: src/Core/Backend/Page.php:1652
 msgid "You can also use your passkey instead."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1657
+#: src/Core/Backend/Page.php:1653
 msgid "Passkey verified, password is not needed."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1658 src/Process/Backend/Auth.php:518
+#: src/Core/Backend/Page.php:1654 src/Process/Backend/Auth.php:518
 msgid "Failed to authenticate with passkey."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1659 src/Process/Backend/Auth.php:519
+#: src/Core/Backend/Page.php:1655 src/Process/Backend/Auth.php:519
 msgid "Passkey authentication was cancelled or has timed out."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1698
+#: src/Core/Backend/Page.php:1694
 msgid "Temporarily activate enhanced uploader"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1699
+#: src/Core/Backend/Page.php:1695
 msgid "Temporarily disable enhanced uploader"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1704
+#: src/Core/Backend/Page.php:1700
 msgid "Limit exceeded."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1705
+#: src/Core/Backend/Page.php:1701
 msgid "File size exceeds allowed limit."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1706
+#: src/Core/Backend/Page.php:1702
 msgid "Canceled."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1707
+#: src/Core/Backend/Page.php:1703
 msgid "HTTP Error:"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1709 src/Process/Backend/Media.php:830
+#: src/Core/Backend/Page.php:1705 src/Process/Backend/Media.php:830
 msgid "Choose file"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1710 src/Process/Backend/Media.php:836
+#: src/Core/Backend/Page.php:1706 src/Process/Backend/Media.php:836
 msgid "Choose files"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1711 src/Process/Backend/LinkPopup.php:125
+#: src/Core/Backend/Page.php:1707 src/Process/Backend/LinkPopup.php:125
 #: src/Process/Backend/Media.php:360 src/Process/Backend/MediaItem.php:629
-#: src/Process/Backend/MediaItem.php:884 src/Process/Backend/Post.php:1081
+#: src/Process/Backend/MediaItem.php:884 src/Process/Backend/Post.php:1092
 #: src/Process/Backend/PostMedia.php:136
 msgid "Cancel"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1712
+#: src/Core/Backend/Page.php:1708
 msgid "Clean"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1714
+#: src/Core/Backend/Page.php:1710
 msgid "Send"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1715
+#: src/Core/Backend/Page.php:1711
 msgid "File successfully uploaded."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1716
+#: src/Core/Backend/Page.php:1712
 msgid "No file in queue."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1717
+#: src/Core/Backend/Page.php:1713
 msgid "1 file in queue."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1718
+#: src/Core/Backend/Page.php:1714
 #, php-format
 msgid "%d files in queue."
 msgstr ""
 
-#: src/Core/Backend/Page.php:1719
+#: src/Core/Backend/Page.php:1715
 msgid "Queue error:"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1758
+#: src/Core/Backend/Page.php:1754
 msgid "Cancel filters and display options"
 msgstr ""
 
@@ -2253,120 +2275,124 @@ msgstr ""
 msgid "results per page"
 msgstr ""
 
-#: src/Core/Blog.php:751
+#: src/Core/Blog.php:753
 msgid "You are not allowed to add categories."
 msgstr ""
 
-#: src/Core/Blog.php:798
+#: src/Core/Blog.php:800
 msgid "You are not allowed to update categories."
 msgstr ""
 
-#: src/Core/Blog.php:859
+#: src/Core/Blog.php:861
 msgid "You are not allowed to delete categories."
 msgstr ""
 
-#: src/Core/Blog.php:872
+#: src/Core/Blog.php:874
 msgid "This category is not empty."
 msgstr ""
 
-#: src/Core/Blog.php:885
+#: src/Core/Blog.php:887
 msgid "You are not allowed to reset categories order."
 msgstr ""
 
-#: src/Core/Blog.php:954
+#: src/Core/Blog.php:956
 msgid "Empty category URL."
 msgstr ""
 
-#: src/Core/Blog.php:972
+#: src/Core/Blog.php:974
 msgid "You must provide a category title."
 msgstr ""
 
-#: src/Core/Blog.php:984
+#: src/Core/Blog.php:986
 msgid "You must provide a category URL."
 msgstr ""
 
-#: src/Core/Blog.php:1521
+#: src/Core/Blog.php:1528
 msgid "You are not allowed to create an entry."
 msgstr ""
 
-#: src/Core/Blog.php:1590
+#: src/Core/Blog.php:1597
 msgid "You are not allowed to update entries."
 msgstr ""
 
-#: src/Core/Blog.php:1594 src/Core/Blog.php:1842
+#: src/Core/Blog.php:1601 src/Core/Blog.php:1884
 msgid "No such entry ID."
 msgstr ""
 
-#: src/Core/Blog.php:1633
+#: src/Core/Blog.php:1640
 msgid "You are not allowed to edit this entry."
 msgstr ""
 
-#: src/Core/Blog.php:1661 src/Core/Blog.php:1695 src/Core/Meta.php:142
+#: src/Core/Blog.php:1668 src/Core/Blog.php:1702 src/Core/Meta.php:142
 #: src/Core/Meta.php:159
 msgid "You are not allowed to change this entry status."
 msgstr ""
 
-#: src/Core/Blog.php:1734 src/Core/Blog.php:1772
+#: src/Core/Blog.php:1741 src/Core/Blog.php:1779
 msgid "You are not allowed to change this entry category."
 msgstr ""
 
-#: src/Core/Blog.php:1805
+#: src/Core/Blog.php:1812
 msgid "You are not allowed to change entries category."
 msgstr ""
 
-#: src/Core/Blog.php:1836
+#: src/Core/Blog.php:1838
+msgid "You are not allowed to convert entries."
+msgstr ""
+
+#: src/Core/Blog.php:1878
 msgid "You are not allowed to delete entries."
 msgstr ""
 
-#: src/Core/Blog.php:2110
+#: src/Core/Blog.php:2152
 msgid "No entry title"
 msgstr ""
 
-#: src/Core/Blog.php:2114 src/Core/Blog.php:2129
+#: src/Core/Blog.php:2156 src/Core/Blog.php:2171
 msgid "No entry content"
 msgstr ""
 
-#: src/Core/Blog.php:2189
+#: src/Core/Blog.php:2231
 msgid "Notes"
 msgstr ""
 
-#: src/Core/Blog.php:2191
+#: src/Core/Blog.php:2233
 msgid "Note"
 msgstr ""
 
-#: src/Core/Blog.php:2328
+#: src/Core/Blog.php:2370
 msgid "Empty entry URL"
 msgstr ""
 
-#: src/Core/Blog.php:2706
+#: src/Core/Blog.php:2748
 msgid "You are not allowed to update comments."
 msgstr ""
 
-#: src/Core/Blog.php:2710 src/Core/Blog.php:2716 src/Core/Blog.php:2833
+#: src/Core/Blog.php:2752 src/Core/Blog.php:2758 src/Core/Blog.php:2875
 msgid "No such comment ID."
 msgstr ""
 
-#: src/Core/Blog.php:2723
+#: src/Core/Blog.php:2765
 msgid "You are not allowed to update this comment."
 msgstr ""
 
-#: src/Core/Blog.php:2786
+#: src/Core/Blog.php:2828
 msgid "You are not allowed to change this comment's status."
 msgstr ""
 
-#: src/Core/Blog.php:2827 src/Core/Blog.php:2881
+#: src/Core/Blog.php:2869 src/Core/Blog.php:2923
 msgid "You are not allowed to delete comments."
 msgstr ""
 
-#: src/Core/Blog.php:2916
+#: src/Core/Blog.php:2958
 msgid "You must provide a comment."
 msgstr ""
 
-#: src/Core/Blog.php:2920
+#: src/Core/Blog.php:2962
 msgid "You must provide an author name."
 msgstr ""
 
-#: src/Core/Blog.php:2924
+#: src/Core/Blog.php:2966
 msgid "Email address is not valid."
 msgstr ""
 
@@ -2511,36 +2537,36 @@ msgstr ""
 msgid "No log message."
 msgstr ""
 
-#: src/Core/Media.php:172
+#: src/Core/Media.php:173
 msgid "No blog defined."
 msgstr ""
 
-#: src/Core/Media.php:1243 src/Core/Media.php:1274
+#: src/Core/Media.php:1255 src/Core/Media.php:1286
 msgid "You are not a super administrator."
 msgstr ""
 
-#: src/Core/Media.php:1378 src/Core/Media.php:1474 src/Core/Media.php:1542
-#: src/Core/Media.php:1569 src/Core/Media.php:1600
+#: src/Core/Media.php:1390 src/Core/Media.php:1486 src/Core/Media.php:1556
+#: src/Core/Media.php:1583 src/Core/Media.php:1614
 msgid "Permission denied."
 msgstr ""
 
-#: src/Core/Media.php:1487
+#: src/Core/Media.php:1501
 msgid "You are not the file owner."
 msgstr ""
 
-#: src/Core/Media.php:1502
+#: src/Core/Media.php:1516
 msgid "This file is not allowed."
 msgstr ""
 
-#: src/Core/Media.php:1506
+#: src/Core/Media.php:1520
 msgid "New file already exists."
 msgstr ""
 
-#: src/Core/Media.php:1620
+#: src/Core/Media.php:1634
 msgid "File does not exist in the database."
 msgstr ""
 
-#: src/Core/Media.php:1670
+#: src/Core/Media.php:1684
 #, php-format
 msgid "Extract destination directory %s already exists."
 msgstr ""
@@ -2958,7 +2984,7 @@ msgstr ""
 msgid "File cannot be removed."
 msgstr ""
 
-#: src/Helper/File/Image/ImageTools.php:193
+#: src/Helper/File/Image/ImageTools.php:200
 msgid "Not enough memory to open image."
 msgstr ""
 
@@ -3124,21 +3150,21 @@ msgstr ""
 msgid "Allow user connection using %s application."
 msgstr ""
 
-#: src/Helper/OAuth2/Client/Provider.php:326
+#: src/Helper/OAuth2/Client/Provider.php:328
 msgid "Invalid response state."
 msgstr ""
 
-#: src/Helper/OAuth2/Client/Provider.php:330
+#: src/Helper/OAuth2/Client/Provider.php:332
 msgid "Invalid response code."
 msgstr ""
 
-#: src/Helper/OAuth2/Client/Provider.php:399
-#: src/Helper/OAuth2/Client/Provider.php:478
-#: src/Helper/OAuth2/Client/Provider.php:715
+#: src/Helper/OAuth2/Client/Provider.php:401
+#: src/Helper/OAuth2/Client/Provider.php:480
+#: src/Helper/OAuth2/Client/Provider.php:717
 msgid "Invalid response content."
 msgstr ""
 
-#: src/Helper/OAuth2/Client/Provider.php:578
+#: src/Helper/OAuth2/Client/Provider.php:580
 msgid "Invalid response format."
 msgstr ""
 
@@ -3744,7 +3770,7 @@ msgid "Blog details"
 msgstr ""
 
 #: src/Process/Backend/BlogPref.php:660 src/Process/Backend/BlogPref.php:1153
-#: src/Process/Backend/BlogPref.php:1174 src/Process/Backend/Post.php:965
+#: src/Process/Backend/BlogPref.php:1174 src/Process/Backend/Post.php:976
 msgid "Required field"
 msgstr ""
 
@@ -3773,7 +3799,7 @@ msgstr ""
 msgid "Comments and trackbacks"
 msgstr ""
 
-#: src/Process/Backend/BlogPref.php:737 src/Process/Backend/Post.php:878
+#: src/Process/Backend/BlogPref.php:737 src/Process/Backend/Post.php:889
 msgid "Accept comments"
 msgstr ""
 
@@ -3801,7 +3827,7 @@ msgstr ""
 msgid "Preview of comment before submit is not mandatory"
 msgstr ""
 
-#: src/Process/Backend/BlogPref.php:776 src/Process/Backend/Post.php:895
+#: src/Process/Backend/BlogPref.php:776 src/Process/Backend/Post.php:906
 msgid "Accept trackbacks"
 msgstr ""
 
@@ -4168,7 +4194,7 @@ msgid "Installed themes"
 msgstr ""
 
 #: src/Process/Backend/BlogTheme.php:291 src/Process/Backend/Plugins.php:191
-#: src/Process/Upgrade/Plugins.php:195
+#: src/Process/Upgrade/Plugins.php:196
 msgid "(in normal mode)"
 msgstr ""
 
@@ -4229,7 +4255,7 @@ msgid "Add themes from repository"
 msgstr ""
 
 #: src/Process/Backend/BlogTheme.php:446 src/Process/Backend/Plugins.php:347
-#: src/Process/Upgrade/Plugins.php:338
+#: src/Process/Upgrade/Plugins.php:339
 msgid "Install or upgrade manually"
 msgstr ""
 
@@ -4383,7 +4409,7 @@ msgstr ""
 msgid "Category information"
 msgstr ""
 
-#: src/Process/Backend/Category.php:299 src/Process/Backend/Post.php:1231
+#: src/Process/Backend/Category.php:299 src/Process/Backend/Post.php:1243
 msgid "Name:"
 msgstr ""
 
@@ -4427,7 +4453,7 @@ msgstr ""
 msgid "Entry does not exist."
 msgstr ""
 
-#: src/Process/Backend/Comment.php:129 src/Process/Backend/Post.php:726
+#: src/Process/Backend/Comment.php:129 src/Process/Backend/Post.php:737
 msgid "Comment has been successfully created."
 msgstr ""
 
@@ -4508,7 +4534,7 @@ msgstr ""
 msgid "Delete all spams"
 msgstr ""
 
-#: src/Process/Backend/Comments.php:222 src/Process/Backend/Post.php:1177
+#: src/Process/Backend/Comments.php:222 src/Process/Backend/Post.php:1189
 #: src/Process/Backend/Search.php:434
 msgid "Selected comments action:"
 msgstr ""
@@ -4575,13 +4601,13 @@ msgid "There is no writable root directory for the media manager. You should con
 msgstr ""
 
 #: src/Process/Backend/Home.php:367 src/Process/Backend/Plugins.php:139
-#: src/Process/Install/Install.php:572 src/Process/Upgrade/Plugins.php:112
+#: src/Process/Install/Install.php:572 src/Process/Upgrade/Plugins.php:113
 msgid "Following plugins have been installed:"
 msgstr ""
 
 #: src/Process/Backend/Home.php:390 src/Process/Backend/Plugins.php:162
 #: src/Process/Install/Cli.php:441 src/Process/Install/Install.php:580
-#: src/Process/Upgrade/Plugins.php:135
+#: src/Process/Upgrade/Plugins.php:136
 msgid "Following plugins have not been installed:"
 msgstr ""
 
@@ -4593,15 +4619,15 @@ msgstr ""
 msgid "Quick post"
 msgstr ""
 
-#: src/Process/Backend/Home.php:592 src/Process/Backend/Post.php:997
+#: src/Process/Backend/Home.php:592 src/Process/Backend/Post.php:1008
 msgid "Content:"
 msgstr ""
 
-#: src/Process/Backend/Home.php:598 src/Process/Backend/Post.php:994
+#: src/Process/Backend/Home.php:598 src/Process/Backend/Post.php:1005
 msgid "Content"
 msgstr ""
 
-#: src/Process/Backend/Home.php:609 src/Process/Backend/Post.php:845
+#: src/Process/Backend/Home.php:609 src/Process/Backend/Post.php:856
 msgid "Add a new category"
 msgstr ""
 
@@ -5308,36 +5334,36 @@ msgstr ""
 msgid "The following plugins have been disabled :"
 msgstr ""
 
-#: src/Process/Backend/Plugins.php:190 src/Process/Upgrade/Plugins.php:195
+#: src/Process/Backend/Plugins.php:190 src/Process/Upgrade/Plugins.php:196
 msgid "Activated plugins"
 msgstr ""
 
 #: src/Process/Backend/Plugins.php:190 src/Process/Backend/Plugins.php:237
-#: src/Process/Upgrade/Plugins.php:239
+#: src/Process/Upgrade/Plugins.php:240
 msgid "Installed plugins"
 msgstr ""
 
-#: src/Process/Backend/Plugins.php:195 src/Process/Upgrade/Plugins.php:199
+#: src/Process/Backend/Plugins.php:195 src/Process/Upgrade/Plugins.php:200
 msgid "You can configure and manage installed plugins from this list."
 msgstr ""
 
-#: src/Process/Backend/Plugins.php:217 src/Process/Upgrade/Plugins.php:220
+#: src/Process/Backend/Plugins.php:217 src/Process/Upgrade/Plugins.php:221
 msgid "Deactivated plugins"
 msgstr ""
 
-#: src/Process/Backend/Plugins.php:221 src/Process/Upgrade/Plugins.php:224
+#: src/Process/Backend/Plugins.php:221 src/Process/Upgrade/Plugins.php:225
 msgid "Deactivated plugins are installed but not usable. You can activate them from here."
 msgstr ""
 
-#: src/Process/Backend/Plugins.php:248 src/Process/Upgrade/Plugins.php:155
+#: src/Process/Backend/Plugins.php:248 src/Process/Upgrade/Plugins.php:156
 msgid "Manual checking of plugins update done successfully."
 msgstr ""
 
-#: src/Process/Backend/Plugins.php:265 src/Process/Upgrade/Plugins.php:250
+#: src/Process/Backend/Plugins.php:265 src/Process/Upgrade/Plugins.php:251
 msgid "No updates available for plugins."
 msgstr ""
 
-#: src/Process/Backend/Plugins.php:268 src/Process/Upgrade/Plugins.php:253
+#: src/Process/Backend/Plugins.php:268 src/Process/Upgrade/Plugins.php:254
 #, php-format
 msgid "There is one plugin update available:"
 msgid_plural "There are %s plugin updates available:"
@@ -5345,37 +5371,37 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/Process/Backend/Plugins.php:284 src/Process/Backend/Plugins.php:340
-#: src/Process/Upgrade/Plugins.php:269 src/Process/Upgrade/Plugins.php:330
+#: src/Process/Upgrade/Plugins.php:270 src/Process/Upgrade/Plugins.php:331
 #, php-format
 msgid "Visit %s plugins repository."
 msgstr ""
 
 #: src/Process/Backend/Plugins.php:290 src/Process/Backend/Plugins.php:293
-#: src/Process/Upgrade/Plugins.php:275 src/Process/Upgrade/Plugins.php:278
+#: src/Process/Upgrade/Plugins.php:276 src/Process/Upgrade/Plugins.php:279
 msgid "Update plugins"
 msgstr ""
 
-#: src/Process/Backend/Plugins.php:302 src/Process/Upgrade/Plugins.php:287
+#: src/Process/Backend/Plugins.php:302 src/Process/Upgrade/Plugins.php:288
 msgid "Force checking update of plugins"
 msgstr ""
 
-#: src/Process/Backend/Plugins.php:320 src/Process/Upgrade/Plugins.php:310
+#: src/Process/Backend/Plugins.php:320 src/Process/Upgrade/Plugins.php:311
 msgid "Add plugins"
 msgstr ""
 
-#: src/Process/Backend/Plugins.php:323 src/Process/Upgrade/Plugins.php:313
+#: src/Process/Backend/Plugins.php:323 src/Process/Upgrade/Plugins.php:314
 msgid "Add plugins from repository"
 msgstr ""
 
-#: src/Process/Backend/Plugins.php:350 src/Process/Upgrade/Plugins.php:341
+#: src/Process/Backend/Plugins.php:350 src/Process/Upgrade/Plugins.php:342
 msgid "Add plugins from a package"
 msgstr ""
 
-#: src/Process/Backend/Plugins.php:353 src/Process/Upgrade/Plugins.php:344
+#: src/Process/Backend/Plugins.php:353 src/Process/Upgrade/Plugins.php:345
 msgid "You can install plugins by uploading or downloading zip files."
 msgstr ""
 
-#: src/Process/Backend/Plugins.php:369 src/Process/Upgrade/Plugins.php:357
+#: src/Process/Backend/Plugins.php:369 src/Process/Upgrade/Plugins.php:358
 msgid "Some functions are disabled, please give write access to your plugins directory to enable them."
 msgstr ""
 
@@ -5383,177 +5409,173 @@ msgstr ""
 msgid "Plugin configuration"
 msgstr ""
 
-#: src/Process/Backend/Post.php:244 src/Process/Backend/Post.php:1093
-#: src/Process/Backend/Post.php:1118
+#: src/Process/Backend/Post.php:246 src/Process/Backend/Post.php:1104
+#: src/Process/Backend/Post.php:1130
 msgid "Edit post"
 msgstr ""
 
-#: src/Process/Backend/Post.php:287
+#: src/Process/Backend/Post.php:289
 msgid "Next post"
 msgstr ""
 
-#: src/Process/Backend/Post.php:303
+#: src/Process/Backend/Post.php:305
 msgid "Previous post"
 msgstr ""
 
-#: src/Process/Backend/Post.php:391 src/Process/Backend/Post.php:730
+#: src/Process/Backend/Post.php:393 src/Process/Backend/Post.php:741
 msgid "All pings sent."
 msgstr ""
 
-#: src/Process/Backend/Post.php:420
+#: src/Process/Backend/Post.php:422
 msgid "Invalid publication date."
 msgstr ""
 
-#: src/Process/Backend/Post.php:537
+#: src/Process/Backend/Post.php:539
 #, php-format
 msgid "The post \"%s\" has been successfully updated."
 msgstr ""
 
-#: src/Process/Backend/Post.php:595
+#: src/Process/Backend/Post.php:603
 msgid "Don't forget to validate your XHTML conversion by saving your post."
 msgstr ""
 
-#: src/Process/Backend/Post.php:716
+#: src/Process/Backend/Post.php:727
 msgid "Entry has been successfully updated."
 msgstr ""
 
-#: src/Process/Backend/Post.php:720
+#: src/Process/Backend/Post.php:731
 msgid "File has been successfully attached."
 msgstr ""
 
-#: src/Process/Backend/Post.php:722 src/Process/Backend/PostMedia.php:111
+#: src/Process/Backend/Post.php:733 src/Process/Backend/PostMedia.php:111
 msgid "Attachment has been successfully removed."
 msgstr ""
 
-#: src/Process/Backend/Post.php:742
+#: src/Process/Backend/Post.php:753
 msgid "Go to this entry on the site"
 msgstr ""
 
-#: src/Process/Backend/Post.php:782
+#: src/Process/Backend/Post.php:793
 msgid "Entry status"
 msgstr ""
 
-#: src/Process/Backend/Post.php:790
+#: src/Process/Backend/Post.php:801
 msgid "Publication date and hour"
 msgstr ""
 
-#: src/Process/Backend/Post.php:799
+#: src/Process/Backend/Post.php:810
 msgid "Entry language"
 msgstr ""
 
-#: src/Process/Backend/Post.php:807
+#: src/Process/Backend/Post.php:818
 msgid "Text formatting"
 msgstr ""
 
-#: src/Process/Backend/Post.php:814
-msgid "Convert to HTML"
-msgstr ""
-
-#: src/Process/Backend/Post.php:822
+#: src/Process/Backend/Post.php:833
 msgid "Filing"
 msgstr ""
 
-#: src/Process/Backend/Post.php:827
+#: src/Process/Backend/Post.php:838
 msgid "Selected entry"
 msgstr ""
 
-#: src/Process/Backend/Post.php:871 src/Process/Backend/User.php:568
+#: src/Process/Backend/Post.php:882 src/Process/Backend/User.php:568
 msgid "Options"
 msgstr ""
 
-#: src/Process/Backend/Post.php:874
+#: src/Process/Backend/Post.php:885
 msgid "Comments and trackbacks list"
 msgstr ""
 
-#: src/Process/Backend/Post.php:887
+#: src/Process/Backend/Post.php:898
 msgid "Warning: Comments are no longer accepted for this entry."
 msgstr ""
 
-#: src/Process/Backend/Post.php:891
+#: src/Process/Backend/Post.php:902
 msgid "Comments are not accepted on this blog so far."
 msgstr ""
 
-#: src/Process/Backend/Post.php:904
+#: src/Process/Backend/Post.php:915
 msgid "Warning: Trackbacks are no longer accepted for this entry."
 msgstr ""
 
-#: src/Process/Backend/Post.php:908
+#: src/Process/Backend/Post.php:919
 msgid "Trackbacks are not accepted on this blog so far."
 msgstr ""
 
-#: src/Process/Backend/Post.php:932
+#: src/Process/Backend/Post.php:943
 msgid "Edit basename"
 msgstr ""
 
-#: src/Process/Backend/Post.php:936
+#: src/Process/Backend/Post.php:947
 msgid "Warning: If you set the URL manually, it may conflict with another entry."
 msgstr ""
 
-#: src/Process/Backend/Post.php:978
+#: src/Process/Backend/Post.php:989
 msgid "Excerpt:"
 msgstr ""
 
-#: src/Process/Backend/Post.php:978
+#: src/Process/Backend/Post.php:989
 msgid "Introduction to the post."
 msgstr ""
 
-#: src/Process/Backend/Post.php:1014
+#: src/Process/Backend/Post.php:1025
 msgid "Personal notes:"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1014
+#: src/Process/Backend/Post.php:1025
 msgid "Unpublished notes."
 msgstr ""
 
-#: src/Process/Backend/Post.php:1068
+#: src/Process/Backend/Post.php:1079
 msgid "Preview"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1199 src/Process/Backend/Post.php:1214
+#: src/Process/Backend/Post.php:1211 src/Process/Backend/Post.php:1226
 msgid "Add a comment"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1303
+#: src/Process/Backend/Post.php:1315
 msgid "No trackback"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1314
+#: src/Process/Backend/Post.php:1326
 msgid "Selected trackbacks action:"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1337
+#: src/Process/Backend/Post.php:1349
 msgid "Previously sent pings"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1363 src/Process/Backend/Post.php:1385
+#: src/Process/Backend/Post.php:1375 src/Process/Backend/Post.php:1397
 msgid "Ping blogs"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1371
+#: src/Process/Backend/Post.php:1383
 msgid "URLs to ping:"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1379
+#: src/Process/Backend/Post.php:1391
 msgid "Excerpt to send:"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1392
+#: src/Process/Backend/Post.php:1404
 msgid "Auto discover ping URLs"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1466
+#: src/Process/Backend/Post.php:1478
 msgid "select this comment"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1466
+#: src/Process/Backend/Post.php:1478
 msgid "select this trackback"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1497
+#: src/Process/Backend/Post.php:1509
 msgid "Edit this comment"
 msgstr ""
 
-#: src/Process/Backend/Post.php:1497
+#: src/Process/Backend/Post.php:1509
 msgid "Edit this trackback"
 msgstr ""
 
@@ -7089,7 +7111,7 @@ msgstr ""
 #: src/Process/Upgrade/Backup.php:56 src/Process/Upgrade/Backup.php:60
 #: src/Process/Upgrade/Backup.php:218 src/Process/Upgrade/Cache.php:73
 #: src/Process/Upgrade/Digests.php:149 src/Process/Upgrade/Home.php:148
-#: src/Process/Upgrade/Langs.php:275 src/Process/Upgrade/Plugins.php:174
+#: src/Process/Upgrade/Langs.php:275 src/Process/Upgrade/Plugins.php:175
 #: src/Process/Upgrade/Replay.php:79 src/Process/Upgrade/Upgrade.php:55
 #: src/Process/Upgrade/Upgrade.php:59 src/Process/Upgrade/Upgrade.php:80
 #: src/Process/Upgrade/Upgrade.php:84 src/Process/Upgrade/Upgrade.php:319
@@ -7351,7 +7373,7 @@ msgstr ""
 msgid "Dotclear digests file \"%s\" is not readable."
 msgstr ""
 
-#: src/Process/Upgrade/Home.php:95 src/Process/Upgrade/Plugins.php:151
+#: src/Process/Upgrade/Home.php:95 src/Process/Upgrade/Plugins.php:152
 msgid "Official plugins repository could not be updated as there is no URL set in configuration."
 msgstr ""
 
@@ -7387,52 +7409,52 @@ msgstr ""
 msgid "Install or upgrade languages from an upload a zip file"
 msgstr ""
 
-#: src/Process/Upgrade/Plugins.php:68
+#: src/Process/Upgrade/Plugins.php:69
 msgid "Some plugins could not be loaded."
 msgstr ""
 
-#: src/Process/Upgrade/Plugins.php:382
+#: src/Process/Upgrade/Plugins.php:383
 msgid "There is no module to check"
 msgstr ""
 
-#: src/Process/Upgrade/Plugins.php:390
+#: src/Process/Upgrade/Plugins.php:391
 msgid "Store version"
 msgstr ""
 
-#: src/Process/Upgrade/Plugins.php:392
+#: src/Process/Upgrade/Plugins.php:393
 msgid "Check stores versions"
 msgstr ""
 
-#: src/Process/Upgrade/Plugins.php:400
+#: src/Process/Upgrade/Plugins.php:401
 msgid "Check lastest stores versions"
 msgstr ""
 
-#: src/Process/Upgrade/Plugins.php:404
+#: src/Process/Upgrade/Plugins.php:405
 #, php-format
 msgid "You can check repositories for modules written explicitly for Dotclear release greater than %s."
 msgstr ""
 
-#: src/Process/Upgrade/Plugins.php:429 src/Process/Upgrade/Plugins.php:482
+#: src/Process/Upgrade/Plugins.php:428 src/Process/Upgrade/Plugins.php:481
 msgid "No version available"
 msgstr ""
 
-#: src/Process/Upgrade/Plugins.php:433
+#: src/Process/Upgrade/Plugins.php:432
 msgid "No update available"
 msgstr ""
 
-#: src/Process/Upgrade/Plugins.php:435
+#: src/Process/Upgrade/Plugins.php:434
 msgid "Newer version available"
 msgstr ""
 
-#: src/Process/Upgrade/Plugins.php:496
+#: src/Process/Upgrade/Plugins.php:495
 msgid "Modules list"
 msgstr ""
 
-#: src/Process/Upgrade/Plugins.php:511
+#: src/Process/Upgrade/Plugins.php:510
 msgid "Latest version"
 msgstr ""
 
-#: src/Process/Upgrade/Plugins.php:515
+#: src/Process/Upgrade/Plugins.php:514
 msgid "Written for Dotclear"
 msgstr ""
 
