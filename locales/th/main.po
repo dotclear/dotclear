@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:08\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:07\n"
 "Last-Translator: \n"
 "Language-Team: Thai\n"
 "Language: th_TH\n"
@@ -213,6 +213,12 @@ msgstr "เปลี่ยนภาษา"
 msgid "Change author"
 msgstr "เปลี่ยนผู้แต่ง"
 
+msgid "Convert"
+msgstr "แปลง"
+
+msgid "Convert to HTML"
+msgstr "แปลงเป็น HTML"
+
 msgid "No entry selected."
 msgstr "ยังไม่ได้เลือกข้อมูลใด"
 
@@ -238,6 +244,10 @@ msgstr[0] "%d รายการดังกล่าวได้ถูกทำ
 msgid "One entry has been successfully deleted."
 msgid_plural "%d entries have been successfully deleted."
 msgstr[0] "%d ข้อมูลได้ถูกลบเรียบร้อยแล้ว"
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "%d ข้อมูลได้ถูกแปลงเป็น HTML แล้ว"
 
 msgid "(No cat)"
 msgstr "(ไม่มีแมว)"
@@ -1174,6 +1184,9 @@ msgstr "คุณมีการเปลี่ยนแปลงที่ยั
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "คำเตือน: การเปลี่ยนแปลงรูปแบบโพสต์จะไม่แปลงเนื้อหาที่มีอยู่เดิม คุณจะต้องปรับใช้รูปแบบใหม่ด้วยตนเอง หากต้องการดำเนินการต่อ กรุณาคลิก"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "คุณแน่ใจหรือไม่ว่าต้องการแปลงรายการที่เลือก (%s) เป็น HTML? การดำเนินการนี้ไม่สามารถย้อนกลับได้"
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "กำลังโหลดอัปโหลดเวอร์ชันปรับปรุง กรุณารอสักครู่"
 
@@ -1455,6 +1468,9 @@ msgstr "คุณไม่สามารถเปลี่ยนประเภ
 
 msgid "You are not allowed to change entries category."
 msgstr "คุณไม่สามารถเปลี่ยนหมวดหมู่ของรายการได้"
+
+msgid "You are not allowed to convert entries."
+msgstr "คุณไม่สามารถแปลงข้อมูลในรายการได้"
 
 msgid "You are not allowed to delete entries."
 msgstr "คุณไม่สามารถลบข้อมูลได้"
@@ -3653,9 +3669,6 @@ msgstr "ภาษาที่ใช้ในการเข้า"
 
 msgid "Text formatting"
 msgstr "การจัดรูปแบบข้อความ"
-
-msgid "Convert to HTML"
-msgstr "แปลงเป็น HTML"
 
 msgid "Filing"
 msgstr "การยื่น"

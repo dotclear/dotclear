@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:08\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:06\n"
 "Last-Translator: \n"
 "Language-Team: Latvian\n"
 "Language: lv_LV\n"
@@ -215,6 +215,12 @@ msgstr "Mainīt VALODU"
 msgid "Change author"
 msgstr "Mainīt autoru"
 
+msgid "Convert"
+msgstr "Konvertēt"
+
+msgid "Convert to HTML"
+msgstr "Konvertēt uz HTML"
+
 msgid "No entry selected."
 msgstr "Nav izvēlēts neviens ieraksts."
 
@@ -250,6 +256,12 @@ msgid_plural "%d entries have been successfully deleted."
 msgstr[0] "%d ieraksti ir veiksmīgi dzēsti."
 msgstr[1] "Viens ieraksts ir veiksmīgi dzēsts."
 msgstr[2] "%d ieraksti ir veiksmīgi dzēsti."
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "Viens ieraksts ir veiksmīgi konvertēts HTML formātā."
+msgstr[1] "Viens ieraksts ir veiksmīgi konvertēts HTML formātā."
+msgstr[2] "%d ieraksti ir veiksmīgi konvertēti HTML formātā."
 
 msgid "(No cat)"
 msgstr "(Nav kaķa)"
@@ -1226,6 +1238,9 @@ msgstr "Jums ir nesaglabātas izmaiņas. Mainot ziņas formātu, šīs izmaiņas
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "Brīdinājums: ziņas formāta maiņa nekonvertēs esošo saturu. Jaunais formāts būs jāpiemēro pašam. Vai tomēr turpināt?"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "Vai esat pārliecināts, ka vēlaties konvertēt atlasītos ierakstus (%s) HTML formātā? Šī darbība ir neatgriezeniska."
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "Notiek uzlabotā augšupielādētāja ielāde. Lūdzu, uzgaidiet."
 
@@ -1519,6 +1534,9 @@ msgstr "Šo ieraksta kategoriju mainīt nav atļauts."
 
 msgid "You are not allowed to change entries category."
 msgstr "Jums nav atļauts mainīt ierakstu kategoriju."
+
+msgid "You are not allowed to convert entries."
+msgstr "Ierakstus nav atļauts pārveidot."
 
 msgid "You are not allowed to delete entries."
 msgstr "Ierakstus dzēst nav atļauts."
@@ -3725,9 +3743,6 @@ msgstr "Ieejas valoda"
 
 msgid "Text formatting"
 msgstr "Teksta formatēšana"
-
-msgid "Convert to HTML"
-msgstr "Konvertēt uz HTML"
 
 msgid "Filing"
 msgstr "Iesniegšana"

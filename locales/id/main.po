@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:08\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:05\n"
 "Last-Translator: \n"
 "Language-Team: Indonesian\n"
 "Language: id_ID\n"
@@ -213,6 +213,12 @@ msgstr "Mengubah bahasa"
 msgid "Change author"
 msgstr "Ubah penulis"
 
+msgid "Convert"
+msgstr "Konversi"
+
+msgid "Convert to HTML"
+msgstr "Konversi ke HTML"
+
 msgid "No entry selected."
 msgstr "Belum ada entri yang dipilih."
 
@@ -238,6 +244,10 @@ msgstr[0] "%d Entri-entri tersebut telah berhasil ditandai sebagai tidak terpili
 msgid "One entry has been successfully deleted."
 msgid_plural "%d entries have been successfully deleted."
 msgstr[0] "%d Entri-entri tersebut telah berhasil dihapus."
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "%d Entri-entri tersebut telah berhasil dikonversi ke HTML."
 
 msgid "(No cat)"
 msgstr "(Tidak ada)"
@@ -1174,6 +1184,9 @@ msgstr "Anda memiliki perubahan yang belum disimpan. Mengganti format posting ak
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "Peringatan: perubahan format posting tidak akan mengubah konten yang sudah ada. Anda harus menerapkan format baru sendiri. Bagaimana cara melanjutkannya?"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "Apakah Anda yakin ingin mengonversi entri yang dipilih (%s) ke HTML? Tindakan ini tidak dapat dibatalkan."
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "Memuat pengunggah yang disempurnakan, harap tunggu."
 
@@ -1455,6 +1468,9 @@ msgstr "Anda tidak diperbolehkan mengubah kategori entri ini."
 
 msgid "You are not allowed to change entries category."
 msgstr "Anda tidak diperbolehkan mengubah kategori entri."
+
+msgid "You are not allowed to convert entries."
+msgstr "Anda tidak diperbolehkan mengubah entri."
 
 msgid "You are not allowed to delete entries."
 msgstr "Anda tidak diperbolehkan menghapus entri."
@@ -3653,9 +3669,6 @@ msgstr "Bahasa yang digunakan"
 
 msgid "Text formatting"
 msgstr "Pemformatan teks"
-
-msgid "Convert to HTML"
-msgstr "Konversi ke HTML"
 
 msgid "Filing"
 msgstr "Pengarsipan"

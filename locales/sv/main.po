@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:08\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:07\n"
 "Last-Translator: \n"
 "Language-Team: Swedish\n"
 "Language: sv_SE\n"
@@ -214,6 +214,12 @@ msgstr "Ändra språk"
 msgid "Change author"
 msgstr "Ändra författare"
 
+msgid "Convert"
+msgstr "Konvertera"
+
+msgid "Convert to HTML"
+msgstr "Konvertera till HTML"
+
 msgid "No entry selected."
 msgstr "Inget val har gjorts."
 
@@ -244,6 +250,11 @@ msgid "One entry has been successfully deleted."
 msgid_plural "%d entries have been successfully deleted."
 msgstr[0] "En post har raderats."
 msgstr[1] "%d posterna har raderats."
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "En post har konverterats till HTML."
+msgstr[1] "%d posterna har konverterats till HTML utan problem."
 
 msgid "(No cat)"
 msgstr "(Ingen katt)"
@@ -1200,6 +1211,9 @@ msgstr "Du har osparade ändringar. Byt postformat kommer att förlora dessa än
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "Varning: Ändring av postformat konverterar inte befintligt innehåll. Du måste själv tillämpa nytt format. Fortsätt ändå?"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "Är du säker på att du vill konvertera de markerade posterna (%s) till HTML? Denna åtgärd går inte att ångra."
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "Laddar förbättrad uppladdare, var god vänta."
 
@@ -1487,6 +1501,9 @@ msgstr "Du får inte ändra denna registreringskategori."
 
 msgid "You are not allowed to change entries category."
 msgstr "Du får inte ändra inläggens kategori."
+
+msgid "You are not allowed to convert entries."
+msgstr "Det är inte tillåtet att konvertera poster."
 
 msgid "You are not allowed to delete entries."
 msgstr "Du får inte radera poster."
@@ -3689,9 +3706,6 @@ msgstr "Postens språk"
 
 msgid "Text formatting"
 msgstr "Textformatering"
-
-msgid "Convert to HTML"
-msgstr "Konvertera till HTML"
 
 msgid "Filing"
 msgstr "Filering"

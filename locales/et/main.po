@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:07\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:05\n"
 "Last-Translator: \n"
 "Language-Team: Estonian\n"
 "Language: et_EE\n"
@@ -214,6 +214,12 @@ msgstr "Keele muutmine"
 msgid "Change author"
 msgstr "Muuda autorit"
 
+msgid "Convert"
+msgstr "Muuda"
+
+msgid "Convert to HTML"
+msgstr "Teisenda HTML-i"
+
 msgid "No entry selected."
 msgstr "Sissekannet pole valitud."
 
@@ -244,6 +250,11 @@ msgid "One entry has been successfully deleted."
 msgid_plural "%d entries have been successfully deleted."
 msgstr[0] "Üks kirje on edukalt kustutatud."
 msgstr[1] "%d kirjed on edukalt kustutatud."
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "Üks kirje on edukalt teisendatud HTML-vormingusse."
+msgstr[1] "%d kirjed on edukalt teisendatud HTML-vormingusse."
 
 msgid "(No cat)"
 msgstr "(No cat)"
@@ -1200,6 +1211,9 @@ msgstr "Teil on salvestamata muudatused. Postituse formaadi vahetamine kaotab ne
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "Hoiatus: postituse formaadi muutmine ei muuda olemasolevat sisu. Te peate uut formaati ise rakendama. Jätkake ikkagi?"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "Kas olete kindel, et soovite valitud kirjed (%s) teisendada HTML-vormingusse? Seda toimingut ei saa tagasi võtta."
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "Laetakse täiustatud üleslaadijat, palun oodake."
 
@@ -1487,6 +1501,9 @@ msgstr "Seda registreerimiskategooriat ei tohi muuta."
 
 msgid "You are not allowed to change entries category."
 msgstr "Sisestuste kategooriat ei tohi muuta."
+
+msgid "You are not allowed to convert entries."
+msgstr "Kirjeid ei tohi teisendada."
 
 msgid "You are not allowed to delete entries."
 msgstr "Kirjeid ei tohi kustutada."
@@ -3689,9 +3706,6 @@ msgstr "Sisestamiskeel"
 
 msgid "Text formatting"
 msgstr "Teksti vormindamine"
-
-msgid "Convert to HTML"
-msgstr "Teisenda HTML-i"
 
 msgid "Filing"
 msgstr "Failide esitamine"
