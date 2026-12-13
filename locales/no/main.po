@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:08\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:06\n"
 "Last-Translator: \n"
 "Language-Team: Norwegian Bokmal\n"
 "Language: nb_NO\n"
@@ -214,6 +214,12 @@ msgstr "Endre språk"
 msgid "Change author"
 msgstr "Endre forfatter"
 
+msgid "Convert"
+msgstr "Konverter"
+
+msgid "Convert to HTML"
+msgstr "Konverter til HTML"
+
 msgid "No entry selected."
 msgstr "Ingen oppføring valgt."
 
@@ -244,6 +250,11 @@ msgid "One entry has been successfully deleted."
 msgid_plural "%d entries have been successfully deleted."
 msgstr[0] "Én oppføring er slettet."
 msgstr[1] "%d Oppføringene er slettet."
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "Én oppføring er nå konvertert til HTML."
+msgstr[1] "%d Oppføringene er nå konvertert til HTML."
 
 msgid "(No cat)"
 msgstr "(Ingen katt)"
@@ -1200,6 +1211,9 @@ msgstr "Du har endringer som ikke er lagret. Hvis du bytter innleggsformat, vil 
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "Advarsel: Endring av innleggsformat vil ikke konvertere eksisterende innhold. Du må bruke det nye formatet selv. Fortsetter du likevel?"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "Er du sikker på at du vil konvertere de valgte oppføringene (%s) til HTML? Denne handlingen kan ikke angres."
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "Laster inn forbedret opplaster, vennligst vent."
 
@@ -1487,6 +1501,9 @@ msgstr "Du har ikke lov til å endre denne oppføringskategorien."
 
 msgid "You are not allowed to change entries category."
 msgstr "Du har ikke lov til å endre oppføringens kategori."
+
+msgid "You are not allowed to convert entries."
+msgstr "Det er ikke tillatt å konvertere oppføringer."
 
 msgid "You are not allowed to delete entries."
 msgstr "Du har ikke lov til å slette oppføringer."
@@ -3689,9 +3706,6 @@ msgstr "Inngangsspråk"
 
 msgid "Text formatting"
 msgstr "Formatering av tekst"
-
-msgid "Convert to HTML"
-msgstr "Konverter til HTML"
 
 msgid "Filing"
 msgstr "Arkivering"

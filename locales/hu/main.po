@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:08\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:05\n"
 "Last-Translator: \n"
 "Language-Team: Hungarian\n"
 "Language: hu_HU\n"
@@ -214,6 +214,12 @@ msgstr "Nyelvváltás"
 msgid "Change author"
 msgstr "Szerző megváltoztatása"
 
+msgid "Convert"
+msgstr "Átalakítás"
+
+msgid "Convert to HTML"
+msgstr "Konvertálás HTML-lé"
+
 msgid "No entry selected."
 msgstr "Nincs kiválasztott bejegyzés."
 
@@ -244,6 +250,11 @@ msgid "One entry has been successfully deleted."
 msgid_plural "%d entries have been successfully deleted."
 msgstr[0] "Egy bejegyzést sikeresen töröltünk."
 msgstr[1] "%d A bejegyzések törlése sikeresen megtörtént."
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "Egy bejegyzést sikeresen konvertáltunk HTML-formátumba."
+msgstr[1] "%d A bejegyzéseket sikeresen HTML-formátumba konvertáltuk."
 
 msgid "(No cat)"
 msgstr "(Nincs macska)"
@@ -1200,6 +1211,9 @@ msgstr "Vannak el nem mentett módosításai. A poszt formátumának váltása e
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "Figyelmeztetés: a poszt formátumának megváltoztatása nem konvertálja a meglévő tartalmat. Az új formátumot magadnak kell alkalmaznod. Folytassa mégis?"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "Biztosan át szeretné alakítani a kijelölt bejegyzéseket (%s) HTML-formátumba? Ez a művelet visszafordíthatatlan."
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "A továbbfejlesztett feltöltő betöltődik, kérjük várjon."
 
@@ -1487,6 +1501,9 @@ msgstr "Ezt a bejegyzéskategóriát nem szabad megváltoztatni."
 
 msgid "You are not allowed to change entries category."
 msgstr "A bejegyzések kategóriáját nem szabad megváltoztatni."
+
+msgid "You are not allowed to convert entries."
+msgstr "A bejegyzéseket nem szabad átalakítani."
 
 msgid "You are not allowed to delete entries."
 msgstr "A bejegyzéseket nem szabad törölni."
@@ -3689,9 +3706,6 @@ msgstr "Belépési nyelv"
 
 msgid "Text formatting"
 msgstr "Szövegformázás"
-
-msgid "Convert to HTML"
-msgstr "Konvertálás HTML-lé"
 
 msgid "Filing"
 msgstr "Iktatás"

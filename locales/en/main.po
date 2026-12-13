@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:07\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:05\n"
 "Last-Translator: \n"
 "Language-Team: English\n"
 "Language: en_US\n"
@@ -214,6 +214,12 @@ msgstr ""
 msgid "Change author"
 msgstr ""
 
+msgid "Convert"
+msgstr ""
+
+msgid "Convert to HTML"
+msgstr ""
+
 msgid "No entry selected."
 msgstr ""
 
@@ -242,6 +248,11 @@ msgstr[1] ""
 
 msgid "One entry has been successfully deleted."
 msgid_plural "%d entries have been successfully deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -1200,6 +1211,9 @@ msgstr ""
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr ""
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr ""
+
 msgid "Loading enhanced uploader, please wait."
 msgstr ""
 
@@ -1486,6 +1500,9 @@ msgid "You are not allowed to change this entry category."
 msgstr ""
 
 msgid "You are not allowed to change entries category."
+msgstr ""
+
+msgid "You are not allowed to convert entries."
 msgstr ""
 
 msgid "You are not allowed to delete entries."
@@ -3686,9 +3703,6 @@ msgid "Entry language"
 msgstr ""
 
 msgid "Text formatting"
-msgstr ""
-
-msgid "Convert to HTML"
 msgstr ""
 
 msgid "Filing"

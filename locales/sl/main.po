@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:08\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:07\n"
 "Last-Translator: \n"
 "Language-Team: Slovenian\n"
 "Language: sl_SI\n"
@@ -216,6 +216,12 @@ msgstr "Spremeni jezik"
 msgid "Change author"
 msgstr "Spremeni avtorja"
 
+msgid "Convert"
+msgstr "Pretvori"
+
+msgid "Convert to HTML"
+msgstr "Pretvori v HTML"
+
 msgid "No entry selected."
 msgstr "Ni izbran noben vnos."
 
@@ -256,6 +262,13 @@ msgstr[0] "En vnos je bil uspešno izbrisan."
 msgstr[1] "%d vnosi so bili uspešno izbrisani."
 msgstr[2] "%d vnosi so bili uspešno izbrisani."
 msgstr[3] "%d vnosi so bili uspešno izbrisani."
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "En vnos je bil uspešno pretvorjen v HTML."
+msgstr[1] "En vnos je bil uspešno pretvorjen v HTML."
+msgstr[2] "En vnos je bil uspešno pretvorjen v HTML."
+msgstr[3] "%d vnosi so bili uspešno pretvorjeni v HTML."
 
 msgid "(No cat)"
 msgstr "(Brez mačke)"
@@ -1252,6 +1265,9 @@ msgstr "Imate neshranjene spremembe. Sprememba oblike objave bo izgubila te spre
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "Opozorilo: sprememba oblike objave ne bo pretvorila obstoječe vsebine. Novo obliko boste morali uporabiti sami. Ali vseeno nadaljujem?"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "Ali ste prepričani, da želite izbrane vnose (%s) pretvoriti v HTML? Ta dejanja ni mogoče preklicati."
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "Nalaganje izboljšanega programa za nalaganje, počakajte."
 
@@ -1551,6 +1567,9 @@ msgstr "Te kategorije vnosa ne smete spreminjati."
 
 msgid "You are not allowed to change entries category."
 msgstr "Kategorije vnosov ni dovoljeno spreminjati."
+
+msgid "You are not allowed to convert entries."
+msgstr "Vnosov ni dovoljeno pretvarjati."
 
 msgid "You are not allowed to delete entries."
 msgstr "Vnosov ni dovoljeno izbrisati."
@@ -3761,9 +3780,6 @@ msgstr "Vnosni jezik"
 
 msgid "Text formatting"
 msgstr "Oblikovanje besedila"
-
-msgid "Convert to HTML"
-msgstr "Pretvori v HTML"
 
 msgid "Filing"
 msgstr "Vložitev"

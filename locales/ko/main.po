@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:08\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:06\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
 "Language: ko_KR\n"
@@ -213,6 +213,12 @@ msgstr "언어 변경"
 msgid "Change author"
 msgstr "작성자 변경"
 
+msgid "Convert"
+msgstr "변환"
+
+msgid "Convert to HTML"
+msgstr "HTML로 변환"
+
 msgid "No entry selected."
 msgstr "선택한 항목이 없습니다."
 
@@ -238,6 +244,10 @@ msgstr[0] "%d 항목들이 선택 해제된 상태로 성공적으로 표시되�
 msgid "One entry has been successfully deleted."
 msgid_plural "%d entries have been successfully deleted."
 msgstr[0] "%d 항목이 성공적으로 삭제되었습니다."
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "%d 항목들이 HTML로 성공적으로 변환되었습니다."
 
 msgid "(No cat)"
 msgstr "(고양이 없음)"
@@ -1174,6 +1184,9 @@ msgstr "저장하지 않은 변경 내용이 있습니다. 글 형식을 전환�
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "경고: 글 형식을 변경해도 기존 콘텐츠는 변환되지 않습니다. 직접 새 형식을 적용해야 합니다. 그래도 계속 진행하시겠습니까?"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "선택한 항목(%s)을 HTML로 변환하시겠습니까? 이 작업은 되돌릴 수 없습니다."
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "향상된 업로더를 로드하는 중입니다. 잠시만 기다려주세요."
 
@@ -1455,6 +1468,9 @@ msgstr "이 항목의 카테고리를 변경할 수 없습니다."
 
 msgid "You are not allowed to change entries category."
 msgstr "항목의 카테고리를 변경할 수 없습니다."
+
+msgid "You are not allowed to convert entries."
+msgstr "항목을 변환할 수 없습니다."
 
 msgid "You are not allowed to delete entries."
 msgstr "항목을 삭제할 수 없습니다."
@@ -3653,9 +3669,6 @@ msgstr "입력 언어"
 
 msgid "Text formatting"
 msgstr "텍스트 서식"
-
-msgid "Convert to HTML"
-msgstr "HTML로 변환"
 
 msgid "Filing"
 msgstr "파일링"

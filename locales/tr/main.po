@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:08\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:07\n"
 "Last-Translator: \n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
@@ -214,6 +214,12 @@ msgstr "Dili değiştir"
 msgid "Change author"
 msgstr "Yazar değiştir"
 
+msgid "Convert"
+msgstr "Dönüştür"
+
+msgid "Convert to HTML"
+msgstr "HTML ye dönüştür"
+
 msgid "No entry selected."
 msgstr "Seçilen giriş yok."
 
@@ -244,6 +250,11 @@ msgid "One entry has been successfully deleted."
 msgid_plural "%d entries have been successfully deleted."
 msgstr[0] "Bir kayıt başarıyla silindi."
 msgstr[1] "%d kayıtlar başarıyla silindi."
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "Bir giriş başarıyla HTML'ye dönüştürüldü."
+msgstr[1] "%d Girdiler başarıyla HTML'ye dönüştürüldü."
 
 msgid "(No cat)"
 msgstr "(Kedi yok)"
@@ -1200,6 +1211,9 @@ msgstr "Kaydedilmemiş değişiklikleriniz var. Gönderi biçimini değiştirmek
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "Uyarı: gönderi formatı değişikliği mevcut içeriği dönüştürmez. Yeni formatı kendiniz uygulamanız gerekecektir. Yine de devam edelim mi?"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "Seçilen girişleri (%s) HTML'ye dönüştürmek istediğinizden emin misiniz? Bu işlem geri alınamaz."
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "Gelişmiş yükleyici yükleniyor, lütfen bekleyin."
 
@@ -1487,6 +1501,9 @@ msgstr "Bu giriş kategorisini değiştiremezsiniz."
 
 msgid "You are not allowed to change entries category."
 msgstr "Girişlerin kategorisini değiştiremezsiniz."
+
+msgid "You are not allowed to convert entries."
+msgstr "Girdileri dönüştürmenize izin verilmez."
 
 msgid "You are not allowed to delete entries."
 msgstr "Girdileri silemezsiniz."
@@ -3689,9 +3706,6 @@ msgstr "Giriş dili"
 
 msgid "Text formatting"
 msgstr "Metin biçimlendirme"
-
-msgid "Convert to HTML"
-msgstr "HTML ye dönüştür"
 
 msgid "Filing"
 msgstr "Dosyalama"

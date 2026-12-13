@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:08\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:08\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "Language: vi_VN\n"
@@ -213,6 +213,12 @@ msgstr "Thay đổi ngôn ngữ"
 msgid "Change author"
 msgstr "Thay đổi tác giả"
 
+msgid "Convert"
+msgstr "Chuyển đổi"
+
+msgid "Convert to HTML"
+msgstr "Chuyển đổi sang HTML"
+
 msgid "No entry selected."
 msgstr "Chưa chọn mục nào."
 
@@ -238,6 +244,10 @@ msgstr[0] "%d Các mục đã được đánh dấu là \"không được chọn
 msgid "One entry has been successfully deleted."
 msgid_plural "%d entries have been successfully deleted."
 msgstr[0] "%d Các mục đã được xóa thành công."
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "%d Các mục đã được chuyển đổi thành HTML thành công."
 
 msgid "(No cat)"
 msgstr "(Không có mèo)"
@@ -1174,6 +1184,9 @@ msgstr "Bạn có những thay đổi chưa được lưu. Việc chuyển đổ
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "Cảnh báo: Việc thay đổi định dạng bài đăng sẽ không chuyển đổi nội dung hiện có. Bạn sẽ cần tự áp dụng định dạng mới. Tiếp tục?"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "Bạn có chắc chắn muốn chuyển đổi các mục đã chọn (%s) sang định dạng HTML không? Thao tác này không thể hoàn tác."
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "Đang tải trình tải lên nâng cao, vui lòng chờ."
 
@@ -1455,6 +1468,9 @@ msgstr "Bạn không được phép thay đổi danh mục mục này."
 
 msgid "You are not allowed to change entries category."
 msgstr "Bạn không được phép thay đổi danh mục của các mục nhập."
+
+msgid "You are not allowed to convert entries."
+msgstr "Bạn không được phép chuyển đổi các mục nhập."
 
 msgid "You are not allowed to delete entries."
 msgstr "Bạn không được phép xóa các mục."
@@ -3653,9 +3669,6 @@ msgstr "Ngôn ngữ nhập liệu"
 
 msgid "Text formatting"
 msgstr "Định dạng văn bản"
-
-msgid "Convert to HTML"
-msgstr "Chuyển đổi sang HTML"
 
 msgid "Filing"
 msgstr "Nộp hồ sơ"

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:07\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:05\n"
 "Last-Translator: \n"
 "Language-Team: Danish\n"
 "Language: da_DK\n"
@@ -214,6 +214,12 @@ msgstr "Skift sprog"
 msgid "Change author"
 msgstr "Skift forfatter"
 
+msgid "Convert"
+msgstr "Konverter"
+
+msgid "Convert to HTML"
+msgstr "Konvertér til HTML"
+
 msgid "No entry selected."
 msgstr "Der er ikke valgt nogen post."
 
@@ -244,6 +250,11 @@ msgid "One entry has been successfully deleted."
 msgid_plural "%d entries have been successfully deleted."
 msgstr[0] "En post er blevet slettet."
 msgstr[1] "%d Oplysningerne er blevet slettet."
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "En post er blevet konverteret til HTML."
+msgstr[1] "%d Indlæggene er nu konverteret til HTML."
 
 msgid "(No cat)"
 msgstr "(Ingen kat)"
@@ -1200,6 +1211,9 @@ msgstr "Du har ugemte ændringer. Skift indlæg format vil miste disse ændringe
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "Advarsel: ændring af indlægsformat vil ikke konvertere eksisterende indhold. Du bliver nødt til at anvende nyt format af dig selv. Fortsæt alligevel?"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "Er du sikker på, at du vil konvertere de valgte poster (%s) til HTML? Denne handling kan ikke fortrydes."
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "Indlæser forbedret uploader, vent venligst."
 
@@ -1487,6 +1501,9 @@ msgstr "Du må ikke ændre denne indtastningskategori."
 
 msgid "You are not allowed to change entries category."
 msgstr "Du må ikke ændre indlæggenes kategori."
+
+msgid "You are not allowed to convert entries."
+msgstr "Det er ikke tilladt at konvertere poster."
 
 msgid "You are not allowed to delete entries."
 msgstr "Du må ikke slette poster."
@@ -3689,9 +3706,6 @@ msgstr "Indgangs sprog"
 
 msgid "Text formatting"
 msgstr "Tekst formatering"
-
-msgid "Convert to HTML"
-msgstr "Konvertér til HTML"
 
 msgid "Filing"
 msgstr "Filtrering"

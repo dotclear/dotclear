@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:08\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:08\n"
 "Last-Translator: \n"
 "Language-Team: Hindi\n"
 "Language: hi_IN\n"
@@ -214,6 +214,12 @@ msgstr "भाषा बदलें"
 msgid "Change author"
 msgstr "लेखक बदलें"
 
+msgid "Convert"
+msgstr "रूपांतरित करें"
+
+msgid "Convert to HTML"
+msgstr "HTML में बदलें"
+
 msgid "No entry selected."
 msgstr "कोई प्रविष्टि चयनित नहीं है।"
 
@@ -244,6 +250,11 @@ msgid "One entry has been successfully deleted."
 msgid_plural "%d entries have been successfully deleted."
 msgstr[0] "एक प्रविष्टि सफलतापूर्वक हटा दी गई है।"
 msgstr[1] "%d प्रविष्टियाँ सफलतापूर्वक हटा दी गई हैं।"
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "एक प्रविष्टि सफलतापूर्वक HTML में परिवर्तित हो गई है।"
+msgstr[1] "%d प्रविष्टियाँ सफलतापूर्वक HTML में परिवर्तित कर दी गई हैं।"
 
 msgid "(No cat)"
 msgstr "(कोई बिल्ली नहीं)"
@@ -1200,6 +1211,9 @@ msgstr "आपने कोई बदलाव नहीं किया है.
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "चेतावनी: पोस्ट प्रारूप परिवर्तन मौजूदा सामग्री को परिवर्तित नहीं होगा. आप अपने आप द्वारा नए प्रारूप को लागू करने की आवश्यकता होगी. वैसे भी आगे बढ़ें?"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "क्या आप सुनिश्चित हैं कि आप चयनित प्रविष्टियों (%s) को HTML में बदलना चाहते हैं? यह क्रिया अपरिवर्तनीय है।"
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "बढ़ाए गए अपलोडर को लोड करने, कृपया प्रतीक्षा करें."
 
@@ -1487,6 +1501,9 @@ msgstr "आप इस प्रविष्टि श्रेणी को ब�
 
 msgid "You are not allowed to change entries category."
 msgstr "आपको प्रविष्टियों की श्रेणी बदलने की अनुमति नहीं है।"
+
+msgid "You are not allowed to convert entries."
+msgstr "आपको प्रविष्टियों को परिवर्तित करने की अनुमति नहीं है।"
 
 msgid "You are not allowed to delete entries."
 msgstr "आपको प्रविष्टियाँ हटाने की अनुमति नहीं है।"
@@ -3689,9 +3706,6 @@ msgstr "प्रवेश भाषा"
 
 msgid "Text formatting"
 msgstr "पाठ स्वरूपण"
-
-msgid "Convert to HTML"
-msgstr "HTML में बदलें"
 
 msgid "Filing"
 msgstr "फाइल करना"

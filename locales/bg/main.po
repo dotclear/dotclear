@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:07\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:05\n"
 "Last-Translator: \n"
 "Language-Team: Bulgarian\n"
 "Language: bg_BG\n"
@@ -214,6 +214,12 @@ msgstr "Промяна на езика"
 msgid "Change author"
 msgstr "Промяна на автора"
 
+msgid "Convert"
+msgstr "Преобразувай"
+
+msgid "Convert to HTML"
+msgstr "Конвертиране в HTML"
+
 msgid "No entry selected."
 msgstr "Не е избран нито един запис."
 
@@ -244,6 +250,11 @@ msgid "One entry has been successfully deleted."
 msgid_plural "%d entries have been successfully deleted."
 msgstr[0] "Един запис беше успешно изтрит."
 msgstr[1] "%d записите бяха успешно изтрити."
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "Един запис беше успешно преобразуван в HTML."
+msgstr[1] "%d записите бяха успешно преобразувани в HTML."
 
 msgid "(No cat)"
 msgstr "(Няма котка)"
@@ -1200,6 +1211,9 @@ msgstr "Имате незаписани промени. Смяната на фо
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "Предупреждение: промяната на формата на публикацията няма да преобразува съществуващото съдържание. Ще трябва сами да приложите новия формат. Продължете все пак?"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "Сигурен ли сте, че искате да конвертирате избраните записи (%s) в HTML? Това действие е необратимо."
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "Зареждане на подобрен инструмент за качване, моля, изчакайте."
 
@@ -1487,6 +1501,9 @@ msgstr "Не можете да промените тази категория н
 
 msgid "You are not allowed to change entries category."
 msgstr "Не е позволено да променяте категорията на записите."
+
+msgid "You are not allowed to convert entries."
+msgstr "Не е позволено да преобразувате записите."
 
 msgid "You are not allowed to delete entries."
 msgstr "Не е позволено да изтривате записи."
@@ -3689,9 +3706,6 @@ msgstr "Език на вписване"
 
 msgid "Text formatting"
 msgstr "Форматиране на текст"
-
-msgid "Convert to HTML"
-msgstr "Конвертиране в HTML"
 
 msgid "Filing"
 msgstr "Подаване на документи"

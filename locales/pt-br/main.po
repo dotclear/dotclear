@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:08\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:06\n"
 "Last-Translator: \n"
 "Language-Team: Portuguese, Brazilian\n"
 "Language: pt_BR\n"
@@ -214,6 +214,12 @@ msgstr "Alterar idioma"
 msgid "Change author"
 msgstr "Alterar autor"
 
+msgid "Convert"
+msgstr "Converter"
+
+msgid "Convert to HTML"
+msgstr "Converter em HTML"
+
 msgid "No entry selected."
 msgstr "Nenhuma entrada selecionada."
 
@@ -244,6 +250,11 @@ msgid "One entry has been successfully deleted."
 msgid_plural "%d entries have been successfully deleted."
 msgstr[0] "Uma entrada foi excluída com sucesso."
 msgstr[1] "%d As entradas foram excluídas com sucesso."
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "Uma entrada foi convertida com sucesso para HTML."
+msgstr[1] "%d As entradas foram convertidas com sucesso para HTML."
 
 msgid "(No cat)"
 msgstr "(Sem gato)"
@@ -1200,6 +1211,9 @@ msgstr "Você tem alterações não salvas. Alternar o formato do post perderá 
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "Aviso: A alteração no formato do post não converterá conteúdo existente. Você precisará aplicar o novo formato por conta própria. Continuar mesmo assim?"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "Tem certeza de que deseja converter as entradas selecionadas (%s) para HTML? Essa ação é irreversível."
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "Carregando envio aprimorado, aguarde."
 
@@ -1487,6 +1501,9 @@ msgstr "Não é permitido alterar esta categoria de inscrição."
 
 msgid "You are not allowed to change entries category."
 msgstr "Não é permitido alterar a categoria das entradas."
+
+msgid "You are not allowed to convert entries."
+msgstr "Não é permitido converter entradas."
 
 msgid "You are not allowed to delete entries."
 msgstr "Não é permitido excluir entradas."
@@ -3689,9 +3706,6 @@ msgstr "Idioma da postagem"
 
 msgid "Text formatting"
 msgstr "Formatação de texto"
-
-msgid "Convert to HTML"
-msgstr "Converter em HTML"
 
 msgid "Filing"
 msgstr "Arquivando"

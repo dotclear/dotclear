@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 06ca5b8973ea9e8a7cb2cb44509e3c72\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 19:06+0100\n"
-"PO-Revision-Date: 2026-12-10 10:07\n"
+"POT-Creation-Date: 2026-12-13 15:24+0100\n"
+"PO-Revision-Date: 2026-12-13 15:05\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
 "Language: cs_CZ\n"
@@ -216,6 +216,12 @@ msgstr "Změnit jazyk"
 msgid "Change author"
 msgstr "Změnit autora"
 
+msgid "Convert"
+msgstr "Převést"
+
+msgid "Convert to HTML"
+msgstr "Convertovat do HTML"
+
 msgid "No entry selected."
 msgstr "Není vybrán žádný záznam."
 
@@ -256,6 +262,13 @@ msgstr[0] "Jeden záznam byl úspěšně smazán."
 msgstr[1] "%d Záznamy byly úspěšně smazány."
 msgstr[2] "%d Záznamy byly úspěšně smazány."
 msgstr[3] "%d Záznamy byly úspěšně smazány."
+
+msgid "One entry has been successfully converted to HTML."
+msgid_plural "%d entries have been successfully converted to HTML."
+msgstr[0] "Jeden záznam byl úspěšně převeden do formátu HTML."
+msgstr[1] "Jeden záznam byl úspěšně převeden do formátu HTML."
+msgstr[2] "Jeden záznam byl úspěšně převeden do formátu HTML."
+msgstr[3] "%d Záznamy byly úspěšně převedeny do formátu HTML."
 
 msgid "(No cat)"
 msgstr "(Bez kočky)"
@@ -1252,6 +1265,9 @@ msgstr "Máte neuložené změny. Přepnutí formátu příspěvku tyto změny z
 msgid "Warning: post format change will not convert existing content. You will need to apply new format by yourself. Proceed anyway?"
 msgstr "Varování: Změna formátu příspěvku nebude převádět existující obsah. Budete muset použít nový formát sami sebou. Chcete přesto pokračovat?"
 
+msgid "Are you sure you want to convert selected entries (%s) to HTML? This action is irrerversible."
+msgstr "Opravdu chcete převést vybrané položky (%s) do formátu HTML? Tuto akci nelze vrátit zpět."
+
 msgid "Loading enhanced uploader, please wait."
 msgstr "Načítání rozšířeného nahrávání, počkejte prosím."
 
@@ -1551,6 +1567,9 @@ msgstr "Tuto kategorii záznamu nesmíte měnit."
 
 msgid "You are not allowed to change entries category."
 msgstr "Není povoleno měnit kategorii záznamů."
+
+msgid "You are not allowed to convert entries."
+msgstr "Záznamy nesmíte převádět."
 
 msgid "You are not allowed to delete entries."
 msgstr "Záznamy nesmíte mazat."
@@ -3761,9 +3780,6 @@ msgstr "Jazyk záznamu"
 
 msgid "Text formatting"
 msgstr "Formátování textu"
-
-msgid "Convert to HTML"
-msgstr "Convertovat do HTML"
 
 msgid "Filing"
 msgstr "Podávání"
