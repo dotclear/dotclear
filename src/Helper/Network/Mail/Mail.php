@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\Network\Mail;
@@ -41,10 +42,8 @@ class Mail
          */
         $user_defined_mail = function_exists('_mail') ? _mail(...) : null;
 
-        $eol = trim((string) ini_get('sendmail_path')) !== '' ? "\n" : "\r\n";
-
         if (is_array($headers)) {
-            $headers = implode($eol, $headers);
+            $headers = implode("\r\n", $headers);
         } elseif (!is_string($headers)) {
             $headers = [];
         }
