@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Dotclear\Helper\WebAuthn\Data;
 
+use Dotclear\Helper\WebAuthn\Type\TransportsEnum;
 use Dotclear\Interface\Helper\WebAuthn\Attestation\AttestationInterface;
 use Dotclear\Interface\Helper\WebAuthn\Credentials\Option\RpOptionInterface;
 use Dotclear\Interface\Helper\WebAuthn\Data\CredentialInterface;
@@ -34,7 +35,7 @@ class Credential implements CredentialInterface
     ) {
     }
 
-    public function fromAttestation(AttestationInterface $attestation, string $label = ''): void
+    public function fromAttestation(AttestationInterface $attestation, string $label = '', string $transports = ''): void
     {
         $this->data = [
             'createDate'          => date('Y-m-d H:i:s'),
@@ -53,7 +54,9 @@ class Credential implements CredentialInterface
             'userVerified'        => $attestation->getAuthenticator()->isUserVerified(),
             'isBackupEligible'    => $attestation->getAuthenticator()->isBackupEligible(),
             'isBackedUp'          => $attestation->getAuthenticator()->isBackup(),
-            // missing transports and rootValid
+            // Transports are stored as a comma separated string, as store only supports scalar values
+            'transports'          => implode(',', $this->parseTransports($transports)),
+            // missing rootValid
         ];
     }
 
@@ -76,6 +79,7 @@ class Credential implements CredentialInterface
             'userVerified'        => $res['userVerified']        ?? '',
             'isBackupEligible'    => $res['isBackupEligible']    ?? '',
             'isBackedUp'          => $res['isBackedUp']          ?? '',
+            'transports'          => $res['transports']          ?? '',
         ];
     }
 
@@ -180,5 +184,45 @@ class Credential implements CredentialInterface
     public function isBackedUp(): bool
     {
         return !empty($this->data['isBackedUp'] ?? '');
+    }
+
+    public function transports(): array
+    {
+        $value = isset($this->data['transports']) && is_string($value = $this->data['transports']) ? $value : '';
+
+        return $this->filterTransports(explode(',', $value));
+    }
+
+    /**
+     * Parse JSON encoded transports list from browser.
+     *
+     * @param   string  $transports     The JSON encoded transports list
+     *
+     * @return  list<string>    The known transports values
+     */
+    private function parseTransports(string $transports): array
+    {
+        $list = $transports === '' ? [] : json_decode($transports, true);
+
+        return is_array($list) ? $this->filterTransports($list) : [];
+    }
+
+    /**
+     * Keep only known transports values, once.
+     *
+     * @param   array<mixed>    $transports     The transports values
+     *
+     * @return  list<string>    The known transports values
+     */
+    private function filterTransports(array $transports): array
+    {
+        $values = [];
+        foreach ($transports as $transport) {
+            if (is_string($transport) && ($case = TransportsEnum::tryFrom(trim($transport))) instanceof TransportsEnum && !in_array($case->value, $values, true)) {
+                $values[] = $case->value;
+            }
+        }
+
+        return $values;
     }
 }

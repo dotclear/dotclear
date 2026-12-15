@@ -35,7 +35,8 @@ class PubKeyCredParamsOption implements PubKeyCredParamsOptionInterface
     {
         $this->params = [];
 
-        if (function_exists('sodium_crypto_sign_verify_detached') || in_array('ed25519', openssl_get_curve_names() ?: [], true)) {
+        // EdDSA is verified by Sodium, or by OpenSSL since PHP 8.4 (native Ed25519 keys support)
+        if (function_exists('sodium_crypto_sign_verify_detached') || defined('OPENSSL_KEYTYPE_ED25519')) {
             $this->params[] = AlgEnum::EDDSA; // EdDSA -8
         }
 

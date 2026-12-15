@@ -12,9 +12,7 @@ namespace Dotclear\Helper\WebAuthn\Credentials\Option;
 
 use Dotclear\Helper\WebAuthn\Type\CredentialMethodEnum;
 use Dotclear\Helper\WebAuthn\Type\TypeEnum;
-use Dotclear\Helper\WebAuthn\Type\TransportsEnum;
 use Dotclear\Interface\Helper\WebAuthn\Credentials\Option\AllowCredentialsOptionInterface;
-use Dotclear\Interface\Helper\WebAuthn\Data\CredentialInterface;
 use Dotclear\Interface\Helper\WebAuthn\Data\StoreInterface;
 use Dotclear\Interface\Helper\WebAuthn\Util\ByteBufferInterface;
 use stdClass;
@@ -33,6 +31,13 @@ class AllowCredentialsOption implements AllowCredentialsOptionInterface
      * @var     string[]    $credentials
      */
     protected array $credentials;
+
+    /**
+     * Known transports of credentials, by credential ID.
+     *
+     * @var     array<string, list<string>>     $transports
+     */
+    protected array $transports = [];
 
     /**
      * Load services from container.
@@ -58,14 +63,17 @@ class AllowCredentialsOption implements AllowCredentialsOptionInterface
     public function configure(array $config = []): self
     {
         $this->credentials = [];
+        $this->transports  = [];
 
         if (isset($config['credentials']) && is_array($config['credentials'])) {
             $this->credentials = array_values(array_filter($config['credentials'], fn ($id): bool => is_string($id) && $id !== ''));
         } elseif (isset($config['user_id']) && is_string($config['user_id']) && $config['user_id'] !== '') {
-            $this->credentials = array_values(array_filter(
-                array_map(fn (CredentialInterface $credential): string => $credential->credentialId(), $this->store->getCredentials('', $config['user_id'])),
-                fn (string $id): bool => $id !== ''
-            ));
+            foreach ($this->store->getCredentials('', $config['user_id']) as $credential) {
+                if (($id = $credential->credentialId()) !== '') {
+                    $this->credentials[]   = $id;
+                    $this->transports[$id] = $credential->transports();
+                }
+            }
         }
 
         return $this;
@@ -82,10 +90,13 @@ class AllowCredentialsOption implements AllowCredentialsOptionInterface
             $arguments->allowCredentials = [];
 
             foreach ($this->credentials as $id) {
-                $tmp             = new stdClass();
-                $tmp->id         = $this->buffer->fromBinary($id);
-                $tmp->type       = TypeEnum::PUBLICKEY->value; // only public-key is supported
-                $tmp->transports = TransportsEnum::values();
+                $tmp       = new stdClass();
+                $tmp->id   = $this->buffer->fromBinary($id);
+                $tmp->type = TypeEnum::PUBLICKEY->value; // only public-key is supported
+                // Use transports given by the browser on creation, if unknown let browser try all of them
+                if (($this->transports[$id] ?? []) !== []) {
+                    $tmp->transports = $this->transports[$id];
+                }
 
                 $arguments->allowCredentials[] = $tmp;
             }

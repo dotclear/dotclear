@@ -23,13 +23,39 @@ use stdClass;
 class TimeoutOption implements TimeoutOptionInterface
 {
     /**
+     * Default timeout in seconds.
+     *
+     * Leaves enough time to user to enter its PIN or to use another device (QR code).
+     * WebAuthn specification recommends 300 seconds when user verification is required.
+     *
+     * @since   2.41
+     */
+    public const DEFAULT_TIMEOUT = 180;
+
+    /**
+     * Maximum timeout in seconds.
+     *
+     * Must not be greater than challenge time to live (Store::CHALLENGE_TTL).
+     *
+     * @since   2.41
+     */
+    public const MAX_TIMEOUT = 300;
+
+    /**
      * The query timeout.
      */
     protected int $timeout;
 
+    /**
+     * Configure timeout.
+     *
+     * @param   array<string, mixed>    $config     The configuration: ['timeout' => int] in seconds
+     */
     public function configure(array $config = []): self
     {
-        $this->timeout = isset($config['timeout']) && is_int($config['timeout']) ? $config['timeout'] : 30;
+        $timeout = isset($config['timeout']) && is_int($config['timeout']) ? $config['timeout'] : self::DEFAULT_TIMEOUT;
+
+        $this->timeout = $timeout < 1 ? self::DEFAULT_TIMEOUT : min($timeout, self::MAX_TIMEOUT);
 
         return $this;
     }
@@ -44,7 +70,7 @@ class TimeoutOption implements TimeoutOptionInterface
         if ($method    === CredentialMethodEnum::CREATE
             || $method === CredentialMethodEnum::GET
         ) {
-            $arguments->timeout = $this->timeout * 1000;
+            $arguments->timeout = $this->timeout * 1000; // milliseconds
         }
     }
 }

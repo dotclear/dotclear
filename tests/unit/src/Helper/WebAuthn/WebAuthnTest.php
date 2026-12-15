@@ -315,6 +315,57 @@ class WebAuthnTest extends TestCase
         $this->assertSame(1, $credential->signatureCounter());
     }
 
+    public function testGetAssertionVerifiesSodiumEd25519Signature(): void
+    {
+        if (!function_exists('sodium_crypto_sign_detached')) {
+            $this->markTestSkipped('Sodium is not available');
+        }
+
+        $webauthn  = $this->configuredWebAuthn();
+        $keypair   = sodium_crypto_sign_keypair();
+        $publicPem = "-----BEGIN PUBLIC KEY-----\n"
+            . chunk_split(base64_encode("\x30\x2a\x30\x05\x06\x03\x2b\x65\x70\x03\x21\x00" . sodium_crypto_sign_publickey($keypair)), 64, "\n")
+            . "-----END PUBLIC KEY-----\n";
+        TestWebAuthnStore::$credentials = [(new Credential($webauthn->rpOption()))->newFromArray([
+            'credentialId'        => 'credential',
+            'credentialPublicKey' => $publicPem,
+            'signatureCounter'    => 0,
+        ])];
+
+        $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
+        $client    = $this->clientData('webauthn.get');
+        $authData  = hash('sha256', 'example.test', true) . "\x01" . pack('N', 1);
+        $signature = sodium_crypto_sign_detached($authData . hash('sha256', $client, true), sodium_crypto_sign_secretkey($keypair));
+
+        $this->assertSame('user', $webauthn->processGet('credential', $client, $authData, $signature, 'user'));
+    }
+
+    public function testGetAssertionVerifiesOpensslEd25519Signature(): void
+    {
+        if (!defined('OPENSSL_KEYTYPE_ED25519')) {
+            $this->markTestSkipped('OpenSSL Ed25519 keys require PHP 8.4+');
+        }
+
+        $webauthn   = $this->configuredWebAuthn();
+        $privateKey = openssl_pkey_new(['private_key_type' => constant('OPENSSL_KEYTYPE_ED25519')]);
+        $this->assertNotFalse($privateKey);
+        $details = openssl_pkey_get_details($privateKey);
+        $this->assertIsArray($details);
+        TestWebAuthnStore::$credentials = [(new Credential($webauthn->rpOption()))->newFromArray([
+            'credentialId'        => 'credential',
+            'credentialPublicKey' => $details['key'],
+            'signatureCounter'    => 0,
+        ])];
+
+        $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
+        $client   = $this->clientData('webauthn.get');
+        $authData = hash('sha256', 'example.test', true) . "\x01" . pack('N', 1);
+        $this->assertTrue(openssl_sign($authData . hash('sha256', $client, true), $signature, $privateKey, 0));
+        $this->assertIsString($signature);
+
+        $this->assertSame('user', $webauthn->processGet('credential', $client, $authData, $signature, 'user'));
+    }
+
     public function testGetAssertionRejectsBadSignatureAndNonIncreasingCounter(): void
     {
         $webauthn = $this->configuredWebAuthn();

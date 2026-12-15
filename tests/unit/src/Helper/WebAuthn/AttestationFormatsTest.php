@@ -401,10 +401,87 @@ class AttestationFormatsTest extends TestCase
             'x5c' => [ByteBuffer::fromBinary($certificate), ByteBuffer::fromBinary($chainDer)],
         ]]);
 
+        // Certificate chain is available without root certificate validation
+        $this->assertStringContainsString('BEGIN CERTIFICATE', $format->getCertificateChain());
         $this->assertTrue($format->validateAttestation($clientHash));
         $this->assertFalse($format->validateAttestation('wrong-hash'));
-        $this->assertFalse($format->validateRootCertificate([]));
-        $this->assertStringContainsString('BEGIN CERTIFICATE', $format->getCertificateChain());
+
+        // This certificate does not meet packed requirements (no OU, no country, no basic constraints)
+        try {
+            $format->validateRootCertificate([]);
+            $this->fail('Packed attestation certificate without requirements must fail');
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('invalid attestation certificate subject', $attestationException->getMessage());
+        }
+    }
+
+    /**
+     * Create a self signed packed attestation certificate.
+     *
+     * @param   array<string, string>   $subject    The certificate subject
+     * @param   string                  $extensions The certificate v3 extensions configuration
+     */
+    private function localPackedCertificate(array $subject, string $extensions): string
+    {
+        $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
+        $this->assertNotFalse($key);
+        $config = tempnam(sys_get_temp_dir(), 'webauthn-packed-');
+        $this->assertNotFalse($config);
+        $this->assertNotFalse(file_put_contents($config, "[req]\ndistinguished_name=dn\n[dn]\n[v3_req]\n" . $extensions));
+
+        try {
+            $request = openssl_csr_new($subject, $key, ['config' => $config, 'digest_alg' => 'sha256']);
+            $this->assertInstanceOf(OpenSSLCertificateSigningRequest::class, $request);
+            $this->assertInstanceOf(OpenSSLAsymmetricKey::class, $key);
+            $certificate = openssl_csr_sign($request, null, $key, 1, ['config' => $config, 'x509_extensions' => 'v3_req', 'digest_alg' => 'sha256']);
+            $this->assertNotFalse($certificate);
+            $pem = '';
+            $this->assertTrue(openssl_x509_export($certificate, $pem));
+            $this->assertIsString($pem);
+            $der = base64_decode(implode('', array_slice(explode("\n", trim($pem)), 1, -1)), true);
+            $this->assertIsString($der);
+
+            return $der;
+        } finally {
+            unlink($config);
+        }
+    }
+
+    public function testPackedChecksAttestationCertificateRequirements(): void
+    {
+        $aaguid    = str_repeat("\xAB", 16);
+        $extension = strtoupper(implode(':', str_split(bin2hex("\x04\x10" . $aaguid), 2)));
+        $subject   = ['countryName' => 'FR', 'organizationName' => 'Vendor', 'organizationalUnitName' => 'Authenticator Attestation', 'commonName' => 'Key'];
+        $valid     = "basicConstraints=critical,CA:FALSE\n" . Packed::AAGUID_EXTENSION_OID . "=DER:$extension\n";
+
+        $authenticator = $this->createStub(AuthenticatorInterface::class);
+        $authenticator->method('getAAGUID')->willReturn($aaguid);
+
+        $cases = [
+            'valid'           => [$subject, $valid, ''],
+            'bad OU'          => [array_merge($subject, ['organizationalUnitName' => 'Other']), $valid, 'invalid attestation certificate subject'],
+            'bad country'     => [array_merge($subject, ['countryName' => 'fr']), $valid, 'invalid attestation certificate subject'],
+            'CA certificate'  => [$subject, "basicConstraints=critical,CA:TRUE\n", 'invalid attestation certificate basic constraints'],
+            'no constraints'  => [$subject, "keyUsage=digitalSignature\n", 'invalid attestation certificate basic constraints'],
+            'other AAGUID'    => [$subject, "basicConstraints=critical,CA:FALSE\n" . Packed::AAGUID_EXTENSION_OID . '=DER:' . strtoupper(implode(':', str_split(bin2hex("\x04\x10" . str_repeat("\xCD", 16)), 2))) . "\n", 'invalid attestation certificate AAGUID'],
+        ];
+
+        foreach ($cases as $name => [$certificateSubject, $extensions, $error]) {
+            $format = new Packed($authenticator);
+            $format->initFormat(['attStmt' => [
+                'alg' => -7,
+                'sig' => ByteBuffer::fromBinary('sig'),
+                'x5c' => [ByteBuffer::fromBinary($this->localPackedCertificate($certificateSubject, $extensions))],
+            ]]);
+
+            try {
+                // No trusted root certificate given, so a valid certificate is not trusted
+                $this->assertFalse($format->validateRootCertificate([]), $name);
+                $this->assertSame('', $error, $name);
+            } catch (AttestationException $attestationException) {
+                $this->assertSame($error, $attestationException->getMessage(), $name);
+            }
+        }
     }
 
     public function testTpmValidatesCertInfoHashAndSignature(): void
