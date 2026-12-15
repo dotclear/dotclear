@@ -321,7 +321,7 @@ class ActionsPostsDefault
             )
         );
 
-        $ap->redirect(false);
+        $ap->redirect(true);
     }
 
     /**

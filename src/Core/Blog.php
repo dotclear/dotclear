@@ -1859,7 +1859,6 @@ class Blog implements BlogInterface
             ->setExpression('post_format', $sql->quote('xhtml'))
             ->setExpression('post_upddt', $sql->quote(date('Y-m-d H:i:s')));
 
-        //ptrace(__METHOD__, __LINE__, $sql->statement());
         $sql->update();
         $this->triggerBlog();
     }
