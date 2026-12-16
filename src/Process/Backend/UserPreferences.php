@@ -216,7 +216,7 @@ class UserPreferences
         $_Str = fn (mixed $var, string $default = ''): string => $var !== null && is_string($val = $var) ? $val : $default;
 
         // Set oAuth2 redirect URL
-        App::backend()->auth()->oauth2(App::config()->adminUrl() . App::backend()->url()->get('admin.user.preferences'));
+        App::backend()->auth()->oauth2(App::config()->adminUrl() . App::backend()->url()->get('admin.user.preferences') . '#user-security');
 
         if (App::backend()->auth()->otp() !== false) {
             // Set otp user
@@ -416,7 +416,7 @@ class UserPreferences
                 } else {
                     $url = App::backend()->auth()->oauth2()->getAuthorizeUrl(
                         $service,
-                        App::backend()->url()->get('admin.user.preferences') . '#user-profile.user_options_oauth2'
+                        App::backend()->url()->get('admin.user.preferences') . '#user-security.user_options_oauth2'
                     );
                     if ($url !== '') {
                         App::backend()->auth()->oauth2()->confirmLink($service);
@@ -1003,7 +1003,7 @@ class UserPreferences
                 $oauth2_link = App::backend()->auth()->oauth2()->getActionButton(
                     App::auth()->userID(),
                     $service_id,
-                    App::backend()->url()->get('admin.user.preferences') . '#user-profile.user_options_oauth2',
+                    App::backend()->url()->get('admin.user.preferences') . '#user-security.user_options_oauth2',
                     true
                 );
 
@@ -1094,7 +1094,7 @@ class UserPreferences
                 (new Text('h3', __('My profile'))),
                 (new Form('user-form'))
                     ->method('post')
-                    ->action(App::backend()->url()->get('admin.user.preferences'))
+                    ->action(App::backend()->url()->get('admin.user.preferences') . '#user-profile')
                     ->fields([
                         (new Para())
                             ->items([
@@ -1217,7 +1217,7 @@ class UserPreferences
                 (new Text('h3', __('My security'))),
                 (new Form('security-form'))
                     ->method('post')
-                    ->action(App::backend()->url()->get('admin.user.preferences'))
+                    ->action(App::backend()->url()->get('admin.user.preferences') . '#user-security')
                     ->fields([
                         // identity confirmation for authentication methods below
                         $auth_confirm,
@@ -1811,7 +1811,7 @@ class UserPreferences
                 // Favorites
                 (new Form('favs-form'))
                     ->method('post')
-                    ->action(App::backend()->url()->get('admin.user.preferences'))
+                    ->action(App::backend()->url()->get('admin.user.preferences') . '#user-favorites.favs-forms')
                     ->class(['two-boxes', 'odd'])
                     ->fields([
                         (new Fieldset('my-favs'))
@@ -1828,7 +1828,7 @@ class UserPreferences
                 // Dashboard
                 (new Form('db-forms'))
                     ->method('post')
-                    ->action(App::backend()->url()->get('admin.user.preferences'))
+                    ->action(App::backend()->url()->get('admin.user.preferences') . '#user-favorites.db-forms')
                     ->class(['two-boxes', 'even'])
                     ->fields([
                         (new Fieldset())
@@ -1917,7 +1917,7 @@ class UserPreferences
                 // Dashboard items order (reset)
                 (new Form('order-reset'))
                     ->method('post')
-                    ->action(App::backend()->url()->get('admin.user.preferences'))
+                    ->action(App::backend()->url()->get('admin.user.preferences') . '#user-favorites')
                     ->class(['two-boxes', 'even'])
                     ->fields([
                         (new Fieldset())
