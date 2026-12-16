@@ -73,6 +73,34 @@ class DataTest extends TestCase
         $this->assertFalse($client->checkOrigin());
     }
 
+    public function testClientOriginPortMustMatchExpectedOrigin(): void
+    {
+        $check = function (string $expected, string $origin): bool {
+            $rp = $this->createStub(RpOptionInterface::class);
+            $rp->method('id')->willReturn('example.test');
+            $rp->method('origin')->willReturn($expected);
+            $store = $this->createStub(StoreInterface::class);
+            $store->method('getRelyingParty')->willReturn($rp);
+            $client = new Client($store, new ByteBuffer());
+            $client->fromResponse(json_encode(['origin' => $origin], JSON_THROW_ON_ERROR));
+
+            return $client->checkOrigin();
+        };
+
+        // No expected origin: host only
+        $this->assertTrue($check('', 'https://example.test:8443'));
+        // Same host, default ports, scheme may differ behind a reverse proxy
+        $this->assertTrue($check('https://example.test/admin/', 'https://example.test'));
+        $this->assertTrue($check('http://example.test/admin/', 'https://example.test'));
+        $this->assertTrue($check('https://example.test:443/admin/', 'https://example.test'));
+        // Another port on same host
+        $this->assertFalse($check('https://example.test/admin/', 'https://example.test:8443'));
+        $this->assertFalse($check('https://example.test:8443/admin/', 'https://example.test'));
+        $this->assertTrue($check('https://example.test:8443/admin/', 'https://example.test:8443'));
+        // Expected origin for another host is not used
+        $this->assertTrue($check('https://admin.example.test/', 'https://example.test:8443'));
+    }
+
     public function testCredentialNormalizationAndCloning(): void
     {
         $rp = $this->createStub(RpOptionInterface::class);

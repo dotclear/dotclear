@@ -32,6 +32,8 @@ class RpOption implements RpOptionInterface
      */
     protected string $name;
 
+    protected string $origin = '';
+
     public function id(): string
     {
         if (!$this->isConfigured()) {
@@ -50,6 +52,15 @@ class RpOption implements RpOptionInterface
         return $this->name;
     }
 
+    public function origin(): string
+    {
+        if (!$this->isConfigured()) {
+            $this->configure();
+        }
+
+        return $this->origin;
+    }
+
     public function hash(): string
     {
         if (!$this->isConfigured()) {
@@ -62,7 +73,8 @@ class RpOption implements RpOptionInterface
     public function configure(array $config = []): self
     {
         $this->id   = isset($config['id'])   && is_string($config['id']) ? trim($config['id']) : '';
-        $this->name = isset($config['name']) && is_string($config['name']) ? trim($config['name']) : '';
+        $this->name   = isset($config['name'])   && is_string($config['name']) ? trim($config['name']) : '';
+        $this->origin = isset($config['origin']) && is_string($config['origin']) ? trim($config['origin']) : '';
 
         return $this;
     }

@@ -54,8 +54,9 @@ class WebAuthnStore extends Store
     public function getRelyingParty(): RpOptionInterface
     {
         $this->rp->configure([
-            'id'   => (string) parse_url(Http::getHost(), PHP_URL_HOST),
-            'name' => App::config()->vendorName(),
+            'id'     => (string) parse_url(Http::getHost(), PHP_URL_HOST),
+            'name'   => App::config()->vendorName(),
+            'origin' => App::config()->adminUrl(),
         ]);
 
         return $this->rp;
