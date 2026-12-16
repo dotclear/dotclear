@@ -55,6 +55,7 @@ class U2f extends FormatBase implements FormatU2fInterface
         if (!array_key_exists('x5c', $attStmt)
             || !is_array($attStmt['x5c'])
             || \count($attStmt['x5c']) !== 1
+            || !array_is_list($attStmt['x5c'])
         ) {
             throw new AttestationException('invalid x5c certificate');
         }

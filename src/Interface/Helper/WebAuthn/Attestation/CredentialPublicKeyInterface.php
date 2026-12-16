@@ -40,4 +40,11 @@ interface CredentialPublicKeyInterface
      * Get public key in U2F format.
      */
     public function getU2F(): string;
+
+    /**
+     * Get public key COSE algorithm identifier.
+     *
+     * @since   2.41
+     */
+    public function getAlg(): int;
 }

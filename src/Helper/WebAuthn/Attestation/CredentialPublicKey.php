@@ -173,6 +173,11 @@ class CredentialPublicKey implements CredentialPublicKeyInterface
         );
     }
 
+    public function getAlg(): int
+    {
+        return $this->alg;
+    }
+
     public function getU2F(): string
     {
         if ($this->kty !== self::EC2_TYPE) {

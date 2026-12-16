@@ -31,7 +31,7 @@ class Tpm extends FormatBase implements FormatTpmInterface
 
     private string $_signature;
 
-    private string $_x5c;
+    private string $_x5c = '';
 
     private ByteBufferInterface $_certInfo;
 
@@ -93,7 +93,7 @@ class Tpm extends FormatBase implements FormatTpmInterface
         $this->_certInfo  = $attStmt['certInfo'];
 
         // certificate for validation
-        if (array_key_exists('x5c', $attStmt) && is_array($attStmt['x5c']) && $attStmt['x5c'] !== []) {
+        if (array_key_exists('x5c', $attStmt) && is_array($attStmt['x5c']) && $attStmt['x5c'] !== [] && array_is_list($attStmt['x5c'])) {
             // The attestation certificate attestnCert MUST be the first element in the array
             $attestnCert = array_shift($attStmt['x5c']);
 
