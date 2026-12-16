@@ -16,6 +16,7 @@
 declare(strict_types=1);
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
+use Rector\CodingStyle\Rector\ClassMethod\MakeInheritedMethodVisibilitySameAsParentRector;
 use Rector\CodingStyle\Rector\String_\SimplifyQuoteEscapeRector;
 use Rector\Config\RectorConfig;
 
@@ -58,5 +59,11 @@ return RectorConfig::configure()
     ->withSkip([
         // codingStyle excluded rules:
         SimplifyQuoteEscapeRector::class,
+
+        // Zip unit tests (need to have some methods public rather than protected/private)
+        MakeInheritedMethodVisibilitySameAsParentRector::class => [
+            __DIR__ . '/tests/unit/src/Helper/File/Zip/FileZipEdgeCasesTest.php',
+            __DIR__ . '/tests/unit/src/Helper/File/Zip/UnzipTest.php',
+        ],
     ])
 ;
