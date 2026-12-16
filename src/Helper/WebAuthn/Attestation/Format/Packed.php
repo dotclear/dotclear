@@ -67,6 +67,11 @@ class Packed extends FormatBase implements FormatPackedInterface
             && is_array($attStmt['x5c'])
             && $attStmt['x5c'] !== []
         ) {
+            // x5c MUST be a CBOR array (list) of certificates
+            if (!array_is_list($attStmt['x5c'])) {
+                throw new AttestationException('invalid x5c certificate');
+            }
+
             // The attestation certificate attestnCert MUST be the first element in the array
             $attestnCert = array_shift($attStmt['x5c']);
 
@@ -166,10 +171,20 @@ class Packed extends FormatBase implements FormatPackedInterface
         $dataToVerify = $this->authenticator->getBinary();
         $dataToVerify .= $clientDataHash;
 
-        $publicKey = $this->authenticator->getPublicKeyPem();
+        // Validate that alg matches the algorithm of the credentialPublicKey in authenticatorData.
+        if ($this->_alg !== $this->authenticator->getAttestedCredentialData()->getCredentialPublicKey()->getAlg()) {
+            throw new AttestationException('self attestation algorithm does not match credential public key algorithm');
+        }
+
+        $publicKey     = $this->authenticator->getPublicKeyPem();
+        $coseAlgorithm = $this->_getCoseAlgorithm($this->_alg);
+        $openssl       = isset($coseAlgorithm->openssl) && is_numeric($openssl = $coseAlgorithm->openssl) ? (int) $openssl : 0;
+        if ($openssl === 0) {
+            throw new AttestationException(sprintf('unsupported self attestation alg: %d', $this->_alg));
+        }
 
         // check certificate
-        return openssl_verify($dataToVerify, $this->_signature, $publicKey, OPENSSL_ALGO_SHA256) === 1;
+        return openssl_verify($dataToVerify, $this->_signature, $publicKey, $openssl) === 1;
     }
 
     /**

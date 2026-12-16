@@ -13,7 +13,9 @@ use Dotclear\Helper\WebAuthn\Attestation\Format\Tpm;
 use Dotclear\Helper\WebAuthn\Attestation\Format\U2f;
 use Dotclear\Helper\WebAuthn\Exception\AttestationException;
 use Dotclear\Helper\WebAuthn\Util\ByteBuffer;
+use Dotclear\Interface\Helper\WebAuthn\Attestation\AttestedCredentialInterface;
 use Dotclear\Interface\Helper\WebAuthn\Attestation\AuthenticatorInterface;
+use Dotclear\Interface\Helper\WebAuthn\Attestation\CredentialPublicKeyInterface;
 use OpenSSLAsymmetricKey;
 use OpenSSLCertificateSigningRequest;
 use PHPUnit\Framework\TestCase;
@@ -96,6 +98,23 @@ class AttestationFormatsTest extends TestCase
     private function authenticator(): AuthenticatorInterface
     {
         return $this->createStub(AuthenticatorInterface::class);
+    }
+
+    /**
+     * Authenticator stub with credential public key (PEM and COSE algorithm).
+     */
+    private function selfAttestationAuthenticator(string $publicKeyPem, int $alg): AuthenticatorInterface
+    {
+        $credentialPublicKey = $this->createStub(CredentialPublicKeyInterface::class);
+        $credentialPublicKey->method('getAlg')->willReturn($alg);
+        $attestedCredential = $this->createStub(AttestedCredentialInterface::class);
+        $attestedCredential->method('getCredentialPublicKey')->willReturn($credentialPublicKey);
+        $authenticator = $this->createStub(AuthenticatorInterface::class);
+        $authenticator->method('getBinary')->willReturn('authenticator-data');
+        $authenticator->method('getPublicKeyPem')->willReturn($publicKeyPem);
+        $authenticator->method('getAttestedCredentialData')->willReturn($attestedCredential);
+
+        return $authenticator;
     }
 
     public function testFormatBaseHelpersAndAlgorithmLookup(): void
@@ -357,9 +376,7 @@ class AttestationFormatsTest extends TestCase
         $details = openssl_pkey_get_details($key);
         $this->assertIsArray($details);
         $publicKey = $details['key'];
-        $authenticator = $this->createStub(AuthenticatorInterface::class);
-        $authenticator->method('getBinary')->willReturn('authenticator-data');
-        $authenticator->method('getPublicKeyPem')->willReturn($publicKey);
+        $authenticator = $this->selfAttestationAuthenticator($publicKey, -257);
         $clientHash = hash('sha256', 'client-data', true);
         openssl_sign('authenticator-data' . $clientHash, $signature, $key, OPENSSL_ALGO_SHA256);
         $this->assertIsString($signature);
@@ -371,6 +388,82 @@ class AttestationFormatsTest extends TestCase
         $this->assertTrue($format->validateAttestation($clientHash));
         $this->assertFalse($format->validateAttestation('wrong-hash'));
         $this->assertFalse($format->validateRootCertificate([]));
+    }
+
+    public function testPackedSelfAttestationRequiresCredentialPublicKeyAlgorithm(): void
+    {
+        $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
+        $this->assertNotFalse($key);
+        $details = openssl_pkey_get_details($key);
+        $this->assertIsArray($details);
+        $clientHash = hash('sha256', 'client-data', true);
+        openssl_sign('authenticator-data' . $clientHash, $signature, $key, OPENSSL_ALGO_SHA256);
+        $this->assertIsString($signature);
+
+        // ES256 key with ES256 statement
+        $format = new Packed($this->selfAttestationAuthenticator($details['key'], -7));
+        $format->initFormat(['attStmt' => ['alg' => -7, 'sig' => ByteBuffer::fromBinary($signature)]]);
+        $this->assertTrue($format->validateAttestation($clientHash));
+
+        // ES256 key with RS256 statement
+        $format = new Packed($this->selfAttestationAuthenticator($details['key'], -7));
+        $format->initFormat(['attStmt' => ['alg' => -257, 'sig' => ByteBuffer::fromBinary($signature)]]);
+
+        try {
+            $format->validateAttestation($clientHash);
+            $this->fail('Self attestation with another algorithm than credential public key one must fail');
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('self attestation algorithm does not match credential public key algorithm', $attestationException->getMessage());
+        }
+    }
+
+    public function testX5cMustBeAList(): void
+    {
+        $x5c = [1 => ByteBuffer::fromBinary('cert'), 0 => ByteBuffer::fromBinary('chain')];
+
+        $packed = new Packed($this->authenticator());
+        try {
+            $packed->initFormat(['attStmt' => ['alg' => -7, 'sig' => ByteBuffer::fromBinary('sig'), 'x5c' => $x5c]]);
+            $this->fail('Packed x5c as CBOR map must fail');
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('invalid x5c certificate', $attestationException->getMessage());
+        }
+
+        $tpm = new Tpm($this->authenticator(), new ByteBuffer());
+        try {
+            $tpm->initFormat(['attStmt' => [
+                'ver' => '2.0', 'alg' => -7, 'sig' => ByteBuffer::fromBinary('sig'),
+                'certInfo' => ByteBuffer::fromBinary('info'), 'pubArea' => ByteBuffer::fromBinary('area'),
+                'x5c' => $x5c,
+            ]]);
+            $this->fail('TPM x5c as CBOR map must fail');
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('no x5c certificate found', $attestationException->getMessage());
+        }
+
+        $apple = new Apple($this->authenticator());
+        try {
+            $apple->initFormat(['attStmt' => ['x5c' => $x5c]]);
+            $this->fail('Apple x5c as CBOR map must fail');
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('invalid Apple attestation statement: missing x5c', $attestationException->getMessage());
+        }
+
+        $androidKey = new AndroidKey($this->authenticator());
+        try {
+            $androidKey->initFormat(['attStmt' => ['alg' => -7, 'sig' => ByteBuffer::fromBinary('sig'), 'x5c' => ['a' => ByteBuffer::fromBinary('cert')]]]);
+            $this->fail('Android key x5c as CBOR map must fail');
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('invalid x5c certificate', $attestationException->getMessage());
+        }
+
+        $u2f = new U2f($this->authenticator());
+        try {
+            $u2f->initFormat(['attStmt' => ['alg' => -7, 'sig' => ByteBuffer::fromBinary('sig'), 'x5c' => ['a' => ByteBuffer::fromBinary('cert')]]]);
+            $this->fail('U2F x5c as CBOR map must fail');
+        } catch (AttestationException $attestationException) {
+            $this->assertSame('invalid x5c certificate', $attestationException->getMessage());
+        }
     }
 
     public function testPackedValidatesX5cSignatureAndBuildsCertificateChain(): void

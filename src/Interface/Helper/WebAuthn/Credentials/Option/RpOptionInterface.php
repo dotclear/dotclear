@@ -43,4 +43,16 @@ interface RpOptionInterface extends OptionInterface
      * @return  string  The relying party hash ID
      */
     public function hash(): string;
+
+    /**
+     * Get relying party expected origin (scheme://host[:port]).
+     *
+     * It must come from configuration, not from request.
+     * If empty, only the origin host is checked against relying party ID.
+     *
+     * @since   2.41
+     *
+     * @return  string  The relying party expected origin
+     */
+    public function origin(): string;
 }

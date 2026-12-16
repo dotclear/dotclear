@@ -147,7 +147,34 @@ class Client implements ClientInterface
         // Even if browsers allow a subdomain to use a parent domain as RP ID,
         // we do not accept it as a subdomain may be controlled by someone else
         // (ie: multiblog platform with one blog by subdomain).
-        return $host === $rpid;
+        if ($host !== $rpid) {
+            return false;
+        }
+
+        // RP ID does not include port, and another service may run on the same host with another port.
+        // If expected origin is known (from configuration, not from request) for this host,
+        // origin port must be the expected one. Default ports (80, 443) are considered equal
+        // as scheme may differ behind a reverse proxy.
+        $expected = $this->store->getRelyingParty()->origin();
+        if ($expected === '' || strtolower(trim((string) parse_url($expected, PHP_URL_HOST), '.')) !== $rpid) {
+            return true;
+        }
+
+        return $this->getOriginPort($origin) === $this->getOriginPort($expected);
+    }
+
+    /**
+     * Get origin explicit port, 0 for default ports (80, 443) or no port.
+     *
+     * @since   2.41
+     *
+     * @param   string  $origin     The origin
+     */
+    protected function getOriginPort(string $origin): int
+    {
+        $port = (int) parse_url($origin, PHP_URL_PORT);
+
+        return in_array($port, [80, 443], true) ? 0 : $port;
     }
 
     public function addAndroidKeyHash(string $hash): void
