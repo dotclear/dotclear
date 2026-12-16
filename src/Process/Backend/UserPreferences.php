@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Process\Backend;
@@ -833,28 +834,28 @@ class UserPreferences
         App::backend()->page()->open(
             __('Preferences'),
             (self::$user_acc_nodragdrop ? '' : App::backend()->page()->jsLoad('js/_preferences-dragdrop.js')) .
-            App::backend()->page()->jsLoad('js/jquery/jquery-ui.custom.js') .
-            App::backend()->page()->jsLoad('js/jquery/jquery.ui.touch-punch.js') .
-            App::backend()->page()->jsJson('pwstrength', [
-                'min' => sprintf(__('Password strength: %s'), __('weak')),
-                'avg' => sprintf(__('Password strength: %s'), __('medium')),
-                'max' => sprintf(__('Password strength: %s'), __('strong')),
-            ]) .
-            App::backend()->page()->jsLoad('js/pwstrength.js') .
-            App::backend()->page()->jsWebAuthnVerify('cur_pwd', 'auth_pwd') .
-            App::backend()->page()->jsJson('userprefs', [
-                'remove'           => __('Are you sure you want to remove selected favorites?'),
-                'passkeylabel'     => __('Enter a name for this key:'),
-                'passkeyfailed'    => __('Failed to register passkey.'),
-                'passkeycancelled' => __('Passkey registration was cancelled or has timed out.'),
-            ]) .
-            App::backend()->page()->jsLoad('js/_preferences.js') .
-            App::backend()->page()->jsPageTabs(App::backend()->tab) .
-            App::backend()->page()->jsConfirmClose('user-form', 'opts-forms', 'favs-form', 'db-forms') .
-            App::backend()->page()->jsAdsBlockCheck() .
+                App::backend()->page()->jsLoad('js/jquery/jquery-ui.custom.js') .
+                App::backend()->page()->jsLoad('js/jquery/jquery.ui.touch-punch.js') .
+                App::backend()->page()->jsJson('pwstrength', [
+                    'min' => sprintf(__('Password strength: %s'), __('weak')),
+                    'avg' => sprintf(__('Password strength: %s'), __('medium')),
+                    'max' => sprintf(__('Password strength: %s'), __('strong')),
+                ]) .
+                App::backend()->page()->jsLoad('js/pwstrength.js') .
+                App::backend()->page()->jsWebAuthnVerify('cur_pwd', 'auth_pwd') .
+                App::backend()->page()->jsJson('userprefs', [
+                    'remove'           => __('Are you sure you want to remove selected favorites?'),
+                    'passkeylabel'     => __('Enter a name for this key:'),
+                    'passkeyfailed'    => __('Failed to register passkey.'),
+                    'passkeycancelled' => __('Passkey registration was cancelled or has timed out.'),
+                ]) .
+                App::backend()->page()->jsLoad('js/_preferences.js') .
+                App::backend()->page()->jsPageTabs(App::backend()->tab) .
+                App::backend()->page()->jsConfirmClose('user-form', 'opts-forms', 'favs-form', 'db-forms') .
+                App::backend()->page()->jsAdsBlockCheck() .
 
-            # --BEHAVIOR-- adminPreferencesHeaders --
-            App::behavior()->callBehavior('adminPreferencesHeaders'),
+                # --BEHAVIOR-- adminPreferencesHeaders --
+                App::behavior()->callBehavior('adminPreferencesHeaders'),
             App::backend()->page()->breadcrumb(
                 [
                     Html::escapeHTML(App::auth()->userID()) => '',
@@ -1057,7 +1058,8 @@ class UserPreferences
 
         // Changing authentication methods requires user identity confirmation, see process()
         $auth_confirm = (new None());
-        if (App::auth()->allowPassChange()
+        if (
+            App::auth()->allowPassChange()
             && (App::backend()->auth()->otp() !== false || App::backend()->auth()->webauthn() !== false || App::backend()->auth()->oauth2() !== false)
         ) {
             $auth_confirm = (new Fieldset('user_options_auth_confirm'))
@@ -1194,15 +1196,29 @@ class UserPreferences
                         $pass_change,
 
                         (new Para())
-                           ->class(['clear', 'form-buttons'])
-                           ->items([
-                               App::nonce()->formNonce(),
-                               (new Submit('user-form-submit', __('Update my profile')))
-                                   ->accesskey('s'),
-                               (new Button('user-form-back', __('Back')))
-                                   ->class(['go-back', 'reset', 'hidden-if-no-js']),
-                           ]),
+                            ->class(['clear', 'form-buttons'])
+                            ->items([
+                                App::nonce()->formNonce(),
+                                (new Submit('user-form-submit', __('Update my profile')))
+                                    ->accesskey('s'),
+                                (new Button('user-form-back', __('Back')))
+                                    ->class(['go-back', 'reset', 'hidden-if-no-js']),
+                            ]),
+                    ]),
+            ])
+            ->render();
 
+        // User security
+
+        echo (new Div('user-security'))
+            ->class('multi-part')
+            ->title(__('My security'))
+            ->items([
+                (new Text('h3', __('My security'))),
+                (new Form('security-form'))
+                    ->method('post')
+                    ->action(App::backend()->url()->get('admin.user.preferences'))
+                    ->fields([
                         // identity confirmation for authentication methods below
                         $auth_confirm,
 
@@ -1213,6 +1229,7 @@ class UserPreferences
                             ->items([
                                 ...$otp_items,
                             ]),
+
                         // wenauthn
                         App::backend()->auth()->webauthn() === false ? new None() : (new Fieldset('user_options_webauthn'))
                             ->legend(new Legend(__('Authentication keys')))
@@ -1226,6 +1243,7 @@ class UserPreferences
                                     ])
                                     ->class(['hidden-if-no-js']),
                             ]),
+
                         // oauth2
                         $oauth2_items === [] ? new None() : (new Fieldset('user_options_oauth2'))
                             ->legend(new Legend(__('Authentication applications')))
@@ -1233,9 +1251,12 @@ class UserPreferences
                             ->items([
                                 ...$oauth2_items,
                             ]),
+
+                        // Form nonce
+                        App::nonce()->formNonce(),
                     ]),
             ])
-        ->render();
+            ->render();
 
         // User options : some from actual user profile, dashboard modules, ...
 
@@ -1295,34 +1316,31 @@ class UserPreferences
             $type = $filter->getType();
 
             $filters[] = (new Tr())
-                    ->class('line')
-                    ->cols([
-                        (new Td())
-                            ->text($filter->getLabel() ?? ''),
-                        (new Td())
-                            ->items([
-                                $filter->getSortBy() !== null ?
-                                    (new Select('sorts_' . $type . '_sortby'))
-                                        ->items($filter->getOptions() ?? [])
-                                        ->default($filter->getSortBy()) :
-                                    (new None()),
-                            ]),
-                        (new Td())
-                            ->items([
-                                $filter->getOrder() !== null ?
-                                    (new Select('sorts_' . $type . '_order'))
-                                        ->items($order_combo)
-                                        ->default($filter->getOrder()) :
-                                    (new None()),
-                            ]),
-                        (new Td())
-                            ->items([
-                                $filter->getNb() !== null ?
-                                    (new Number('sorts_' . $type . '_nb', 0, 999, $filter->getNb()))
-                                        ->label(new Label($filter->getNbLabel() ?? '', Label::IL_FT)) :
-                                    (new None()),
-                            ]),
-                    ]);
+                ->class('line')
+                ->cols([
+                    (new Td())
+                        ->text($filter->getLabel() ?? ''),
+                    (new Td())
+                        ->items([
+                            $filter->getSortBy() !== null ?
+                                (new Select('sorts_' . $type . '_sortby'))
+                                ->items($filter->getOptions() ?? [])
+                                ->default($filter->getSortBy()) : (new None()),
+                        ]),
+                    (new Td())
+                        ->items([
+                            $filter->getOrder() !== null ?
+                                (new Select('sorts_' . $type . '_order'))
+                                ->items($order_combo)
+                                ->default($filter->getOrder()) : (new None()),
+                        ]),
+                    (new Td())
+                        ->items([
+                            $filter->getNb() !== null ?
+                                (new Number('sorts_' . $type . '_nb', 0, 999, $filter->getNb()))
+                                ->label(new Label($filter->getNbLabel() ?? '', Label::IL_FT)) : (new None()),
+                        ]),
+                ]);
         }
 
         $sorting = (new Table())
@@ -1450,16 +1468,15 @@ class UserPreferences
                                             ->text(__('Set to 0 (zero) to ignore, displayed only if Javascript is enabled in your browser.')),
                                         App::auth()->isSuperAdmin() ?
                                             (new Para())
-                                                ->items([
-                                                    (new Checkbox('user_ui_hide_std_favicon', self::$user_ui_hide_std_favicon))
-                                                        ->value(1)
-                                                        ->ariaDescribedby('user_ui_hide_std_favicon_help')
-                                                        ->label((new Label(__('Do not use standard favicon'), Label::IL_FT))),
-                                                    (new Span(__('This will be applied for all users')))
-                                                        ->id('user_ui_hide_std_favicon_help')
-                                                        ->class(['form-note', 'warn']),
-                                                ]) :
-                                            (new None()),
+                                            ->items([
+                                                (new Checkbox('user_ui_hide_std_favicon', self::$user_ui_hide_std_favicon))
+                                                    ->value(1)
+                                                    ->ariaDescribedby('user_ui_hide_std_favicon_help')
+                                                    ->label((new Label(__('Do not use standard favicon'), Label::IL_FT))),
+                                                (new Span(__('This will be applied for all users')))
+                                                    ->id('user_ui_hide_std_favicon_help')
+                                                    ->class(['form-note', 'warn']),
+                                            ]) : (new None()),
                                         (new Para())
                                             ->items([
                                                 (new Checkbox('user_ui_stickymenu', self::$user_ui_stickymenu))
@@ -1621,7 +1638,7 @@ class UserPreferences
                             ]),
                     ]),
             ])
-        ->render();
+            ->render();
 
         // My dashboard
 
@@ -1685,7 +1702,7 @@ class UserPreferences
                                     (new Submit('removeaction', __('Delete selected favorites'))),
                                 ]),
                             App::auth()->isSuperAdmin() ?
-                            (new Div())
+                                (new Div())
                                 ->class('info')
                                 ->items([
                                     (new Note())
@@ -1695,8 +1712,7 @@ class UserPreferences
                                             (new Submit('replace', __('Define as default favorites')))
                                                 ->class(['reset', 'action']),
                                         ]),
-                                ]) :
-                            (new None()),
+                                ]) : (new None()),
                         ]),
                 ]);
         } else {
@@ -1761,13 +1777,12 @@ class UserPreferences
                         ->label((new Label($fav->title() ?? $k, Label::IL_FT))->prefix($icon)),
                     isset($default_fav_ids[$k]) ?
                         (new Span())
-                            ->class('default-fav')
-                            ->items([
-                                (new Img('images/selected.svg'))
-                                    ->class(['mark', 'mark-selected'])
-                                    ->alt(__('(default favorite)')),
-                            ]) :
-                        (new None()),
+                        ->class('default-fav')
+                        ->items([
+                            (new Img('images/selected.svg'))
+                                ->class(['mark', 'mark-selected'])
+                                ->alt(__('(default favorite)')),
+                        ]) : (new None()),
                 ]);
         }
 
@@ -1871,11 +1886,11 @@ class UserPreferences
                                     ]),
                                 App::auth()->isSuperAdmin() ?
                                     (new Para())
-                                        ->items([
-                                            (new Checkbox('user_dm_nodcupdate', self::$user_dm_nodcupdate))
-                                                ->value(1)
-                                                ->label(new Label(__('Do not display Dotclear updates'), Label::IL_FT))]) :
-                                    (new None()),
+                                    ->items([
+                                        (new Checkbox('user_dm_nodcupdate', self::$user_dm_nodcupdate))
+                                            ->value(1)
+                                            ->label(new Label(__('Do not display Dotclear updates'), Label::IL_FT)),
+                                    ]) : (new None()),
                                 (new Para())
                                     ->items([
                                         (new Checkbox('user_dm_denseboxes', self::$user_dm_denseboxes))
@@ -1913,7 +1928,7 @@ class UserPreferences
                             ]),
                     ]),
             ])
-        ->render();
+            ->render();
 
         App::backend()->page()->helpBlock('core_user_pref');
         App::backend()->page()->close();
