@@ -160,7 +160,7 @@ class AttestationFormatsTest extends TestCase
     {
         $certificate = ByteBuffer::fromBinary('not-a-certificate');
         $chain       = ByteBuffer::fromBinary('chain');
-        $android = new AndroidKey($this->authenticator());
+        $android     = new AndroidKey($this->authenticator());
         $android->initFormat(['attStmt' => [
             'alg' => -7,
             'sig' => ByteBuffer::fromBinary('signature'),
@@ -168,6 +168,7 @@ class AttestationFormatsTest extends TestCase
         ]]);
         $this->assertStringContainsString(base64_encode('not-a-certificate'), $android->getCertificatePem());
         $this->assertSame('', $android->getCertificateChain());
+
         try {
             $android->validateAttestation('hash');
             $this->fail('Invalid local certificate must fail validation');
@@ -177,6 +178,7 @@ class AttestationFormatsTest extends TestCase
         $apple = new Apple($this->authenticator());
         $apple->initFormat(['attStmt' => ['x5c' => [$certificate, $chain]]]);
         $this->assertStringContainsString('BEGIN CERTIFICATE', $apple->getCertificatePem());
+
         try {
             $apple->validateAttestation('hash');
             $this->fail('Invalid local certificate must fail validation');
@@ -187,13 +189,13 @@ class AttestationFormatsTest extends TestCase
 
     public function testAppleValidatesNonceAndCredentialPublicKey(): void
     {
-        $authenticatorData = 'authenticator-data';
-        $clientHash = hash('sha256', 'client-data', true);
-        $nonce = hash('SHA256', $authenticatorData . $clientHash, true);
+        $authenticatorData   = 'authenticator-data';
+        $clientHash          = hash('sha256', 'client-data', true);
+        $nonce               = hash('SHA256', $authenticatorData . $clientHash, true);
         [$key, $certificate] = $this->localAppleCertificate('apple.test', $nonce);
-        $details = openssl_pkey_get_details($key);
+        $details             = openssl_pkey_get_details($key);
         $this->assertIsArray($details);
-        $publicKey = $details['key'];
+        $publicKey     = $details['key'];
         $authenticator = $this->createStub(AuthenticatorInterface::class);
         $authenticator->method('getBinary')->willReturn($authenticatorData);
         $authenticator->method('getPublicKeyPem')->willReturn($publicKey);
@@ -204,8 +206,9 @@ class AttestationFormatsTest extends TestCase
         $this->assertFalse($format->validateRootCertificate([]));
 
         [, $otherNonceCertificate] = $this->localAppleCertificate('apple.test', str_repeat("\x00", 32));
-        $badNonce = new Apple($authenticator);
+        $badNonce                  = new Apple($authenticator);
         $badNonce->initFormat(['attStmt' => ['x5c' => [ByteBuffer::fromBinary($otherNonceCertificate)]]]);
+
         try {
             $badNonce->validateAttestation($clientHash);
             $this->fail('Apple nonce mismatch must be rejected');
@@ -229,8 +232,8 @@ class AttestationFormatsTest extends TestCase
 
     public function testAndroidKeyAndSafetyNetAcceptLocallySignedResponses(): void
     {
-        [$key, , $certificate] = $this->localCertificate('attestation.test');
-        $authenticator = $this->createStub(AuthenticatorInterface::class);
+        [$key,, $certificate] = $this->localCertificate('attestation.test');
+        $authenticator        = $this->createStub(AuthenticatorInterface::class);
         $authenticator->method('getBinary')->willReturn('authenticator-data');
         $clientHash = hash('sha256', 'client-data', true);
         openssl_sign('authenticator-data' . $clientHash, $signature, $key, OPENSSL_ALGO_SHA256);
@@ -250,24 +253,24 @@ class AttestationFormatsTest extends TestCase
         ]]);
         $this->assertFalse($androidKey->validateAttestation($clientHash));
 
-        [$key, , $safetyNetCertificate] = $this->localCertificate('attest.android.com');
-        $encode = static fn (string $value): string => rtrim(strtr(base64_encode($value), '+/', '-_'), '=');
-        $header = $encode(json_encode(['alg' => 'RS256', 'x5c' => [base64_encode($safetyNetCertificate)]], JSON_THROW_ON_ERROR));
-        $nonce = base64_encode(hash('SHA256', 'authenticator-data' . $clientHash, true));
-        $payload = $encode(json_encode(['nonce' => $nonce, 'basicIntegrity' => true, 'ctsProfileMatch' => true], JSON_THROW_ON_ERROR));
-        $signed = $header . '.' . $payload;
+        [$key,, $safetyNetCertificate] = $this->localCertificate('attest.android.com');
+        $encode                        = static fn (string $value): string => rtrim(strtr(base64_encode($value), '+/', '-_'), '=');
+        $header                        = $encode(json_encode(['alg' => 'RS256', 'x5c' => [base64_encode($safetyNetCertificate)]], JSON_THROW_ON_ERROR));
+        $nonce                         = base64_encode(hash('SHA256', 'authenticator-data' . $clientHash, true));
+        $payload                       = $encode(json_encode(['nonce' => $nonce, 'basicIntegrity' => true, 'ctsProfileMatch' => true], JSON_THROW_ON_ERROR));
+        $signed                        = $header . '.' . $payload;
         openssl_sign($signed, $jwsSignature, $key, OPENSSL_ALGO_SHA256);
         $this->assertIsString($jwsSignature);
         $format = new AndroidSafetyNet($authenticator);
         $format->initFormat(['attStmt' => [
-            'ver' => '1.0',
+            'ver'      => '1.0',
             'response' => ByteBuffer::fromBinary($signed . '.' . $encode($jwsSignature)),
         ]]);
         $this->assertTrue($format->ctsProfileMatch());
         $this->assertTrue($format->validateAttestation($clientHash));
         $this->assertFalse($format->validateRootCertificate([]));
         $format->initFormat(['attStmt' => [
-            'ver' => '1.0',
+            'ver'      => '1.0',
             'response' => ByteBuffer::fromBinary($signed . '.' . $encode('invalid-signature')),
         ]]);
         $this->assertFalse($format->validateAttestation($clientHash));
@@ -279,17 +282,19 @@ class AttestationFormatsTest extends TestCase
         $nonce      = base64_encode(hash('SHA256', 'authenticator-data' . $clientHash, true));
         $encode     = static fn (string $value): string => rtrim(strtr(base64_encode($value), '+/', '-_'), '=');
 
-        foreach ([
-            ['wrong-cn', ['nonce' => $nonce, 'basicIntegrity' => true], 'invalid certificate CN in JWS'],
-            ['attest.android.com', ['nonce' => $nonce, 'basicIntegrity' => false], 'invalid basicIntegrity in payload'],
-        ] as [$commonName, $payload, $message]) {
-            [, , $certificate] = $this->localCertificate($commonName);
-            $header = $encode(json_encode(['alg' => 'RS256', 'x5c' => [base64_encode($certificate)]], JSON_THROW_ON_ERROR));
-            $authenticator = $this->createStub(AuthenticatorInterface::class);
+        foreach (
+            [
+                ['wrong-cn', ['nonce' => $nonce, 'basicIntegrity' => true], 'invalid certificate CN in JWS'],
+                ['attest.android.com', ['nonce' => $nonce, 'basicIntegrity' => false], 'invalid basicIntegrity in payload'],
+            ] as [$commonName, $payload, $message]
+        ) {
+            [,, $certificate] = $this->localCertificate($commonName);
+            $header           = $encode(json_encode(['alg' => 'RS256', 'x5c' => [base64_encode($certificate)]], JSON_THROW_ON_ERROR));
+            $authenticator    = $this->createStub(AuthenticatorInterface::class);
             $authenticator->method('getBinary')->willReturn('authenticator-data');
             $format = new AndroidSafetyNet($authenticator);
             $format->initFormat(['attStmt' => [
-                'ver' => '1.0',
+                'ver'      => '1.0',
                 'response' => ByteBuffer::fromBinary($header . '.' . $encode(json_encode($payload, JSON_THROW_ON_ERROR)) . '.c2ln'),
             ]]);
 
@@ -305,6 +310,7 @@ class AttestationFormatsTest extends TestCase
     public function testSafetyNetValidatesCompactJwsStructureLocally(): void
     {
         $format = new AndroidSafetyNet($this->authenticator());
+
         try {
             $format->initFormat(['attStmt' => ['ver' => '1.0', 'response' => ByteBuffer::fromBinary('bad')]]);
             $this->fail('Malformed JWS must fail');
@@ -312,16 +318,17 @@ class AttestationFormatsTest extends TestCase
             $this->assertSame('invalid JWS data', $attestationException->getMessage());
         }
 
-        $encode = static fn (string $value): string => rtrim(strtr(base64_encode($value), '+/', '-_'), '=');
-        $header = $encode(json_encode(['alg' => 'RS256', 'x5c' => [base64_encode('cert'), base64_encode('chain')]], JSON_THROW_ON_ERROR));
+        $encode  = static fn (string $value): string => rtrim(strtr(base64_encode($value), '+/', '-_'), '=');
+        $header  = $encode(json_encode(['alg' => 'RS256', 'x5c' => [base64_encode('cert'), base64_encode('chain')]], JSON_THROW_ON_ERROR));
         $payload = $encode(json_encode(['ctsProfileMatch' => true], JSON_THROW_ON_ERROR));
         $format->initFormat(['attStmt' => [
-            'ver' => '1.0',
+            'ver'      => '1.0',
             'response' => ByteBuffer::fromBinary($header . '.' . $payload . '.c2ln'),
         ]]);
         $this->assertTrue($format->ctsProfileMatch());
         $this->assertStringContainsString(base64_encode('cert'), $format->getCertificatePem());
         $this->assertSame('', $format->getCertificateChain());
+
         try {
             $format->validateAttestation('hash');
             $this->fail('SafetyNet payload without a nonce must fail');
@@ -333,6 +340,7 @@ class AttestationFormatsTest extends TestCase
     public function testPackedAndTpmValidateRequiredStatementFields(): void
     {
         $packed = new Packed($this->authenticator());
+
         try {
             $packed->initFormat(['attStmt' => ['alg' => 999, 'sig' => ByteBuffer::fromBinary('sig')]]);
             $this->fail('Unsupported packed algorithms must fail');
@@ -340,10 +348,12 @@ class AttestationFormatsTest extends TestCase
             $this->assertSame('unsupported alg: 999', $attestationException->getMessage());
         }
         $packed->initFormat(['attStmt' => [
-            'alg' => -7, 'sig' => ByteBuffer::fromBinary('sig'),
+            'alg' => -7,
+            'sig' => ByteBuffer::fromBinary('sig'),
             'x5c' => [ByteBuffer::fromBinary('cert')],
         ]]);
         $this->assertStringContainsString('BEGIN CERTIFICATE', $packed->getCertificatePem());
+
         try {
             $packed->validateAttestation('hash');
             $this->fail('Invalid local certificate must fail validation');
@@ -352,16 +362,21 @@ class AttestationFormatsTest extends TestCase
         }
 
         $tpm = new Tpm($this->authenticator(), new ByteBuffer());
+
         try {
             $tpm->initFormat(['attStmt' => ['ver' => '1.2']]);
             $this->fail('Unexpected TPM version must fail');
         } catch (AttestationException $attestationException) {
             $this->assertSame('invalid tpm version: 1.2', $attestationException->getMessage());
         }
+
         try {
             $tpm->initFormat(['attStmt' => [
-                'ver' => '2.0', 'alg' => -7, 'sig' => ByteBuffer::fromBinary('sig'),
-                'certInfo' => ByteBuffer::fromBinary('info'), 'pubArea' => ByteBuffer::fromBinary('area'),
+                'ver'      => '2.0',
+                'alg'      => -7,
+                'sig'      => ByteBuffer::fromBinary('sig'),
+                'certInfo' => ByteBuffer::fromBinary('info'),
+                'pubArea'  => ByteBuffer::fromBinary('area'),
             ]]);
             $this->fail('TPM attestation without x5c must fail');
         } catch (AttestationException $attestationException) {
@@ -375,9 +390,10 @@ class AttestationFormatsTest extends TestCase
         $this->assertNotFalse($key);
         $details = openssl_pkey_get_details($key);
         $this->assertIsArray($details);
-        $publicKey = $details['key'];
+        $this->assertIsString($details['key']);
+        $publicKey     = $details['key'];
         $authenticator = $this->selfAttestationAuthenticator($publicKey, -257);
-        $clientHash = hash('sha256', 'client-data', true);
+        $clientHash    = hash('sha256', 'client-data', true);
         openssl_sign('authenticator-data' . $clientHash, $signature, $key, OPENSSL_ALGO_SHA256);
         $this->assertIsString($signature);
 
@@ -396,6 +412,7 @@ class AttestationFormatsTest extends TestCase
         $this->assertNotFalse($key);
         $details = openssl_pkey_get_details($key);
         $this->assertIsArray($details);
+        $this->assertIsString($details['key']);
         $clientHash = hash('sha256', 'client-data', true);
         openssl_sign('authenticator-data' . $clientHash, $signature, $key, OPENSSL_ALGO_SHA256);
         $this->assertIsString($signature);
@@ -422,6 +439,7 @@ class AttestationFormatsTest extends TestCase
         $x5c = [1 => ByteBuffer::fromBinary('cert'), 0 => ByteBuffer::fromBinary('chain')];
 
         $packed = new Packed($this->authenticator());
+
         try {
             $packed->initFormat(['attStmt' => ['alg' => -7, 'sig' => ByteBuffer::fromBinary('sig'), 'x5c' => $x5c]]);
             $this->fail('Packed x5c as CBOR map must fail');
@@ -430,11 +448,15 @@ class AttestationFormatsTest extends TestCase
         }
 
         $tpm = new Tpm($this->authenticator(), new ByteBuffer());
+
         try {
             $tpm->initFormat(['attStmt' => [
-                'ver' => '2.0', 'alg' => -7, 'sig' => ByteBuffer::fromBinary('sig'),
-                'certInfo' => ByteBuffer::fromBinary('info'), 'pubArea' => ByteBuffer::fromBinary('area'),
-                'x5c' => $x5c,
+                'ver'      => '2.0',
+                'alg'      => -7,
+                'sig'      => ByteBuffer::fromBinary('sig'),
+                'certInfo' => ByteBuffer::fromBinary('info'),
+                'pubArea'  => ByteBuffer::fromBinary('area'),
+                'x5c'      => $x5c,
             ]]);
             $this->fail('TPM x5c as CBOR map must fail');
         } catch (AttestationException $attestationException) {
@@ -442,6 +464,7 @@ class AttestationFormatsTest extends TestCase
         }
 
         $apple = new Apple($this->authenticator());
+
         try {
             $apple->initFormat(['attStmt' => ['x5c' => $x5c]]);
             $this->fail('Apple x5c as CBOR map must fail');
@@ -450,6 +473,7 @@ class AttestationFormatsTest extends TestCase
         }
 
         $androidKey = new AndroidKey($this->authenticator());
+
         try {
             $androidKey->initFormat(['attStmt' => ['alg' => -7, 'sig' => ByteBuffer::fromBinary('sig'), 'x5c' => ['a' => ByteBuffer::fromBinary('cert')]]]);
             $this->fail('Android key x5c as CBOR map must fail');
@@ -458,6 +482,7 @@ class AttestationFormatsTest extends TestCase
         }
 
         $u2f = new U2f($this->authenticator());
+
         try {
             $u2f->initFormat(['attStmt' => ['alg' => -7, 'sig' => ByteBuffer::fromBinary('sig'), 'x5c' => ['a' => ByteBuffer::fromBinary('cert')]]]);
             $this->fail('U2F x5c as CBOR map must fail');
@@ -469,7 +494,7 @@ class AttestationFormatsTest extends TestCase
     public function testPackedValidatesX5cSignatureAndBuildsCertificateChain(): void
     {
         [$key, $rootPem, $certificate] = $this->localCertificate('packed.test');
-        $chainKey = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048]);
+        $chainKey                      = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048]);
         $this->assertNotFalse($chainKey);
         $request = openssl_csr_new(['commonName' => 'packed-chain.test'], $chainKey, ['digest_alg' => 'sha256']);
         $this->assertInstanceOf(OpenSSLCertificateSigningRequest::class, $request);
@@ -551,12 +576,12 @@ class AttestationFormatsTest extends TestCase
         $authenticator->method('getAAGUID')->willReturn($aaguid);
 
         $cases = [
-            'valid'           => [$subject, $valid, ''],
-            'bad OU'          => [array_merge($subject, ['organizationalUnitName' => 'Other']), $valid, 'invalid attestation certificate subject'],
-            'bad country'     => [array_merge($subject, ['countryName' => 'fr']), $valid, 'invalid attestation certificate subject'],
-            'CA certificate'  => [$subject, "basicConstraints=critical,CA:TRUE\n", 'invalid attestation certificate basic constraints'],
-            'no constraints'  => [$subject, "keyUsage=digitalSignature\n", 'invalid attestation certificate basic constraints'],
-            'other AAGUID'    => [$subject, "basicConstraints=critical,CA:FALSE\n" . Packed::AAGUID_EXTENSION_OID . '=DER:' . strtoupper(implode(':', str_split(bin2hex("\x04\x10" . str_repeat("\xCD", 16)), 2))) . "\n", 'invalid attestation certificate AAGUID'],
+            'valid'          => [$subject, $valid, ''],
+            'bad OU'         => [array_merge($subject, ['organizationalUnitName' => 'Other']), $valid, 'invalid attestation certificate subject'],
+            'bad country'    => [array_merge($subject, ['countryName' => 'fr']), $valid, 'invalid attestation certificate subject'],
+            'CA certificate' => [$subject, "basicConstraints=critical,CA:TRUE\n", 'invalid attestation certificate basic constraints'],
+            'no constraints' => [$subject, "keyUsage=digitalSignature\n", 'invalid attestation certificate basic constraints'],
+            'other AAGUID'   => [$subject, "basicConstraints=critical,CA:FALSE\n" . Packed::AAGUID_EXTENSION_OID . '=DER:' . strtoupper(implode(':', str_split(bin2hex("\x04\x10" . str_repeat("\xCD", 16)), 2))) . "\n", 'invalid attestation certificate AAGUID'],
         ];
 
         foreach ($cases as $name => [$certificateSubject, $extensions, $error]) {
@@ -579,20 +604,20 @@ class AttestationFormatsTest extends TestCase
 
     public function testTpmValidatesCertInfoHashAndSignature(): void
     {
-        [$key, , $certificate] = $this->localCertificate('tpm.test');
-        $clientHash = hash('sha256', 'client-data', true);
-        $attestationData = 'authenticator-data' . $clientHash;
-        $extraData = hash('SHA256', $attestationData, true);
-        $certInfo = "\xFF\x54\x43\x47\x80\x17\x00\x00" . pack('n', strlen($extraData)) . $extraData;
+        [$key,, $certificate] = $this->localCertificate('tpm.test');
+        $clientHash           = hash('sha256', 'client-data', true);
+        $attestationData      = 'authenticator-data' . $clientHash;
+        $extraData            = hash('SHA256', $attestationData, true);
+        $certInfo             = "\xFF\x54\x43\x47\x80\x17\x00\x00" . pack('n', strlen($extraData)) . $extraData;
         openssl_sign($certInfo, $signature, $key, OPENSSL_ALGO_SHA256);
         $this->assertIsString($signature);
         $statement = [
-            'ver' => '2.0',
-            'alg' => -257,
-            'sig' => ByteBuffer::fromBinary($signature),
+            'ver'      => '2.0',
+            'alg'      => -257,
+            'sig'      => ByteBuffer::fromBinary($signature),
             'certInfo' => ByteBuffer::fromBinary($certInfo),
-            'pubArea' => ByteBuffer::fromBinary('public-area'),
-            'x5c' => [ByteBuffer::fromBinary($certificate)],
+            'pubArea'  => ByteBuffer::fromBinary('public-area'),
+            'x5c'      => [ByteBuffer::fromBinary($certificate)],
         ];
         $authenticator = $this->createStub(AuthenticatorInterface::class);
         $authenticator->method('getBinary')->willReturn('authenticator-data');
@@ -600,6 +625,7 @@ class AttestationFormatsTest extends TestCase
         $format->initFormat(['attStmt' => $statement]);
 
         $this->assertTrue($format->validateAttestation($clientHash));
+
         try {
             $format->validateAttestation('wrong-hash');
             $this->fail('TPM attestation hash mismatch must be rejected');
@@ -608,15 +634,18 @@ class AttestationFormatsTest extends TestCase
         }
         $this->assertFalse($format->validateRootCertificate([]));
 
-        foreach ([
-            ["BAD!\x80\x17\x00\x00" . pack('n', strlen($extraData)) . $extraData, 'tpm magic not TPM_GENERATED_VALUE'],
-            ["\xFF\x54\x43\x47\x00\x00\x00\x00" . pack('n', strlen($extraData)) . $extraData, 'tpm type not TPM_ST_ATTEST_CERTIFY'],
-            ["\xFF\x54\x43\x47\x80\x17\x00\x00\x00\x01x", 'certInfo:extraData not hash of attToBeSigned'],
-        ] as [$invalidInfo, $message]) {
-            $invalidStatement = $statement;
+        foreach (
+            [
+                ["BAD!\x80\x17\x00\x00" . pack('n', strlen($extraData)) . $extraData, 'tpm magic not TPM_GENERATED_VALUE'],
+                ["\xFF\x54\x43\x47\x00\x00\x00\x00" . pack('n', strlen($extraData)) . $extraData, 'tpm type not TPM_ST_ATTEST_CERTIFY'],
+                ["\xFF\x54\x43\x47\x80\x17\x00\x00\x00\x01x", 'certInfo:extraData not hash of attToBeSigned'],
+            ] as [$invalidInfo, $message]
+        ) {
+            $invalidStatement             = $statement;
             $invalidStatement['certInfo'] = ByteBuffer::fromBinary($invalidInfo);
-            $invalid = new Tpm($authenticator, new ByteBuffer());
+            $invalid                      = new Tpm($authenticator, new ByteBuffer());
             $invalid->initFormat(['attStmt' => $invalidStatement]);
+
             try {
                 $invalid->validateAttestation($clientHash);
                 $this->fail('Invalid TPM certInfo must be rejected');
@@ -629,6 +658,7 @@ class AttestationFormatsTest extends TestCase
     public function testU2fRequiresEs256AndSingleCertificate(): void
     {
         $format = new U2f($this->authenticator());
+
         try {
             $format->initFormat(['attStmt' => ['alg' => -257]]);
             $this->fail('U2F must reject non-ES256 algorithms');
@@ -637,6 +667,7 @@ class AttestationFormatsTest extends TestCase
         }
         $format->initFormat(['attStmt' => ['sig' => ByteBuffer::fromBinary('sig'), 'x5c' => [ByteBuffer::fromBinary('cert')]]]);
         $this->assertStringContainsString('BEGIN CERTIFICATE', $format->getCertificatePem());
+
         try {
             $format->validateAttestation('hash');
             $this->fail('Invalid local certificate must fail validation');
@@ -648,11 +679,11 @@ class AttestationFormatsTest extends TestCase
     public function testU2fVerifiesSignedAuthenticatorData(): void
     {
         [$key, $certificate] = $this->localEcCertificate('u2f.test');
-        $rpIdHash = hash('sha256', 'rp.example', true);
-        $clientHash = hash('sha256', 'client-data', true);
-        $credentialId = 'credential-id';
-        $publicKey = "\x04" . str_repeat("\x11", 32) . str_repeat("\x22", 32);
-        $authenticator = $this->createStub(AuthenticatorInterface::class);
+        $rpIdHash            = hash('sha256', 'rp.example', true);
+        $clientHash          = hash('sha256', 'client-data', true);
+        $credentialId        = 'credential-id';
+        $publicKey           = "\x04" . str_repeat("\x11", 32) . str_repeat("\x22", 32);
+        $authenticator       = $this->createStub(AuthenticatorInterface::class);
         $authenticator->method('getRpIdHash')->willReturn($rpIdHash);
         $authenticator->method('getCredentialId')->willReturn($credentialId);
         $authenticator->method('getPublicKeyU2F')->willReturn($publicKey);
@@ -673,10 +704,10 @@ class AttestationFormatsTest extends TestCase
 
     public function testFormatParsersRejectMissingAndMalformedFields(): void
     {
-        $encode = static fn (string $value): string => rtrim(strtr(base64_encode($value), '+/', '-_'), '=');
-        $invalidSafetyNetHeader = $encode(json_encode(['alg' => 'RS256'], JSON_THROW_ON_ERROR));
+        $encode                  = static fn (string $value): string => rtrim(strtr(base64_encode($value), '+/', '-_'), '=');
+        $invalidSafetyNetHeader  = $encode(json_encode(['alg' => 'RS256'], JSON_THROW_ON_ERROR));
         $invalidSafetyNetPayload = $encode(json_encode(['alg' => 'RS256', 'x5c' => ['Y2VydA==']], JSON_THROW_ON_ERROR));
-        $cases = [
+        $cases                   = [
             [fn () => (new AndroidKey($this->authenticator()))->initFormat(['attStmt' => ['alg' => -7]]), 'no signature found'],
             [fn () => (new AndroidKey($this->authenticator()))->initFormat(['attStmt' => ['alg' => -7, 'sig' => ByteBuffer::fromBinary('sig'), 'x5c' => []]]), 'invalid x5c certificate'],
             [fn () => (new Apple($this->authenticator()))->initFormat(['attStmt' => ['x5c' => [new stdClass()]]]), 'invalid x5c certificate'],
