@@ -147,8 +147,6 @@ class ManagePage
 
     private static bool $can_delete;
 
-    protected static bool $convert_done = false;
-
     public static function init(): bool
     {
         if (My::checkContext(My::MANAGE)) {
@@ -500,9 +498,6 @@ class ManagePage
             return;
         }
 
-        // Set convert flag to false
-        self::$convert_done = false;
-
         // Languages combo
         $lang_combo = App::backend()->combos()->getLangsCombo(
             App::blog()->getLangs([
@@ -528,10 +523,7 @@ class ManagePage
             self::$post_content = self::$post_content_xhtml;
             self::$post_format  = 'xhtml';
 
-            // Set convert flag to true
-            self::$convert_done = true;
-
-            App::backend()->notices()->addWarningNotice(__('Don\'t forget to validate your HTML conversion by saving your post.'));
+            App::backend()->notices()->addMessageNotice(__('Don\'t forget to validate your HTML conversion by saving your post.'));
         }
 
         // 3rd party conversion
@@ -551,10 +543,7 @@ class ManagePage
                 self::$post_content = (string) $params['content'];
                 self::$post_format  = (string) $params['format'];
 
-                // Set convert flag to true
-                self::$convert_done = true;
-
-                App::backend()->notices()->addWarningNotice($msg);
+                App::backend()->notices()->addMessageNotice($msg);
             }
         }
 
@@ -999,7 +988,6 @@ class ManagePage
                 ->id('edit-entry')
                 ->items([
                     (new Form('entry-form'))
-                        ->class(self::$convert_done ? 'dirty' : '')
                         ->method('post')
                         ->action(My::manageUrl(['act' => 'page']))
                         ->fields([
