@@ -2,14 +2,16 @@
 'use strict';
 
 dotclear.confirmClose = class {
-  // Init properties
+  // Message par défaut et configuration interne
   prompt = 'You have unsaved changes.';
   forms_id = [];
-  forms = [];
+  forms_snapshots = new Map();
   form_submit = false;
+  dirty_class = 'dirty'; // Classe CSS permettant de forcer un formulaire comme modifié ("dirty")
+  submitted_forms = new WeakSet(); // Garde la trace des formulaires auxquels l'écouteur 'submit' est déjà attaché
 
   constructor(...args) {
-    // Add given forms
+    // Récupère les identifiants de formulaires passés en arguments (si vide, tous les <form> seront suivis)
     if (args.length > 0) {
       for (const argument of args) {
         this.forms_id.push(argument);
@@ -17,80 +19,140 @@ dotclear.confirmClose = class {
     }
   }
 
-  getCurrentForms() {
-    // Store current form's element's values
+  /**
+   * Identifie un formulaire de manière stable dans la Map (par son id si présent, sinon par sa référence DOM).
+   * @param {HTMLFormElement} form
+   * @returns {string|HTMLFormElement}
+   */
+  getFormKey(form) {
+    return form.id !== undefined && form.id !== '' ? form.id : form;
+  }
 
+  /**
+   * Construit l'objet de référence (valeurs des champs + contenu des iframes) pour un formulaire donné.
+   * @param {HTMLFormElement} form
+   * @returns {Object}
+   */
+  getFormSnapshot(form) {
     const eltRef = (e) => (e.id !== undefined && e.id !== '' ? e.id : e.name);
+    const snapshot = {};
 
-    const formsInPage = this.getForms();
-    this.forms = [];
-    for (const form of formsInPage) {
-      const tmpForm = [];
-      if (form?.elements)
-        for (let form_item = 0; form_item < form.elements.length; form_item++) {
-          const form_item_value = this.getFormElementValue(form[form_item]);
-          if (form_item_value !== undefined) {
-            tmpForm[eltRef(form[form_item])] = form_item_value;
-          }
-        }
-      // Loop on form iframes
-      const iframes = form.getElementsByTagName('iframe');
-      if (iframes !== undefined) {
-        for (const iframe of iframes) {
-          if (iframe.contentDocument.body.id !== undefined && iframe.contentDocument.body.id !== '') {
-            tmpForm[iframe.contentDocument.body.id] = iframe.contentDocument.body.innerHTML;
-          }
+    // Parcourt tous les contrôles du formulaire (inputs, selects, textareas, etc.)
+    if (form?.elements) {
+      for (let i = 0; i < form.elements.length; i++) {
+        const element = form[i];
+        const value = this.getFormElementValue(element);
+        if (value !== undefined) {
+          snapshot[eltRef(element)] = value;
         }
       }
-      this.forms.push(tmpForm);
+    }
 
-      form.addEventListener('submit', () => {
-        this.form_submit = true;
-      });
+    // Parcourt les iframes imbriquées dans le formulaire (ex. éditeurs riches)
+    const iframes = form.getElementsByTagName('iframe');
+    if (iframes !== undefined) {
+      for (const iframe of iframes) {
+        const body = iframe.contentDocument?.body;
+        if (body?.id !== undefined && body.id !== '') {
+          snapshot[body.id] = body.innerHTML;
+        }
+      }
+    }
+
+    return snapshot;
+  }
+
+  /**
+   * Enregistre l'état initial de tous les formulaires surveillés dans `this.forms_snapshots`.
+   */
+  getCurrentForms() {
+    const formsInPage = this.getForms();
+    this.forms_snapshots = new Map();
+
+    for (const form of formsInPage) {
+      this.forms_snapshots.set(this.getFormKey(form), this.getFormSnapshot(form));
+
+      // Attache l'écouteur de soumission une seule fois par formulaire
+      if (!this.submitted_forms.has(form)) {
+        this.submitted_forms.add(form);
+        form.addEventListener('submit', () => {
+          this.form_submit = true;
+        });
+      }
     }
   }
 
-  compareForms() {
-    // Compare current form's element's values to their original values
-    // Return false if any difference, else true
+  /**
+   * Réinitialise l'état de référence d'un formulaire précis (ou de tous si formId est omis),
+   * sans écraser les snapshots des autres formulaires.
+   * @param {string|null} formId - ID du formulaire à réinitialiser, ou null pour tous les formulaires surveillés.
+   */
+  resetForms(formId = null) {
+    if (!(this.forms_snapshots instanceof Map)) {
+      this.forms_snapshots = new Map();
+    }
 
-    if (this.forms.length === 0) {
+    const targetForms = formId
+      ? [document.getElementById(formId)].filter(Boolean)
+      : this.getForms();
+
+    for (const form of targetForms) {
+      // Retire le marquage manuel "dirty" uniquement sur ce formulaire
+      if (this.dirty_class) {
+        form.classList?.remove(this.dirty_class);
+      }
+
+      // Met à jour uniquement l'entrée de ce formulaire dans la Map
+      this.forms_snapshots.set(this.getFormKey(form), this.getFormSnapshot(form));
+    }
+
+    this.form_submit = false;
+  }
+
+  /**
+   * Compare l'état actuel des formulaires avec l'état initial enregistré dans `this.forms_snapshots`.
+   * @returns {boolean} false si au moins un formulaire est modifié ("dirty"), true sinon.
+   */
+  compareForms() {
+    if (!(this.forms_snapshots instanceof Map) || this.forms_snapshots.size === 0) {
       return true;
     }
 
+    // Vérifie que chaque clé de `current` a la même valeur dans `source` (si la clé existe dans `source`)
     const formMatch = (current, source) =>
       Object.keys(current).every(
         (key) => !Object.hasOwn(source, key) || (Object.hasOwn(source, key) && source[key] === current[key]),
       );
-    const eltRef = (e) => (e.id !== undefined && e.id !== '' ? e.id : e.name);
 
     const formsInPage = this.getForms();
-    for (let form_item = 0; form_item < formsInPage.length; form_item++) {
-      const form = formsInPage[form_item];
-      // Loop on form elements (Codemirror)
-      for (let form_element = 0; form_element < form.elements.length; form_element++) {
-        if (form[form_element].type === 'textarea' && form[form_element].classList.contains('cm_dirty')) {
-          return false;
-        }
+
+    for (const form of formsInPage) {
+      const key = this.getFormKey(form);
+      const sourceSnapshot = this.forms_snapshots.get(key);
+
+      // Si ce formulaire n'a pas encore de snapshot enregistré, on ne le bloque pas
+      if (!sourceSnapshot) {
+        continue;
       }
-      // Loop on form elements
-      const tmpForm = [];
-      for (let form_element = 0; form_element < form.elements.length; form_element++) {
-        const form_element_value = this.getFormElementValue(form[form_element]);
-        if (form_element_value !== undefined) {
-          tmpForm[eltRef(form[form_element])] = form_element_value;
-        }
+
+      // 1. Marqueur manuel via classe CSS sur l'élément <form>
+      if (this.dirty_class && form.classList?.contains(this.dirty_class)) {
+        return false;
       }
-      // Loop on form iframes
-      const iframes = form.getElementsByTagName('iframe');
-      if (iframes !== undefined) {
-        for (const iframe of iframes) {
-          if (iframe.contentDocument.body.id !== undefined && iframe.contentDocument.body.id !== '') {
-            tmpForm[iframe.contentDocument.body.id] = iframe.contentDocument.body.innerHTML;
+
+      // 2. Détection spécifique CodeMirror : classe "cm_dirty" sur un textarea
+      if (form?.elements) {
+        for (let i = 0; i < form.elements.length; i++) {
+          const element = form[i];
+          if (element.type === 'textarea' && element.classList.contains('cm_dirty')) {
+            return false;
           }
         }
       }
-      if (!formMatch(tmpForm, this.forms[form_item])) {
+
+      // 3. Compare le snapshot courant avec le snapshot de référence de ce formulaire
+      const currentSnapshot = this.getFormSnapshot(form);
+      if (!formMatch(currentSnapshot, sourceSnapshot)) {
         return false;
       }
     }
@@ -98,9 +160,10 @@ dotclear.confirmClose = class {
     return true;
   }
 
+  /**
+   * Retourne la liste des éléments <form> à surveiller.
+   */
   getForms() {
-    // Get current list of forms as HTMLCollection(s)
-
     if (!document.getElementsByTagName || !document.getElementById) {
       return [];
     }
@@ -115,39 +178,49 @@ dotclear.confirmClose = class {
       }
       return res;
     }
-    return document.getElementsByTagName('form');
+
+    return Array.from(document.getElementsByTagName('form'));
   }
 
+  /**
+   * Extrait la valeur à comparer pour un élément de formulaire, ou `undefined` s'il doit être ignoré.
+   */
   getFormElementValue(e) {
-    // Return current value of an form element
-
     if (
-      // Unknown object
+      // Élément inexistant
       e === undefined ||
-      // Ignore unidentified object
+      // Élément sans id ni name
       ((e.id === undefined || e.id === '') && (e.name === undefined || e.name === '')) ||
-      // Ignore button element
-      (e.type !== undefined && e.type === 'button') ||
-      // Ignore submit element
-      (e.type !== undefined && e.type === 'submit') ||
-      // Ignore readonly element
+      // Boutons simples et boutons de soumission
+      (e.type !== undefined && (e.type === 'button' || e.type === 'submit')) ||
+      // Champs en lecture seule
       e.hasAttribute('readonly') ||
-      // Ignore some application helper element
+      // Éléments utilitaires propres à l'interface Dotclear
       e.classList.contains('meta-helper') ||
       e.classList.contains('checkbox-helper')
     ) {
       return undefined;
     }
 
+    // Cases à cocher et boutons radio : valeur si coché, sinon null
     if (e.type !== undefined && (e.type === 'radio' || e.type === 'checkbox')) {
-      // Return actual radio button value if selected, else null
       return e.checked ? e.value : null;
     }
-    if (e.type !== undefined && e.type === 'password') {
-      // Ignore password element
+
+    // Les champs mot de passe sont neutralisés (null) sauf s'il s'agit des champs de changement de mot de passe
+    if (e.type !== undefined && e.type === 'password' && e.autocomplete !== 'new-password') {
       return null;
     }
+
     return e.value === undefined ? null : e.value;
+  }
+
+  /**
+   * Check if an alert should be fired.
+   * @returns {boolean}
+   */
+  hasUnsavedChanges() {
+    return !this.form_submit && !this.compareForms();
   }
 };
 
@@ -157,6 +230,9 @@ globalThis.addEventListener('load', () => {
   dotclear.confirmClosePage = new dotclear.confirmClose(...confirm_close.forms);
   dotclear.confirmClosePage.prompt = confirm_close.prompt;
   dotclear.confirmClosePage.lowbattery = confirm_close.lowbattery;
+  if (confirm_close.dirty_class) {
+    dotclear.confirmClosePage.dirty_class = confirm_close.dirty_class;
+  }
 
   // Wait one second to let CKEditor loading its instances if any
   setTimeout(() => dotclear.confirmClosePage.getCurrentForms(), 1000);
@@ -165,18 +241,14 @@ globalThis.addEventListener('load', () => {
     const checkBattery = () => {
       navigator.getBattery().then((battery) => {
         const level = battery.level * 100;
-        if (
-          level < 5 &&
-          dotclear.confirmClosePage !== undefined &&
-          !dotclear.confirmClosePage.form_submit &&
-          !dotclear.confirmClosePage.compareForms()
-        ) {
+        if (level < 5 && dotclear.confirmClosePage?.hasUnsavedChanges()) {
           // Form unsaved, emit a warning
           const message = dotclear.confirmClosePage.lowbattery.replace(/%d/, level);
           alert(message);
         }
       });
     };
+
     // Add monitor to detect low battery every 5 minutes
     dotclear.confirmClosePage.monitor = setInterval(checkBattery, 5 * 60 * 1000);
   }
@@ -184,11 +256,7 @@ globalThis.addEventListener('load', () => {
   const checkDirty = () => {
     //  Add/remove .dirty class/data attribute to document if at least one of monitored forms is dirty
     const target = document.documentElement;
-    if (
-      dotclear.confirmClosePage !== undefined &&
-      !dotclear.confirmClosePage.form_submit &&
-      !dotclear.confirmClosePage.compareForms()
-    ) {
+    if (dotclear.confirmClosePage?.hasUnsavedChanges()) {
       target.classList.add('dirty');
       target.dataset.dirty = '1';
     } else {
@@ -198,15 +266,11 @@ globalThis.addEventListener('load', () => {
   };
 
   // Add monitor to detect dirty forms every 500 ms (check last about 1ms to 10ms)
-  dotclear.confirmClosePage.dirty = setInterval(checkDirty, 5 * 100);
+  dotclear.confirmClosePage.dirty = setInterval(checkDirty, 500);
 });
 
 globalThis.addEventListener('beforeunload', (event) => {
-  if (!(
-    dotclear.confirmClosePage !== undefined &&
-    !dotclear.confirmClosePage.form_submit &&
-    !dotclear.confirmClosePage.compareForms()
-  )) {
+  if (!dotclear.confirmClosePage?.hasUnsavedChanges()) {
     return;
   }
   if (dotclear.debug) {
