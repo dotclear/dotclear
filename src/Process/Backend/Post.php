@@ -143,6 +143,8 @@ class Post
      */
     protected static array $categories_combo;
 
+    protected static bool $convert_done = false;
+
     public static function init(): bool
     {
         $params = [];
@@ -201,6 +203,9 @@ class Post
         // May be used by 3rd party code
         App::backend()->post_id   = self::$post_id;
         App::backend()->post_link = self::$post_link;
+
+        // Set convert flag to false
+        self::$convert_done = false;
 
         # Getting categories
         self::$categories_combo = App::backend()->combos()->getCategoriesCombo(
@@ -601,6 +606,9 @@ class Post
             self::$post_content = self::$post_content_xhtml;
             self::$post_format  = 'xhtml';
 
+            // Set convert flag to true
+            self::$convert_done = true;
+
             App::backend()->notices()->addWarningNotice(__('Don\'t forget to validate your XHTML conversion by saving your post.'));
         }
 
@@ -626,6 +634,9 @@ class Post
                 self::$post_excerpt = (string) $params['excerpt'];
                 self::$post_content = (string) $params['content'];
                 self::$post_format  = (string) $params['format'];
+
+                // Set convert flag to true
+                self::$convert_done = true;
 
                 App::backend()->notices()->addWarningNotice($msg);
             }
@@ -1110,6 +1121,8 @@ class Post
                     (new Form('entry-form'))
                         ->method('post')
                         ->action(App::backend()->url()->get('admin.post'))
+                        // Set dirty class when returning from conversion (not yet saved)
+                        ->class(self::$convert_done ? 'dirty' : '')
                         ->fields([
                             (new Div())
                                 ->id('entry-wrapper')

@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\pages;
@@ -146,6 +147,8 @@ class ManagePage
     private static bool $can_publish;
 
     private static bool $can_delete;
+
+    protected static bool $convert_done = false;
 
     public static function init(): bool
     {
@@ -375,7 +378,10 @@ class ManagePage
             self::$post_url          = $_Str('post_url');
 
             [
-                $post_excerpt, $post_excerpt_xhtml, $post_content, $post_content_xhtml
+                $post_excerpt,
+                $post_excerpt_xhtml,
+                $post_content,
+                $post_content_xhtml
             ] = [
                 self::$post_excerpt,
                 self::$post_excerpt_xhtml,
@@ -399,7 +405,10 @@ class ManagePage
                 self::$post_content,
                 self::$post_content_xhtml
             ] = [
-                $post_excerpt, $post_excerpt_xhtml, $post_content, $post_content_xhtml,
+                $post_excerpt,
+                $post_excerpt_xhtml,
+                $post_content,
+                $post_content_xhtml,
             ];
         }
 
@@ -498,6 +507,9 @@ class ManagePage
             return;
         }
 
+        // Set convert flag to false
+        self::$convert_done = false;
+
         // Languages combo
         $lang_combo = App::backend()->combos()->getLangsCombo(
             App::blog()->getLangs([
@@ -523,6 +535,9 @@ class ManagePage
             self::$post_content = self::$post_content_xhtml;
             self::$post_format  = 'xhtml';
 
+            // Set convert flag to true
+            self::$convert_done = true;
+
             App::backend()->notices()->addWarningNotice(__('Don\'t forget to validate your HTML conversion by saving your post.'));
         }
 
@@ -542,6 +557,9 @@ class ManagePage
                 self::$post_excerpt = (string) $params['excerpt'];
                 self::$post_content = (string) $params['content'];
                 self::$post_format  = (string) $params['format'];
+
+                // Set convert flag to true
+                self::$convert_done = true;
 
                 App::backend()->notices()->addWarningNotice($msg);
             }
@@ -602,19 +620,19 @@ class ManagePage
         App::backend()->page()->openModule(
             self::$page_title . ' - ' . My::name(),
             App::backend()->page()->jsModal() .
-            App::backend()->page()->jsJson('pages_page', ['confirm_delete_post' => __('Are you sure you want to delete this page?')]) .
-            App::backend()->page()->jsJson('post_options', [
-                'entryurl_dt'    => $check_dt,
-                'entryurl_title' => $check_title,
-            ]) .
-            App::backend()->page()->jsLoad('js/_post.js') .
-            My::jsLoad('page') .
-            $admin_post_behavior .
-            App::backend()->page()->jsConfirmClose('entry-form', 'comment-form') .
-            # --BEHAVIOR-- adminPageHeaders --
-            App::behavior()->callBehavior('adminPageHeaders') .
-            App::backend()->page()->jsPageTabs($default_tab) .
-            self::$next_headlink . "\n" . self::$prev_headlink
+                App::backend()->page()->jsJson('pages_page', ['confirm_delete_post' => __('Are you sure you want to delete this page?')]) .
+                App::backend()->page()->jsJson('post_options', [
+                    'entryurl_dt'    => $check_dt,
+                    'entryurl_title' => $check_title,
+                ]) .
+                App::backend()->page()->jsLoad('js/_post.js') .
+                My::jsLoad('page') .
+                $admin_post_behavior .
+                App::backend()->page()->jsConfirmClose('entry-form', 'comment-form') .
+                # --BEHAVIOR-- adminPageHeaders --
+                App::behavior()->callBehavior('adminPageHeaders') .
+                App::backend()->page()->jsPageTabs($default_tab) .
+                self::$next_headlink . "\n" . self::$prev_headlink
         );
 
         if (self::$post_id !== 0) {
@@ -632,7 +650,7 @@ class ManagePage
                 $edit_entry_title                     => '',
             ]
         ) .
-        App::backend()->notices()->getNotices();
+            App::backend()->notices()->getNotices();
 
         if (!empty($_GET['upd'])) {
             App::backend()->notices()->success(__('Page has been successfully updated.'));
@@ -655,7 +673,7 @@ class ManagePage
                             ->title(Html::escapeHTML(trim(Html::clean(self::$post_title))))
                             ->text(__('Go to this page on the site') . ' ' . (new Img('images/outgoing-link.svg'))->alt('')->render()),
                     ])
-                ->render();
+                    ->render();
             }
         }
 
@@ -675,7 +693,7 @@ class ManagePage
             echo (new Para())
                 ->class('nav_prevnext')
                 ->items($items)
-            ->render();
+                ->render();
         }
 
         /* Post form if we can edit page
@@ -697,7 +715,7 @@ class ManagePage
                                 ->disabled(!self::$can_publish)
                                 ->label(new Label(__('Page status') . ' ' . $img_status, Label::OUTSIDE_LABEL_BEFORE)),
                         ])
-                        ->render(),
+                            ->render(),
 
                         'post_dt' => (new Para())->items([
                             (new Datetime('post_dt'))
@@ -705,7 +723,7 @@ class ManagePage
                                 ->class((bool) App::backend()->bad_dt ? 'invalid' : [])
                                 ->label(new Label(__('Publication date and hour'), Label::OUTSIDE_LABEL_BEFORE)),
                         ])
-                        ->render(),
+                            ->render(),
 
                         'post_lang' => (new Para())->items([
                             (new Select('post_lang'))
@@ -714,7 +732,7 @@ class ManagePage
                                 ->translate(false)
                                 ->label(new Label(__('Page language'), Label::OUTSIDE_LABEL_BEFORE)),
                         ])
-                        ->render(),
+                            ->render(),
 
                         'post_format' => (new Para())->items([
                             (new Select('post_format'))
@@ -730,7 +748,7 @@ class ManagePage
                                         ->text(__('Convert to HTML')),
                                 ]),
                         ])
-                        ->render(),
+                            ->render(),
                     ],
                 ],
 
@@ -743,7 +761,7 @@ class ManagePage
                                 ->min(0)
                                 ->label(new Label(__('Page position'), Label::INSIDE_LABEL_BEFORE)),
                         ])
-                        ->render(),
+                            ->render(),
                     ],
                 ],
 
@@ -761,14 +779,12 @@ class ManagePage
                                 (
                                     self::isContributionAllowed(self::$post_id, self::$post_dt, true) ?
                                     (new None())
-                                    :
-                                    (new Note())
-                                        ->class(['form-note', 'warn'])
-                                        ->text(__('Warning: Comments are no longer accepted for this entry.'))
-                                ) :
-                                (new Note())
+                                    : (new Note())
                                     ->class(['form-note', 'warn'])
-                                    ->text(__('Comments are not accepted on this blog so far.')),
+                                    ->text(__('Warning: Comments are no longer accepted for this entry.'))
+                                ) : (new Note())
+                                ->class(['form-note', 'warn'])
+                                ->text(__('Comments are not accepted on this blog so far.')),
                             (new Para())->items([
                                 (new Checkbox('post_open_tb', self::$post_open_tb))
                                     ->value(1)
@@ -778,23 +794,21 @@ class ManagePage
                                 (
                                     self::isContributionAllowed(self::$post_id, self::$post_dt, true) ?
                                     (new None())
-                                    :
-                                    (new Note())
-                                        ->class(['form-note', 'warn'])
-                                        ->text(__('Warning: Trackbacks are no longer accepted for this entry.'))
-                                ) :
-                                (new Note())
+                                    : (new Note())
                                     ->class(['form-note', 'warn'])
-                                    ->text(__('Trackbacks are not accepted on this blog so far.')),
+                                    ->text(__('Warning: Trackbacks are no longer accepted for this entry.'))
+                                ) : (new Note())
+                                ->class(['form-note', 'warn'])
+                                ->text(__('Trackbacks are not accepted on this blog so far.')),
                         ])
-                        ->render(),
+                            ->render(),
 
                         'post_hide' => (new Para())->items([
                             (new Checkbox('post_selected', self::$post_selected))
                                 ->value(1)
                                 ->label((new Label(__('Hide in widget Pages'), Label::INSIDE_TEXT_AFTER))),
                         ])
-                        ->render(),
+                            ->render(),
 
                         'post_password' => (new Para())->items([
                             (new Password('post_password'))
@@ -805,7 +819,7 @@ class ManagePage
                                 ->maxlength(32)
                                 ->label((new Label(__('Password'), Label::OUTSIDE_TEXT_BEFORE))),
                         ])
-                        ->render(),
+                            ->render(),
 
                         'post_url' => (new Div())->class('lockable')->items([
                             (new Para())->items([
@@ -820,7 +834,7 @@ class ManagePage
                                 ->class(['form-note', 'warn'])
                                 ->text(__('Warning: If you set the URL manually, it may conflict with another page.')),
                         ])
-                        ->render(),
+                            ->render(),
                     ],
                 ],
             ]);
@@ -845,11 +859,11 @@ class ManagePage
                                     (new Span('*'))->render() . __('Title:'),
                                     Label::OUTSIDE_TEXT_BEFORE
                                 ))
-                                ->class(['required', 'no-margin', 'bold'])
+                                    ->class(['required', 'no-margin', 'bold'])
                             )
                             ->title(__('Required field')),
                     ])
-                    ->render(),
+                        ->render(),
 
                     'post_excerpt' => (new Para())->class('area')->id('excerpt-area')->items([
                         (new Textarea('post_excerpt'))
@@ -863,10 +877,10 @@ class ManagePage
                                     __('Excerpt:') . ' ' . (new Span(__('Introduction to the page.')))->class('form-note')->render(),
                                     Label::OUTSIDE_TEXT_BEFORE
                                 ))
-                                ->class('bold')
+                                    ->class('bold')
                             ),
                     ])
-                    ->render(),
+                        ->render(),
 
                     'post_content' => (new Para())->class('area')->id('content-area')->items([
                         (new Textarea('post_content'))
@@ -882,10 +896,10 @@ class ManagePage
                                     (new Span('*'))->render() . __('Content:'),
                                     Label::OUTSIDE_TEXT_BEFORE
                                 ))
-                                ->class(['required', 'bold'])
+                                    ->class(['required', 'bold'])
                             ),
                     ])
-                    ->render(),
+                        ->render(),
 
                     'post_notes' => (new Para())->class('area')->id('notes-area')->items([
                         (new Textarea('post_notes'))
@@ -899,10 +913,10 @@ class ManagePage
                                     __('Personal notes:') . ' ' . (new Span(__('Unpublished notes.')))->class('form-note')->render(),
                                     Label::OUTSIDE_TEXT_BEFORE
                                 ))
-                                ->class('bold')
+                                    ->class('bold')
                             ),
                     ])
-                    ->render(),
+                        ->render(),
                 ]
             );
 
@@ -934,8 +948,8 @@ class ManagePage
                     App::url()->getURLFor(
                         'pagespreview',
                         App::auth()->userID() . '/' .
-                        App::url()->getPreviewKey(self::$post->strField('post_url')) .
-                        '/' . self::$post->strField('post_url')
+                            App::url()->getPreviewKey(self::$post->strField('post_url')) .
+                            '/' . self::$post->strField('post_url')
                     );
 
                 // Prevent browser caching on preview
@@ -957,7 +971,7 @@ class ManagePage
                     $link->target('_blank');
                 }
 
-                $buttons[] = (new Button(['back'], __('Back')))->class(['go-back','reset','hidden-if-no-js']);
+                $buttons[] = (new Button(['back'], __('Back')))->class(['go-back', 'reset', 'hidden-if-no-js']);
             } else {
                 $buttons[] = (new Link('post-cancel'))
                     ->href(My::manageUrl(['act' => 'list']))
@@ -990,6 +1004,8 @@ class ManagePage
                     (new Form('entry-form'))
                         ->method('post')
                         ->action(My::manageUrl(['act' => 'page']))
+                        // Set dirty class when returning from conversion (not yet saved)
+                        ->class(self::$convert_done ? 'dirty' : '')
                         ->fields([
                             (new Div())
                                 ->id('entry-wrapper')
@@ -1027,7 +1043,7 @@ class ManagePage
                         ]),
                     (new Capture(App::behavior()->callBehavior(...), ['adminPageAfterForm', self::$post_loaded ? self::$post : null])),
                 ])
-            ->render();
+                ->render();
 
             // Attachment removing form
             if (self::$post_id !== 0 && self::$post_media !== []) {
@@ -1040,7 +1056,7 @@ class ManagePage
                         (new Hidden(['media_id'], '')),
                         (new Hidden(['remove'], '1')),
                     ])
-                ->render();
+                    ->render();
             }
         }
 
@@ -1114,11 +1130,10 @@ class ManagePage
                             (new Link())->class(['button', 'add'])->href('#comment-form')->text(__('Add a comment')),
                         ]),
                     $has_action ?
-                    (new Form('comments-action'))
+                        (new Form('comments-action'))
                         ->method('post')
                         ->action(My::manageUrl())
-                        ->fields($fields) :
-                    (new Set())
+                        ->fields($fields) : (new Set())
                         ->items($fields),
                     //Add a comment
                     (new Form('comment-form'))
@@ -1191,7 +1206,7 @@ class ManagePage
                                 ]),
                         ]),
                 ])
-            ->render();
+                ->render();
         }
 
         App::backend()->page()->helpBlock('page', 'core_wiki');
@@ -1259,10 +1274,9 @@ class ManagePage
                 ->class('nowrap')
                 ->items([
                     $has_action ?
-                    (new Checkbox(['comments[]']))
+                        (new Checkbox(['comments[]']))
                         ->value($rs->intField('comment_id'))
-                        ->title(__('Select this comment')) :
-                    (new None()),
+                        ->title(__('Select this comment')) : (new None()),
                 ]);
 
             $cols[] = (new Td())
@@ -1340,14 +1354,14 @@ class ManagePage
                         (new Text(
                             null,
                             __('Legend: ') . (new Set())
-                            ->separator(' - ')
-                            ->items([
-                                ... array_map(fn (Status $k): Img|Set|Text => App::status()->comment()->image($k->id(), true), App::status()->comment()->dump(false)),
-                            ])
-                            ->render(),
+                                ->separator(' - ')
+                                ->items([
+                                    ...array_map(fn (Status $k): Img|Set|Text => App::status()->comment()->image($k->id(), true), App::status()->comment()->dump(false)),
+                                ])
+                                ->render(),
                         )),
                     ]),
             ])
-        ->render();
+            ->render();
     }
 }
