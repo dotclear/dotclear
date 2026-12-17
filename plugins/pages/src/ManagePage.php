@@ -523,7 +523,7 @@ class ManagePage
             self::$post_content = self::$post_content_xhtml;
             self::$post_format  = 'xhtml';
 
-            App::backend()->notices()->addMessageNotice(__('Don\'t forget to validate your HTML conversion by saving your post.'));
+            App::backend()->notices()->addWarningNotice(__('Don\'t forget to validate your HTML conversion by saving your post.'));
         }
 
         // 3rd party conversion
@@ -543,7 +543,7 @@ class ManagePage
                 self::$post_content = (string) $params['content'];
                 self::$post_format  = (string) $params['format'];
 
-                App::backend()->notices()->addMessageNotice($msg);
+                App::backend()->notices()->addWarningNotice($msg);
             }
         }
 

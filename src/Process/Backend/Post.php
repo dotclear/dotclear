@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Process\Backend;
@@ -352,7 +353,8 @@ class Post
             // Ping blogs
 
             $tb_urls = $_Str('tb_urls');
-            if ($tb_urls          !== ''
+            if (
+                $tb_urls          !== ''
                 && self::$post_id !== 0
                 && !App::status()->post()->isRestricted(self::$post_status)
                 && self::$can_edit
@@ -433,7 +435,10 @@ class Post
             self::$post_notes        = $_Str('post_notes');
 
             [
-                $post_excerpt, $post_excerpt_xhtml, $post_content, $post_content_xhtml
+                $post_excerpt,
+                $post_excerpt_xhtml,
+                $post_content,
+                $post_content_xhtml
             ] = [
                 self::$post_excerpt,
                 self::$post_excerpt_xhtml,
@@ -457,7 +462,10 @@ class Post
                 self::$post_content,
                 self::$post_content_xhtml
             ] = [
-                $post_excerpt, $post_excerpt_xhtml, $post_content, $post_content_xhtml,
+                $post_excerpt,
+                $post_excerpt_xhtml,
+                $post_content,
+                $post_content_xhtml,
             ];
         }
 
@@ -477,7 +485,8 @@ class Post
         if ($_POST !== [] && !empty($_POST['save']) && self::$can_edit && !(bool) App::backend()->bad_dt) {
             // Create or update post
 
-            if (!empty($_POST['new_cat_title'])
+            if (
+                !empty($_POST['new_cat_title'])
                 && is_string($_POST['new_cat_title'])
                 && App::auth()->check(App::auth()->makePermissions([
                     App::auth()::PERMISSION_CATEGORIES,
@@ -596,7 +605,8 @@ class Post
         }
 
         // 3rd party conversion
-        if (!empty($_GET['convert'])
+        if (
+            !empty($_GET['convert'])
             && !empty($_GET['convert-format'])
             && is_string($_GET['convert-format'])
         ) {
@@ -617,7 +627,7 @@ class Post
                 self::$post_content = (string) $params['content'];
                 self::$post_format  = (string) $params['format'];
 
-                App::backend()->notices()->addMessageNotice($msg);
+                App::backend()->notices()->addWarningNotice($msg);
             }
         }
 
@@ -687,19 +697,19 @@ class Post
         App::backend()->page()->open(
             self::$page_title . ' - ' . __('Posts'),
             App::backend()->page()->jsModal() .
-            App::backend()->page()->jsMetaEditor() .
-            $admin_post_behavior .
-            App::backend()->page()->jsJson('post_options', [
-                'entryurl_dt'    => $check_dt,
-                'entryurl_title' => $check_title,
-            ]) .
-            App::backend()->page()->jsLoad('js/_post.js') .
-            App::backend()->page()->jsLoad('js/_trackbacks.js') .
-            App::backend()->page()->jsConfirmClose('entry-form', 'comment-form') .
-            # --BEHAVIOR-- adminPostHeaders --
-            App::behavior()->callBehavior('adminPostHeaders') .
-            App::backend()->page()->jsPageTabs($default_tab) .
-            self::$next_headlink . "\n" . self::$prev_headlink,
+                App::backend()->page()->jsMetaEditor() .
+                $admin_post_behavior .
+                App::backend()->page()->jsJson('post_options', [
+                    'entryurl_dt'    => $check_dt,
+                    'entryurl_title' => $check_title,
+                ]) .
+                App::backend()->page()->jsLoad('js/_post.js') .
+                App::backend()->page()->jsLoad('js/_trackbacks.js') .
+                App::backend()->page()->jsConfirmClose('entry-form', 'comment-form') .
+                # --BEHAVIOR-- adminPostHeaders --
+                App::behavior()->callBehavior('adminPostHeaders') .
+                App::backend()->page()->jsPageTabs($default_tab) .
+                self::$next_headlink . "\n" . self::$prev_headlink,
             App::backend()->page()->breadcrumb(
                 [
                     Html::escapeHTML(App::blog()->name()) => '',
@@ -741,7 +751,7 @@ class Post
                             ->title(Html::escapeHTML(trim(Html::clean(self::$post_title))))
                             ->text(__('Go to this entry on the site') . ' ' . (new Img('images/outgoing-link.svg'))->alt('')->render()),
                     ])
-                ->render();
+                    ->render();
             }
         }
 
@@ -761,7 +771,7 @@ class Post
             echo (new Para())
                 ->class('nav_prevnext')
                 ->items($items)
-            ->render();
+                ->render();
         }
 
         /* Post form if we can edit post
@@ -781,7 +791,7 @@ class Post
                                 ->disabled(!self::$can_publish)
                                 ->label(new Label(__('Entry status') . ' ' . $img_status, Label::OUTSIDE_LABEL_BEFORE)),
                         ])
-                        ->render(),
+                            ->render(),
 
                         'post_dt' => (new Para())->items([
                             (new Datetime('post_dt'))
@@ -789,7 +799,7 @@ class Post
                                 ->class((bool) App::backend()->bad_dt ? 'invalid' : [])
                                 ->label(new Label(__('Publication date and hour'), Label::OUTSIDE_LABEL_BEFORE)),
                         ])
-                        ->render(),
+                            ->render(),
 
                         'post_lang' => (new Para())->items([
                             (new Select('post_lang'))
@@ -798,7 +808,7 @@ class Post
                                 ->translate(false)
                                 ->label(new Label(__('Entry language'), Label::OUTSIDE_LABEL_BEFORE)),
                         ])
-                        ->render(),
+                            ->render(),
 
                         'post_format' => (new Para())->items([
                             (new Select('post_format'))
@@ -814,7 +824,7 @@ class Post
                                         ->text(__('Convert to HTML')),
                                 ]),
                         ])
-                        ->render(),
+                            ->render(),
                     ],
                 ],
 
@@ -826,7 +836,7 @@ class Post
                                 ->value(1)
                                 ->label(new Label(__('Selected entry'), Label::IL_FT)),
                         ])
-                        ->render(),
+                            ->render(),
 
                         'cat_id' => (new Div())->items([
                             (new Text('h5', __('Category')))
@@ -840,7 +850,7 @@ class Post
                                         ->label(new Label(__('Category:'), Label::OL_TF)),
                                 ]),
                             App::auth()->check(App::auth()->makePermissions([App::auth()::PERMISSION_CATEGORIES]), App::blog()->id()) ?
-                            (new Div())
+                                (new Div())
                                 ->items([
                                     (new Text('h5', __('Add a new category')))
                                         ->id('create_cat'),
@@ -860,10 +870,9 @@ class Post
                                                 ->class('maximal')
                                                 ->label(new Label(__('Parent:'), Label::OL_TF)),
                                         ]),
-                                ]) :
-                            (new None()),
+                                ]) : (new None()),
                         ])
-                        ->render(),
+                            ->render(),
                     ],
                 ],
 
@@ -881,14 +890,12 @@ class Post
                                 (
                                     self::isContributionAllowed(self::$post_id, self::$post_dt, true) ?
                                     (new None())
-                                    :
-                                    (new Note())
-                                        ->class(['form-note', 'warn'])
-                                        ->text(__('Warning: Comments are no longer accepted for this entry.'))
-                                ) :
-                                (new Note())
+                                    : (new Note())
                                     ->class(['form-note', 'warn'])
-                                    ->text(__('Comments are not accepted on this blog so far.')),
+                                    ->text(__('Warning: Comments are no longer accepted for this entry.'))
+                                ) : (new Note())
+                                ->class(['form-note', 'warn'])
+                                ->text(__('Comments are not accepted on this blog so far.')),
                             (new Para())->items([
                                 (new Checkbox('post_open_tb', self::$post_open_tb))
                                     ->value(1)
@@ -898,16 +905,14 @@ class Post
                                 (
                                     self::isContributionAllowed(self::$post_id, self::$post_dt, true) ?
                                     (new None())
-                                    :
-                                    (new Note())
-                                        ->class(['form-note', 'warn'])
-                                        ->text(__('Warning: Trackbacks are no longer accepted for this entry.'))
-                                ) :
-                                (new Note())
+                                    : (new Note())
                                     ->class(['form-note', 'warn'])
-                                    ->text(__('Trackbacks are not accepted on this blog so far.')),
+                                    ->text(__('Warning: Trackbacks are no longer accepted for this entry.'))
+                                ) : (new Note())
+                                ->class(['form-note', 'warn'])
+                                ->text(__('Trackbacks are not accepted on this blog so far.')),
                         ])
-                        ->render(),
+                            ->render(),
 
                         'post_password' => (new Para())->items([
                             (new Password('post_password'))
@@ -919,7 +924,7 @@ class Post
                                 ->translate(false)
                                 ->label((new Label(__('Password'), Label::OUTSIDE_TEXT_BEFORE))),
                         ])
-                        ->render(),
+                            ->render(),
 
                         'post_url' => (new Div())->class('lockable')->items([
                             (new Para())->items([
@@ -935,7 +940,7 @@ class Post
                                 ->class(['form-note', 'warn'])
                                 ->text(__('Warning: If you set the URL manually, it may conflict with another entry.')),
                         ])
-                        ->render(),
+                            ->render(),
                     ],
                 ],
             ]);
@@ -960,11 +965,11 @@ class Post
                                     (new Span('*'))->render() . __('Title:'),
                                     Label::OUTSIDE_TEXT_BEFORE
                                 ))
-                                ->class(['required', 'no-margin', 'bold'])
+                                    ->class(['required', 'no-margin', 'bold'])
                             )
                             ->title(__('Required field')),
                     ])
-                    ->render(),
+                        ->render(),
 
                     'post_excerpt' => (new Para())->class('area')->id('excerpt-area')->items([
                         (new Textarea('post_excerpt'))
@@ -978,10 +983,10 @@ class Post
                                     __('Excerpt:') . ' ' . (new Span(__('Introduction to the post.')))->class('form-note')->render(),
                                     Label::OUTSIDE_TEXT_BEFORE
                                 ))
-                                ->class('bold')
+                                    ->class('bold')
                             ),
                     ])
-                    ->render(),
+                        ->render(),
 
                     'post_content' => (new Para())->class('area')->id('content-area')->items([
                         (new Textarea('post_content'))
@@ -997,10 +1002,10 @@ class Post
                                     (new Span('*'))->render() . __('Content:'),
                                     Label::OUTSIDE_TEXT_BEFORE
                                 ))
-                                ->class(['required', 'bold'])
+                                    ->class(['required', 'bold'])
                             ),
                     ])
-                    ->render(),
+                        ->render(),
 
                     'post_notes' => (new Para())->class('area')->id('notes-area')->items([
                         (new Textarea('post_notes'))
@@ -1014,10 +1019,10 @@ class Post
                                     __('Personal notes:') . ' ' . (new Span(__('Unpublished notes.')))->class('form-note')->render(),
                                     Label::OUTSIDE_TEXT_BEFORE
                                 ))
-                                ->class('bold')
+                                    ->class('bold')
                             ),
                     ])
-                    ->render(),
+                        ->render(),
                 ]
             );
 
@@ -1049,8 +1054,8 @@ class Post
                     App::url()->getURLFor(
                         'preview',
                         App::auth()->userID() . '/' .
-                        App::url()->getPreviewKey(self::$post->strField('post_url')) .
-                        '/' . self::$post->strField('post_url')
+                            App::url()->getPreviewKey(self::$post->strField('post_url')) .
+                            '/' . self::$post->strField('post_url')
                     );
 
                 // Prevent browser caching on preview
@@ -1072,7 +1077,7 @@ class Post
                     $link->target('_blank');
                 }
 
-                $buttons[] = (new Button(['back'], __('Back')))->class(['go-back','reset','hidden-if-no-js']);
+                $buttons[] = (new Button(['back'], __('Back')))->class(['go-back', 'reset', 'hidden-if-no-js']);
             } else {
                 $buttons[] = (new Link('post-cancel'))
                     ->href(App::backend()->url()->get('admin.posts'))
@@ -1142,7 +1147,7 @@ class Post
                         ]),
                     (new Capture(App::behavior()->callBehavior(...), ['adminPostAfterForm', self::$post ?? null, 'post'])),
                 ])
-            ->render();
+                ->render();
         }
 
         if (self::$post_id !== 0) {
@@ -1199,11 +1204,10 @@ class Post
                             (new Link())->class(['button', 'add'])->href('#comment-form')->text(__('Add a comment')),
                         ]),
                     $has_action ?
-                    (new Form('form-comments'))
+                        (new Form('form-comments'))
                         ->method('post')
                         ->action(App::backend()->url()->get('admin.post'))
-                        ->fields($fields) :
-                    (new Set())
+                        ->fields($fields) : (new Set())
                         ->items($fields),
                     //Add a comment
                     (new Form('comment-form'))
@@ -1276,7 +1280,7 @@ class Post
                                 ]),
                         ]),
                 ])
-            ->render();
+                ->render();
         }
 
         if (self::$post_id !== 0 && !App::status()->post()->isRestricted(self::$post_status)) {
@@ -1347,57 +1351,55 @@ class Post
                 ->title(__('Trackbacks'))
                 ->items([
                     $has_action ?
-                    (new Form('form-trackbacks'))
+                        (new Form('form-trackbacks'))
                         ->method('post')
                         ->action(App::backend()->url()->get('admin.post'))
-                        ->fields($fields) :
-                    (new Set())
+                        ->fields($fields) : (new Set())
                         ->items($fields),
                     self::$can_edit ?
                         //Add a trackback
                         (new Form('trackback-form'))
-                            ->method('post')
-                            ->action(App::backend()->url()->get('admin.post', ['id' => self::$post_id]))
-                            ->fields([
-                                (new Fieldset())
-                                    ->legend(new Legend(__('Ping blogs')))
-                                    ->fields([
-                                        (new Para())
-                                            ->items([
-                                                (new Textarea('tb_urls'))
-                                                    ->cols(60)
-                                                    ->rows(5)
-                                                    ->value(self::$tb_urls)
-                                                    ->label(new Label(__('URLs to ping:'), Label::OL_TF)),
-                                            ]),
-                                        (new Para())
-                                            ->items([
-                                                (new Textarea('tb_excerpt'))
-                                                    ->cols(60)
-                                                    ->rows(5)
-                                                    ->value(self::$tb_excerpt)
-                                                    ->label(new Label(__('Excerpt to send:'), Label::OL_TF)),
-                                            ]),
-                                        (new Para())
-                                            ->class('form-buttons')
-                                            ->items([
-                                                App::nonce()->formNonce(),
-                                                (new Submit('ping', __('Ping blogs'))),
-                                                (new Link())
-                                                    ->href(App::backend()->url()->get('admin.post', [
-                                                        'id'      => self::$post_id,
-                                                        'tb_auto' => 1,
-                                                        'tb'      => 1,
-                                                    ]))
-                                                    ->text(__('Auto discover ping URLs'))
-                                                    ->class('button'),
-                                            ]),
-                                        $pingsSent(),
-                                    ]),
-                            ]) :
-                        (new None()),
+                        ->method('post')
+                        ->action(App::backend()->url()->get('admin.post', ['id' => self::$post_id]))
+                        ->fields([
+                            (new Fieldset())
+                                ->legend(new Legend(__('Ping blogs')))
+                                ->fields([
+                                    (new Para())
+                                        ->items([
+                                            (new Textarea('tb_urls'))
+                                                ->cols(60)
+                                                ->rows(5)
+                                                ->value(self::$tb_urls)
+                                                ->label(new Label(__('URLs to ping:'), Label::OL_TF)),
+                                        ]),
+                                    (new Para())
+                                        ->items([
+                                            (new Textarea('tb_excerpt'))
+                                                ->cols(60)
+                                                ->rows(5)
+                                                ->value(self::$tb_excerpt)
+                                                ->label(new Label(__('Excerpt to send:'), Label::OL_TF)),
+                                        ]),
+                                    (new Para())
+                                        ->class('form-buttons')
+                                        ->items([
+                                            App::nonce()->formNonce(),
+                                            (new Submit('ping', __('Ping blogs'))),
+                                            (new Link())
+                                                ->href(App::backend()->url()->get('admin.post', [
+                                                    'id'      => self::$post_id,
+                                                    'tb_auto' => 1,
+                                                    'tb'      => 1,
+                                                ]))
+                                                ->text(__('Auto discover ping URLs'))
+                                                ->class('button'),
+                                        ]),
+                                    $pingsSent(),
+                                ]),
+                        ]) : (new None()),
                 ])
-            ->render();
+                ->render();
         }
 
         App::backend()->page()->helpBlock('core_post', 'core_trackbacks', 'core_wiki');
@@ -1420,12 +1422,14 @@ class Post
         }
 
         if ($com) {
-            if (App::blog()->settings()->get('system')->getInt('comments_ttl', false) === 0
+            if (
+                App::blog()->settings()->get('system')->getInt('comments_ttl', false) === 0
                 || (time() - App::blog()->settings()->get('system')->getInt('comments_ttl', false) * 86400 < $dt)
             ) {
                 return true;
             }
-        } elseif (App::blog()->settings()->get('system')->getInt('trackbacks_ttl', false) === 0
+        } elseif (
+            App::blog()->settings()->get('system')->getInt('trackbacks_ttl', false) === 0
             || (time() - App::blog()->settings()->get('system')->getInt('trackbacks_ttl', false) * 86400 < $dt)
         ) {
             return true;
@@ -1461,10 +1465,9 @@ class Post
                 ->class('nowrap')
                 ->items([
                     $has_action ?
-                    (new Checkbox(['comments[]']))
+                        (new Checkbox(['comments[]']))
                         ->value($rs->intField('comment_id'))
-                        ->title($tb ? __('select this trackback') : __('select this comment')) :
-                    (new None()),
+                        ->title($tb ? __('select this trackback') : __('select this comment')) : (new None()),
                 ]);
 
             $cols[] = (new Td())
@@ -1542,14 +1545,14 @@ class Post
                         (new Text(
                             null,
                             __('Legend: ') . (new Set())
-                            ->separator(' - ')
-                            ->items([
-                                ... array_map(fn (Status $k): Img|Set|Text => App::status()->comment()->image($k->id(), true), App::status()->comment()->dump(false)),
-                            ])
-                            ->render(),
+                                ->separator(' - ')
+                                ->items([
+                                    ...array_map(fn (Status $k): Img|Set|Text => App::status()->comment()->image($k->id(), true), App::status()->comment()->dump(false)),
+                                ])
+                                ->render(),
                         )),
                     ]),
             ])
-        ->render();
+            ->render();
     }
 }
