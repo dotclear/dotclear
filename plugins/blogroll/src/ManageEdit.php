@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\blogroll;
@@ -187,19 +188,19 @@ class ManageEdit
     {
         $blogroll = new Blogroll(App::blog());
 
+        $is_cat = self::$rs->boolField('is_cat');
+
         // Languages combo
         $links      = $blogroll->getLangs(['order' => 'asc']);
         $lang_combo = App::backend()->combos()->getLangsCombo($links, true, true);
 
-        $head = App::backend()->page()->jsConfirmClose('blogroll_cat', 'blogroll_link');
+        $head = App::backend()->page()->jsConfirmClose($is_cat ? 'blogroll_cat' : 'blogroll_link');
 
         // Status combo
         $status_combo = (new StatusLink())->combo();
 
         // Ensure ID is numeric-string
         self::$id = is_numeric(self::$id) ? self::$id : '0';
-
-        $is_cat = self::$rs->boolField('is_cat');
 
         $link_title  = self::$link_title;
         $link_href   = self::$link_href;
@@ -212,7 +213,10 @@ class ManageEdit
 
         $user_lang = is_string($user_lang = App::auth()->getInfo('user_lang')) ? $user_lang : '';
 
-        App::backend()->page()->openModule(My::name(), $head);
+        App::backend()->page()->openModule(
+            My::name(),
+            $head
+        );
 
         echo
         App::backend()->page()->breadcrumb(
@@ -222,13 +226,12 @@ class ManageEdit
                 ($is_cat ? __('Category') : __('Link')) => '',
             ]
         ) .
-        App::backend()->notices()->getNotices();
+            App::backend()->notices()->getNotices();
 
-        echo
-            (new Para())->items([
-                (new Link())->class('back')->href(App::backend()->getPageURL())->text(__('Return to blogroll')),
-            ])
-        ->render();
+        echo (new Para())->items([
+            (new Link())->class('back')->href(App::backend()->getPageURL())->text(__('Return to blogroll')),
+        ])
+            ->render();
 
         if ($is_cat) {
             echo (new Form('blogroll_cat'))
@@ -259,9 +262,9 @@ class ManageEdit
                     ]),
                     (new Para())->class('link-status')->items([
                         (new Select('link_status'))
-                        ->items($status_combo)
-                        ->default($link_status)
-                        ->label(new Label(__('Category status') . ' ' . $img_status, Label::OUTSIDE_LABEL_BEFORE)),
+                            ->items($status_combo)
+                            ->default($link_status)
+                            ->label(new Label(__('Category status') . ' ' . $img_status, Label::OUTSIDE_LABEL_BEFORE)),
                     ]),
                     (new Para())->items([
                         ...My::hiddenFields(),
@@ -270,7 +273,7 @@ class ManageEdit
                         (new Submit(['edit_cat'], __('Save'))),
                     ]),
                 ])
-            ->render();
+                ->render();
         } else {
             // Extract xfn items
             $xfn = explode(' ', $link_xfn);
@@ -468,7 +471,7 @@ class ManageEdit
                             (new Submit(['edit_link'], __('Save'))),
                         ]),
                 ])
-            ->render();
+                ->render();
         }
 
         App::backend()->page()->closeModule();

@@ -346,7 +346,12 @@ class Manage
         }
 
         $head .= App::backend()->page()->jsPageTabs(self::$default_tab);
-        $head .= App::backend()->page()->jsJson('blogroll', ['confirm_links_delete' => __('Are you sure you want to delete selected links?')]) .
+        $head .= App::backend()->page()->jsJson(
+            'blogroll',
+            [
+                'confirm_links_delete' => __('Are you sure you want to delete selected links?'),
+            ]
+        ) .
             My::jsLoad('blogroll');
 
         App::backend()->page()->openModule(My::name(), $head);
@@ -624,7 +629,7 @@ class Manage
             ->class('multi-part')
             ->title(__('Add a category'))
             ->items([
-                (new Form('add-link-form'))
+                (new Form('add-category-form'))
                     ->method('post')
                     ->action(App::backend()->getPageURL())
                     ->fields([

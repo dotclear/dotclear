@@ -4,7 +4,13 @@
 dotclear.ready(() => {
   // DOM ready and content loaded
 
-  $('#links-list').sortable({ handle: '.handle' });
+  $('#links-list').sortable(
+    {
+      handle: '.handle',
+      update() {
+        document.getElementById('links-form')?.classList.add('dirty');
+      },
+    });
   $('#links-form').on('submit', () => {
     const order = [];
     $('#links-list tr td input.position').each(function () {
