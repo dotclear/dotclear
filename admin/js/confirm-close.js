@@ -95,21 +95,65 @@ dotclear.confirmClose = class {
   }
 
   /**
+   * Compare deux valeurs de snapshot (scalaires ou tableaux sans tenir compte de l'ordre).
+   * @param {*} currentVal
+   * @param {*} sourceVal
+   * @returns {boolean}
+   */
+  valuesEqual(currentVal, sourceVal) {
+    if (Array.isArray(currentVal) || Array.isArray(sourceVal)) {
+      if (!Array.isArray(currentVal) || !Array.isArray(sourceVal)) {
+        return false;
+      }
+      if (currentVal.length !== sourceVal.length) {
+        return false;
+      }
+      const normalize = (val) => (val === null || val === undefined ? '' : String(val));
+      const sortedCurrent = [...currentVal].map(normalize).sort();
+      const sortedSource = [...sourceVal].map(normalize).sort();
+      return sortedCurrent.every((item, idx) => item === sortedSource[idx]);
+    }
+    return sourceVal === currentVal;
+  }
+
+  /**
    * Construit l'objet de référence (valeurs des champs + contenu des iframes) pour un formulaire donné.
+   * Regroupe les champs partageant le même `name` (ex. `filters_active[]`) dans un tableau.
    * @param {HTMLFormElement} form
    * @returns {Object}
    */
   getFormSnapshot(form) {
-    const eltRef = (e) => (e.id !== undefined && e.id !== '' ? e.id : e.name);
     const snapshot = {};
 
     // Parcourt tous les contrôles du formulaire (inputs, selects, textareas, etc.)
     if (form?.elements) {
+      const nameCounts = new Map();
+      for (let i = 0; i < form.elements.length; i++) {
+        const element = form[i];
+        if (element.name) {
+          nameCounts.set(element.name, (nameCounts.get(element.name) ?? 0) + 1);
+        }
+      }
+
       for (let i = 0; i < form.elements.length; i++) {
         const element = form[i];
         const value = this.getFormElementValue(element);
-        if (value !== undefined) {
-          snapshot[eltRef(element)] = value;
+        if (value === undefined) {
+          continue;
+        }
+
+        const hasId = element.id !== undefined && element.id !== '';
+        const isMultiName = element.name && (nameCounts.get(element.name) ?? 0) > 1;
+
+        if (isMultiName) {
+          const key = element.name;
+          if (!Array.isArray(snapshot[key])) {
+            snapshot[key] = [];
+          }
+          snapshot[key].push(value);
+        } else {
+          const key = hasId ? element.id : element.name;
+          snapshot[key] = value;
         }
       }
     }
@@ -187,7 +231,7 @@ dotclear.confirmClose = class {
     // Vérifie que chaque clé de `current` a la même valeur dans `source` (si la clé existe dans `source`)
     const formMatch = (current, source) =>
       Object.keys(current).every(
-        (key) => !Object.hasOwn(source, key) || (Object.hasOwn(source, key) && source[key] === current[key]),
+        (key) => !Object.hasOwn(source, key) || this.valuesEqual(current[key], source[key]),
       );
 
     const formsInPage = this.getForms();
@@ -293,7 +337,12 @@ dotclear.confirmClose = class {
 
 globalThis.addEventListener('load', () => {
   const confirm_close = dotclear.getData('confirm_close');
-  const formSelectors = confirm_close.patterns ?? confirm_close.forms ?? [];
+  const formSelectors =
+    Array.isArray(confirm_close.patterns) && confirm_close.patterns.length > 0
+      ? confirm_close.patterns
+      : Array.isArray(confirm_close.forms)
+        ? confirm_close.forms
+        : [];
 
   dotclear.confirmClosePage = new dotclear.confirmClose(...formSelectors);
   dotclear.confirmClosePage.prompt = confirm_close.prompt;
