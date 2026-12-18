@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\akismet;
@@ -225,15 +226,15 @@ class AntispamFilterAkismet extends SpamFilter
         $verified = [];
         if ($ak_verified !== null) {
             if ($ak_verified) {
-                $verified[] = (new Img('images/check-on.svg'))->class(['mark','mark-check-on']);
+                $verified[] = (new Img('images/check-on.svg'))->class(['mark', 'mark-check-on']);
                 $verified[] = (new Text(null, __('API key verified')));
             } else {
-                $verified[] = (new Img('images/check-off.svg'))->class(['mark','mark-check-off']);
+                $verified[] = (new Img('images/check-off.svg'))->class(['mark', 'mark-check-off']);
                 $verified[] = (new Text(null, __('API key not verified')));
             }
         }
 
-        return $res . (new Form('akismet_form'))
+        return $res . (new Form('gui_filter_akismet_form'))
             ->action(Html::escapeURL($url))
             ->method('post')
             ->fields([
@@ -268,6 +269,6 @@ class AntispamFilterAkismet extends SpamFilter
                     ]),
                 ]),
             ])
-        ->render();
+            ->render();
     }
 }

@@ -202,7 +202,7 @@ class Manage
             // Display filter GUI
 
             $title = sprintf(__('%s configuration'), self::$filter->name) . ' - ' . My::name();
-            App::backend()->page()->openModule($title, $head);
+            App::backend()->page()->openModule($title, $head . App::backend()->page()->jsConfirmClose('gui_filter_*'));
 
             echo
             App::backend()->page()->breadcrumb(

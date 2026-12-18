@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\antispam\Filters;
@@ -175,7 +176,7 @@ class Words extends SpamFilter
 
         // Display
         return
-        $this->displayForms($url);
+            $this->displayForms($url);
     }
 
     /**
@@ -254,7 +255,7 @@ class Words extends SpamFilter
         if (App::auth()->isSuperAdmin()) {
             $super = (new Checkbox('globalsw'))
                 ->label((new Label(__('Global word (used for all blogs)'), Label::INSIDE_LABEL_AFTER))->class('classic'))
-            ->render();
+                ->render();
         }
 
         if (App::auth()->isSuperAdmin()) {
@@ -272,10 +273,9 @@ class Words extends SpamFilter
             $create_form = new Text();
         }
 
-        return
-        (new Div('tab'))
+        return (new Div('tab'))
             ->items([
-                (new Form('form'))
+                (new Form('gui_filter_form'))
                     ->action(Html::escapeURL($url))
                     ->method('post')
                     ->class('fieldset')
@@ -294,7 +294,7 @@ class Words extends SpamFilter
                 $rules_form,
                 $create_form,
             ])
-        ->render();
+            ->render();
     }
 
     /**

@@ -258,7 +258,7 @@ class Ip extends SpamFilter
             ->class('multi-part')
             ->title($title)
             ->items([
-                (new Form('form_' . $type))
+                (new Form('gui_filter_form_' . $type))
                     ->action(Html::escapeURL($url))
                     ->method('post')
                     ->class('fieldset')

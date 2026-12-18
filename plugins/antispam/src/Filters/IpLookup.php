@@ -145,7 +145,7 @@ class IpLookup extends SpamFilter
         }
 
         // Return form
-        return (new Form('iplookup_form'))
+        return (new Form('gui_filter_iplookup_form'))
             ->action(Html::escapeURL($url))
             ->method('post')
             ->fields([
