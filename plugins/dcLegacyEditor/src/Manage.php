@@ -71,7 +71,10 @@ class Manage
 
     public static function render(): void
     {
-        App::backend()->page()->openModule(My::name());
+        App::backend()->page()->openModule(
+            My::name(),
+            App::backend()->page()->jsConfirmClose('dclegacyeditor_form')
+        );
 
         echo
         App::backend()->page()->breadcrumb([

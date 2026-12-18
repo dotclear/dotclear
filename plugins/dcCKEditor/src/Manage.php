@@ -201,7 +201,10 @@ class Manage
             return;
         }
 
-        App::backend()->page()->openModule(My::name());
+        App::backend()->page()->openModule(
+            My::name(),
+            App::backend()->page()->jsConfirmClose('dcckeditor_form')
+        );
 
         echo
         App::backend()->page()->breadcrumb([
