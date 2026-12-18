@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\aboutConfig;
@@ -162,7 +163,8 @@ class Manage
         App::backend()->page()->openModule(
             My::name(),
             App::backend()->page()->jsPageTabs(self::$part) .
-            My::jsLoad('index')
+                My::jsLoad('index') .
+                App::backend()->page()->jsConfirmClose('ls_submit_*_form', 'gs_submit_*_form')
         );
 
         echo
@@ -173,27 +175,25 @@ class Manage
                 My::name()                            => '',
             ]
         ) .
-        App::backend()->notices()->getNotices();
+            App::backend()->notices()->getNotices();
 
-        echo
-        (new Div('local'))
+        echo (new Div('local'))
             ->class('multi-part')
             ->title(sprintf(__('Settings for %s'), Html::escapeHTML(App::blog()->name())))
             ->items([
                 (new Text('h3', sprintf(__('Settings for %s'), Html::escapeHTML(App::blog()->name()))))->class('out-of-screen-if-js'),
-                ... self::settingsTable(false),
+                ...self::settingsTable(false),
             ])
-        ->render();
+            ->render();
 
-        echo
-        (new Div('global'))
+        echo (new Div('global'))
             ->class('multi-part')
             ->title(__('Global settings'))
             ->items([
                 (new Text('h3', __('Global settings')))->class('out-of-screen-if-js'),
-                ... self::settingsTable(true),
+                ...self::settingsTable(true),
             ])
-        ->render();
+            ->render();
 
         App::backend()->page()->helpBlock(My::id());
 
@@ -313,11 +313,11 @@ class Manage
 
         $elements[] = (new Set())
             ->items([
-                ... $tables,
+                ...$tables,
                 (new Para())
                     ->class('form-buttons')
                     ->items([
-                        (new Button([$submit_id . '_back'], __('Back')))->class(['go-back','reset','hidden-if-no-js']),
+                        (new Button([$submit_id . '_back'], __('Back')))->class(['go-back', 'reset', 'hidden-if-no-js']),
                     ]),
             ]);
 
