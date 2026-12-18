@@ -112,7 +112,10 @@ class Manage
 
     public static function render(): void
     {
-        App::backend()->page()->openModule(My::name());
+        App::backend()->page()->openModule(
+            My::name(),
+            App::backend()->page()->jsConfirmClose('pings-form')
+        );
 
         echo
         App::backend()->page()->breadcrumb(
