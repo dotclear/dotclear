@@ -5,6 +5,8 @@ dotclear.confirmClose = class {
   // Message par défaut et configuration interne
   prompt = 'You have unsaved changes.';
   forms_id = [];
+  forms_patterns = []; // Liste de patterns (ID exact, joker '*' ou RegExp)
+  forms_regex = []; // Version compilée des patterns en RegExp
   forms_snapshots = new Map();
   form_submit = false;
   dirty_class = 'dirty'; // Classe CSS permettant de forcer un formulaire comme modifié ("dirty")
@@ -12,12 +14,60 @@ dotclear.confirmClose = class {
   submitted_forms = new WeakSet(); // Garde la trace des formulaires auxquels l'écouteur 'submit' est déjà attaché
 
   constructor(...args) {
-    // Récupère les identifiants de formulaires passés en arguments (si vide, tous les <form> seront suivis)
+    // Récupère les IDs exacts ou patterns passés en arguments (si vide, tous les <form> seront suivis)
     if (args.length > 0) {
       for (const argument of args) {
-        this.forms_id.push(argument);
+        this.addIdPattern(argument);
       }
     }
+  }
+
+  /**
+   * Convertit un pattern d'ID (RegExp, chaîne avec joker '*' ou ID exact) en RegExp ancrée.
+   * @param {string|RegExp} pattern
+   * @returns {RegExp|null}
+   */
+  compileIdPattern(pattern) {
+    if (pattern instanceof RegExp) {
+      return pattern;
+    }
+    if (typeof pattern !== 'string' || pattern === '') {
+      return null;
+    }
+    const escaped = pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\*/g, '.*');
+    return new RegExp(`^${escaped}$`);
+  }
+
+  /**
+   * Ajoute un ID exact ou un pattern d'ID à la liste des critères de sélection.
+   * @param {string|RegExp} pattern
+   */
+  addIdPattern(pattern) {
+    const regex = this.compileIdPattern(pattern);
+    if (!regex) {
+      return;
+    }
+    this.forms_patterns.push(pattern);
+    this.forms_regex.push(regex);
+    if (typeof pattern === 'string' && !pattern.includes('*')) {
+      this.forms_id.push(pattern);
+    }
+  }
+
+  /**
+   * Indique si un formulaire correspond aux patterns d'ID configurés.
+   * @param {HTMLFormElement} form
+   * @returns {boolean}
+   */
+  matchesFormId(form) {
+    if (this.forms_regex.length === 0) {
+      return true;
+    }
+    const ref = form?.id || form?.name;
+    if (!ref) {
+      return false;
+    }
+    return this.forms_regex.some((regex) => regex.test(ref));
   }
 
   /**
@@ -30,12 +80,18 @@ dotclear.confirmClose = class {
   }
 
   /**
-   * Identifie un formulaire de manière stable dans la Map (par son id si présent, sinon par sa référence DOM).
+   * Identifie un formulaire de manière stable dans la Map (par son id si présent, sinon par son name si présent, sinon par sa référence DOM).
    * @param {HTMLFormElement} form
    * @returns {string|HTMLFormElement}
    */
   getFormKey(form) {
-    return form.id !== undefined && form.id !== '' ? form.id : form;
+    if (form.id) {
+      return form.id;
+    }
+    if (form.name) {
+      return form.name;
+    }
+    return form;
   }
 
   /**
@@ -175,25 +231,22 @@ dotclear.confirmClose = class {
   }
 
   /**
-   * Retourne la liste des éléments <form> à surveiller (en excluant ceux portant `ignore_class`).
+   * Retourne la liste des éléments <form> à surveiller (filtrés par patterns et hors `ignore_class`).
    */
   getForms() {
     if (!document.getElementsByTagName || !document.getElementById) {
       return [];
     }
 
-    if (this.forms_id.length > 0) {
-      const res = [];
-      for (const form_id of this.forms_id) {
-        const f = document.getElementById(form_id);
-        if (f && !this.isExcludedForm(f)) {
-          res.push(f);
-        }
-      }
-      return res;
+    const forms = Array.from(document.getElementsByTagName('form')).filter(
+      (form) => !this.isExcludedForm(form),
+    );
+
+    if (this.forms_regex.length > 0) {
+      return forms.filter((form) => this.matchesFormId(form));
     }
 
-    return Array.from(document.getElementsByTagName('form')).filter((form) => !this.isExcludedForm(form));
+    return forms;
   }
 
   /**
@@ -240,8 +293,9 @@ dotclear.confirmClose = class {
 
 globalThis.addEventListener('load', () => {
   const confirm_close = dotclear.getData('confirm_close');
+  const formSelectors = confirm_close.patterns ?? confirm_close.forms ?? [];
 
-  dotclear.confirmClosePage = new dotclear.confirmClose(...confirm_close.forms);
+  dotclear.confirmClosePage = new dotclear.confirmClose(...formSelectors);
   dotclear.confirmClosePage.prompt = confirm_close.prompt;
   dotclear.confirmClosePage.lowbattery = confirm_close.lowbattery;
   if (confirm_close.dirty_class) {
@@ -271,7 +325,7 @@ globalThis.addEventListener('load', () => {
   }
 
   const checkDirty = () => {
-    //  Add/remove .dirty class/data attribute to document if at least one of monitored forms is dirty
+    // Add/remove .dirty class/data attribute to document if at least one of monitored forms is dirty
     const target = document.documentElement;
     if (dotclear.confirmClosePage?.hasUnsavedChanges()) {
       target.classList.add('dirty');
