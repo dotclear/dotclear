@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper;
@@ -196,9 +197,11 @@ class L10n implements L10nInterface
             return is_array($t) ? $t[0] : $t;
         }
 
-        if (!empty(self::$locales[$singular])
+        if (
+            !empty(self::$locales[$singular])
             && is_array(self::$locales[$singular])
-            && (isset(self::$locales[$singular][$i]) && self::$locales[$singular][$i] !== '')) {
+            && (isset(self::$locales[$singular][$i]) && self::$locales[$singular][$i] !== '')
+        ) {
             // If it is plural and index exists in plurals translations
             return self::$locales[$singular][$i];
         }
@@ -402,7 +405,8 @@ class L10n implements L10nInterface
             // headers
             if (!$headers_searched && (bool) preg_match('/^msgid\s+""$/', trim($line))) {
                 // headers start wih empty msgid and msgstr follow be multine
-                if (!(bool) preg_match('/^msgstr\s+""$/', trim($lines[$i + 1]))
+                if (
+                    !(bool) preg_match('/^msgstr\s+""$/', trim($lines[$i + 1]))
                     || !(bool) preg_match('/^"(.*)"$/', trim($lines[$i + 2]))
                 ) {
                     $headers_searched = true;
@@ -547,7 +551,8 @@ class L10n implements L10nInterface
             'multi'  => '"(.*)"',
         ];
 
-        if (array_key_exists($type, $patterns)
+        if (
+            array_key_exists($type, $patterns)
             && (bool) preg_match('/^' . $patterns[$type] . '$/i', trim($_), $m)
         ) {
             return $m;
@@ -793,7 +798,7 @@ class L10n implements L10nInterface
                 ['ab', 'abk', 'Abkhazian', 'Аҧсуа', 'ltr', null, null],
                 ['ae', 'ave', 'Avestan', 'Avesta', 'ltr', null, null],
                 ['af', 'afr', 'Afrikaans', 'Afrikaans', 'ltr', 2, 'n != 1'],
-                ['ak', 'aka', 'Akan', 'Akan', 'ltr', 2, 'n > 1)'],
+                ['ak', 'aka', 'Akan', 'Akan', 'ltr', 2, 'n > 1'],
                 ['am', 'amh', 'Amharic', 'አማርኛ', 'ltr', 2, 'n > 1'],
                 ['an', 'arg', 'Aragonese', 'Aragonés', 'ltr', 2, 'n != 1'],
                 ['ar', 'ara', 'Arabic', '‫العربية', 'rtl', 6, 'n==0 ? 0 : (n==1 ? 1 : (n==2 ? 2 : (n%100>=3 && n%100<=10 ? 3 : (n%100>=11 ? 4 : 5))))'],
