@@ -63,8 +63,10 @@ dotclear.confirmClose = class {
     if (this.forms_regex.length === 0) {
       return true;
     }
-    const ref = form?.id || form?.name;
-    if (!ref) {
+    const id = typeof form?.id === 'string' ? form.id : form?.getAttribute?.('id');
+    const name = typeof form?.name === 'string' ? form.name : form?.getAttribute?.('name');
+    const ref = id || name;
+    if (!ref || typeof ref !== 'string') {
       return false;
     }
     return this.forms_regex.some((regex) => regex.test(ref));
@@ -85,14 +87,16 @@ dotclear.confirmClose = class {
    * @returns {string|HTMLFormElement}
    */
   getFormKey(form) {
-    if (form.id) {
-      return form.id;
+    const id = typeof form?.id === 'string' ? form.id : form?.getAttribute?.('id');
+    if (id) {
+      return id;
     }
-    if (form.name) {
-      return form.name;
+    const name = typeof form?.name === 'string' ? form.name : form?.getAttribute?.('name');
+    if (name) {
+      return name;
     }
     return form;
-  }
+    }
 
   /**
    * Compare deux valeurs de snapshot (scalaires ou tableaux sans tenir compte de l'ordre).
