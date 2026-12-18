@@ -57,6 +57,9 @@ dotclear.ready(() => {
         dotclear.widgetExpander(widget);
         dotclear.viewWidgetContent(widget, 'close');
       }
+
+      // Form is dirty now
+      document.getElementById('sidebarsWidgets')?.classList.add('dirty');
     },
   });
 
