@@ -8,6 +8,7 @@ dotclear.confirmClose = class {
   forms_snapshots = new Map();
   form_submit = false;
   dirty_class = 'dirty'; // Classe CSS permettant de forcer un formulaire comme modifié ("dirty")
+  ignore_class = 'no-monitor'; // Classe CSS excluant un formulaire de la surveillance
   submitted_forms = new WeakSet(); // Garde la trace des formulaires auxquels l'écouteur 'submit' est déjà attaché
 
   constructor(...args) {
@@ -17,6 +18,15 @@ dotclear.confirmClose = class {
         this.forms_id.push(argument);
       }
     }
+  }
+
+  /**
+   * Indique si un formulaire doit être exclu de la surveillance.
+   * @param {HTMLFormElement} form
+   * @returns {boolean}
+   */
+  isExcludedForm(form) {
+    return Boolean(this.ignore_class && form?.classList?.contains(this.ignore_class));
   }
 
   /**
@@ -93,7 +103,7 @@ dotclear.confirmClose = class {
     }
 
     const targetForms = formId
-      ? [document.getElementById(formId)].filter(Boolean)
+      ? [document.getElementById(formId)].filter((form) => form && !this.isExcludedForm(form))
       : this.getForms();
 
     for (const form of targetForms) {
@@ -127,6 +137,10 @@ dotclear.confirmClose = class {
     const formsInPage = this.getForms();
 
     for (const form of formsInPage) {
+      if (this.isExcludedForm(form)) {
+        continue;
+      }
+
       const key = this.getFormKey(form);
       const sourceSnapshot = this.forms_snapshots.get(key);
 
@@ -161,7 +175,7 @@ dotclear.confirmClose = class {
   }
 
   /**
-   * Retourne la liste des éléments <form> à surveiller.
+   * Retourne la liste des éléments <form> à surveiller (en excluant ceux portant `ignore_class`).
    */
   getForms() {
     if (!document.getElementsByTagName || !document.getElementById) {
@@ -172,14 +186,14 @@ dotclear.confirmClose = class {
       const res = [];
       for (const form_id of this.forms_id) {
         const f = document.getElementById(form_id);
-        if (f) {
+        if (f && !this.isExcludedForm(f)) {
           res.push(f);
         }
       }
       return res;
     }
 
-    return Array.from(document.getElementsByTagName('form'));
+    return Array.from(document.getElementsByTagName('form')).filter((form) => !this.isExcludedForm(form));
   }
 
   /**
@@ -232,6 +246,9 @@ globalThis.addEventListener('load', () => {
   dotclear.confirmClosePage.lowbattery = confirm_close.lowbattery;
   if (confirm_close.dirty_class) {
     dotclear.confirmClosePage.dirty_class = confirm_close.dirty_class;
+  }
+  if (confirm_close.ignore_class) {
+    dotclear.confirmClosePage.ignore_class = confirm_close.ignore_class;
   }
 
   // Wait one second to let CKEditor loading its instances if any
