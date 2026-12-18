@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\antispam;
@@ -211,13 +212,13 @@ class Manage
                     sprintf(__('%s filter configuration'), self::$filter->name) => '',
                 ]
             ) .
-            App::backend()->notices()->getNotices();
+                App::backend()->notices()->getNotices();
 
             echo (new Para())
                 ->items([
                     (new Link('back'))->href(App::backend()->getPageURL())->class('back')->text(__('Back to filters list')),
                 ])
-            ->render();
+                ->render();
 
             echo self::$filter_gui;
 
@@ -227,7 +228,7 @@ class Manage
         } else {
             // Display list of filters
 
-            App::backend()->page()->openModule(My::name(), $head);
+            App::backend()->page()->openModule(My::name(), $head . App::backend()->page()->jsConfirmClose('filters-list-form'));
 
             echo
             App::backend()->page()->breadcrumb(
@@ -236,7 +237,7 @@ class Manage
                     My::name()    => '',
                 ]
             ) .
-            App::backend()->notices()->getNotices();
+                App::backend()->notices()->getNotices();
 
             // Information
             $spam_count      = Antispam::countSpam();
@@ -278,35 +279,35 @@ class Manage
 
             $infos = [
                 (new Fieldset())
-                ->legend(new Legend(__('Information')))
-                ->items([
-                    (new Ul())
-                        ->class([
-                            'spaminfo',
-                            'clear',     // Needed because of float left on above legend
-                        ])
-                        ->items([
-                            (new Li())->class('spamcount')->items([
-                                (new Link())
-                                    ->href(App::backend()->url()->get('admin.comments', ['status' => '-2']))
-                                    ->text(__('Junk comments:')),
-                                (new Strong(' ' . $spam_count)),
+                    ->legend(new Legend(__('Information')))
+                    ->items([
+                        (new Ul())
+                            ->class([
+                                'spaminfo',
+                                'clear',     // Needed because of float left on above legend
+                            ])
+                            ->items([
+                                (new Li())->class('spamcount')->items([
+                                    (new Link())
+                                        ->href(App::backend()->url()->get('admin.comments', ['status' => '-2']))
+                                        ->text(__('Junk comments:')),
+                                    (new Strong(' ' . $spam_count)),
+                                ]),
+                                (new Li())->class('hamcount')->items([
+                                    (new Link())
+                                        ->href(App::backend()->url()->get('admin.comments', ['status' => '1']))
+                                        ->text(__('Published comments:')),
+                                    (new Text(null, ' ' . $published_count)),
+                                ]),
                             ]),
-                            (new Li())->class('hamcount')->items([
-                                (new Link())
-                                    ->href(App::backend()->url()->get('admin.comments', ['status' => '1']))
-                                    ->text(__('Published comments:')),
-                                (new Text(null, ' ' . $published_count)),
-                            ]),
-                        ]),
-                    ...$action,
-                    ...$note,
-                ]),
+                        ...$action,
+                        ...$note,
+                    ]),
             ];
             $group = $spam_count > 0 ? (new Form('info'))->action(App::backend()->getPageURL())->method('post') : (new Div('info'));
             echo $group
                 ->items($infos)
-            ->render();
+                ->render();
 
             // Filters
             if (!empty($_GET['upd'])) {
@@ -325,11 +326,11 @@ class Manage
                             (new Img('images/edit.svg'))
                                 ->alt(__('Filter configuration'))
                                 ->class(['mark', 'mark-edit', 'light-only'])
-                            ->render() .
-                            (new Img('images/edit-dark.svg'))
+                                ->render() .
+                                (new Img('images/edit-dark.svg'))
                                 ->alt(__('Filter configuration'))
                                 ->class(['mark', 'mark-edit', 'dark-only'])
-                            ->render()
+                                ->render()
                         );
                 } else {
                     $gui_link = (new Text(null, '&nbsp;'));
@@ -368,8 +369,7 @@ class Manage
                         (new Td())
                             ->class('status')
                             ->items([$gui_link]),
-                    ])
-                ;
+                    ]);
                 $i++;
             }
 
@@ -399,7 +399,7 @@ class Manage
                         ]),
                     ]),
                 ])
-            ->render();
+                ->render();
 
             // Syndication
             if (App::config()->adminUrl() !== '') {
@@ -423,7 +423,7 @@ class Manage
                         ]),
                     ]),
                 ])
-                ->render();
+                    ->render();
             }
 
             App::backend()->page()->helpBlock('antispam', 'antispam-filters');

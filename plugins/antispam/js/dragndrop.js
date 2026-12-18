@@ -9,7 +9,14 @@ dotclear.ready(() => {
     return;
   }
 
-  filters_list.sortable({ handle: '.handle' });
+  filters_list.sortable(
+    {
+      handle: '.handle',
+      update() {
+        document.getElementById('filters-list-form')?.classList.add('dirty');
+      },
+    }
+  );
   for (const element of document.querySelectorAll('#filters-list tr td input.position')) {
     element.style.display = 'none';
   }
