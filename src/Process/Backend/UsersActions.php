@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Process\Backend;
@@ -100,7 +101,8 @@ class UsersActions
         self::$action = '';
         self::$redir  = '';
 
-        if (!empty($_POST['action'])
+        if (
+            !empty($_POST['action'])
             && is_string($_POST['action'])
             && !empty($_POST['users'])
         ) {
@@ -225,7 +227,8 @@ class UsersActions
                         foreach (self::$blogs as $blog_id) {
                             $set_perms = [];
 
-                            if (isset($_POST['perm'])
+                            if (
+                                isset($_POST['perm'])
                                 && is_array($_POST['perm'])
                                 && !empty($_POST['perm'][$blog_id])
                                 && is_array($_POST['perm'][$blog_id])
@@ -285,9 +288,9 @@ class UsersActions
         App::backend()->page()->open(
             __('Users'),
             App::backend()->page()->jsLoad('js/_users_actions.js') .
-            App::backend()->page()->jsWebAuthnVerify('your_pwd') .
-            # --BEHAVIOR-- adminUsersActionsHeaders --
-            App::behavior()->callBehavior('adminUsersActionsHeaders'),
+                App::backend()->page()->jsWebAuthnVerify('your_pwd') .
+                # --BEHAVIOR-- adminUsersActionsHeaders --
+                App::behavior()->callBehavior('adminUsersActionsHeaders'),
             $breadcrumb
         );
 
@@ -314,7 +317,9 @@ class UsersActions
             $hiddens[] = (new Hidden(['nb'], $nb === 0 ? '' : (string) $nb));
         }
 
-        $label = isset($_POST['redir_label']) && is_string($label = $_POST['redir_label']) ? $label : __('Back to user profile');
+        $label = isset($_POST['redir_label']) && is_string($label = $_POST['redir_label'])
+            ? Html::escapeHTML($label)
+            : __('Back to user profile');
         $redir = self::$redir;
 
         echo (new Para())
@@ -324,7 +329,7 @@ class UsersActions
                     ->text($label)
                     ->class('back'),
             ])
-        ->render();
+            ->render();
 
         # --BEHAVIOR-- adminUsersActionsContent -- string, string, array<int, Hidden>
         App::behavior()->callBehavior('adminUsersActionsContentV2', self::$action, $hiddens);
@@ -354,14 +359,14 @@ class UsersActions
                     __('Choose one or more blogs to which you want to give permissions to users %s.'),
                     implode(', ', array_map(fn (Link $user): string => $user->render(), $users))
                 ))
-            ->render();
+                ->render();
 
             if ($nb_blog === 0) {
                 echo (new Para())
                     ->items([
                         (new Strong(__('No blog'))),
                     ])
-                ->render();
+                    ->render();
             } else {
                 $lines = function (MetaRecord $rs) {
                     while ($rs->fetch()) {
@@ -435,7 +440,7 @@ class UsersActions
                                         ]))
                                     ->tbody((new Tbody())
                                         ->rows([
-                                            ... $lines($rs),
+                                            ...$lines($rs),
                                         ])),
                             ]),
                         (new Para())
@@ -449,7 +454,7 @@ class UsersActions
                                 (new Submit('do-action', __('Set permissions'))),
                             ]),
                     ])
-                ->render();
+                    ->render();
             }
         } elseif (self::$blogs !== [] && self::$users !== [] && self::$action === 'perms') {
             // Permissions list for each selected blogs
@@ -475,7 +480,7 @@ class UsersActions
                     __('You are about to change permissions on the following blogs for users %s.'),
                     implode(', ', array_map(fn (Link $user): string => $user->render(), $users))
                 ))
-            ->render();
+                ->render();
 
             $blogs = [];
             foreach (self::$blogs as $blog_id) {
@@ -531,8 +536,8 @@ class UsersActions
                                     ->text(Html::escapeHTML($blog_id)),
                                 (new Hidden(['blogs[]'], $blog_id)),
                             ]),
-                        ... $permissions,
-                        ... $unknowns,
+                        ...$permissions,
+                        ...$unknowns,
                     ]);
             }
 
@@ -540,7 +545,7 @@ class UsersActions
                 ->method('post')
                 ->action(App::backend()->url()->get('admin.user.actions'))
                 ->fields([
-                    ... $blogs,
+                    ...$blogs,
                     (new Para())
                         ->class('checkboxes-helpers'),
                     (new Fieldset())
@@ -552,15 +557,15 @@ class UsersActions
                             (new Para())
                                 ->items([
                                     (new Password('your_pwd'))
-                                            ->size(20)
-                                            ->maxlength(255)
-                                            ->required(true)
-                                            ->placeholder(__('Password'))
-                                            ->autocomplete('current-password')
-                                            ->label((new Label(
-                                                (new Span('*'))->render() . __('Your administrator password:'),
-                                                Label::OL_TF
-                                            ))
+                                        ->size(20)
+                                        ->maxlength(255)
+                                        ->required(true)
+                                        ->placeholder(__('Password'))
+                                        ->autocomplete('current-password')
+                                        ->label((new Label(
+                                            (new Span('*'))->render() . __('Your administrator password:'),
+                                            Label::OL_TF
+                                        ))
                                             ->class('required')),
                                 ]),
                             (new Para())
@@ -574,7 +579,7 @@ class UsersActions
                                 ]),
                         ]),
                 ])
-            ->render();
+                ->render();
         }
 
         App::backend()->page()->helpBlock('core_users');
