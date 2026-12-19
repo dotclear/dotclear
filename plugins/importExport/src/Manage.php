@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\importExport;
@@ -57,7 +58,8 @@ class Manage
         self::$modules = $modules->getArrayCopy();
 
         self::$type = '';
-        if (!empty($_REQUEST['type'])
+        if (
+            !empty($_REQUEST['type'])
             && is_string($_REQUEST['type'])
             && in_array($_REQUEST['type'], ['export', 'import'], true)
         ) {
@@ -65,14 +67,15 @@ class Manage
         }
 
         /**
-         * @var null|Module|false
+         * @var null|string|false
          */
         $module = $_REQUEST['module'] ?? false;
-        if (self::$type !== ''
-            && (bool) $module
+        if (
+            self::$type !== ''
             && isset(self::$modules[self::$type])
-            // @phpstan-ignore function.strict
-            && in_array($module, self::$modules[self::$type], false)
+            && (bool) $module
+            && is_subclass_of($module, Module::class)
+            && in_array($module, self::$modules[self::$type], true)
         ) {
             self::$module = new $module();
             self::$module->init();
@@ -109,9 +112,9 @@ class Manage
         App::backend()->page()->openModule(
             My::name(),
             My::cssLoad('style') .
-            App::backend()->page()->jsJson('ie_msg', ['please_wait' => __('Please wait...')]) .
-            App::backend()->page()->jsWebAuthnVerify('your_pwd') .
-            My::jsLoad('script')
+                App::backend()->page()->jsJson('ie_msg', ['please_wait' => __('Please wait...')]) .
+                App::backend()->page()->jsWebAuthnVerify('your_pwd') .
+                My::jsLoad('script')
         );
 
         if (self::$type !== '' && isset(self::$module)) {
@@ -123,12 +126,12 @@ class Manage
                     Html::escapeHTML(self::$module->name) => '',
                 ]
             ) .
-            App::backend()->notices()->getNotices();
+                App::backend()->notices()->getNotices();
 
             echo (new Div('ie-gui'))->items([
                 (new Capture(self::$module->gui(...))),
             ])
-            ->render();
+                ->render();
         } else {
             echo
             App::backend()->page()->breadcrumb(
@@ -137,7 +140,7 @@ class Manage
                     My::name()    => '',
                 ]
             ) .
-            App::backend()->notices()->getNotices();
+                App::backend()->notices()->getNotices();
 
             $list = [];
 
@@ -154,7 +157,7 @@ class Manage
                 (new Text('h3', __('Import'))),
                 ((new Dl())->class('modules')->items($list)),
             ])
-            ->render();
+                ->render();
 
             echo (new Set())->items([
                 (new Text('h3', __('Export'))),
@@ -166,11 +169,11 @@ class Manage
                             (new Link())
                                 ->href(App::backend()->url()->get('admin.plugin.maintenance', ['tab' => 'backup']) . '#backup')
                                 ->text(__('Maintenance'))
-                            ->render(),
+                                ->render(),
                         ))),
                     ]),
             ])
-            ->render();
+                ->render();
         }
 
         App::backend()->page()->helpBlock('import');
