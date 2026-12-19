@@ -59,6 +59,7 @@ final class SvgSanitizer
         'formaction',
         'data',
         'poster',
+        'to',
     ];
 
     /**
