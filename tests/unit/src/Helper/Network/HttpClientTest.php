@@ -70,6 +70,8 @@ namespace Dotclear\Helper\Network\Socket {
 }
 
 namespace Dotclear\Tests\Helper\Network {
+    use Dotclear\Core\Trackback;
+    use Dotclear\Exception\BadRequestException;
     use Exception;
     use PHPUnit\Framework\Attributes\BackupGlobals;
     use PHPUnit\Framework\Attributes\DataProvider;
@@ -489,6 +491,20 @@ namespace Dotclear\Tests\Helper\Network {
             $this->assertSame('https://example.com/redirected', $client->getRequestURL());
             $this->assertSame(200, $client->getStatus());
             $this->assertSame('redirected', $client->getContent());
+        }
+
+        public function testRedirectValidator(): void
+        {
+            $this->setResponses([
+                self::httpResponse(302, 'Found', '', ['Location: http://127.0.0.1/internal']),
+            ]);
+            $client = new \Dotclear\Helper\Network\HttpClient('example.net', 80);
+            $client->setRedirectValidator(Trackback::checkPublicURL(...));
+
+            $this->expectException(BadRequestException::class);
+            $this->expectExceptionMessage('Source URL must target a public host.');
+
+            $client->get('/');
         }
 
         public function testHandlerRedirect(): void
