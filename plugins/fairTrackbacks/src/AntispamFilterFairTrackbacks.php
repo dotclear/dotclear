@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace Dotclear\Plugin\fairTrackbacks;
 
 use Dotclear\App;
+use Dotclear\Core\Trackback;
 use Dotclear\Helper\Network\HttpClient;
 use Dotclear\Plugin\antispam\SpamFilter;
 use Exception;
@@ -104,12 +105,15 @@ class AntispamFilterFairTrackbacks extends SpamFilter
                 throw new Exception('Same source and destination');
             }
 
+            Trackback::checkPublicURL((string) $site);
+
             $path       = '';
             $http_query = HttpClient::initClient((string) $site, $path);
             if ($http_query === false) {
                 throw new Exception('Unable to make an HTTP request');
             }
 
+            $http_query->setRedirectValidator(Trackback::checkPublicURL(...));
             $http_query->setTimeout(App::config()->queryTimeout());
             $http_query->get($path);
 

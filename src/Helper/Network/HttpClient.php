@@ -6,10 +6,12 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\Network;
 
+use Closure;
 use Dotclear\Helper\Network\Socket\Socket;
 use Exception;
 
@@ -213,6 +215,11 @@ class HttpClient extends Socket
      * @var bool    $handle_redirects
      */
     protected $handle_redirects = true;
+
+    /**
+     * Optional validator for redirect URLs.
+     */
+    protected ?Closure $redirect_validator = null;
 
     /**
      * Maximum redirects to follow
@@ -536,7 +543,8 @@ class HttpClient extends Socket
         }
 
         // If data is compressed, uncompress it
-        if ((bool) $this->getHeader('content-encoding')
+        if (
+            (bool) $this->getHeader('content-encoding')
             && $this->use_gzip
         ) {
             $this->debug('Content is gzip encoded, unzipping it');
@@ -545,7 +553,8 @@ class HttpClient extends Socket
         }
 
         // If $persist_cookies, deal with any cookies
-        if ($this->persist_cookies
+        if (
+            $this->persist_cookies
             && (bool) $this->getHeader('set-cookie')
             && $this->host === $this->cookie_host
         ) {
@@ -600,6 +609,10 @@ class HttpClient extends Socket
             if (($location !== '' || $uri !== '')
                 && self::readURL($location . $uri, $redir_ssl, $redir_host, $redir_port, $redir_path, $redir_user, $redir_pass)
             ) {
+                if ($this->redirect_validator instanceof Closure) {
+                    ($this->redirect_validator)($location . $uri);
+                }
+
                 // If we try to move on another host, remove cookies, user and pass
                 if ($redir_host !== $this->host || $redir_port !== $this->port) {
                     $this->cookies = [];
@@ -825,7 +838,8 @@ class HttpClient extends Socket
     {
         $url = 'http' . ($this->use_ssl ? 's' : '') . '://' . $this->host;
 
-        if (!$this->use_ssl   && $this->port !== 80 && $this->port !== 0
+        if (
+            !$this->use_ssl   && $this->port !== 80 && $this->port !== 0
             || $this->use_ssl && $this->port !== 443 && $this->port !== 0
         ) {
             $url .= ':' . $this->port;
@@ -844,6 +858,16 @@ class HttpClient extends Socket
     {
         $this->host = $host;
         $this->port = abs($port);
+    }
+
+    /**
+     * Sets an optional validator called before following a redirect.
+     *
+     * @param (callable(string): void)|null $validator
+     */
+    public function setRedirectValidator(?callable $validator): void
+    {
+        $this->redirect_validator = $validator === null ? null : Closure::fromCallable($validator);
     }
 
     /**

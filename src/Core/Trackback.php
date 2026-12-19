@@ -905,7 +905,7 @@ class Trackback implements TrackbackInterface
      *
      * @param  string $url The trackback source URL
      */
-    private function checkPublicURL(string $url): void
+    public static function checkPublicURL(string $url): void
     {
         // Check host
         $host = parse_url($url, PHP_URL_HOST);
@@ -951,10 +951,11 @@ class Trackback implements TrackbackInterface
      */
     private function initHttp(string $url, string &$path): false|HttpClient
     {
-        $this->checkPublicURL($url);
+        self::checkPublicURL($url);
 
         $client = HttpClient::initClient($url, $path);
         if ($client !== false) {
+            $client->setRedirectValidator(self::checkPublicURL(...));
             $client->setTimeout(self::$query_timeout);
             $client->setUserAgent('Dotclear - https://dotclear.org/');
             $client->useGzip(false);
