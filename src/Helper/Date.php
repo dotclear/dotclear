@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper;
@@ -384,8 +385,7 @@ class Date
         $offset         = self::getTimeOffset($timezone, $timestamp);
         $printed_offset = sprintf('%02u%02u', (int) (abs($offset) / 3600), (int) ((abs($offset) % 3600) / 60));
 
-        // Avoid deprecated notice until PHP 9 should be supported or a correct strftime() replacement
-        return (string) @strftime('%a, %d %b %Y %H:%M:%S ' . ($offset < 0 ? '-' : '+') . $printed_offset, $timestamp);
+        return date('D, d M Y H:i:s ', $timestamp) . ($offset < 0 ? '-' : '+') . $printed_offset;
     }
 
     /**
