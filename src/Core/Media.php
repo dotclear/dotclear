@@ -1440,7 +1440,7 @@ class Media extends MediaManager implements MediaInterface
                         $ft = 0;
                     }
 
-                    $cur->setStrField('media_dt', Date::strftime('%Y-%m-%d %H:%M:%S', $ft));
+                    $cur->setStrField('media_dt', date('Y-m-d H:i:s', $ft));
                 }
 
                 try {

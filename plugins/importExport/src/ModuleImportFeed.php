@@ -6,13 +6,13 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\importExport;
 
 use Exception;
 use Dotclear\App;
-use Dotclear\Helper\Date;
 use Dotclear\Helper\Html\Form\Form;
 use Dotclear\Helper\Html\Form\Hidden;
 use Dotclear\Helper\Html\Form\Label;
@@ -210,7 +210,7 @@ class ModuleImportFeed extends Module
             $cur->setStrField('post_title', $title);
             $cur->setStrField('post_format', 'xhtml');
             $cur->setIntField('post_status', App::status()->post()::PENDING);
-            $cur->setStrField('post_dt', Date::strftime('%Y-%m-%d %H:%M:%S', $ts));
+            $cur->setStrField('post_dt', date('Y-m-d H:i:s', $ts));
 
             try {
                 $post_id = App::blog()->addPost($cur);
@@ -263,6 +263,6 @@ class ModuleImportFeed extends Module
                         (new Submit('ie-form-submit', __('Import'))),
                     ]),
             ])
-        ->render();
+            ->render();
     }
 }
