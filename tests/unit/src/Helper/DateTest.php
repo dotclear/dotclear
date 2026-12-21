@@ -139,8 +139,7 @@ class HelperDateTest extends TestCase
         \Dotclear\Helper\Date::setTZ('UTC');
 
         $this->assertEquals(
-            // Avoid deprecated notice until PHP 9 should be supported or a correct strftime() replacement
-            @strftime('%d%m%Y'),
+            date('dmY'),
             \Dotclear\Helper\Date::str('%d%m%Y')
         );
     }
