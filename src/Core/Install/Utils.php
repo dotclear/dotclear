@@ -62,6 +62,14 @@ class Utils
             $err[] = __('SPL module is not available.');
         }
 
+        if (!extension_loaded('intl')) {
+            $err[] = __('Internationalization module (intl) is not available.');
+        }
+
+        if (!extension_loaded('gd')) {
+            $err[] = __('GD module is not available.');
+        }
+
         if ($con->syntax() === 'mysql') {
             if (version_compare($con->version(), App::config()->minRequiredMysql(), '<')) {
                 $err[] = sprintf(__('MySQL version is %1$s (%2$s or earlier needed).'), $con->version(), App::config()->minRequiredMysql());
