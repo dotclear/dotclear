@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\Html;
@@ -18,7 +19,8 @@ use Exception;
  *
  * HTML Validator
  *
- * This class will perform an HTML validation upon W3.ORG validator.
+ * This class will perform an HTML validation upon W3.ORG validator,
+ * falling back to validator.nu if the primary service is unavailable.
  */
 class HtmlValidator extends HttpClient
 {
@@ -103,24 +105,37 @@ class HtmlValidator extends HttpClient
      */
     public function perform(string $html, string $charset = 'UTF-8'): bool
     {
+        $this->html_errors = '';
         $this->setMoreHeader('Content-Type: text/html; charset=' . strtolower($charset));
-        $this->post($this->path, $html);
 
-        if ($this->getStatus() !== 200) {
-            throw new Exception('Status code line invalid.');
+        $lastException = null;
+        foreach ([$this->host, 'validator.nu'] as $host) {
+            $this->setHost($host, 443);
+
+            try {
+                $this->post($this->path, $html);
+
+                if ($this->getStatus() !== 200) {
+                    throw new Exception('Status code line invalid.');
+                }
+
+                $result = $this->getContent();
+
+                if (str_contains($result, '<p class="success">The document validates according to the specified schema(s).</p>')) {
+                    return true;
+                }
+
+                if ((bool) preg_match('#(<ol>.*</ol>)<p class="failure">There were errors.</p>#msU', $result, $matches)) {
+                    $this->html_errors = strip_tags($matches[1], '<ol><li><p><code><strong>');
+                }
+
+                return false;
+            } catch (Exception $exception) {
+                $lastException = $exception;
+            }
         }
 
-        $result = $this->getContent();
-
-        if (str_contains($result, '<p class="success">The document validates according to the specified schema(s).</p>')) {
-            return true;
-        }
-
-        if ((bool) preg_match('#(<ol>.*</ol>)<p class="failure">There were errors.</p>#msU', $result, $matches)) {
-            $this->html_errors = strip_tags($matches[1], '<ol><li><p><code><strong>');
-        }
-
-        return false;
+        throw $lastException ?? new Exception('Status code line invalid.');
     }
 
     /**
@@ -149,7 +164,7 @@ class HtmlValidator extends HttpClient
      */
     public static function validate(string $fragment, string $charset = 'UTF-8'): array
     {
-        $instance = new self();
+        $instance = new static();
         $fragment = $instance->getDocument($fragment);
 
         if ($instance->perform($fragment, $charset)) {

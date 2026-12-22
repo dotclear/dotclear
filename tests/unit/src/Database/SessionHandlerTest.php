@@ -7,6 +7,7 @@ namespace Dotclear\Tests\Database;
 use Dotclear\Database\SessionHandler;
 use Dotclear\Schema\Database\PdoSqlite\Handler as SqliteHandler;
 use PDO;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 
 class SessionHandlerTestSqliteHandler extends SqliteHandler
@@ -16,6 +17,7 @@ class SessionHandlerTestSqliteHandler extends SqliteHandler
     }
 }
 
+#[RequiresPhpExtension('pdo_sqlite')]
 class SessionHandlerTest extends TestCase
 {
     private SessionHandlerTestSqliteHandler $con;

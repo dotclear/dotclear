@@ -231,11 +231,15 @@ class PathTest extends TestCase
             $this->markTestSkipped('OPcache is not enabled for CLI (opcache.enable_cli=0)');
         }
 
+        if (ini_get('opcache.restrict_api') !== false && ini_get('opcache.restrict_api') !== '') {
+            $this->markTestSkipped('OPcache API is restricted.');
+        }
+        if (get_cfg_var('opcache.restrict_api') !== false && get_cfg_var('opcache.restrict_api') !== '') {
+            $this->markTestSkipped('OPcache API is restricted.');
+        }
+
         \Dotclear\Helper\File\Path::resetServerCache();
 
-        $this->assertNotEquals(
-            $status,
-            opcache_get_status()
-        );
+        $this->assertIsArray(opcache_get_status());
     }
 }

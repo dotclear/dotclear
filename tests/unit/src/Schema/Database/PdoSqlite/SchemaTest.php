@@ -9,6 +9,7 @@ use Dotclear\Interface\Database\SchemaInterface;
 use Dotclear\Schema\Database\PdoSqlite\Handler;
 use Dotclear\Schema\Database\PdoSqlite\Schema;
 use PDO;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 
 class SchemaTestSqliteHandler extends Handler
@@ -23,12 +24,13 @@ class SchemaTestSqliteHandler extends Handler
     }
 }
 
+#[RequiresPhpExtension('pdo_sqlite')]
 class SchemaTest extends TestCase
 {
     public function testSchemaOperationsAgainstSqliteMemoryDatabase(): void
     {
         $connection = new SchemaTestSqliteHandler('', ':memory:');
-        $schema = $connection->schema();
+        $schema     = $connection->schema();
 
         $schema->createTable('parents', [
             'id' => ['type' => 'integer', 'len' => 0, 'default' => null, 'null' => false],
@@ -66,7 +68,7 @@ class SchemaTest extends TestCase
     public function testUnsupportedSqliteSchemaChangesThrow(): void
     {
         $connection = new SchemaTestSqliteHandler('', ':memory:');
-        $schema = $connection->schema();
+        $schema     = $connection->schema();
 
         $this->expectException(DatabaseException::class);
         $schema->alterPrimary('items', 'pk_items', 'pk_items_new', ['id']);
@@ -75,7 +77,7 @@ class SchemaTest extends TestCase
     public function testUnsupportedSqliteAlterationsAndCompositeReferencesThrow(): void
     {
         $connection = new SchemaTestSqliteHandler('', ':memory:');
-        $schema = $connection->schema();
+        $schema     = $connection->schema();
 
         $this->expectException(DatabaseException::class);
         $schema->alterField('items', 'name', 'varchar', 30, true, null);
@@ -84,7 +86,7 @@ class SchemaTest extends TestCase
     public function testSqliteRejectsCompositeForeignKeys(): void
     {
         $connection = new SchemaTestSqliteHandler('', ':memory:');
-        $schema = $connection->schema();
+        $schema     = $connection->schema();
         $schema->createTable('children', [
             'parent_id'  => ['type' => 'integer', 'len' => 0, 'default' => null, 'null' => false],
             'parent_key' => ['type' => 'integer', 'len' => 0, 'default' => null, 'null' => false],
@@ -97,9 +99,9 @@ class SchemaTest extends TestCase
     public function testSqliteTypeConversions(): void
     {
         $connection = new SchemaTestSqliteHandler('', ':memory:');
-        $schema = $connection->schema();
-        $length = 9;
-        $default = null;
+        $schema     = $connection->schema();
+        $length     = 9;
+        $default    = null;
 
         $this->assertSame('integer', $schema->dbt2udt('bigint', $length, $default));
         $this->assertSame('text', $schema->dbt2udt('longtext', $length, $default));

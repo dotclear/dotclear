@@ -11,6 +11,7 @@ use Dotclear\Interface\Database\SchemaInterface;
 use Dotclear\Schema\Database\PdoSqlite\Handler as SqliteHandler;
 use Dotclear\Schema\Database\PdoSqlite\Schema as SqliteSchema;
 use PDO;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
@@ -46,13 +47,13 @@ class DatabaseTestSqliteHandler extends SqliteHandler
 
 class DatabaseTestGenericPdoHandler extends AbstractPdoHandler
 {
-    public const HANDLER_NAME   = 'SQLite test';
+    public const HANDLER_NAME = 'SQLite test';
 
     public const HANDLER_DRIVER = 'pdotest';
 
     public const HANDLER_SYNTAX = 'sqlite';
 
-    public const HANDLER_PDO    = 'sqlite';
+    public const HANDLER_PDO = 'sqlite';
 
     public function __construct()
     {
@@ -64,6 +65,7 @@ class DatabaseTestUnavailablePdoHandler extends DatabaseTestGenericPdoHandler
     public const HANDLER_PDO = 'database_test_unavailable_driver';
 }
 
+#[RequiresPhpExtension('pdo_sqlite')]
 class DatabaseHelpersTest extends TestCase
 {
     public function testHandlerServicesAndSqlHelpers(): void
