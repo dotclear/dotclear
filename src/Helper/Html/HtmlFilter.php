@@ -100,6 +100,8 @@ class HtmlFilter
             $this->removeArrayAttributes($this->event_attrs);
             // Remove inline JS in URI
             $this->removeHosts('javascript');
+            // Remove nested document, its content is not filtered and may be executed with the origin of the page
+            $this->removeTagAttributes('iframe', 'srcdoc');
         }
     }
 
@@ -396,7 +398,7 @@ class HtmlFilter
                     'string'  => $v,
                     default   => ''
                 };
-                $res .= $this->getAttr($name, $value);
+                $res .= $this->getAttr($tag, $name, $value);
             }
         }
 
@@ -406,17 +408,18 @@ class HtmlFilter
     /**
      * Gets the attribute with its value.
      *
+     * @param      string  $tag    The tag
      * @param      string  $attr   The attribute
      * @param      string  $value  The value
      *
      * @return     string  The attribute.
      */
-    private function getAttr(string $attr, string $value): string
+    private function getAttr(string $tag, string $attr, string $value): string
     {
         $value = (string) preg_replace('/\xad+/', '', $value);
 
         if (in_array($attr, $this->uri_attrs, true)) {
-            $value = $this->getURI($value);
+            $value = $this->getURI($value, $attr === 'src' && in_array($tag, $this->data_tags, true));
         }
 
         return ' ' . $attr . '="' . Html::escapeHTML($value) . '"';
@@ -426,10 +429,11 @@ class HtmlFilter
      * Sanitize an URI value
      *
      * @param      string  $uri    The uri
+     * @param      bool    $data   True if data: scheme is allowed
      *
      * @return     string  The uri.
      */
-    private function getURI(string $uri): string
+    private function getURI(string $uri, bool $data = false): string
     {
         // Trim URI
         $uri = trim($uri);
@@ -442,6 +446,7 @@ class HtmlFilter
             if (
                 is_array($u)
                 && (empty($u['scheme']) || in_array($u['scheme'], $this->allowed_schemes, true))
+                && ($data || ($u['scheme'] ?? '') !== 'data')
                 && (empty($u['host']) || !in_array($u['host'], $this->removed_hosts, true))
             ) {
                 return $uri;
@@ -557,6 +562,22 @@ class HtmlFilter
         'ftp',
         'mailto',
         'news',
+    ];
+
+    /**
+     * List of tags which allow data: scheme in their src attribute
+     *
+     * Other tags (iframe, embed, object, a, …) may load the data as an active document
+     *
+     * @var string[]    $data_tags
+     */
+    private array $data_tags = [
+        'audio',
+        'img',
+        'input',
+        'source',
+        'track',
+        'video',
     ];
 
     /**
