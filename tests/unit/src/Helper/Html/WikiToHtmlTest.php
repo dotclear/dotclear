@@ -876,4 +876,34 @@ class WikiToHtmlTest extends TestCase
     {
         return str_replace(["\r\n", "\n"], ['', ''], $s);
     }
+
+    public function testDisabledAttributes(): void
+    {
+        $wiki = new \Dotclear\Helper\Html\WikiToHtml();
+        $wiki->setOpt('active_attributes', 0);
+
+        // Block attributes
+        $this->assertSame(
+            '<p>text§§onclick=alert(1)§§</p>',
+            $wiki->transform('text§§onclick=alert(1)§§')
+        );
+        $this->assertStringNotContainsString(
+            '<li onclick',
+            $wiki->transform('* item§§onclick=alert(1)|onclick=alert(2)§§')
+        );
+        $this->assertStringNotContainsString(
+            '<pre onclick',
+            $wiki->transform(' pre§§onclick=alert(1)§§')
+        );
+        $this->assertStringNotContainsString(
+            '<blockquote onclick',
+            $wiki->transform('> quote§§onclick=alert(1)§§')
+        );
+
+        // Inline attributes
+        $this->assertSame(
+            '<p><strong>text§onclick=alert(1)§</strong></p>',
+            $wiki->transform('__text§onclick=alert(1)§__')
+        );
+    }
 }
