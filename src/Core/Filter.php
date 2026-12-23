@@ -188,6 +188,7 @@ class Filter implements FilterInterface
             'active_span'         => 0,
             'parse_pre'           => 0,
             'active_fr_syntax'    => 0,
+            'active_attributes'   => 0,
         ]);
 
         # --BEHAVIOR-- coreInitWikiSimpleComment -- WikiToHtml
@@ -237,6 +238,7 @@ class Filter implements FilterInterface
             'active_span'         => 0,
             'parse_pre'           => 0,
             'active_fr_syntax'    => 0,
+            'active_attributes'   => 0,
         ]);
 
         # --BEHAVIOR-- coreInitWikiComment -- WikiToHtml
