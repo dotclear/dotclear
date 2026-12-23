@@ -23,6 +23,14 @@ dotclear.ready(() => {
   let excerptTb;
   let contentTb;
 
+  dotclear.syncLegacyPostEditors = () => {
+    for (const editor of [excerptTb, contentTb]) {
+      if (editor?.wwg_mode && editor.ibody) {
+        editor.syncContents('iframe');
+      }
+    }
+  };
+
   if (
     dotclear.legacy_editor_tags_context[dotclear.legacy_editor_context].includes('#post_excerpt') ||
     dotclear.legacy_editor_tags_context[dotclear.legacy_editor_context].includes('#post_content')

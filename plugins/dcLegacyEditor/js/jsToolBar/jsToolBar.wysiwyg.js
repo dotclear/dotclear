@@ -27,7 +27,7 @@ dotclear.ToolBar.prototype.switchMode = function (mode = 'xhtml') {
     return;
   }
   if (this.wwg_mode) {
-    this.syncContents('iframe');
+    this.syncContents('iframe', true);
   }
   this.wwg_mode = false;
   this.removeEditor();
@@ -35,7 +35,7 @@ dotclear.ToolBar.prototype.switchMode = function (mode = 'xhtml') {
   this.drawToolBar(mode);
 };
 
-dotclear.ToolBar.prototype.syncContents = function (from = 'textarea') {
+dotclear.ToolBar.prototype.syncContents = function (from = 'textarea', notify = false) {
   const This = this;
   if (from === 'textarea') {
     initContent();
@@ -45,7 +45,11 @@ dotclear.ToolBar.prototype.syncContents = function (from = 'textarea') {
     if (['<br />', '<br>', '<p></p>', '<p><br></p>'].includes(html)) {
       html = '';
     }
+    const changed = This.textarea.value !== html;
     this.textarea.value = html;
+    if (notify && changed) {
+      This.textarea.dispatchEvent(new Event('input', { bubbles: true }));
+    }
   }
 
   function initContent() {
@@ -93,7 +97,7 @@ dotclear.ToolBar.prototype.switchEdit = function () {
   if (this.wwg_mode) {
     this.textarea.style.display = '';
     this.iframe.style.display = 'none';
-    this.syncContents('iframe');
+    this.syncContents('iframe', true);
     this.drawToolBar('xhtml');
     this.wwg_mode = false;
   } else {
@@ -210,6 +214,12 @@ dotclear.ToolBar.prototype.addIwinEvent = (target, type, fn, scope) => {
   target.addEventListener(type, myFn, true);
 };
 dotclear.ToolBar.prototype.iwinEvents = {
+  content: {
+    type: 'input',
+    fn() {
+      this.syncContents('iframe', true);
+    },
+  },
   block1: {
     type: 'mouseup',
     fn() {
