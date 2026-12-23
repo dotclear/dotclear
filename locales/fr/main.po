@@ -3815,6 +3815,9 @@ msgstr "Options de la liste enregistrées."
 msgid "Authentication key successfully registered."
 msgstr "La clé d'authentification a été enregistrée avec succès."
 
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr "L'authentification à deux facteurs étant activée, cette clé d'accès doit être déverrouillée avec un code PIN ou une donnée biométrique."
+
 msgid "This key is not registered."
 msgstr "Cette clé n'est pas enregistrée."
 

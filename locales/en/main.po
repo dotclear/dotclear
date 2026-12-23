@@ -3813,6 +3813,9 @@ msgstr ""
 msgid "Authentication key successfully registered."
 msgstr ""
 
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr ""
+
 msgid "This key is not registered."
 msgstr ""
 
