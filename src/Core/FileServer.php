@@ -213,7 +213,15 @@ class FileServer implements FileServerInterface
                 }
             }
 
+            // Load themes to know the parent of the current one
+            $this->core->themes()->loadModules($this->core->blog()->themesPath());
+
             $theme = $this->core->blog()->settings()->get('system')->getStr('theme', false);
+            if ($theme === '' || !$this->core->themes()->moduleExists($theme)) {
+                // Theme not found, use default one as done in Frontend
+                $theme = $this->core->config()->defaultTheme();
+            }
+
             if ($theme !== '') {
                 // Get current theme path
                 $dir_theme = Path::real($this->core->blog()->themesPath() . DIRECTORY_SEPARATOR . $theme);
