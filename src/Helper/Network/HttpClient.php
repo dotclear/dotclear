@@ -222,6 +222,11 @@ class HttpClient extends Socket
     protected ?Closure $redirect_validator = null;
 
     /**
+     * Optional resolver, gives the IP addresses to use for a host.
+     */
+    protected ?Closure $host_resolver = null;
+
+    /**
      * Maximum redirects to follow
      *
      * @var int     $max_redirects
@@ -462,6 +467,21 @@ class HttpClient extends Socket
             $this->_host      = $this->host;
             $this->_port      = $this->port;
             $this->_transport = $this->use_ssl ? 'ssl://' : '';
+        }
+
+        // Check host and connect only to the addresses given by the resolver, if any
+        $this->_addresses = [];
+        if ($this->host_resolver instanceof Closure) {
+            $addresses = ($this->host_resolver)($this->host);
+            $addresses = is_array($addresses) ? array_filter($addresses, is_string(...)) : [];
+            if ($addresses === []) {
+                throw new Exception('Unable to resolve host: ' . $this->host);
+            }
+
+            if ($this->proxy_host === null || $this->proxy_port === null) {
+                // An HTTP proxy resolves the host by itself
+                $this->_addresses = $addresses;
+            }
         }
 
         // Reset all the variables that should not persist between requests
@@ -868,6 +888,19 @@ class HttpClient extends Socket
     public function setRedirectValidator(?callable $validator): void
     {
         $this->redirect_validator = $validator === null ? null : Closure::fromCallable($validator);
+    }
+
+    /**
+     * Sets an optional resolver called before each connection, including the ones done to follow a redirect.
+     *
+     * The resolver receives the host and must return the IP addresses to connect to, or throw an exception
+     * if the host is not allowed. The host will not be resolved again, so it cannot change in the meantime.
+     *
+     * @param (callable(string): string[])|null $resolver
+     */
+    public function setHostResolver(?callable $resolver): void
+    {
+        $this->host_resolver = $resolver === null ? null : Closure::fromCallable($resolver);
     }
 
     /**

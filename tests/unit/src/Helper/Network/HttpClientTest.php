@@ -50,6 +50,21 @@ namespace Dotclear\Helper\Network\Socket {
     }
 
     /**
+     * @param int<0, 7>     $flags
+     * @param resource|null $context
+     */
+    function stream_socket_client(
+        string $address,
+        ?int &$error_code = null,
+        ?string &$error_message = null,
+        ?float $timeout = null,
+        int $flags = STREAM_CLIENT_CONNECT,
+        mixed $context = null
+    ): mixed {
+        return HttpClientTest::stream_socket_client($address, $error_code, $error_message, $timeout, $flags, $context);
+    }
+
+    /**
      * @param resource          $stream
      * @param int<0, max>|null  $length
      */
@@ -91,6 +106,11 @@ namespace Dotclear\Tests\Helper\Network {
         private static mixed $mock_handle = null;
 
         /**
+         * @var list<array{0: string, 1: mixed}>
+         */
+        private static array $connections = [];
+
+        /**
          * @var list<string>
          */
         private static array $responses = [];
@@ -101,6 +121,7 @@ namespace Dotclear\Tests\Helper\Network {
             self::$simulate_timeout = false;
             self::$mock_enabled    = true;
             self::$responses       = [];
+            self::$connections     = [];
         }
 
         /**
@@ -491,6 +512,128 @@ namespace Dotclear\Tests\Helper\Network {
             $this->assertSame('https://example.com/redirected', $client->getRequestURL());
             $this->assertSame(200, $client->getStatus());
             $this->assertSame('redirected', $client->getContent());
+        }
+
+        /**
+         * @param int<0, 7>     $flags
+         * @param resource|null $context
+         */
+        public static function stream_socket_client(
+            string $address,
+            ?int &$error_code = null,
+            ?string &$error_message = null,
+            ?float $timeout = null,
+            int $flags = STREAM_CLIENT_CONNECT,
+            mixed $context = null
+        ): mixed {
+            if (!self::$mock_enabled) {
+                return \stream_socket_client($address, $error_code, $error_message, $timeout, $flags, $context);
+            }
+
+            $options             = is_resource($context) ? stream_context_get_options($context) : [];
+            $ssl                 = $options['ssl'] ?? [];
+            self::$connections[] = [$address, is_array($ssl) ? ($ssl['peer_name'] ?? null) : null];
+
+            // This one does not respond
+            if (str_contains($address, '192.0.2.1:')) {
+                return false;
+            }
+
+            return self::fsockopen($address);
+        }
+
+        public function testHostResolver(): void
+        {
+            $this->setResponses([
+                self::httpResponse(302, 'Found', '', ['Location: https://example.com/redirected']),
+                self::httpResponse(200, 'OK', 'redirected', ['Content-Type: text/plain']),
+            ]);
+
+            $hosts  = [];
+            $client = new \Dotclear\Helper\Network\HttpClient('example.net', 80);
+            $client->setHostResolver(function (string $host) use (&$hosts): array {
+                $hosts[] = $host;
+
+                return $host === 'example.net' ? ['192.0.2.1', '192.0.2.2'] : ['2001:db8::1'];
+            });
+
+            $this->assertTrue($client->get('/'));
+            $this->assertSame('redirected', $client->getContent());
+
+            // One resolution by connection, then connections are done with the given addresses only
+            $this->assertSame(['example.net', 'example.com'], $hosts);
+            $this->assertSame([
+                ['tcp://192.0.2.1:80', 'example.net'],
+                ['tcp://192.0.2.2:80', 'example.net'],
+                ['ssl://[2001:db8::1]:443', 'example.com'],
+            ], self::$connections);
+        }
+
+        public function testHostResolverRedirectToPrivateHost(): void
+        {
+            $this->setResponses([
+                self::httpResponse(302, 'Found', '', ['Location: http://127.0.0.1/internal']),
+            ]);
+            $client = new \Dotclear\Helper\Network\HttpClient('192.0.2.2', 80);
+            $client->setHostResolver(fn (string $host): array => $host === '192.0.2.2' ? [$host] : Trackback::getPublicAddresses($host));
+
+            try {
+                $client->get('/');
+                $this->fail('Redirect to a private host should be refused');
+            } catch (BadRequestException) {
+                $this->assertSame([['tcp://192.0.2.2:80', '192.0.2.2']], self::$connections);
+            }
+        }
+
+        public function testHostResolverWithoutAddress(): void
+        {
+            $client = new \Dotclear\Helper\Network\HttpClient('example.net', 80);
+            $client->setHostResolver(fn (string $host): array => []);
+
+            $this->expectException(Exception::class);
+            $this->expectExceptionMessage('Unable to resolve host: example.net');
+
+            $client->get('/');
+        }
+
+        #[DataProvider('dataProviderAddresses')]
+        public function testPublicAddresses(string $ip, bool $public): void
+        {
+            if (!$public) {
+                $this->expectException(BadRequestException::class);
+            }
+
+            $this->assertSame([$ip], Trackback::getPublicAddresses($ip));
+        }
+
+        /**
+         * @return list<array{0: string, 1: bool}>
+         */
+        public static function dataProviderAddresses(): array
+        {
+            return [
+                ['8.8.8.8', true],
+                ['2001:4860:4860::8888', true],
+                ['64:ff9b::808:808', true],
+                ['0.0.0.0', false],
+                ['10.0.0.1', false],
+                ['100.64.0.1', false],
+                ['127.0.0.1', false],
+                ['169.254.169.254', false],
+                ['224.0.0.1', false],
+                ['255.255.255.255', false],
+                ['::', false],
+                ['::1', false],
+                ['::127.0.0.1', false],
+                ['::ffff:127.0.0.1', false],
+                ['::ffff:a00:1', false],
+                ['64:ff9b::7f00:1', false],
+                ['2002:7f00:1::', false],
+                ['fd00::1', false],
+                ['fe80::1', false],
+                ['fec0::1', false],
+                ['ff02::1', false],
+            ];
         }
 
         public function testRedirectValidator(): void
