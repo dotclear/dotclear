@@ -80,6 +80,11 @@ abstract class Store implements StoreInterface
         return $webauthn_challenge !== '' ? $this->buffer->fromBinary(static::decodeValue($webauthn_challenge)) : $this->buffer->randomBuffer(32);
     }
 
+    public function delChallenge(): void
+    {
+        unset($_SESSION['webauthn_challenge']);
+    }
+
     public function getRelyingParty(): RpOptionInterface
     {
         return $this->rp;

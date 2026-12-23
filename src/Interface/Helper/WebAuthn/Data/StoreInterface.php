@@ -93,6 +93,13 @@ interface StoreInterface
     public function getChallenge(): ByteBufferInterface;
 
     /**
+     * Delete webauthn challenge from session.
+     *
+     * A challenge must be used only once.
+     */
+    public function delChallenge(): void;
+
+    /**
      * Get relying party definition.
      *
      * @return  RpOptionInterface   The relying party instance
