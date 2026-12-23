@@ -114,6 +114,7 @@ class AntispamFilterFairTrackbacks extends SpamFilter
             }
 
             $http_query->setRedirectValidator(Trackback::checkPublicURL(...));
+            $http_query->setHostResolver(Trackback::getPublicAddresses(...));
             $http_query->setTimeout(App::config()->queryTimeout());
             $http_query->get($path);
 
