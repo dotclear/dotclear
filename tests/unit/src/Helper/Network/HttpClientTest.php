@@ -495,6 +495,68 @@ namespace Dotclear\Tests\Helper\Network {
             $client->get('/');
         }
 
+        public function testHostResolverPrivateHost(): void
+        {
+            $client = new \Dotclear\Helper\Network\HttpClient('127.0.0.1', 80);
+            $client->setHostResolver(Trackback::getPublicAddresses(...));
+
+            $this->expectException(BadRequestException::class);
+            $this->expectExceptionMessage('Source URL must target a public host.');
+
+            $client->get('/');
+        }
+
+        public function testHostResolverWithoutAddress(): void
+        {
+            $client = new \Dotclear\Helper\Network\HttpClient('example.net', 80);
+            $client->setHostResolver(fn (string $host): array => []);
+
+            $this->expectException(Exception::class);
+            $this->expectExceptionMessage('Unable to resolve host: example.net');
+
+            $client->get('/');
+        }
+
+        #[DataProvider('dataProviderAddresses')]
+        public function testPublicAddresses(string $ip, bool $public): void
+        {
+            if (!$public) {
+                $this->expectException(BadRequestException::class);
+            }
+
+            $this->assertSame([$ip], Trackback::getPublicAddresses($ip));
+        }
+
+        /**
+         * @return list<array{0: string, 1: bool}>
+         */
+        public static function dataProviderAddresses(): array
+        {
+            return [
+                ['8.8.8.8', true],
+                ['2001:4860:4860::8888', true],
+                ['64:ff9b::808:808', true],
+                ['0.0.0.0', false],
+                ['10.0.0.1', false],
+                ['100.64.0.1', false],
+                ['127.0.0.1', false],
+                ['169.254.169.254', false],
+                ['224.0.0.1', false],
+                ['255.255.255.255', false],
+                ['::', false],
+                ['::1', false],
+                ['::127.0.0.1', false],
+                ['::ffff:127.0.0.1', false],
+                ['::ffff:a00:1', false],
+                ['64:ff9b::7f00:1', false],
+                ['2002:7f00:1::', false],
+                ['fd00::1', false],
+                ['fe80::1', false],
+                ['fec0::1', false],
+                ['ff02::1', false],
+            ];
+        }
+
         public function testHandlerRedirect(): void
         {
             $client = new \Dotclear\Helper\Network\HttpClient('dotclear.net', 80);

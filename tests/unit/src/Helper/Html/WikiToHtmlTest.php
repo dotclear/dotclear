@@ -731,6 +731,62 @@ class WikiToHtmlTest extends TestCase
         );
     }
 
+    #[DataProvider('dataProviderUrlSchemes')]
+    public function testUrlSchemes(string $url, string $expected): void
+    {
+        $wiki = new \Dotclear\Helper\Html\WikiToHtml();
+        $wiki->setOpt('active_antispam', 0);
+
+        $this->assertSame(
+            '<p><a href="' . $expected . '">text</a></p>',
+            $wiki->transform('[text|' . $url . ']')
+        );
+    }
+
+    /**
+     * @return list<array{0: string, 1: string}>
+     */
+    public static function dataProviderUrlSchemes(): array
+    {
+        return [
+            // Refused
+            ['javascript:alert(1)', '#'],
+            ['JAVASCRIPT:alert(1)', '#'],
+            ['JaVaScRiPt:alert(1)', '#'],
+            ["java\tscript:alert(1)", '#'],
+            ["\x01javascript:alert(1)", '#'],
+            ["javascript\t:alert(1)", '#'],
+            ['vbscript:msgbox(1)', '#'],
+            ['data:text/html,test', '#'],
+            ['data:image/png;base64,AAAA', '#'],
+            ['  javascript:alert(1)', '#'],
+            // Accepted
+            ['wiki:javascript', 'wiki:javascript'],
+            ['https://dotclear.org/?a=b:c', 'https://dotclear.org/?a=b:c'],
+            ['HTTPS://dotclear.org/', 'HTTPS://dotclear.org/'],
+            ['mailto:contact@example.com', 'mailto:contact@example.com'],
+            ['tel:+33123456789', 'tel:+33123456789'],
+            ['//dotclear.org/', '//dotclear.org/'],
+            ['/post/a:b', '/post/a:b'],
+            ['page?a=b:c', 'page?a=b:c'],
+            ['#anchor:1', '#anchor:1'],
+        ];
+    }
+
+    public function testImageDataUrl(): void
+    {
+        $wiki = new \Dotclear\Helper\Html\WikiToHtml();
+
+        $this->assertSame(
+            '<p><img src="data:image/png;base64,AAAA" alt="text"></p>',
+            $wiki->transform('((data:image/png;base64,AAAA|text))')
+        );
+        $this->assertSame(
+            '<p><img src="#" alt="text"></p>',
+            $wiki->transform('((data:text/html,test|text))')
+        );
+    }
+
     public function testSpecialURLs(): void
     {
         $wiki = new \Dotclear\Helper\Html\WikiToHtml();
@@ -801,5 +857,35 @@ class WikiToHtmlTest extends TestCase
     private function removeSpace(array|string $s): string|array
     {
         return str_replace(["\r\n", "\n"], ['', ''], $s);
+    }
+
+    public function testDisabledAttributes(): void
+    {
+        $wiki = new \Dotclear\Helper\Html\WikiToHtml();
+        $wiki->setOpt('active_attributes', 0);
+
+        // Block attributes
+        $this->assertSame(
+            '<p>text§§onclick=alert(1)§§</p>',
+            $wiki->transform('text§§onclick=alert(1)§§')
+        );
+        $this->assertStringNotContainsString(
+            '<li onclick',
+            $wiki->transform('* item§§onclick=alert(1)|onclick=alert(2)§§')
+        );
+        $this->assertStringNotContainsString(
+            '<pre onclick',
+            $wiki->transform(' pre§§onclick=alert(1)§§')
+        );
+        $this->assertStringNotContainsString(
+            '<blockquote onclick',
+            $wiki->transform('> quote§§onclick=alert(1)§§')
+        );
+
+        // Inline attributes
+        $this->assertSame(
+            '<p><strong>text§onclick=alert(1)§</strong></p>',
+            $wiki->transform('__text§onclick=alert(1)§__')
+        );
     }
 }

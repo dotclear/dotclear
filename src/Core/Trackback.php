@@ -172,6 +172,7 @@ class Trackback implements TrackbackInterface
         else {
             try {
                 $xmlrpc = new Client($ping_parts[0]);
+                $xmlrpc->setHostResolver(self::getPublicAddresses(...));
                 $xmlrpc->query('pingback.ping', $post_url, $ping_parts[1]);
                 $ping_error = '0';
             } catch (XmlRpcException $e) {
@@ -913,9 +914,22 @@ class Trackback implements TrackbackInterface
             throw new BadRequestException(__('Invalid source URL.'));
         }
 
+        self::getPublicAddresses($host);
+    }
+
+    /**
+     * Get IP addresses of a host, all of them must be public ones
+     *
+     * @param  string $host The host (name or IP)
+     *
+     * @throws  BadRequestException
+     *
+     * @return  string[]
+     */
+    public static function getPublicAddresses(string $host): array
+    {
         // Get IP address(es) from host
-        $filter = filter_var($host, FILTER_VALIDATE_IP);
-        if ($filter !== false) {
+        if (filter_var($host, FILTER_VALIDATE_IP) !== false) {
             // Host is an IP (v4 or v6)
             $ips = [$host];
         } else {
@@ -923,7 +937,7 @@ class Trackback implements TrackbackInterface
             $ipv4 = gethostbynamel($host) ?: [];
 
             // Get IPv6 addresses
-            $ipv6 = array_column(dns_get_record($host, DNS_AAAA) ?: [], 'ipv6');
+            $ipv6 = array_filter(array_column(dns_get_record($host, DNS_AAAA) ?: [], 'ipv6'), is_string(...));
 
             $ips = [
                 ...$ipv4,
@@ -937,10 +951,42 @@ class Trackback implements TrackbackInterface
 
         // Check every IP
         foreach ($ips as $ip) {
-            if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+            if (!self::isPublicAddress($ip)) {
                 throw new BadRequestException(__('Source URL must target a public host.'));
             }
         }
+
+        return $ips;
+    }
+
+    /**
+     * Check if an IP address is a public one
+     *
+     * @param  string $ip The IP (v4 or v6)
+     */
+    private static function isPublicAddress(string $ip): bool
+    {
+        $address = inet_pton($ip);
+        if ($address === false) {
+            return false;
+        }
+
+        if (strlen($address) === 16) {
+            if (str_starts_with($address, "\x00\x64\xff\x9b" . str_repeat("\x00", 8))) {
+                // NAT64 (64:ff9b::/96), check the embedded IPv4
+                return self::isPublicAddress((string) inet_ntop(substr($address, 12)));
+            }
+
+            // Only global unicast (2000::/3), without 6to4 (2002::/16) which embeds an IPv4
+            if ((ord($address[0]) & 0xe0) !== 0x20 || str_starts_with($address, "\x20\x02")) {
+                return false;
+            }
+        } elseif (ord($address[0]) >= 224) {
+            // Multicast and reserved
+            return false;
+        }
+
+        return filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_GLOBAL_RANGE) !== false;
     }
 
     /**
@@ -956,6 +1002,7 @@ class Trackback implements TrackbackInterface
         $client = HttpClient::initClient($url, $path);
         if ($client !== false) {
             $client->setRedirectValidator(self::checkPublicURL(...));
+            $client->setHostResolver(self::getPublicAddresses(...));
             $client->setTimeout(self::$query_timeout);
             $client->setUserAgent('Dotclear - https://dotclear.org/');
             $client->useGzip(false);

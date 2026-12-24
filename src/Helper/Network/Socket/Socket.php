@@ -62,6 +62,13 @@ class Socket
     protected $_verify_peer;
 
     /**
+     * IP addresses to connect to, instead of letting the system resolve the host again
+     *
+     * @var string[]    $_addresses
+     */
+    protected array $_addresses = [];
+
+    /**
      * Class constructor
      *
      * @param string      $_host       Server host
@@ -201,7 +208,9 @@ class Socket
     {
         $errno  = null;
         $errstr = null;
-        if (!is_null($this->_verify_peer) && !$this->_verify_peer) {
+        if ($this->_addresses !== []) {
+            $handle = $this->openAddresses($errno, $errstr);
+        } elseif (!is_null($this->_verify_peer) && !$this->_verify_peer) {
             $context = stream_context_create([
                 'ssl' => [
                     'verify_peer'      => false,
@@ -229,6 +238,47 @@ class Socket
         }
 
         return $this->iterator();
+    }
+
+    /**
+     * Open connection to the first available IP address.
+     *
+     * The host is still used to check the certificate of the peer (and for SNI).
+     *
+     * @param int|null      $errno      The error number
+     * @param string|null   $errstr     The error message
+     *
+     * @return resource|false
+     */
+    private function openAddresses(?int &$errno, ?string &$errstr)
+    {
+        $verify  = $this->_verify_peer ?? true;
+        $context = stream_context_create([
+            'ssl' => [
+                'peer_name'        => $this->_host,
+                'verify_peer'      => $verify,
+                'verify_peer_name' => $verify,
+            ],
+        ]);
+
+        // The connection timeout is shared by all the addresses
+        $end = microtime(true) + (float) $this->_timeout;
+
+        foreach ($this->_addresses as $address) {
+            $timeout = $end - microtime(true);
+            if ($timeout <= 0) {
+                break;
+            }
+
+            $ip     = str_contains($address, ':') ? '[' . $address . ']' : $address;
+            $url    = ($this->_transport ?: 'tcp://') . $ip . ':' . $this->_port;
+            $handle = @stream_socket_client($url, $errno, $errstr, $timeout, STREAM_CLIENT_CONNECT, $context);
+            if (is_resource($handle)) {
+                return $handle;
+            }
+        }
+
+        return false;
     }
 
     /**
