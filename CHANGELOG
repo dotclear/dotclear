@@ -1,3 +1,17 @@
+Dotclear 2.40.2 - 2026-12-24
+===========================================================
+* 🛡 Security: Use a WebAuthn challenge only once
+* 🛡 Security: A passkey without user verification can not bypass two factors authentication
+* 🛡 Security: Trackbacks: connect only to the checked public IP addresses of the remote host
+* 🛡 Security: HTML filter: remove iframe srcdoc attribute and limit data: scheme to media elements
+* 🛡 Security: Fix wiki syntax URI protection (case-insensitive, control characters, data and vbscript schemes)
+* 🛡 Security: Fix HTML attributes injection in comments using wiki syntax
+* 🛡 Security: Check each redirection URL when receiving trackback. Thanks Ugur Celik (ucsurf) for reporting
+* 🛡 Security: Check also renamed file (deaccent, …) from uploaded zip, thanks mamba666uyee for reporting
+* 🛡 Security: Fix a possible XSS, reported by Dickson Wu (SEAL & CertiK)
+* Fix: Some cases where uploaded media are put in media root folder instead of current one
+* Fix: Blogroll list display in frontend (widget/template)
+
 Dotclear 2.40.1 - 2026-11-17
 ===========================================================
 * Fix: Search in backend
