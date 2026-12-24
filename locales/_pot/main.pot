@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dotclear 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 15:11+0100\n"
+"POT-Creation-Date: 2026-12-24 09:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -39,7 +39,7 @@ msgstr ""
 #: src/Core/Backend/Action/ActionsPosts.php:65
 #: src/Core/Backend/Action/ActionsPosts.php:72
 #: src/Core/Backend/Favorites.php:534 src/Core/Backend/Menus.php:186
-#: src/Core/Backend/UserPref.php:53 src/Core/Backend/UserPref.php:319
+#: src/Core/Backend/UserPref.php:53 src/Core/Backend/UserPref.php:334
 #: src/Process/Backend/Post.php:689 src/Process/Backend/Post.php:707
 #: src/Process/Backend/Posts.php:95 src/Process/Backend/Posts.php:100
 msgid "Posts"
@@ -141,7 +141,7 @@ msgstr ""
 #: src/Core/Backend/Action/ActionsComments.php:161
 #: src/Core/Backend/Combos.php:338 src/Core/Backend/Listing/ListingPosts.php:81
 #: src/Core/Backend/Listing/ListingPostsMini.php:63
-#: src/Core/Backend/UserPref.php:362 src/Process/Backend/Home.php:579
+#: src/Core/Backend/UserPref.php:377 src/Process/Backend/Home.php:579
 #: src/Process/Backend/MediaItem.php:1207 src/Process/Backend/Post.php:956
 msgid "Title"
 msgstr ""
@@ -152,7 +152,7 @@ msgstr ""
 #: src/Core/Backend/Action/ActionsBlogs.php:118
 #: src/Core/Backend/Favorites.php:618
 #: src/Core/Backend/Listing/ListingBlogs.php:135 src/Core/Backend/Menus.php:263
-#: src/Core/Backend/UserPref.php:89 src/Core/Backend/UserPref.php:337
+#: src/Core/Backend/UserPref.php:89 src/Core/Backend/UserPref.php:352
 #: src/Process/Backend/Blog.php:115 src/Process/Backend/BlogDel.php:104
 #: src/Process/Backend/BlogPref.php:562
 msgid "Blogs"
@@ -254,7 +254,7 @@ msgstr[1] ""
 #: src/Core/Backend/Listing/ListingPosts.php:103
 #: src/Core/Backend/Listing/ListingPosts.php:104 src/Core/Backend/Menus.php:173
 #: src/Core/Backend/UserPref.php:58 src/Core/Backend/UserPref.php:63
-#: src/Core/Backend/UserPref.php:328 src/Process/Backend/Post.php:1163
+#: src/Core/Backend/UserPref.php:343 src/Process/Backend/Post.php:1163
 #: src/Process/Backend/Post.php:1195
 msgid "Comments"
 msgstr ""
@@ -441,7 +441,7 @@ msgstr ""
 
 #: src/Core/Backend/Action/ActionsPostsDefault.php:378
 #: src/Process/Backend/Home.php:583 src/Process/Backend/Home.php:617
-#: src/Process/Backend/Media.php:847 src/Process/Backend/MediaItem.php:1353
+#: src/Process/Backend/Media.php:854 src/Process/Backend/MediaItem.php:1353
 #: src/Process/Backend/Post.php:855 src/Process/Backend/Post.php:961
 msgid "Title:"
 msgstr ""
@@ -534,7 +534,7 @@ msgstr ""
 #: src/Core/Backend/Listing/ListingPosts.php:85
 #: src/Core/Backend/Listing/ListingPostsMini.php:67
 #: src/Core/Backend/UserPref.php:55 src/Core/Backend/UserPref.php:65
-#: src/Core/Backend/UserPref.php:360 src/Process/Backend/Post.php:1521
+#: src/Core/Backend/UserPref.php:375 src/Process/Backend/Post.php:1521
 msgid "Date"
 msgstr ""
 
@@ -630,7 +630,7 @@ msgid "My favorites"
 msgstr ""
 
 #: src/Core/Backend/Favorites.php:515 src/Core/Backend/Menus.php:213
-#: src/Core/Backend/Page.php:453 src/Process/Backend/Media.php:866
+#: src/Core/Backend/Page.php:453 src/Process/Backend/Media.php:873
 #: src/Process/Backend/UserPreferences.php:788
 #: src/Process/Backend/UserPreferences.php:812
 msgid "Preferences"
@@ -657,7 +657,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/Core/Backend/Favorites.php:566 src/Core/Backend/Menus.php:160
-#: src/Core/Backend/UserPref.php:371 src/Process/Backend/PostsPopup.php:169
+#: src/Core/Backend/UserPref.php:386 src/Process/Backend/PostsPopup.php:169
 #: src/Process/Backend/Search.php:176 src/Process/Backend/Search.php:181
 #: src/Process/Backend/Search.php:212
 msgid "Search"
@@ -671,8 +671,8 @@ msgstr ""
 
 #: src/Core/Backend/Favorites.php:587 src/Core/Backend/MediaPage.php:436
 #: src/Core/Backend/MediaPage.php:438 src/Core/Backend/MediaPage.php:490
-#: src/Core/Backend/Menus.php:135 src/Core/Backend/UserPref.php:357
-#: src/Process/Backend/Media.php:773 src/Process/Backend/Media.php:900
+#: src/Core/Backend/Menus.php:135 src/Core/Backend/UserPref.php:372
+#: src/Process/Backend/Media.php:773 src/Process/Backend/Media.php:907
 #: src/Process/Backend/MediaItem.php:517 src/Process/Backend/MediaItem.php:523
 msgid "Media manager"
 msgstr ""
@@ -691,7 +691,7 @@ msgstr ""
 
 #: src/Core/Backend/Favorites.php:629
 #: src/Core/Backend/Listing/ListingUsers.php:132 src/Core/Backend/Menus.php:253
-#: src/Core/Backend/UserPref.php:77 src/Core/Backend/UserPref.php:347
+#: src/Core/Backend/UserPref.php:77 src/Core/Backend/UserPref.php:362
 #: src/Process/Backend/BlogPref.php:1523 src/Process/Backend/User.php:355
 #: src/Process/Backend/Users.php:104 src/Process/Backend/Users.php:109
 #: src/Process/Backend/UsersActions.php:271
@@ -1025,13 +1025,13 @@ msgid "Nb of items: %d"
 msgstr ""
 
 #: src/Core/Backend/Listing/ListingMedia.php:142
-#: src/Core/Backend/ModulesList.php:858 src/Core/Backend/UserPref.php:359
+#: src/Core/Backend/ModulesList.php:858 src/Core/Backend/UserPref.php:374
 #: src/Process/Backend/Category.php:296 src/Process/Upgrade/Plugins.php:503
 msgid "Name"
 msgstr ""
 
 #: src/Core/Backend/Listing/ListingMedia.php:148
-#: src/Core/Backend/UserPref.php:361
+#: src/Core/Backend/UserPref.php:376
 msgid "Size"
 msgstr ""
 
@@ -1513,7 +1513,7 @@ msgid "Your password:"
 msgstr ""
 
 #: src/Core/Backend/ModulesList.php:1986 src/Core/Backend/Page.php:1626
-#: src/Process/Backend/Media.php:879
+#: src/Process/Backend/Media.php:886
 msgid "Upload"
 msgstr ""
 
@@ -1545,7 +1545,7 @@ msgstr ""
 #: src/Core/Backend/ModulesList.php:2200 src/Process/Backend/Blog.php:212
 #: src/Process/Backend/BlogDel.php:151 src/Process/Backend/BlogPref.php:1322
 #: src/Process/Backend/Category.php:341 src/Process/Backend/Comment.php:382
-#: src/Process/Backend/Media.php:941 src/Process/Backend/MediaItem.php:1484
+#: src/Process/Backend/Media.php:948 src/Process/Backend/MediaItem.php:1484
 #: src/Process/Backend/Post.php:1076 src/Process/Backend/Search.php:215
 #: src/Process/Backend/User.php:642
 #: src/Process/Backend/UserPreferences.php:1120
@@ -1566,12 +1566,12 @@ msgstr ""
 msgid "Errors:"
 msgstr ""
 
-#: src/Core/Backend/Notices.php:432 src/Core/Backend/Notices.php:473
+#: src/Core/Backend/Notices.php:418 src/Core/Backend/Notices.php:459
 msgid "%H:%M:%S"
 msgstr ""
 
-#: src/Core/Backend/Notices.php:443 src/Core/Backend/Notices.php:487
-#: src/Core/Backend/Notices.php:497 src/Core/Backend/Page.php:1498
+#: src/Core/Backend/Notices.php:429 src/Core/Backend/Notices.php:473
+#: src/Core/Backend/Notices.php:483 src/Core/Backend/Page.php:1498
 #: src/Process/Backend/Categories.php:414 src/Process/Backend/Post.php:1182
 #: src/Process/Backend/Post.php:1319 src/Process/Backend/PostsPopup.php:151
 msgid "Ok"
@@ -1959,11 +1959,11 @@ msgstr ""
 msgid "HTTP Error:"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1622 src/Process/Backend/Media.php:822
+#: src/Core/Backend/Page.php:1622 src/Process/Backend/Media.php:829
 msgid "Choose file"
 msgstr ""
 
-#: src/Core/Backend/Page.php:1623 src/Process/Backend/Media.php:828
+#: src/Core/Backend/Page.php:1623 src/Process/Backend/Media.php:835
 msgid "Choose files"
 msgstr ""
 
@@ -2187,27 +2187,27 @@ msgstr ""
 msgid "The theme has been successfully installed."
 msgstr ""
 
-#: src/Core/Backend/UserPref.php:323
+#: src/Core/Backend/UserPref.php:338
 msgid "posts per page"
 msgstr ""
 
-#: src/Core/Backend/UserPref.php:332
+#: src/Core/Backend/UserPref.php:347
 msgid "comments per page"
 msgstr ""
 
-#: src/Core/Backend/UserPref.php:341
+#: src/Core/Backend/UserPref.php:356
 msgid "blogs per page"
 msgstr ""
 
-#: src/Core/Backend/UserPref.php:351
+#: src/Core/Backend/UserPref.php:366
 msgid "users per page"
 msgstr ""
 
-#: src/Core/Backend/UserPref.php:366
+#: src/Core/Backend/UserPref.php:381
 msgid "media per page"
 msgstr ""
 
-#: src/Core/Backend/UserPref.php:375
+#: src/Core/Backend/UserPref.php:390
 msgid "results per page"
 msgstr ""
 
@@ -2284,47 +2284,47 @@ msgstr ""
 msgid "No entry content"
 msgstr ""
 
-#: src/Core/Blog.php:2168
+#: src/Core/Blog.php:2166
 msgid "Notes"
 msgstr ""
 
-#: src/Core/Blog.php:2170
+#: src/Core/Blog.php:2168
 msgid "Note"
 msgstr ""
 
-#: src/Core/Blog.php:2307
+#: src/Core/Blog.php:2305
 msgid "Empty entry URL"
 msgstr ""
 
-#: src/Core/Blog.php:2684
+#: src/Core/Blog.php:2682
 msgid "You are not allowed to update comments."
 msgstr ""
 
-#: src/Core/Blog.php:2688 src/Core/Blog.php:2694 src/Core/Blog.php:2811
+#: src/Core/Blog.php:2686 src/Core/Blog.php:2692 src/Core/Blog.php:2809
 msgid "No such comment ID."
 msgstr ""
 
-#: src/Core/Blog.php:2701
+#: src/Core/Blog.php:2699
 msgid "You are not allowed to update this comment."
 msgstr ""
 
-#: src/Core/Blog.php:2764
+#: src/Core/Blog.php:2762
 msgid "You are not allowed to change this comment's status."
 msgstr ""
 
-#: src/Core/Blog.php:2805 src/Core/Blog.php:2859
+#: src/Core/Blog.php:2803 src/Core/Blog.php:2857
 msgid "You are not allowed to delete comments."
 msgstr ""
 
-#: src/Core/Blog.php:2894
+#: src/Core/Blog.php:2892
 msgid "You must provide a comment."
 msgstr ""
 
-#: src/Core/Blog.php:2898
+#: src/Core/Blog.php:2896
 msgid "You must provide an author name."
 msgstr ""
 
-#: src/Core/Blog.php:2902
+#: src/Core/Blog.php:2900
 msgid "Email address is not valid."
 msgstr ""
 
@@ -2469,36 +2469,36 @@ msgstr ""
 msgid "No log message."
 msgstr ""
 
-#: src/Core/Media.php:167
+#: src/Core/Media.php:168
 msgid "No blog defined."
 msgstr ""
 
-#: src/Core/Media.php:1205 src/Core/Media.php:1236
+#: src/Core/Media.php:1217 src/Core/Media.php:1248
 msgid "You are not a super administrator."
 msgstr ""
 
-#: src/Core/Media.php:1340 src/Core/Media.php:1436 src/Core/Media.php:1504
-#: src/Core/Media.php:1526 src/Core/Media.php:1548
+#: src/Core/Media.php:1352 src/Core/Media.php:1448 src/Core/Media.php:1518
+#: src/Core/Media.php:1540 src/Core/Media.php:1562
 msgid "Permission denied."
 msgstr ""
 
-#: src/Core/Media.php:1449
+#: src/Core/Media.php:1463
 msgid "You are not the file owner."
 msgstr ""
 
-#: src/Core/Media.php:1464
+#: src/Core/Media.php:1478
 msgid "This file is not allowed."
 msgstr ""
 
-#: src/Core/Media.php:1468
+#: src/Core/Media.php:1482
 msgid "New file already exists."
 msgstr ""
 
-#: src/Core/Media.php:1568
+#: src/Core/Media.php:1582
 msgid "File does not exist in the database."
 msgstr ""
 
-#: src/Core/Media.php:1618
+#: src/Core/Media.php:1632
 #, php-format
 msgid "Extract destination directory %s already exists."
 msgstr ""
@@ -2527,7 +2527,7 @@ msgstr ""
 
 #: src/Core/Trackback.php:118 src/Core/Trackback.php:128
 #: src/Core/Trackback.php:151 src/Core/Trackback.php:157
-#: src/Core/Trackback.php:181
+#: src/Core/Trackback.php:182
 msgid "Unable to ping URL."
 msgstr ""
 
@@ -2540,68 +2540,68 @@ msgstr ""
 msgid "%s is not a ping URL."
 msgstr ""
 
-#: src/Core/Trackback.php:187
+#: src/Core/Trackback.php:188
 #, php-format
 msgid "%s, ping error:"
 msgstr ""
 
-#: src/Core/Trackback.php:322
+#: src/Core/Trackback.php:323
 msgid "Don't repeat yourself, please."
 msgstr ""
 
-#: src/Core/Trackback.php:329 src/Core/Trackback.php:404
+#: src/Core/Trackback.php:330 src/Core/Trackback.php:405
 msgid "Where's your title?"
 msgstr ""
 
-#: src/Core/Trackback.php:366
+#: src/Core/Trackback.php:367
 msgid "Sorry, an internal problem has occured."
 msgstr ""
 
-#: src/Core/Trackback.php:369
+#: src/Core/Trackback.php:370
 msgid "Thanks, mate. It was a pleasure."
 msgstr ""
 
-#: src/Core/Trackback.php:584
+#: src/Core/Trackback.php:585
 msgid "Any chance you ping one of my contents? No? Really?"
 msgstr ""
 
-#: src/Core/Trackback.php:603
+#: src/Core/Trackback.php:604
 msgid "Sorry but you can not ping this type of content."
 msgstr ""
 
-#: src/Core/Trackback.php:615
+#: src/Core/Trackback.php:616
 msgid "Oops. Kinda \"not found\" stuff. Please check the target URL twice."
 msgstr ""
 
-#: src/Core/Trackback.php:620
+#: src/Core/Trackback.php:621
 msgid "Sorry, dude. This entry does not accept pingback at the moment."
 msgstr ""
 
-#: src/Core/Trackback.php:655
+#: src/Core/Trackback.php:656
 msgid "Your source URL does not look like a supported content type. Sorry. Bye, bye!"
 msgstr ""
 
-#: src/Core/Trackback.php:913
+#: src/Core/Trackback.php:914
 msgid "Invalid source URL."
 msgstr ""
 
-#: src/Core/Trackback.php:935
+#: src/Core/Trackback.php:949
 msgid "Source host cannot be resolved."
 msgstr ""
 
-#: src/Core/Trackback.php:941
+#: src/Core/Trackback.php:955
 msgid "Source URL must target a public host."
 msgstr ""
 
-#: src/Core/Trackback.php:970
+#: src/Core/Trackback.php:1018
 msgid "No valid source URL provided? Try again!"
 msgstr ""
 
-#: src/Core/Trackback.php:974
+#: src/Core/Trackback.php:1022
 msgid "No valid target URL provided? Try again!"
 msgstr ""
 
-#: src/Core/Trackback.php:978
+#: src/Core/Trackback.php:1026
 msgid "LOL!"
 msgstr ""
 
@@ -3022,43 +3022,43 @@ msgstr ""
 msgid "WARNING: the following errors have been found while parsing template file :"
 msgstr ""
 
-#: src/Helper/OAuth2/Client/Client.php:173
+#: src/Helper/OAuth2/Client/Client.php:177
 msgid "Services does not work on unsecured protocol."
 msgstr ""
 
-#: src/Helper/OAuth2/Client/Client.php:178
+#: src/Helper/OAuth2/Client/Client.php:183
 msgid "Services does not work on IP address."
 msgstr ""
 
-#: src/Helper/OAuth2/Client/Client.php:183
+#: src/Helper/OAuth2/Client/Client.php:188
 msgid "Services does not work on local network."
 msgstr ""
 
-#: src/Helper/OAuth2/Client/Client.php:213
+#: src/Helper/OAuth2/Client/Client.php:218
 #, php-format
 msgid "Authorize %s connection"
 msgstr ""
 
-#: src/Helper/OAuth2/Client/Client.php:213
+#: src/Helper/OAuth2/Client/Client.php:218
 #, php-format
 msgid "Connect with %s"
 msgstr ""
 
-#: src/Helper/OAuth2/Client/Client.php:215
+#: src/Helper/OAuth2/Client/Client.php:220
 #, php-format
 msgid "Disconnect from %s"
 msgstr ""
 
-#: src/Helper/OAuth2/Client/Client.php:215
+#: src/Helper/OAuth2/Client/Client.php:220
 #, php-format
 msgid "Revoke %s connection"
 msgstr ""
 
-#: src/Helper/OAuth2/Client/Client.php:317
+#: src/Helper/OAuth2/Client/Client.php:322
 msgid "Failed to retrieve user ID from this provider."
 msgstr ""
 
-#: src/Helper/OAuth2/Client/Client.php:323
+#: src/Helper/OAuth2/Client/Client.php:328
 msgid "No user ID linked to this provider."
 msgstr ""
 
@@ -3943,7 +3943,7 @@ msgstr ""
 msgid "Image legend and alternate text:"
 msgstr ""
 
-#: src/Process/Backend/BlogPref.php:1089 src/Process/Backend/Media.php:930
+#: src/Process/Backend/BlogPref.php:1089 src/Process/Backend/Media.php:937
 #: src/Process/Backend/Settings.php:91
 msgid "Blog parameters"
 msgstr ""
@@ -4895,40 +4895,40 @@ msgstr ""
 msgid "Download zip file"
 msgstr ""
 
-#: src/Process/Backend/Media.php:799
+#: src/Process/Backend/Media.php:806
 msgid "Add files"
 msgstr ""
 
-#: src/Process/Backend/Media.php:802
+#: src/Process/Backend/Media.php:809
 msgid "Please take care to publish media that you own and that are not protected by copyright."
 msgstr ""
 
-#: src/Process/Backend/Media.php:840
+#: src/Process/Backend/Media.php:847
 msgid "Maximum file size allowed:"
 msgstr ""
 
-#: src/Process/Backend/Media.php:854 src/Process/Backend/MediaItem.php:1384
+#: src/Process/Backend/Media.php:861 src/Process/Backend/MediaItem.php:1384
 msgid "Private"
 msgstr ""
 
-#: src/Process/Backend/Media.php:863
+#: src/Process/Backend/Media.php:870
 msgid "To send several files at the same time, you can activate the enhanced uploader in"
 msgstr ""
 
-#: src/Process/Backend/Media.php:872
+#: src/Process/Backend/Media.php:879
 msgid "Refresh"
 msgstr ""
 
-#: src/Process/Backend/Media.php:875
+#: src/Process/Backend/Media.php:882
 msgid "Clear all"
 msgstr ""
 
-#: src/Process/Backend/Media.php:900
+#: src/Process/Backend/Media.php:907
 #, php-format
 msgid "In %s:"
 msgstr ""
 
-#: src/Process/Backend/Media.php:927
+#: src/Process/Backend/Media.php:934
 #, php-format
 msgid "Current settings for medias and images are defined in %s"
 msgstr ""
@@ -5616,7 +5616,7 @@ msgstr ""
 msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
 msgstr ""
 
-#: src/Process/Backend/Rest.php:1079
+#: src/Process/Backend/Rest.php:1092
 msgid "This key is not registered."
 msgstr ""
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dotclear 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 17:19+0100\n"
+"POT-Creation-Date: 2026-12-24 09:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1621,7 +1621,7 @@ msgstr ""
 msgid "Adjust height of input area during editing"
 msgstr ""
 
-#: plugins/fairTrackbacks/src/AntispamFilterFairTrackbacks.php:54
+#: plugins/fairTrackbacks/src/AntispamFilterFairTrackbacks.php:55
 msgid "Checks trackback source for a link to the post"
 msgstr ""
 
@@ -3368,38 +3368,38 @@ msgstr ""
 msgid "Comments feed"
 msgstr ""
 
-#: plugins/widgets/src/WidgetsElement.php:600
+#: plugins/widgets/src/WidgetsElement.php:603
 msgid "Content can be enhanced using HTML syntax."
 msgstr ""
 
-#: plugins/widgets/src/WidgetsElement.php:709
+#: plugins/widgets/src/WidgetsElement.php:712
 msgid "Title (optional)"
 msgstr ""
 
-#: plugins/widgets/src/WidgetsElement.php:720
+#: plugins/widgets/src/WidgetsElement.php:723
 msgid "All pages"
 msgstr ""
 
-#: plugins/widgets/src/WidgetsElement.php:721
+#: plugins/widgets/src/WidgetsElement.php:724
 msgid "Home page only"
 msgstr ""
 
-#: plugins/widgets/src/WidgetsElement.php:722
+#: plugins/widgets/src/WidgetsElement.php:725
 msgid "Except on home page"
 msgstr ""
 
-#: plugins/widgets/src/WidgetsElement.php:730
+#: plugins/widgets/src/WidgetsElement.php:733
 msgid "Display on:"
 msgstr ""
 
-#: plugins/widgets/src/WidgetsElement.php:759
+#: plugins/widgets/src/WidgetsElement.php:762
 msgid "Do not display on archive main page"
 msgstr ""
 
-#: plugins/widgets/src/WidgetsElement.php:784
+#: plugins/widgets/src/WidgetsElement.php:787
 msgid "Content only"
 msgstr ""
 
-#: plugins/widgets/src/WidgetsElement.php:794
+#: plugins/widgets/src/WidgetsElement.php:797
 msgid "CSS class:"
 msgstr ""
