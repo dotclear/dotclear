@@ -5612,6 +5612,10 @@ msgstr ""
 msgid "Authentication key successfully registered."
 msgstr ""
 
+#: src/Process/Backend/Rest.php:1073
+msgid "As two factors authentication is enabled, this passkey must be unlocked with a PIN or biometrics."
+msgstr ""
+
 #: src/Process/Backend/Rest.php:1079
 msgid "This key is not registered."
 msgstr ""

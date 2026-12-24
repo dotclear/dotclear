@@ -127,6 +127,10 @@ class WebAuthn extends WebAuthnContainer
     {
         $this->client()->fromResponse($client);
 
+        // A challenge must be used only once
+        $challenge = $this->client()->checkChallenge();
+        $this->store()->delChallenge();
+
         if (!$this->client()->checkObject()) {
             throw new ClientException('invalid client data');
         }
@@ -135,7 +139,7 @@ class WebAuthn extends WebAuthnContainer
             throw new ClientException('invalid type');
         }
 
-        if (!$this->client()->checkChallenge()) {
+        if (!$challenge) {
             throw new ClientException('invalid challenge');
         }
 
@@ -196,6 +200,11 @@ class WebAuthn extends WebAuthnContainer
     public function processGet(string $id, string $client, string $authenticator, string $signature, string $user): string
     {
         $this->client()->fromResponse($client);
+
+        // A challenge must be used only once
+        $challenge = $this->client()->checkChallenge();
+        $this->store()->delChallenge();
+
         $this->authenticator()->fromBinary($authenticator);
 
         if (!$this->client()->checkObject()) {
@@ -206,7 +215,7 @@ class WebAuthn extends WebAuthnContainer
             throw new ClientException('invalid type');
         }
 
-        if (!$this->client()->checkChallenge()) {
+        if (!$challenge) {
             throw new ClientException('invalid challenge');
         }
 

@@ -166,4 +166,9 @@ class WebAuthnStore extends Store
 
         return $webauthn_challenge !== '' ? $this->buffer->fromBinary(static::decodeValue($webauthn_challenge)) : $this->buffer->randomBuffer(32);
     }
+
+    public function delChallenge(): void
+    {
+        App::session()->unset('webauthn_challenge');
+    }
 }
