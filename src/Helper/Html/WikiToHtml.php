@@ -329,6 +329,7 @@ class WikiToHtml
         $this->setOpt('active_i', 1); # Activation du <i> ££..££
         $this->setOpt('active_span', 1); # Activation du <span> ;;..;;
         $this->setOpt('active_details', 1); #activation du <details> |sommaire ...
+        $this->setOpt('active_attributes', 1); # Activation des attributs HTML §..§ et §§..§§
 
         $this->setOpt('parse_pre', 1); # Parser l'intérieur de blocs <pre> ?
 
@@ -863,6 +864,9 @@ class WikiToHtml
 
         $line = htmlspecialchars($this->wiki_lines[$i], ENT_NOQUOTES);
 
+        // Attributs HTML optionnels en fin de ligne
+        $attrs = (bool) $this->getOpt('active_attributes') ? '(§§(.*)§§)?' : '';
+
         // Ligne vide
         if ((bool) $this->getOpt('active_empty') && (bool) preg_match('/^øøø(.*)$/', $line, $cap)) {
             // Peut contenir un numéro de macro
@@ -870,7 +874,7 @@ class WikiToHtml
             $line = trim($cap[1]);
         }
         // Titre
-        elseif ((bool) $this->getOpt('active_title') && (bool) preg_match('/^([!]{1,4})(.*?)(§§(.*)§§)?$/', $line, $cap)) {
+        elseif ((bool) $this->getOpt('active_title') && (bool) preg_match('/^([!]{1,4})(.*?)' . $attrs . '$/', $line, $cap)) {
             $type = 'title';
             $mode = (string) strlen($cap[1]);
             $line = trim($cap[2]);
@@ -880,7 +884,7 @@ class WikiToHtml
             }
         }
         // Ligne HR
-        elseif ((bool) $this->getOpt('active_hr') && (bool) preg_match('/^[-]{4}[- ]*?(§§(.*)§§)?$/', $line, $cap)) {
+        elseif ((bool) $this->getOpt('active_hr') && (bool) preg_match('/^[-]{4}[- ]*?' . $attrs . '$/', $line, $cap)) {
             $type = 'hr';
             $line = null;
             if (isset($cap[2])) {
@@ -889,7 +893,7 @@ class WikiToHtml
             }
         }
         // Blockquote
-        elseif ((bool) $this->getOpt('active_quote') && (bool) preg_match('/^(&gt;|;:)(.*?)(§§(.*)§§)?$/', $line, $cap)) {
+        elseif ((bool) $this->getOpt('active_quote') && (bool) preg_match('/^(&gt;|;:)(.*?)' . $attrs . '$/', $line, $cap)) {
             $type = 'blockquote';
             $line = trim($cap[2]);
             if (isset($cap[4])) {
@@ -898,7 +902,7 @@ class WikiToHtml
             }
         }
         // Liste
-        elseif ((bool) $this->getOpt('active_lists') && (bool) preg_match('/^([*#]+)(.*?)(§§(.*)§§)?$/', $line, $cap)) {
+        elseif ((bool) $this->getOpt('active_lists') && (bool) preg_match('/^([*#]+)(.*?)' . $attrs . '$/', $line, $cap)) {
             $type = 'list';
             $mode = $cap[1];
             if (isset($cap[4])) {
@@ -936,7 +940,7 @@ class WikiToHtml
             } else {
                 $line = trim($cap[2]);
             }
-        } elseif ((bool) $this->getOpt('active_defl') && (bool) preg_match('/^([=|:]{1}) (.*?)(§§(.*)§§)?$/', $line, $cap)) {
+        } elseif ((bool) $this->getOpt('active_defl') && (bool) preg_match('/^([=|:]{1}) (.*?)' . $attrs . '$/', $line, $cap)) {
             $type = 'defl';
             $mode = $cap[1];
             $line = trim($cap[2]);
@@ -946,7 +950,7 @@ class WikiToHtml
             }
         }
         // Préformaté
-        elseif ((bool) $this->getOpt('active_pre') && (bool) preg_match('/^[ ]{1}(.*?)(§§(.*)§§)?$/', $line, $cap)) {
+        elseif ((bool) $this->getOpt('active_pre') && (bool) preg_match('/^[ ]{1}(.*?)' . $attrs . '$/', $line, $cap)) {
             $type = 'pre';
             $line = $cap[1];
             if (isset($cap[3])) {
@@ -955,7 +959,7 @@ class WikiToHtml
             }
         }
         // Aside
-        elseif ((bool) $this->getOpt('active_aside') && (bool) preg_match('/^[\)]{1}(.*?)(§§(.*)§§)?$/', $line, $cap)) {
+        elseif ((bool) $this->getOpt('active_aside') && (bool) preg_match('/^[\)]{1}(.*?)' . $attrs . '$/', $line, $cap)) {
             $type = 'aside';
             $line = trim($cap[1]);
             if (isset($cap[3])) {
@@ -964,7 +968,7 @@ class WikiToHtml
             }
         }
         // Details
-        elseif ((bool) $this->getOpt('active_details') && (bool) preg_match('/^[\|]{1}(.*?)(§§(.*)§§)?$/', $line, $cap)) {
+        elseif ((bool) $this->getOpt('active_details') && (bool) preg_match('/^[\|]{1}(.*?)' . $attrs . '$/', $line, $cap)) {
             $type = 'details';
             $line = trim($cap[1]);
             $mode = $line === '' ? '0' : '1';
@@ -980,7 +984,7 @@ class WikiToHtml
                 $line = $cap[1];
             }
 
-            if ((bool) preg_match('/^(.*?)(§§(.*)§§)?$/', $line, $cap)) {
+            if ((bool) preg_match('/^(.*?)' . $attrs . '$/', $line, $cap)) {
                 $line = $cap[1];
                 if (isset($cap[3])) {
                     // Attribut HTML présent
@@ -1307,7 +1311,7 @@ class WikiToHtml
                 }
 
                 // Recherche attributs
-                if ((bool) preg_match('/^(.*?)(§(.*)§)?$/', $html, $cap)) {
+                if ((bool) $this->getOpt('active_attributes') && (bool) preg_match('/^(.*?)(§(.*)§)?$/', $html, $cap)) {
                     $html = $cap[1];
                     if (isset($cap[3])) {
                         $attr .= ' ' . $cap[3];
