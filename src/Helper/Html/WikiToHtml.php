@@ -1411,7 +1411,7 @@ class WikiToHtml
                 $img_size = @getimagesize($path_img);
             }
 
-            $attr .= ' src="' . $this->protectAttr($this->protectUrls($url)) . '"' .
+            $attr .= ' src="' . $this->protectAttr($this->protectUrls($url, true)) . '"' .
             $attr .= (count($data) > 1) ? ' alt="' . $this->protectAttr($content) . '"' : ' alt=""';
             $attr .= ($lang !== '') ? ' lang="' . $lang . '"' : '';
             $attr .= ($title !== '') ? ' title="' . $this->protectAttr($title) . '"' : '';
@@ -1480,7 +1480,7 @@ class WikiToHtml
             $alt = $data[1];
         }
 
-        $attr .= ' src="' . $this->protectAttr($this->protectUrls($url)) . '"';
+        $attr .= ' src="' . $this->protectAttr($this->protectUrls($url, true)) . '"';
         $attr .= ' alt="' . $this->protectAttr($alt) . '"';
 
         if (!empty($data[2])) {
@@ -1701,11 +1701,21 @@ class WikiToHtml
     /**
      * Protect URI
      *
+     * URI using a scheme which can execute some code are replaced by #
+     *
      * @param      string  $str    The string
+     * @param      bool    $image  True if the URI is an image source
      */
-    private function protectUrls(string $str): string
+    private function protectUrls(string $str, bool $image = false): string
     {
-        if ((bool) preg_match('/^javascript:/', $str)) {
+        // Scheme is case-insensitive and browsers ignore control characters and spaces around and inside it
+        $url = (string) preg_replace('/[\x00-\x20\x7F]+/', '', $str);
+
+        if ($image && (bool) preg_match('/^data:image\//i', $url)) {
+            return $str;
+        }
+
+        if ((bool) preg_match('/^(javascript|vbscript|data):/i', $url)) {
             return '#';
         }
 
