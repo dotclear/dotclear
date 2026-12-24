@@ -135,7 +135,7 @@ class HtmlValidator extends HttpClient
             }
         }
 
-        throw $lastException ?? new Exception('Status code line invalid.');
+        throw $lastException;
     }
 
     /**
@@ -164,6 +164,7 @@ class HtmlValidator extends HttpClient
      */
     public static function validate(string $fragment, string $charset = 'UTF-8'): array
     {
+        // @phpstan-ignore new.static
         $instance = new static();
         $fragment = $instance->getDocument($fragment);
 
