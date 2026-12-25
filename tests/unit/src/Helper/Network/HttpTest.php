@@ -359,21 +359,9 @@ class HttpTest extends TestCase
             4,
             $list
         );
-        $this->assertEquals(
-            'fr-fr',
-            $list[0]
-        );
-        $this->assertEquals(
-            'fr',
-            $list[1]
-        );
-        $this->assertEquals(
-            'en-us',
-            $list[2]
-        );
-        $this->assertEquals(
-            'en',
-            $list[3]
+        $this->assertSame(
+            ['fr-fr', 'fr', 'en-us', 'en'],
+            $list
         );
     }
 

@@ -192,7 +192,7 @@ class ModuleImportFlat extends Module
             Http::redirect($this->getURL() . '&do=full');
         }
 
-        header('content-type:text/plain');
+        header('Content-Type:text/plain');
         var_dump($_POST);
         dotclear_exit();
     }

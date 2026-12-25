@@ -15,27 +15,35 @@ use Dotclear\Schema\OAuth2\SlackConnect;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-class LwaProbe extends Lwa
+interface SchemaProviderProbe
+{
+    /**
+     * @param array<string, mixed> $response
+     */
+    public static function setResponse(array $response): void;
+}
+
+class LwaProbe extends Lwa implements SchemaProviderProbe
 {
     use SchemaProviderProbeMethods;
 }
 
-class SlackConnectProbe extends SlackConnect
+class SlackConnectProbe extends SlackConnect implements SchemaProviderProbe
 {
     use SchemaProviderProbeMethods;
 }
 
-class GoogleConnectProbe extends GoogleConnect
+class GoogleConnectProbe extends GoogleConnect implements SchemaProviderProbe
 {
     use SchemaProviderProbeMethods;
 }
 
-class Auth0ConnectProbe extends Auth0Connect
+class Auth0ConnectProbe extends Auth0Connect implements SchemaProviderProbe
 {
     use SchemaProviderProbeMethods;
 }
 
-class GithubConnectProbe extends GithubConnect
+class GithubConnectProbe extends GithubConnect implements SchemaProviderProbe
 {
     use SchemaProviderProbeMethods;
 }
@@ -46,6 +54,14 @@ trait SchemaProviderProbeMethods
      * @var array<string, mixed>
      */
     public static array $response = [];
+
+    /**
+     * @param array<string, mixed> $response
+     */
+    public static function setResponse(array $response): void
+    {
+        static::$response = $response;
+    }
 
     public function request(Methods $method, string $endpoint, array $query, Token $token, bool $json = true): string|array
     {
@@ -88,7 +104,7 @@ trait SchemaProviderProbeMethods
 class ProviderTest extends TestCase
 {
     /**
-     * @return array<string, array{class-string<Provider>, array<string, mixed>}>
+     * @return array<string, array{class-string<Provider&SchemaProviderProbe>, array<string, mixed>}>
      */
     public static function providers(): array
     {
@@ -102,13 +118,13 @@ class ProviderTest extends TestCase
     }
 
     /**
-     * @param class-string<Provider> $class
-     * @param array<string, mixed>   $response
+     * @param class-string<Provider&SchemaProviderProbe> $class
+     * @param array<string, mixed>                        $response
      */
     #[DataProvider('providers')]
     public function testProviderParsesUserIdentity(string $class, array $response): void
     {
-        $class::$response = $response;
+        $class::setResponse($response);
         $provider = new $class(
             new Consumer(['provider' => 'provider', 'key' => 'client', 'secret' => 'secret']),
             [],
