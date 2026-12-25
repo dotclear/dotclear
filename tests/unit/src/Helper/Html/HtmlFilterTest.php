@@ -1233,7 +1233,7 @@ class HtmlFilterTest extends TestCase
     {
         $filter = new \Dotclear\Helper\Html\HtmlFilter();
 
-        $this->assertSame($expected, $filter->apply($payload));
+        $this->assertSame($expected, $filter->apply($payload, false));
     }
 
     /**
