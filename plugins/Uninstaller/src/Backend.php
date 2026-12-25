@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\Uninstaller;
@@ -45,7 +46,8 @@ class Backend
                 }
 
                 // do not uninstall current theme
-                if ($type               === 'theme'
+                if (
+                    $type               === 'theme'
                     && $define->getId() === App::blog()->settings()->get('system')->getStr('theme', false)
                 ) {
                     return '';
@@ -105,7 +107,8 @@ class Backend
             $uninstaller = Uninstaller::instance()->loadModules([$define]);
 
             // Do not perform direct actions on module if a duplicate exists.
-            if (!in_array($define->get('type'), ['plugin', 'theme'], true)
+            if (
+                !in_array($define->get('type'), ['plugin', 'theme'], true)
                 || $define->get('type') === 'plugin' && 1 < count(App::plugins()->getDefines(['id' => $define->getId()]))
                 || $define->get('type') === 'theme'  && 1 < count(App::themes()->getDefines(['id' => $define->getId()]))
             ) {
@@ -115,6 +118,10 @@ class Backend
             $done = [];
             foreach ($uninstaller->getDirectActions($define->getId()) as $cleaner => $stack) {
                 foreach ($stack as $action) {
+                    if (!$action instanceof ActionDescriptor) {
+                        continue;
+                    }
+
                     if ($uninstaller->execute($cleaner, $action->id, $action->ns)) {
                         $done[] = $action->success;
                     } else {

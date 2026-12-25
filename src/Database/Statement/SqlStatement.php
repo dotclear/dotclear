@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Database\Statement;
@@ -114,7 +115,6 @@ class SqlStatement
      *
      * @return     mixed   property value if property exists
      */
-    #[\ReturnTypeWillChange]
     public function __get(string $property): mixed
     {
         if (property_exists($this, $property)) {
@@ -133,10 +133,8 @@ class SqlStatement
      * @param       string  $property  The property
      * @param       mixed   $value     The value
      *
-     * @return      static    self instance, enabling to chain calls
      */
-    #[\ReturnTypeWillChange]
-    public function __set(string $property, mixed $value)
+    public function __set(string $property, mixed $value): void
     {
         if (property_exists($this, $property)) {
             // @phpstan-ignore property.dynamicName (must be reviewed to avoid dynamic variable name, including extended classes)
@@ -144,9 +142,6 @@ class SqlStatement
         } else {
             trigger_error('Unknown property ' . $property, E_USER_WARNING);
         }
-
-        // @phpstan-ignore return.void
-        return $this;
     }
 
     /**

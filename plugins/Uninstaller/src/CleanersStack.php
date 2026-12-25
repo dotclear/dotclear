@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\Uninstaller;
@@ -19,7 +20,7 @@ use Exception;
  * @brief   The cleaners stack.
  * @ingroup Uninstaller
  *
- * @implements Iterator<string,CleanerParent>
+ * @implements Iterator<string|null,CleanerParent|false>
  */
 class CleanersStack implements Countable, Iterator
 {
@@ -68,15 +69,11 @@ class CleanersStack implements Countable, Iterator
         reset($this->stack);
     }
 
-    // @phpstan-ignore method.childReturnType
-    #[\ReturnTypeWillChange]
     public function current(): false|CleanerParent
     {
         return current($this->stack);
     }
 
-    // @phpstan-ignore method.childReturnType
-    #[\ReturnTypeWillChange]
     public function key(): ?string
     {
         return key($this->stack);

@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Database;
@@ -17,7 +18,7 @@ use Iterator;
 /**
  * @brief   MetaRecord class
  *
- * @implements Iterator<int, array<mixed>>
+ * @implements Iterator<int, static>
  */
 #[\AllowDynamicProperties]
 class MetaRecord implements Iterator, Countable
@@ -349,10 +350,8 @@ class MetaRecord implements Iterator, Countable
      *
      * @see Iterator::current
      */
-    #[\ReturnTypeWillChange]
     public function current(): mixed
     {
-        // @phpstan-ignore return.type (should return mixed rather than MetaRecord instance)
         return $this;
     }
 

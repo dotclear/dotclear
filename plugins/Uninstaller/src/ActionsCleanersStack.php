@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\Uninstaller;
@@ -17,7 +18,7 @@ use Iterator;
  * @brief   Cleaner actions cleaners stack.
  * @ingroup Uninstaller
  *
- * @implements Iterator<int,ActionDescriptor>
+ * @implements Iterator<int|null,ActionDescriptor|false>
  */
 class ActionsCleanersStack implements Countable, Iterator
 {
@@ -53,15 +54,11 @@ class ActionsCleanersStack implements Countable, Iterator
         reset($this->stack);
     }
 
-    // @phpstan-ignore method.childReturnType
-    #[\ReturnTypeWillChange]
     public function current(): false|ActionDescriptor
     {
         return current($this->stack);
     }
 
-    // @phpstan-ignore method.childReturnType
-    #[\ReturnTypeWillChange]
     public function key(): ?int
     {
         return key($this->stack);

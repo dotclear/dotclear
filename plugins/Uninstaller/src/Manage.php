@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\Uninstaller;
@@ -82,6 +83,10 @@ class Manage
             // loop through module uninstall actions and execute them
             foreach ($actions as $cleaner => $stack) {
                 foreach ($stack as $action) {
+                    if (!$action instanceof ActionDescriptor) {
+                        continue;
+                    }
+
                     if (isset($_POST['action']) && is_array($_POST['action'])) {
                         $post_action = $_POST['action'];
                         if (isset($post_action[$cleaner]) && is_array($post_action[$cleaner])) {
@@ -141,6 +146,10 @@ class Manage
         // user actions form fields
         foreach ($uninstaller->getUserActions($define->getId()) as $cleaner => $stack) {
             foreach ($stack as $action) {
+                if (!$action instanceof ActionDescriptor) {
+                    continue;
+                }
+
                 $fields[] = (new Para())
                     ->items([
                         (new Checkbox(['action[' . $cleaner . '][' . $action->id . ']', 'action_' . $cleaner . '_' . $action->id], $action->default))
@@ -174,10 +183,10 @@ class Manage
         App::backend()->page()->openModule(
             My::name(),
             App::backend()->page()->jsJson('uninstaller', ['confirm_uninstall' => __('Are you sure you perform these ations?')]) .
-            My::jsLoad('manage') .
+                My::jsLoad('manage') .
 
-            # --BEHAVIOR-- UninstallerHeader
-            App::behavior()->callBehavior('UninstallerHeader')
+                # --BEHAVIOR-- UninstallerHeader
+                App::behavior()->callBehavior('UninstallerHeader')
         );
 
         echo
@@ -185,13 +194,12 @@ class Manage
             __('System') => '',
             My::name()   => '',
         ]) .
-        App::backend()->notices()->getNotices();
+            App::backend()->notices()->getNotices();
 
         $name    = is_string($name = $define->get('name')) ? $name : '???';
         $version = is_string($version = $define->get('version')) ? $version : '???';
 
-        echo
-        (new Div())
+        echo (new Div())
             ->items([
                 (new Text('h3', sprintf((self::getType() === 'theme' ? __('Uninstall theme "%s"') : __('Uninstall plugin "%s"')), __($name)))),
                 (new Note())->text(sprintf(__('The module "%1$s" version %2$s offers advanced uninstall process:'), $define->getId(), $version)),

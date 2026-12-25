@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Database;
@@ -23,7 +24,7 @@ use ReflectionClass;
  * all results on instantiation and thus, depending on database engine, should not
  * fill PHP process memory.
  *
- * @implements Iterator<int, array<mixed>>
+ * @implements Iterator<int, static>
  */
 class Record implements Iterator, Countable
 {
@@ -422,20 +423,16 @@ class Record implements Iterator, Countable
     /**
      * @see Iterator::current
      */
-    #[\ReturnTypeWillChange]
     public function current(): mixed
     {
-        // @phpstan-ignore return.type
         return $this;
     }
 
     /**
      * @see Iterator::key
      */
-    #[\ReturnTypeWillChange]
     public function key(): mixed
     {
-        // @phpstan-ignore return.type
         return $this->index();
     }
 
