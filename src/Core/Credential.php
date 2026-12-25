@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core;
@@ -265,9 +266,8 @@ class Credential implements CredentialInterface
         $data = (string) json_encode($data, JSON_UNESCAPED_SLASHES);
 
         if ($this->hasCipher(static::ENCRYPTION_CIPHER)) {
-            $nonce = random_bytes(self::ENCRYPTION_NONCE_LENGTH);
-            $tag   = '';
-            // @phpstan-ignore argument.type (waiting for typed constants support)
+            $nonce  = random_bytes(self::ENCRYPTION_NONCE_LENGTH);
+            $tag    = '';
             $cipher = openssl_encrypt($data, static::ENCRYPTION_CIPHER, $this->getEncryptionKey(), OPENSSL_RAW_DATA, $nonce, $tag, '', self::ENCRYPTION_TAG_LENGTH);
             if ($cipher !== false && is_string($tag) && strlen($tag) === self::ENCRYPTION_TAG_LENGTH) {
                 return static::ENCRYPTION_PREFIX . base64_encode($nonce . $tag . $cipher);
@@ -286,9 +286,20 @@ class Credential implements CredentialInterface
         }
 
         $data = json_decode($data, true);
+        if (!is_array($data)) {
+            return [];
+        }
 
-        // @phpstan-ignore return.type
-        return is_array($data) ? $data : [];
+        $result = [];
+        foreach ($data as $key => $value) {
+            if (!is_string($key)) {
+                return [];
+            }
+
+            $result[$key] = $value;
+        }
+
+        return $result;
     }
 
     /**
@@ -310,7 +321,8 @@ class Credential implements CredentialInterface
     private function decryptAuthenticatedData(string $data): string
     {
         $data = base64_decode($data, true);
-        if ($data === false
+        if (
+            $data === false
             || strlen($data) <= self::ENCRYPTION_NONCE_LENGTH + self::ENCRYPTION_TAG_LENGTH
             || !$this->hasCipher(static::ENCRYPTION_CIPHER)
         ) {
@@ -321,7 +333,6 @@ class Credential implements CredentialInterface
         $tag    = substr($data, self::ENCRYPTION_NONCE_LENGTH, self::ENCRYPTION_TAG_LENGTH);
         $cipher = substr($data, self::ENCRYPTION_NONCE_LENGTH + self::ENCRYPTION_TAG_LENGTH);
 
-        // @phpstan-ignore argument.type (waiting for typed constants support)
         $data = openssl_decrypt($cipher, static::ENCRYPTION_CIPHER, $this->getEncryptionKey(), OPENSSL_RAW_DATA, $nonce, $tag);
 
         return $data === false ? '' : $data;
@@ -339,8 +350,7 @@ class Credential implements CredentialInterface
     {
         if ($this->hasCipher(static::SSL_ENCRYPTION)) {
             [$key, $iv] = $this->getLegacyKeyAndIv();
-            // @phpstan-ignore argument.type (waiting for typed constants support)
-            $data = (string) openssl_encrypt($data, static::SSL_ENCRYPTION, $key, 0, $iv);
+            $data       = (string) openssl_encrypt($data, static::SSL_ENCRYPTION, $key, 0, $iv);
         }
 
         return base64_encode($data);
@@ -359,8 +369,7 @@ class Credential implements CredentialInterface
 
         if ($this->hasCipher(static::SSL_ENCRYPTION)) {
             [$key, $iv] = $this->getLegacyKeyAndIv();
-            // @phpstan-ignore argument.type (waiting for typed constants support)
-            $data = (string) openssl_decrypt($data, static::SSL_ENCRYPTION, $key, 0, $iv);
+            $data       = (string) openssl_decrypt($data, static::SSL_ENCRYPTION, $key, 0, $iv);
         }
 
         return $data;

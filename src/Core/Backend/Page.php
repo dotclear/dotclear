@@ -1935,7 +1935,6 @@ class Page
             }
         }
 
-        // @phpstan-ignore return.type
         return $themes;
     }
 

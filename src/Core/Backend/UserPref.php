@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Backend;
@@ -102,7 +103,6 @@ class UserPref
         # --BEHAVIOR-- adminColumnsLists -- ArrayObject
         App::behavior()->callBehavior('adminColumnsListsDefault', $cols);
 
-        // @phpstan-ignore return.type (cannot be specific as behavior may change the content of $cols)
         return $cols;
     }
 
@@ -155,7 +155,8 @@ class UserPref
                             $cols[(string) $ct][1][$cn][0] = $cd;
 
                             // remove unselected columns if type is given
-                            if (!(bool) $cd
+                            if (
+                                !(bool) $cd
                                 && $type !== null
                                 && $type !== ''
                                 && !empty($columns)
@@ -171,7 +172,8 @@ class UserPref
         }
 
         // Remove columns unselected by default if user has not set columns for this type yet
-        if ($type    !== null
+        if (
+            $type    !== null
             && $type !== ''
             && !empty($columns)
             && (!is_array($cols_user) || !isset($cols_user[$type]))
@@ -464,7 +466,8 @@ class UserPref
 
                     $data = $customs[$type];
 
-                    if ($filter->getSortBy() !== null
+                    if (
+                        $filter->getSortBy() !== null
                         && is_array($data)
                         && isset($data[0])
                         && is_string($data[0])
@@ -473,7 +476,8 @@ class UserPref
                         $filter->setSortBy($data[0]);
                     }
 
-                    if ($filter->getOrder() !== null
+                    if (
+                        $filter->getOrder() !== null
                         && is_array($data)
                         && isset($data[1])
                         && is_string($data[1])
@@ -482,7 +486,8 @@ class UserPref
                         $filter->setOrder($data[1]);
                     }
 
-                    if ($filter->getNb() !== null
+                    if (
+                        $filter->getNb() !== null
                         && is_array($data)
                         && isset($data[2])
                         && is_numeric($data[2])

@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\Diff;
@@ -84,11 +85,8 @@ class Diff
      */
     public static function SES(array $src, array $dst): array
     {
-        // @phpstan-ignore assign.unused
         $x = 0;
-        // @phpstan-ignore assign.unused
         $y = 0;
-        // @phpstan-ignore assign.unused
         $k = 0;
 
         $cx = count($src);
@@ -150,7 +148,8 @@ class Diff
             $y = $x - $k;
             $y++;
 
-            while ($x < $cx
+            while (
+                $x    < $cx
                 && $y < $cy
                 && isset($src[$x])
                 && isset($dst[$y])

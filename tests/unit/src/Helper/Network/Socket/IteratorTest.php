@@ -21,7 +21,6 @@ class IteratorTest extends TestCase
         $this->assertIsResource(
             $handle
         );
-        // @phpstan-ignore method.impossibleType
         $this->assertIsNotClosedResource(
             $handle
         );

@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\WebAuthn\Data;
@@ -124,12 +125,11 @@ class Certificates implements CertificatesInterface
         if (is_object($payload) && property_exists($payload, 'entries') && is_array($payload->entries)) {
             foreach ($payload->entries as $entry) {
                 if (is_object($entry) && property_exists($entry, 'metadataStatement') && is_object($entry->metadataStatement)) {
-                    // @phpstan-ignore property.notFound
-                    $description = $entry->metadataStatement->description ?? null;
-                    // @phpstan-ignore property.notFound
+                    $description                 = $entry->metadataStatement->description                 ?? null;
                     $attestationRootCertificates = $entry->metadataStatement->attestationRootCertificates ?? null;
 
-                    if ((bool) $description
+                    if (
+                        (bool) $description
                         && is_string($description)
                         && (bool) $attestationRootCertificates
                         && is_iterable($attestationRootCertificates)

@@ -24,7 +24,6 @@ class adminGenericList extends Listing
      * @param   Dotclear\Database\MetaRecord    $rs         The record
      * @param   int                             $rs_count   The rs count
      */
-    // @phpstan-ignore constructor.unusedParameter
     public function __construct(mixed $_unused, MetaRecord $rs, int $rs_count)
     {
         parent::__construct($rs, $rs_count);

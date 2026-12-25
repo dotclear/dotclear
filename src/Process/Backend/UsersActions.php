@@ -508,7 +508,6 @@ class UsersActions
 
                 if (isset($unknown_perms[$blog_id])) {
                     foreach (array_keys($unknown_perms[$blog_id]['p']) as $perm_id) {
-                        // @phpstan-ignore assign.unused
                         $checked = false;
                         // @phpstan-ignore identical.alwaysTrue
                         if (count(self::$users) === 1) {

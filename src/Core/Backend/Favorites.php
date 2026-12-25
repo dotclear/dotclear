@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Backend;
@@ -252,7 +253,6 @@ class Favorites
 
         /**
          * @var array{array-key, mixed}
-         * @phpstan-ignore varTag.type
          */
         $favs = $favorites->getArrayCopy();
 

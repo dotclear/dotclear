@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Frontend;
@@ -480,12 +481,12 @@ class Tpl extends Template
 
         $alias = $alias->getArrayCopy();
 
-        foreach ($alias as $k => $v) {  // @phpstan-ignore foreach.emptyArray
+        foreach ($alias as $k => $v) {
             if (!is_array($v)) {            // @phpstan-ignore function.alreadyNarrowedType
                 $alias[$k] = [];
             }
 
-            $default_alias[$k] ??= [];  // @phpstan-ignore nullCoalesce.offset
+            $default_alias[$k] ??= [];
             $default_alias[$k] = array_merge($default_alias[$k], $alias[$k]);
         }
 
@@ -493,14 +494,16 @@ class Tpl extends Template
             return implode(', ', $res);
         }
 
-        if (isset($attr['order'])
+        if (
+            isset($attr['order'])
             && is_string($attr['order'])
             && (bool) preg_match('/^(desc|asc)$/i', $attr['order'])
         ) {
             $default_order = $attr['order'];
         }
 
-        if (isset($attr['sortby'])
+        if (
+            isset($attr['sortby'])
             && is_string($attr['sortby'])
         ) {
             $sorts = explode(',', $attr['sortby']);
@@ -533,7 +536,8 @@ class Tpl extends Template
      */
     public static function getAge(ArrayObject $attr): string
     {
-        if (isset($attr['age'])
+        if (
+            isset($attr['age'])
             && is_string($attr['age'])
             && (bool) preg_match('/^(\-\d+|last).*$/i', $attr['age'])
             && ($ts = strtotime($attr['age'])) !== false
@@ -569,12 +573,12 @@ class Tpl extends Template
         });
 
         return
-        '<?php if (' . $variable . " == 0) {\n" .
-        "  printf(__('" . $patterns['none'] . "')," . $variable . ");\n" .
-        '} elseif (' . $variable . " == 1) {\n" .
-        "  printf(__('" . $patterns['one'] . "')," . $variable . ");\n" .
-        "} else {\n" .
-        "  printf(__('" . $patterns['more'] . "')," . $variable . ");\n" .
-        '} ?>';
+            '<?php if (' . $variable . " == 0) {\n" .
+            "  printf(__('" . $patterns['none'] . "')," . $variable . ");\n" .
+            '} elseif (' . $variable . " == 1) {\n" .
+            "  printf(__('" . $patterns['one'] . "')," . $variable . ");\n" .
+            "} else {\n" .
+            "  printf(__('" . $patterns['more'] . "')," . $variable . ");\n" .
+            '} ?>';
     }
 }

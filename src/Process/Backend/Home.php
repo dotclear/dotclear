@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Process\Backend;
@@ -83,7 +84,7 @@ class Home
                                 array_map(fn (string $item): Li => (new Li())->text($item), $disabled)
                             ),
                     ])
-                ->render(),
+                    ->render(),
                 ['divtag' => true, 'with_ts' => false]
             );
 
@@ -181,7 +182,8 @@ class Home
         $dashboardItem     = 0;
 
         // Documentation links
-        if (App::auth()->prefs()->get('dashboard')->getBool('doclinks', false)
+        if (
+            App::auth()->prefs()->get('dashboard')->getBool('doclinks', false)
             && App::backend()->resources()->entries('doc') !== []
             && $__dashboard_items[$dashboardItem] instanceof ArrayObject
         ) {
@@ -189,7 +191,8 @@ class Home
         }
 
         // Call for donations
-        if (App::auth()->prefs()->get('dashboard')->getBool('donate', false)
+        if (
+            App::auth()->prefs()->get('dashboard')->getBool('donate', false)
             && $__dashboard_items[$dashboardItem] instanceof ArrayObject
         ) {
             $__dashboard_items[$dashboardItem]->append(static::donationBlock());
@@ -236,28 +239,28 @@ class Home
             $dragndrop_head = App::backend()->page()->jsJson('dotclear_dragndrop', $dragndrop_msg);
             $dragndrop_icon = '<svg aria-hidden="true" focusable="false" class="dragndrop-svg"><use xlink:href="images/dragndrop.svg#mask"></use></svg>' .
                 (new Span($dragndrop_msg['dragndrop_off']))
-                    ->id('dragndrop-label')
-                    ->class('sr-only')
+                ->id('dragndrop-label')
+                ->class('sr-only')
                 ->render();
             $dragndrop = (new Checkbox('dragndrop'))
                 ->class('sr-only')
                 ->title($dragndrop_msg['dragndrop_off'])
                 ->label((new Label($dragndrop_icon, Label::OL_FT)))
-            ->render();
+                ->render();
         }
 
         App::backend()->page()->open(
             __('Dashboard'),
             App::backend()->page()->jsLoad('js/jquery/jquery-ui.custom.js') .
-            App::backend()->page()->jsLoad('js/jquery/jquery.ui.touch-punch.js') .
-            $quickentry .
-            App::backend()->page()->jsLoad('js/_index.js') .
-            $dragndrop_head .
-            $admin_post_behavior .
-            App::backend()->page()->jsAdsBlockCheck() .
+                App::backend()->page()->jsLoad('js/jquery/jquery.ui.touch-punch.js') .
+                $quickentry .
+                App::backend()->page()->jsLoad('js/_index.js') .
+                $dragndrop_head .
+                $admin_post_behavior .
+                App::backend()->page()->jsAdsBlockCheck() .
 
-            # --BEHAVIOR-- adminDashboardHeaders --
-            App::behavior()->callBehavior('adminDashboardHeaders'),
+                # --BEHAVIOR-- adminDashboardHeaders --
+                App::behavior()->callBehavior('adminDashboardHeaders'),
             App::backend()->page()->breadcrumb(
                 [
                     __('Dashboard') . ' : ' . '<span class="blog-title">' . Html::escapeHTML(App::blog()->name()) . '</span>' => '',
@@ -274,7 +277,7 @@ class Home
                         ->href(App::backend()->url()->get('admin.home', ['default_blog' => 1]))
                         ->text(__('Make this blog my default blog')),
                 ])
-            ->render();
+                ->render();
         }
 
         if (App::blog()->status() === App::status()->blog()::OFFLINE) {
@@ -289,11 +292,11 @@ class Home
                     __('%s is not defined, you should edit your configuration file.'),
                     'DC_ADMIN_URL'
                 ) .
-                ' ' .
-                sprintf(
-                    __('See <a href="%s">documentation</a> for more information.'),
-                    'https://dotclear.org/category/Documentation/Installer-et-g%C3%A9rer'
-                ),
+                    ' ' .
+                    sprintf(
+                        __('See <a href="%s">documentation</a> for more information.'),
+                        'https://dotclear.org/category/Documentation/Installer-et-g%C3%A9rer'
+                    ),
                 false
             );
         }
@@ -304,11 +307,11 @@ class Home
                     __('%s is not defined, you should edit your configuration file.'),
                     'DC_ADMIN_MAILFROM'
                 ) .
-                ' ' .
-                sprintf(
-                    __('See <a href="%s">documentation</a> for more information.'),
-                    'https://dotclear.org/category/Documentation/Installer-et-g%C3%A9rer'
-                ),
+                    ' ' .
+                    sprintf(
+                        __('See <a href="%s">documentation</a> for more information.'),
+                        'https://dotclear.org/category/Documentation/Installer-et-g%C3%A9rer'
+                    ),
                 false
             );
         }
@@ -345,7 +348,7 @@ class Home
                                 array_map(fn (string $item): Li => (new Li())->text($item), $err)
                             ),
                     ])
-                ->render(),
+                    ->render(),
                 false,
                 true
             );
@@ -370,7 +373,7 @@ class Home
                                 array_map(fn (string $item): Li => (new Li())->text($item), $success)
                             ),
                     ])
-                ->render(),
+                    ->render(),
                 false,
                 true
             );
@@ -393,7 +396,7 @@ class Home
                                 array_map(fn (string $item): Li => (new Li())->text($item), $failure)
                             ),
                     ])
-                ->render(),
+                    ->render(),
                 false,
                 true
             );
@@ -414,7 +417,7 @@ class Home
                                     array_map(fn (string $item): Li => (new Li())->text($item), $list)
                                 ),
                         ])
-                    ->render(),
+                        ->render(),
                     false,
                     true
                 );
@@ -438,11 +441,9 @@ class Home
         $boxes_contents_order = ($boxes_contents_order !== '' ? explode(',', $boxes_contents_order) : []);
 
         // Compose dashboard items (doc, …)
-        // @phpstan-ignore argument.type
         $dashboardItems = self::composeItems($boxes_items_order, $__dashboard_items);
 
         // Compose dashboard contents (plugin's modules)
-        // @phpstan-ignore argument.type
         $dashboardContents = self::composeItems($boxes_contents_order, $__dashboard_contents);
 
         // Compose dashboard boxes (items, contents)
@@ -453,7 +454,7 @@ class Home
                 ->items([
                     (new Text(null, $dashboardItems)),
                 ])
-            ->render();
+                ->render();
         }
 
         if ($dashboardContents !== '') {
@@ -462,7 +463,7 @@ class Home
                 ->items([
                     (new Text(null, $dashboardContents)),
                 ])
-            ->render();
+                ->render();
         }
 
         $dashboardBoxes = self::composeItems($boxes_order, $__dashboard_boxes);
@@ -505,7 +506,7 @@ class Home
                         array_values($__dashboard_icons->getArrayCopy())
                     )
                 )
-            ->render();
+                ->render();
             $__dashboard_main[] = $dashboardIcons;
         }
 
@@ -555,8 +556,7 @@ class Home
         $title = (new Span(sprintf(' &rsaquo; %s', App::formater()->getFormaterName($post_format))))
             ->render();
 
-        return
-        (new Div('quick'))
+        return (new Div('quick'))
             ->items([
                 (new Text('h3', __('Quick post') . $title))
                     ->class('edit-format-' . $post_format),
@@ -583,7 +583,7 @@ class Home
                                             (new Span('*'))->render() . __('Title:'),
                                             Label::IL_TF
                                         ))
-                                        ->class('required')
+                                            ->class('required')
                                     ),
                             ]),
                         (new Para())
@@ -606,35 +606,33 @@ class Home
                             ]),
                         App::auth()->check(App::auth()->makePermissions([App::auth()::PERMISSION_CATEGORIES]), App::blog()->id()) ?
                             (new Details('new_cat'))
-                                ->summary(new Summary(__('Add a new category')))
-                                ->items([
-                                    (new Para())
-                                        ->class('q-cat')
-                                        ->items([
-                                            (new Input('new_cat_title'))
-                                                ->size(30)
-                                                ->maxlength(255)
-                                                ->label(new Label(__('Title:'), Label::IL_TF)),
-                                        ]),
-                                    (new Para())
-                                        ->class('q-cat')
-                                        ->items([
-                                            (new Select('new_cat_parent'))
-                                                ->items($categories_combo)
-                                                ->label(new Label(__('Parent:'), Label::IL_TF)),
-                                        ]),
-                                    (new Note())
-                                        ->class(['form-note', 'info', 'clear'])
-                                        ->text(__('This category will be created when you will save your post.')),
-                                ]) :
-                            (new None()),
+                            ->summary(new Summary(__('Add a new category')))
+                            ->items([
+                                (new Para())
+                                    ->class('q-cat')
+                                    ->items([
+                                        (new Input('new_cat_title'))
+                                            ->size(30)
+                                            ->maxlength(255)
+                                            ->label(new Label(__('Title:'), Label::IL_TF)),
+                                    ]),
+                                (new Para())
+                                    ->class('q-cat')
+                                    ->items([
+                                        (new Select('new_cat_parent'))
+                                            ->items($categories_combo)
+                                            ->label(new Label(__('Parent:'), Label::IL_TF)),
+                                    ]),
+                                (new Note())
+                                    ->class(['form-note', 'info', 'clear'])
+                                    ->text(__('This category will be created when you will save your post.')),
+                            ]) : (new None()),
                         (new Para())
                             ->class('form-buttons')
                             ->items([
                                 (new Submit('save', __('Save'))),
                                 App::auth()->check(App::auth()->makePermissions([App::auth()::PERMISSION_PUBLISH]), App::blog()->id()) ?
-                                    (new Hidden('save-publish', __('Save and publish'))) :
-                                    (new None()),
+                                    (new Hidden('save-publish', __('Save and publish'))) : (new None()),
                                 App::nonce()->formNonce(),
                                 (new Hidden('post_status', (string) App::status()->post()::PENDING)),
                                 (new Hidden('post_format', $post_format)),
@@ -644,7 +642,7 @@ class Home
                             ]),
                     ]),
             ])
-        ->render();
+            ->render();
     }
 
     /**
@@ -692,7 +690,7 @@ class Home
                             ]),
                     ]),
             ])
-        ->render();
+            ->render();
     }
 
     /**
@@ -796,6 +794,6 @@ class Home
                         )
                     ),
             ])
-        ->render();
+            ->render();
     }
 }

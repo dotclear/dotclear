@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Database\Statement;
@@ -192,7 +193,6 @@ class SelectStatement extends SqlStatement
         $offset = null;
         if (is_array($limit)) {
             // Keep only values
-            // @phpstan-ignore arrayValues.list
             $limit = array_values($limit);
             // If 2 values, [0] -> offset, [1] -> limit
             // If 1 value, [0] -> limit
