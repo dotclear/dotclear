@@ -155,12 +155,12 @@ class HtmlValidator extends HttpClient
      * following parameters:
      *
      * - valid (boolean)
-     * - errors (string)
+     * - errors (string or null)
      *
      * @param string    $fragment           HTML content
      * @param string    $charset            Document charset
      *
-     * @return array<string, mixed>
+     * @return array{valid: bool, errors: string|null}
      */
     public static function validate(string $fragment, string $charset = 'UTF-8'): array
     {

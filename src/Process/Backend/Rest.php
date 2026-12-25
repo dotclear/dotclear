@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Process\Backend;
@@ -118,7 +119,7 @@ class Rest
      *
      * @throws     Exception
      *
-     * @return     array<string, mixed>    returned data
+     * @return     array{check: bool, ret: string}    returned data
      */
     public static function checkNewsUpdate(): array
     {
@@ -154,7 +155,7 @@ class Rest
                                         (new Dt())
                                             ->items([
                                                 $link !== '' ?
-                                                (new Link())
+                                                    (new Link())
                                                     ->separator(' ')
                                                     ->class('outgoing')
                                                     ->title($title)
@@ -163,8 +164,7 @@ class Rest
                                                         (new Text(null, $title)),
                                                         (new Img('images/outgoing-link.svg'))
                                                             ->alt(''),
-                                                    ]) :
-                                                (new Text(null, $title)),
+                                                    ]) : (new Text(null, $title)),
                                             ]),
                                         (new Dd())
                                             ->items([
@@ -189,10 +189,10 @@ class Rest
                             (new Text('h3', __('Dotclear news'))),
                             (new Dl('news'))
                                 ->items([
-                                    ... $news(),
+                                    ...$news(),
                                 ]),
                         ])
-                    ->render();
+                        ->render();
 
                     $data = [
                         'check' => true,
@@ -210,7 +210,7 @@ class Rest
     /**
      * REST method to check Dotclear update (JSON).
      *
-     * @return     array<string, mixed>    returned data
+     * @return     array{check: bool, ret: string}    returned data
      */
     public static function checkCoreUpdate(): array
     {
@@ -221,7 +221,8 @@ class Rest
             'ret'   => __('Dotclear update not available.'),
         ];
 
-        if (App::auth()->isSuperAdmin()
+        if (
+            App::auth()->isSuperAdmin()
             && !App::config()->coreNotUpdate()
             && is_readable(App::config()->digestsRoot())
             && !App::auth()->prefs()->get('dashboard')->getBool('nodcupdate', false)
@@ -251,15 +252,14 @@ class Rest
                                 ]),
                             !empty($version_info) ?
                                 (new Para())
-                                    ->class('updt-info')
-                                    ->items([
-                                        (new Link())
-                                            ->href($version_info)
-                                            ->text(__('Information about this version')),
-                                    ]) :
-                                (new None()),
+                                ->class('updt-info')
+                                ->items([
+                                    (new Link())
+                                        ->href($version_info)
+                                        ->text(__('Information about this version')),
+                                ]) : (new None()),
                         ])
-                    ->render();
+                        ->render();
                 } else {
                     $ret = (new Note())
                         ->class('info')
@@ -268,7 +268,7 @@ class Rest
                             App::upgrade()->update()->getPHPVersion(),
                             phpversion()
                         ))
-                    ->render();
+                        ->render();
                 }
 
                 $data = [
@@ -284,7 +284,7 @@ class Rest
                             App::config()->nextRequiredPhp(),
                             phpversion()
                         ))
-                    ->render();
+                        ->render();
                     $data = [
                         'check' => true,
                         'ret'   => $ret,
@@ -304,7 +304,7 @@ class Rest
      *
      * @throws     Exception
      *
-     * @return     array<string, mixed>    returned data
+     * @return     array{ret: string, new: bool, check: bool, nb: int}    returned data
      */
     public static function checkStoreUpdate(array $get, array $post): array
     {
@@ -505,7 +505,7 @@ class Rest
      * @param      array<string, string>     $get    The get
      * @param      array<string, string>     $post   The post
      *
-     * @return     array<string, mixed>    returned data
+     * @return     array{id: int, status: int, url: string}    returned data
      */
     public static function quickPost(array $get, array $post): array
     {
@@ -625,7 +625,8 @@ class Rest
             'meta_type' => $metaType,
             'limit'     => $limit,
             'meta_id'   => $metaId,
-            'post_id'   => $postid, ]);
+            'post_id'   => $postid,
+        ]);
         $rs = App::meta()->computeMetaStats($rs);
 
         $sortby = explode(',', $sortby);
@@ -684,7 +685,8 @@ class Rest
         # Get previous meta for post
         $post_meta = App::meta()->getMetadata([
             'meta_type' => $post['metaType'],
-            'post_id'   => $post['postId'], ]);
+            'post_id'   => $post['postId'],
+        ]);
         $pm = [];
         while ($post_meta->fetch()) {
             $pm[] = $post_meta->strField('meta_id');
@@ -1027,7 +1029,8 @@ class Rest
                 // Identity must have been confirmed on prepare step (once, for 5 minutes)
                 $confirmed = App::session()->get('sess_webauthn_register');
                 App::session()->unset('sess_webauthn_register');
-                if (!is_array($confirmed)
+                if (
+                    !is_array($confirmed)
                     || ($confirmed['user'] ?? '') !== App::auth()->userID()
                     || !is_int($confirmed['time'] ?? null)
                     || $confirmed['time'] + 300 < time()
@@ -1090,7 +1093,8 @@ class Rest
 
                 // A passkey without user verification (PIN, biometrics) is only one factor,
                 // it can not replace two factors authentication
-                if ($data !== ''
+                if (
+                    $data !== ''
                     && !App::backend()->auth()->webauthn()->authenticator()->isUserVerified()
                     && App::backend()->auth()->otp() !== false
                     && App::backend()->auth()->otp()->setUser($data)->isVerified()
@@ -1101,7 +1105,8 @@ class Rest
                     ];
                 }
 
-                if ($data !== ''
+                if (
+                    $data !== ''
                     && App::auth()->checkUser($data, null, null, false)
                     && App::auth()->findUserBlog() !== false
                 ) {
