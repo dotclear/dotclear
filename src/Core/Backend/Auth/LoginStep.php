@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Backend\Auth;
@@ -103,7 +104,8 @@ class LoginStep
     public static function takeDeferred(): ?array
     {
         $data = App::session()->get(static::SESSION_KEY);
-        if (!is_array($data)
+        if (
+            !is_array($data)
             || !isset($data['token'], $data['step'], $data['user'], $data['time'])
             || !is_string($data['token'])
             || $data['token'] === ''
@@ -138,11 +140,12 @@ class LoginStep
      *
      * @return  null|array{user: string, remember: bool, safe_mode: bool, tries: int}    The pending login, null if none or invalid
      */
-    public static function get(string $step, string $token): ?array
+    public static function get(string $step, #[\SensitiveParameter] string $token): ?array
     {
         $data = App::session()->get(static::SESSION_KEY);
 
-        if ($token === ''
+        if (
+            $token === ''
             || !is_array($data)
             || !isset($data['hash'])
             || !is_string($data['hash'])
@@ -152,7 +155,8 @@ class LoginStep
             return null;
         }
 
-        if (!isset($data['step'], $data['user'], $data['time'], $data['tries'])
+        if (
+            !isset($data['step'], $data['user'], $data['time'], $data['tries'])
             || $data['step'] !== $step
             || !is_string($data['user'])
             || $data['user'] === ''
@@ -190,7 +194,7 @@ class LoginStep
             && isset($data['tries'], $data['time'])
             && is_int($data['tries'])
             && is_int($data['time'])
-            && $data['tries']        < static::MAX_TRIES
+            && $data['tries'] < static::MAX_TRIES
             && $data['time'] + static::TTL >= time();
     }
 

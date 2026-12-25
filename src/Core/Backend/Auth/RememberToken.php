@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Backend\Auth;
@@ -106,7 +107,7 @@ class RememberToken
      *
      * @return  string  The user ID, empty string if token is invalid or expired
      */
-    public static function consume(string $cookie): string
+    public static function consume(#[\SensitiveParameter] string $cookie): string
     {
         if (!static::isValidFormat($cookie)) {
             return '';
@@ -130,7 +131,8 @@ class RememberToken
             // A token can be used only once (and is deleted if wrong)
             App::credential()->delCredentials(static::CREDENTIAL_TYPE, $selector, $user_id, true);
 
-            if (!isset($data['hash'], $data['expires'])
+            if (
+                !isset($data['hash'], $data['expires'])
                 || !is_string($data['hash'])
                 || !is_numeric($data['expires'])
                 || (int) $data['expires'] < time()
@@ -150,7 +152,7 @@ class RememberToken
      *
      * @param   string  $cookie     The cookie value
      */
-    public static function revoke(string $cookie): void
+    public static function revoke(#[\SensitiveParameter] string $cookie): void
     {
         static::consume($cookie);
     }
@@ -178,7 +180,7 @@ class RememberToken
      *
      * @param   string  $cookie     The cookie value
      */
-    public static function isValidFormat(string $cookie): bool
+    public static function isValidFormat(#[\SensitiveParameter] string $cookie): bool
     {
         return (bool) preg_match('/^[0-9a-f]{' . (self::SELECTOR_LENGTH + self::VALIDATOR_LENGTH) . '}$/', $cookie);
     }

@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core;
@@ -164,9 +165,10 @@ class Url extends UrlHandler implements UrlInterface
      * @param   string  $post_url   The entry URL
      * @param   string  $key        The preview key
      */
-    public function checkPreviewKey(string $user_id, string $post_url, string $key): bool
+    public function checkPreviewKey(string $user_id, string $post_url, #[\SensitiveParameter] string $key): bool
     {
-        if (!(bool) preg_match('/^([0-9]+)-([0-9a-f]{64})$/', $key, $m)
+        if (
+            !(bool) preg_match('/^([0-9]+)-([0-9a-f]{64})$/', $key, $m)
             || (int) $m[1] < time()
             || !$this->core->auth()->checkUser($user_id)
         ) {
@@ -675,7 +677,8 @@ class Url extends UrlHandler implements UrlInterface
                     // because MyArray["12345"] is treated as MyArray[12345] by PHP
 
                     if ((!empty($_POST['password']) && is_string($_POST['password']) && $_POST['password'] === $post_password)
-                        || (isset($pwd_cookie['#' . $post_id]) && $pwd_cookie['#' . $post_id] === $post_password)) {
+                        || (isset($pwd_cookie['#' . $post_id]) && $pwd_cookie['#' . $post_id] === $post_password)
+                    ) {
                         $pwd_cookie['#' . $post_id] = $post_password;
                         setcookie('dc_passwd', json_encode($pwd_cookie, JSON_THROW_ON_ERROR), ['expires' => 0, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax']);
                     } else {

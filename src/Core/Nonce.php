@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core;
@@ -37,7 +38,7 @@ class Nonce implements NonceInterface
         return $this->core->auth()->cryptLegacy((string) session_id());
     }
 
-    public function checkNonce(string $secret): bool
+    public function checkNonce(#[\SensitiveParameter] string $secret): bool
     {
         // 40 alphanumeric characters min
         if (!(bool) preg_match('/^([0-9a-f]{40,})$/i', $secret)) {

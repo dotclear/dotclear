@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core;
@@ -72,7 +73,7 @@ class Database extends Container implements DatabaseInterface
         );
     }
 
-    public function newCon(string $driver, string $host, string $database, string $user = '', string $password = '', bool $persistent = false, string $prefix = ''): ConnectionInterface
+    public function newCon(string $driver, string $host, string $database, string $user = '', #[\SensitiveParameter] string $password = '', bool $persistent = false, string $prefix = ''): ConnectionInterface
     {
         // @phpstan-ignore return.type
         return $this->get($this->sanitizeDriver($driver), null, host: $host, database: $database, user: $user, password: $password, persistent: $persistent, prefix: $prefix);

@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\OAuth2\Client;
@@ -423,7 +424,7 @@ abstract class Provider
      *
      * @return  Token   The token instance
      */
-    public function requestRefreshToken(Token $token): Token
+    public function requestRefreshToken(#[\SensitiveParameter] Token $token): Token
     {
         return $this->getRefreshToken(
             $this->getRefreshTokenParameters($token),
@@ -438,7 +439,7 @@ abstract class Provider
      *
      * @return  string|array<string, string>   The refresh token request parameters
      */
-    protected function getRefreshTokenParameters(Token $token): string|array
+    protected function getRefreshTokenParameters(#[\SensitiveParameter] Token $token): string|array
     {
         $key           = is_string($key = $this->consumer->get('key')) ? $key : '';
         $secret        = is_string($secret = $this->consumer->get('secret')) ? $secret : '';
@@ -459,7 +460,7 @@ abstract class Provider
      *
      * @return  array<string, string>   The refresh token request headers
      */
-    protected function getRefreshTokenHeaders(Token $token): array
+    protected function getRefreshTokenHeaders(#[\SensitiveParameter] Token $token): array
     {
         return ['Accept' => 'application/json'];
     }
@@ -498,7 +499,7 @@ abstract class Provider
      *
      * @param   Token   $token  The token
      */
-    public function requestRevokeToken(Token $token): void
+    public function requestRevokeToken(#[\SensitiveParameter] Token $token): void
     {
         $this->getRevokeToken(
             $this->getRevokeTokenParameters($token),
@@ -513,7 +514,7 @@ abstract class Provider
      *
      * @return  string|array<string, string>   The revoke token request parameters
      */
-    protected function getRevokeTokenParameters(Token $token): string|array
+    protected function getRevokeTokenParameters(#[\SensitiveParameter] Token $token): string|array
     {
         $access_token = is_string($access_token = $token->get('access_token')) ? $access_token : '';
 
@@ -529,7 +530,7 @@ abstract class Provider
      *
      * @return  array<string, string>   The revoke token request headers
      */
-    protected function getRevokeTokenHeaders(Token $token): array
+    protected function getRevokeTokenHeaders(#[\SensitiveParameter] Token $token): array
     {
         $access_token = is_string($access_token = $token->get('access_token')) ? $access_token : '';
 
@@ -587,7 +588,8 @@ abstract class Provider
         }
 
         // RFC 6749 section 5.1: lifetime in seconds of the access token
-        if (isset($token['expires_in'])
+        if (
+            isset($token['expires_in'])
             && (is_int($token['expires_in']) || (is_string($token['expires_in']) && ctype_digit($token['expires_in'])))
             && (int) $token['expires_in'] > 0
         ) {
@@ -606,12 +608,14 @@ abstract class Provider
     {
         $message = '';
         if (!empty($response['error'])) {
-            if (isset($response['error_description'])
+            if (
+                isset($response['error_description'])
                 && is_string($response['error_description'])
                 && $response['error_description'] !== ''
             ) {
                 $message = $response['error_description'];
-            } elseif (isset($response['error_reason'])
+            } elseif (
+                isset($response['error_reason'])
                 && is_string($response['error_reason'])
                 && $response['error_reason'] !== ''
             ) {
@@ -619,7 +623,8 @@ abstract class Provider
             } elseif (is_string($response['error'])) {
                 $message = $response['error'];
             }
-        } elseif (!empty($response['error_message'])
+        } elseif (
+            !empty($response['error_message'])
             && is_string($response['error_message'])
         ) {
             $message = $response['error_message'];
@@ -641,7 +646,7 @@ abstract class Provider
      *
      * @return  string|array<string, mixed>  The response
      */
-    public function request(Methods $method, string $endpoint, array $query, Token $token, bool $json = true): string|array
+    public function request(Methods $method, string $endpoint, array $query, #[\SensitiveParameter] Token $token, bool $json = true): string|array
     {
         return $this->getRequest(
             $method,
@@ -662,7 +667,7 @@ abstract class Provider
      *
      * @return  array<string, mixed>    The parameters
      */
-    protected function getRequestParameters(Methods $method, string $endpoint, array $query, Token $token): array
+    protected function getRequestParameters(Methods $method, string $endpoint, array $query, #[\SensitiveParameter] Token $token): array
     {
         /*
         // transmit token through parameters
@@ -685,7 +690,7 @@ abstract class Provider
      *
      * @return  array<string, mixed>    The headers
      */
-    protected function getRequestHeaders(Methods $method, string $endpoint, array $query, Token $token): array
+    protected function getRequestHeaders(Methods $method, string $endpoint, array $query, #[\SensitiveParameter] Token $token): array
     {
         /*
         // transmit token through parameters
@@ -761,7 +766,7 @@ abstract class Provider
      *
      * @return  User    The user info
      */
-    public function getUser(Token $token): User
+    public function getUser(#[\SensitiveParameter] Token $token): User
     {
         return new User();
     }
@@ -773,7 +778,7 @@ abstract class Provider
      *
      * @return  string  The user UID
      */
-    public function getUserUID(Token $token): string
+    public function getUserUID(#[\SensitiveParameter] Token $token): string
     {
         return '';
     }

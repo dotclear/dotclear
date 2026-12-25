@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Database;
@@ -72,7 +73,7 @@ abstract class AbstractHandler implements ConnectionInterface
      * @param string    $password    Password
      * @param bool      $persistent  Persistent connection
      */
-    public function __construct(string $host, string $database, string $user = '', string $password = '', bool $persistent = false, string $prefix = '')
+    public function __construct(string $host, string $database, string $user = '', #[\SensitiveParameter] string $password = '', bool $persistent = false, string $prefix = '')
     {
         if ($this->__driver === '') {
             $this->__driver = static::HANDLER_DRIVER;
@@ -254,7 +255,7 @@ abstract class AbstractHandler implements ConnectionInterface
     public function dateFormat(string $field, string $pattern): string
     {
         return
-        'TO_CHAR(' . $field . ',' . "'" . $this->escapeStr($pattern) . "')";
+            'TO_CHAR(' . $field . ',' . "'" . $this->escapeStr($pattern) . "')";
     }
 
     public function limit(array|int|string $arg1, null|int|string $arg2 = null): string

@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper;
@@ -27,7 +28,7 @@ class Crypt
      * @param    string    $data        Data
      * @param    string    $hashfunc    Hash function (md5 or sha1)
      */
-    public static function hmac(string $key, string $data, string $hashfunc = 'sha1'): string
+    public static function hmac(#[\SensitiveParameter] string $key, string $data, string $hashfunc = 'sha1'): string
     {
         if (function_exists('hash_hmac')) {
             if (!in_array($hashfunc, hash_hmac_algos(), true)) {
@@ -47,7 +48,7 @@ class Crypt
      * @param      string  $data      The data
      * @param      string  $hashfunc  The hashfunc
      */
-    public static function hmacLegacy(string $key, string $data, string $hashfunc = 'sha1'): string
+    public static function hmacLegacy(#[\SensitiveParameter] string $key, string $data, string $hashfunc = 'sha1'): string
     {
         // Legacy way
         if ($hashfunc !== 'sha1') {

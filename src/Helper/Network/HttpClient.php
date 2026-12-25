@@ -964,7 +964,7 @@ class HttpClient extends Socket
      * @param string    $username            User name
      * @param string    $password            Password
      */
-    public function setAuthorization(?string $username, ?string $password): void
+    public function setAuthorization(?string $username, #[\SensitiveParameter] ?string $password): void
     {
         $this->username = (string) $username;
         $this->password = (string) $password;

@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Backend;
@@ -151,7 +152,7 @@ class Auth extends Container
      *
      * @since   2.41
      */
-    public function checkVerifyToken(string $token): bool
+    public function checkVerifyToken(#[\SensitiveParameter] string $token): bool
     {
         $data = App::session()->get(static::VERIFY_SESSION);
 

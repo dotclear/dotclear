@@ -6,14 +6,15 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Backend\Auth;
 
 use ArrayObject;
 use Dotclear\App;
-use Dotclear\Helper\Container\{ Factories, Factory };
-use Dotclear\Helper\OAuth2\Client\{ Consumer, Store, Token, User };
+use Dotclear\Helper\Container\{Factories, Factory};
+use Dotclear\Helper\OAuth2\Client\{Consumer, Store, Token, User};
 use Dotclear\Helper\File\Files;
 use Dotclear\Helper\Network\HttpClient;
 use Throwable;
@@ -60,7 +61,7 @@ class OAuth2Store extends Store
         return $ret instanceof Consumer ? $ret : new Consumer(['provider' => $provider]);
     }
 
-    public function setConsumer(string $provider, string $key = '', string $secret = '', string $domain = ''): void
+    public function setConsumer(string $provider, string $key = '', #[\SensitiveParameter] string $secret = '', string $domain = ''): void
     {
         // We never save consumer configuration as it is set for the wole plateforme in inc/oauth2.php
     }
@@ -273,7 +274,8 @@ class OAuth2Store extends Store
     {
         $session = $this->getSession();
 
-        if (isset($session['state'])
+        if (
+            isset($session['state'])
             && is_array($session['state'])
             && isset($session['state'][$state])
             && is_string($session['state'][$state])
@@ -300,7 +302,8 @@ class OAuth2Store extends Store
     public function delState(string $provider): void
     {
         $session = $this->getSession();
-        if (isset($session['state'])
+        if (
+            isset($session['state'])
             && is_array($session['state'])
             && false !== ($state = array_search($provider, $session['state'], true))
         ) {
