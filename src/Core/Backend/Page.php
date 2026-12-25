@@ -712,7 +712,7 @@ class Page
         $dir_lang   = App::lang()->getLanguageTextDirection($user_lang);
 
         $notices += App::backend()->notices()->getNoticesCount();
-        if ($notices > 0) {
+        if ($notices > 0 && App::auth()->prefs()->get('interface')->getBool('no_notification_in_title', false) === false) {
             // Add number of notices in prefix of title
             $title = sprintf(__('(%1$d notice) %2$s', '(%1$d notices) %2$s', $notices), $notices, $title);
         }
