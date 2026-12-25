@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Process\Backend;
@@ -258,14 +259,16 @@ class User
                     $new_id = App::users()->updUser(self::$user_id, $cur);
                     // Update profile
                     // Sanitize list of secondary mails and urls if any
-                    $mails = '';
-                    $urls  = '';
-                    if (!empty($_POST['user_profile_mails'])) {
-                        $mails = implode(',', array_filter(filter_var_array(array_map(trim(...), explode(',', $_Str('user_profile_mails'))), FILTER_VALIDATE_EMAIL)));
+                    $mails              = '';
+                    $urls               = '';
+                    $user_profile_mails = $_Str('user_profile_mails');
+                    if ($user_profile_mails !== '') {
+                        $mails = implode(',', array_filter(filter_var_array(array_map(trim(...), explode(',', $user_profile_mails)), FILTER_VALIDATE_EMAIL)));
                     }
 
-                    if (!empty($_POST['user_profile_urls'])) {
-                        $urls = implode(',', array_filter(filter_var_array(array_map(trim(...), explode(',', $_Str('user_profile_urls'))), FILTER_VALIDATE_URL)));
+                    $user_profile_urls = $_Str('user_profile_urls');
+                    if ($user_profile_urls !== '') {
+                        $urls = implode(',', array_filter(filter_var_array(array_map(trim(...), explode(',', $user_profile_urls)), FILTER_VALIDATE_URL)));
                     }
 
                     $user_prefs = App::userPreferences()->createFromUser($new_id, 'profile');
@@ -294,14 +297,16 @@ class User
                     $new_id = App::users()->addUser($cur);
                     // Update profile
                     // Sanitize list of secondary mails and urls if any
-                    $mails = '';
-                    $urls  = '';
-                    if (!empty($_POST['user_profile_mails'])) {
-                        $mails = implode(',', array_filter(filter_var_array(array_map(trim(...), explode(',', $_Str('user_profile_mails'))), FILTER_VALIDATE_EMAIL)));
+                    $mails              = '';
+                    $urls               = '';
+                    $user_profile_mails = $_Str('user_profile_mails');
+                    if ($user_profile_mails !== '') {
+                        $mails = implode(',', array_filter(filter_var_array(array_map(trim(...), explode(',', $user_profile_mails)), FILTER_VALIDATE_EMAIL)));
                     }
 
-                    if (!empty($_POST['user_profile_urls'])) {
-                        $urls = implode(',', array_filter(filter_var_array(array_map(trim(...), explode(',', $_Str('user_profile_urls'))), FILTER_VALIDATE_URL)));
+                    $user_profile_urls = $_Str('user_profile_urls');
+                    if ($user_profile_urls !== '') {
+                        $urls = implode(',', array_filter(filter_var_array(array_map(trim(...), explode(',', $user_profile_urls)), FILTER_VALIDATE_URL)));
                     }
 
                     $user_prefs = App::userPreferences()->createFromUser($new_id, 'profile');
@@ -340,16 +345,16 @@ class User
         App::backend()->page()->open(
             self::$page_title,
             App::backend()->page()->jsConfirmClose('user-form') .
-            App::backend()->page()->jsWebAuthnVerify('your_pwd') .
-            App::backend()->page()->jsJson('pwstrength', [
-                'min' => sprintf(__('Password strength: %s'), __('weak')),
-                'avg' => sprintf(__('Password strength: %s'), __('medium')),
-                'max' => sprintf(__('Password strength: %s'), __('strong')),
-            ]) .
-            App::backend()->page()->jsLoad('js/pwstrength.js') .
-            App::backend()->page()->jsLoad('js/_user.js') .
-            # --BEHAVIOR-- adminUserHeaders --
-            App::behavior()->callBehavior('adminUserHeaders'),
+                App::backend()->page()->jsWebAuthnVerify('your_pwd') .
+                App::backend()->page()->jsJson('pwstrength', [
+                    'min' => sprintf(__('Password strength: %s'), __('weak')),
+                    'avg' => sprintf(__('Password strength: %s'), __('medium')),
+                    'max' => sprintf(__('Password strength: %s'), __('strong')),
+                ]) .
+                App::backend()->page()->jsLoad('js/pwstrength.js') .
+                App::backend()->page()->jsLoad('js/_user.js') .
+                # --BEHAVIOR-- adminUserHeaders --
+                App::behavior()->callBehavior('adminUserHeaders'),
             App::backend()->page()->breadcrumb(
                 [
                     __('System')      => '',
@@ -412,29 +417,27 @@ class User
                                     ->text(__('At least 2 characters using letters, numbers or symbols.')),
                                 self::$user_id === App::auth()->userID() ?
                                     (new Note('user_id_warning'))
-                                        ->class('warning')
-                                        ->text(__('Warning:') . ' ' . __('If you change your username, you will have to log in again.')) :
-                                    (new None()),
+                                    ->class('warning')
+                                    ->text(__('Warning:') . ' ' . __('If you change your username, you will have to log in again.')) : (new None()),
                                 (new Para())
                                     ->items([
                                         self::$user_id !== '' ?
                                             (new Password('new_pwd'))
-                                                ->size(20)
-                                                ->maxlength(255)
-                                                ->class('pw-strength')
-                                                ->autocomplete('new-password')
-                                                ->translate(false)
-                                                ->label((new Label(__('New password:'), Label::OL_TF))) :
-                                            (new Password('new_pwd'))
-                                                ->size(20)
-                                                ->maxlength(255)
-                                                ->class('pw-strength')
-                                                ->required(true)
-                                                ->placeholder(__('Password'))
-                                                ->autocomplete('new-password')
-                                                ->translate(false)
-                                                ->ariaDescribedby('new_pwd_help')
-                                                ->label((new Label((new Span('*'))->render() . __('Password:'), Label::OL_TF))->class('required')),
+                                            ->size(20)
+                                            ->maxlength(255)
+                                            ->class('pw-strength')
+                                            ->autocomplete('new-password')
+                                            ->translate(false)
+                                            ->label((new Label(__('New password:'), Label::OL_TF))) : (new Password('new_pwd'))
+                                            ->size(20)
+                                            ->maxlength(255)
+                                            ->class('pw-strength')
+                                            ->required(true)
+                                            ->placeholder(__('Password'))
+                                            ->autocomplete('new-password')
+                                            ->translate(false)
+                                            ->ariaDescribedby('new_pwd_help')
+                                            ->label((new Label((new Span('*'))->render() . __('Password:'), Label::OL_TF))->class('required')),
                                     ]),
                                 (new Note('new_pwd_help'))
                                     ->class(['form-note', 'info'])
@@ -443,30 +446,28 @@ class User
                                     ->items([
                                         self::$user_id !== '' ?
                                             (new Password('new_pwd_c'))
-                                                ->size(20)
-                                                ->maxlength(255)
-                                                ->class('pw-strength')
-                                                ->autocomplete('new-password')
-                                                ->translate(false)
-                                                ->label((new Label(__('Confirm password:'), Label::OL_TF))) :
-                                            (new Password('new_pwd_c'))
-                                                ->size(20)
-                                                ->maxlength(255)
-                                                ->class('pw-strength')
-                                                ->required(true)
-                                                ->placeholder(__('Password'))
-                                                ->autocomplete('new-password')
-                                                ->translate(false)
-                                                ->label((new Label((new Span('*'))->render() . __('Confirm password:'), Label::OL_TF))->class('required')),
+                                            ->size(20)
+                                            ->maxlength(255)
+                                            ->class('pw-strength')
+                                            ->autocomplete('new-password')
+                                            ->translate(false)
+                                            ->label((new Label(__('Confirm password:'), Label::OL_TF))) : (new Password('new_pwd_c'))
+                                            ->size(20)
+                                            ->maxlength(255)
+                                            ->class('pw-strength')
+                                            ->required(true)
+                                            ->placeholder(__('Password'))
+                                            ->autocomplete('new-password')
+                                            ->translate(false)
+                                            ->label((new Label((new Span('*'))->render() . __('Confirm password:'), Label::OL_TF))->class('required')),
                                     ]),
                                 App::auth()->allowPassChange() ?
                                     (new Para())
-                                        ->items([
-                                            (new Checkbox('user_change_pwd', self::$user_change_pwd))
-                                                ->value('1')
-                                                ->label((new Label(__('Password change required to connect'), Label::IL_FT))),
-                                        ]) :
-                                    (new None()),
+                                    ->items([
+                                        (new Checkbox('user_change_pwd', self::$user_change_pwd))
+                                            ->value('1')
+                                            ->label((new Label(__('Password change required to connect'), Label::IL_FT))),
+                                    ]) : (new None()),
                                 (new Para())
                                     ->items([
                                         (new Checkbox($super_disabled ? 'user_super_off' : 'user_super', self::$user_super))
@@ -477,11 +478,10 @@ class User
                                 (new Para())
                                     ->items([
                                         self::$user_id !== App::auth()->userID() ?
-                                        (new Select('user_status'))
+                                            (new Select('user_status'))
                                             ->items($statuses)
                                             ->default(self::$user_status)
-                                            ->label((new Label(__('Status:'), Label::OL_TF))) :
-                                        (new Hidden(['user_status', (string) self::$user_status])),
+                                            ->label((new Label(__('Status:'), Label::OL_TF))) : (new Hidden(['user_status', (string) self::$user_status])),
                                     ]),
                                 (new Para())
                                     ->items([
@@ -632,20 +632,17 @@ class User
                         (new Submit('save', __('Save')))
                             ->accesskey('s'),
                         self::$user_id !== '' ?
-                            (new None()) :
-                            (new Submit('saveplus', __('Save and create another'))),
+                            (new None()) : (new Submit('saveplus', __('Save and create another'))),
                         self::$user_id !== '' ?
-                            (new Hidden('id', self::$user_id)) :
-                            (new None()),
+                            (new Hidden('id', self::$user_id)) : (new None()),
                         $super_disabled ?
-                            (new Hidden(['user_super'], (string) self::$user_super)) :
-                            (new None()),
+                            (new Hidden(['user_super'], (string) self::$user_super)) : (new None()),
                         (new Button('go-back', __('Back')))
                             ->class(['go-back', 'reset', 'hidden-if-no-js']),
                         App::nonce()->formNonce(),
                     ]),
             ])
-        ->render();
+            ->render();
 
         if (self::$user_id !== '') {
             $permissions_list = (new None());
@@ -688,7 +685,7 @@ class User
                                 (new Ul())
                                     ->class('ul-perm')
                                     ->items([
-                                        ... $permissions_types($v['p']),
+                                        ...$permissions_types($v['p']),
                                     ]),
                                 (new Para())
                                     ->class('add-perm')
@@ -718,25 +715,24 @@ class User
                             (new Text('h3', __('Permissions'))),
                             self::$user_super ?
                                 (new Note())
-                                    ->text(sprintf(
-                                        __('%s is super admin (all rights on all blogs).'),
-                                        (new Strong(self::$user_id))->render()
-                                    )) :
-                                (new Set())
-                                    ->items([
-                                        (new Form('user_permissions'))
-                                            ->method('post')
-                                            ->action(App::backend()->url()->get('admin.user.actions'))
-                                            ->fields([
-                                                (new Submit('add_perm', __('Add new permissions'))),
-                                                (new Hidden(['redir'], App::backend()->url()->get('admin.user', ['id' => self::$user_id]))),
-                                                (new Hidden(['redir_label'], __('Back to user profile'))),
-                                                (new Hidden(['action'], 'blogs')),
-                                                (new Hidden(['users[]'], self::$user_id)),
-                                                App::nonce()->formNonce(),
-                                            ]),
-                                        $permissions_list,
-                                    ]),
+                                ->text(sprintf(
+                                    __('%s is super admin (all rights on all blogs).'),
+                                    (new Strong(self::$user_id))->render()
+                                )) : (new Set())
+                                ->items([
+                                    (new Form('user_permissions'))
+                                        ->method('post')
+                                        ->action(App::backend()->url()->get('admin.user.actions'))
+                                        ->fields([
+                                            (new Submit('add_perm', __('Add new permissions'))),
+                                            (new Hidden(['redir'], App::backend()->url()->get('admin.user', ['id' => self::$user_id]))),
+                                            (new Hidden(['redir_label'], __('Back to user profile'))),
+                                            (new Hidden(['action'], 'blogs')),
+                                            (new Hidden(['users[]'], self::$user_id)),
+                                            App::nonce()->formNonce(),
+                                        ]),
+                                    $permissions_list,
+                                ]),
 
                         ]),
                     (new Div())
@@ -750,7 +746,7 @@ class User
                                         ->text(__('List of posts')),
                                 ]),
                             self::$user_email !== '' || self::$user_url !== '' ?
-                            (new Para())
+                                (new Para())
                                 ->items([
                                     (new Link())
                                         ->href(App::backend()->url()->get(
@@ -761,11 +757,10 @@ class User
                                             ]
                                         ))
                                         ->text(__('List of comments')),
-                                ]) :
-                            (new None()),
+                                ]) : (new None()),
                         ]),
                 ])
-            ->render();
+                ->render();
         }
 
         App::backend()->page()->helpBlock('core_user');
