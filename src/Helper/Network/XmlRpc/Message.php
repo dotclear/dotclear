@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\Network\XmlRpc;
@@ -190,11 +191,11 @@ class Message
     /**
      * xml_set_element_handler() start handler
      *
-     * @param      mixed                    $parser  The parser (resource|XMLParser)
+     * @param      XMLParser                $parser  The parser
      * @param      string                   $tag     The tag
      * @param      array<string, mixed>     $attr    The attribute
      */
-    protected function tag_open($parser, string $tag, array $attr): void
+    protected function tag_open(XMLParser $parser, string $tag, array $attr): void
     {
         $this->_currentTag = $tag;
 
@@ -222,10 +223,10 @@ class Message
     /**
      * xml_set_character_data_handler() data handler
      *
-     * @param      mixed                $parser  The parser (resource|XMLParser)
+     * @param      XMLParser            $parser  The parser
      * @param      string               $cdata   The cdata
      */
-    protected function cdata($parser, string $cdata): void
+    protected function cdata(XMLParser $parser, string $cdata): void
     {
         $this->_currentTagContents .= $cdata;
     }
@@ -233,10 +234,10 @@ class Message
     /**
      * xml_set_element_handler() start handler
      *
-     * @param      mixed                $parser  The parser (resource|XMLParser)
+     * @param      XMLParser            $parser  The parser
      * @param      string               $tag     The tag
      */
-    protected function tag_close($parser, string $tag): void
+    protected function tag_close(XMLParser $parser, string $tag): void
     {
         $valueFlag = false;
         $value     = null;

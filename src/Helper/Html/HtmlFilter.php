@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\Html;
@@ -331,11 +332,11 @@ class HtmlFilter
     /**
      * xml_set_element_handler() open tag handler
      *
-     * @param      mixed                    $parser  The parser (resource|XMLParser)
+     * @param      XMLParser                $parser  The parser
      * @param      string                   $tag     The tag
      * @param      array<string, mixed>     $attrs   The attributes
      */
-    protected function tag_open($parser, string $tag, array $attrs): void
+    protected function tag_open(XMLParser $parser, string $tag, array $attrs): void
     {
         $this->tag = strtolower($tag);
 
@@ -357,10 +358,10 @@ class HtmlFilter
     /**
      * xml_set_element_handler() close tag handler
      *
-     * @param      mixed                $parser  The parser (resource|XMLParser)
+     * @param      XMLParser            $parser  The parser
      * @param      string               $tag     The tag
      */
-    protected function tag_close($parser, string $tag): void
+    protected function tag_close(XMLParser $parser, string $tag): void
     {
         if (!in_array($tag, $this->single_tags, true) && $this->allowedTag($tag)) {
             $this->content .= '</' . $tag . '>';
@@ -370,10 +371,10 @@ class HtmlFilter
     /**
      * xml_set_character_data_handler() data handler
      *
-     * @param      mixed                $parser  The parser (resource|XMLParser)
+     * @param      XMLParser            $parser  The parser
      * @param      string               $cdata   The cdata
      */
-    protected function cdata($parser, string $cdata): void
+    protected function cdata(XMLParser $parser, string $cdata): void
     {
         $this->content .= Html::escapeHTML($cdata);
     }
@@ -631,7 +632,8 @@ class HtmlFilter
         'title',
         'translate',
         'xml:base',
-        'xml:lang', ];
+        'xml:lang',
+    ];
 
     /**
      * List of events attributes
@@ -760,15 +762,54 @@ class HtmlFilter
      */
     private array $tags = [
         // A
-        'a' => ['charset', 'coords', 'download', 'href', 'hreflang', 'name', 'ping', 'referrerpolicy',
-            'rel', 'rev', 'shape', 'target', 'type', ],
+        'a' => [
+            'charset',
+            'coords',
+            'download',
+            'href',
+            'hreflang',
+            'name',
+            'ping',
+            'referrerpolicy',
+            'rel',
+            'rev',
+            'shape',
+            'target',
+            'type',
+        ],
         'abbr'    => [],
         'acronym' => [],
         'address' => [],
-        'applet'  => ['align', 'alt', 'archive', 'code', 'codebase', 'datafld', 'datasrc', 'height', 'hspace',
-            'mayscript', 'name', 'object', 'vspace', 'width', ],
-        'area' => ['alt', 'coords', 'download', 'href', 'name', 'media', 'nohref', 'referrerpolicy', 'rel',
-            'shape', 'target', 'type', ],
+        'applet'  => [
+            'align',
+            'alt',
+            'archive',
+            'code',
+            'codebase',
+            'datafld',
+            'datasrc',
+            'height',
+            'hspace',
+            'mayscript',
+            'name',
+            'object',
+            'vspace',
+            'width',
+        ],
+        'area' => [
+            'alt',
+            'coords',
+            'download',
+            'href',
+            'name',
+            'media',
+            'nohref',
+            'referrerpolicy',
+            'rel',
+            'shape',
+            'target',
+            'type',
+        ],
         'article' => [],
         'aside'   => [],
         'audio'   => ['autoplay', 'buffered', 'controls', 'loop', 'muted', 'played', 'preload', 'src', 'volume'],
@@ -780,8 +821,19 @@ class HtmlFilter
         'bdo'        => [],
         'big'        => [],
         'blockquote' => ['cite'],
-        'body'       => ['alink', 'background', 'bgcolor', 'bottommargin', 'leftmargin', 'link', 'text', 'rightmargin',
-            'text', 'topmargin', 'vlink', ],
+        'body'       => [
+            'alink',
+            'background',
+            'bgcolor',
+            'bottommargin',
+            'leftmargin',
+            'link',
+            'text',
+            'rightmargin',
+            'text',
+            'topmargin',
+            'vlink',
+        ],
         'br'     => ['clear'],
         'button' => ['autofocus', 'autocomplete', 'disabled', 'form', 'formaction', 'formenctype', 'formmethod', 'formnovalidate', 'formtarget', 'name', 'type', 'value'],
         // C
@@ -813,8 +865,18 @@ class HtmlFilter
         'figure'     => [],
         'font'       => ['color', 'face', 'size'],
         'footer'     => [],
-        'form'       => ['accept', 'accept-charset', 'action', 'autocapitalize', 'autocomplete', 'enctype', 'method',
-            'name', 'novalidate', 'target', ],
+        'form'       => [
+            'accept',
+            'accept-charset',
+            'action',
+            'autocapitalize',
+            'autocomplete',
+            'enctype',
+            'method',
+            'name',
+            'novalidate',
+            'target',
+        ],
         'frame'    => ['frameborder', 'marginheight', 'marginwidth', 'name', 'noresize', 'scrolling', 'src'],
         'frameset' => ['cols', 'rows'],
         // G
@@ -830,15 +892,82 @@ class HtmlFilter
         'html' => ['manifest', 'version', 'xmlns'],
         // I
         'i'      => [],
-        'iframe' => ['align', 'allowfullscreen', 'allowpaymentrequest', 'frameborder', 'height', 'longdesc',
-            'marginheight', 'marginwidth', 'name', 'referrerpolicy', 'sandbox', 'scrolling', 'src', 'srcdoc', 'width', ],
-        'img' => ['align', 'alt', 'border', 'crossorigin', 'decoding', 'height', 'hspace', 'ismap', 'longdesc',
-            'name', 'referrerpolicy', 'sizes', 'src', 'srcset', 'usemap', 'vspace', 'width', ],
-        'input' => ['accept', 'alt', 'autocomplete', 'autofocus', 'capture', 'checked', 'disabled', 'form',
-            'formaction', 'formenctype', 'formmethod', 'formnovalidate', 'formtarget', 'height', 'inputmode', 'ismap',
-            'list', 'max', 'maxlength', 'min', 'minlength', 'multiple', 'name', 'pattern', 'placeholder', 'readonly',
-            'required', 'selectionDirection', 'selectionEnd', 'selectionStart', 'size', 'spellcheck', 'src', 'step', 'type',
-            'usemap', 'value', 'width', ],
+        'iframe' => [
+            'align',
+            'allowfullscreen',
+            'allowpaymentrequest',
+            'frameborder',
+            'height',
+            'longdesc',
+            'marginheight',
+            'marginwidth',
+            'name',
+            'referrerpolicy',
+            'sandbox',
+            'scrolling',
+            'src',
+            'srcdoc',
+            'width',
+        ],
+        'img' => [
+            'align',
+            'alt',
+            'border',
+            'crossorigin',
+            'decoding',
+            'height',
+            'hspace',
+            'ismap',
+            'longdesc',
+            'name',
+            'referrerpolicy',
+            'sizes',
+            'src',
+            'srcset',
+            'usemap',
+            'vspace',
+            'width',
+        ],
+        'input' => [
+            'accept',
+            'alt',
+            'autocomplete',
+            'autofocus',
+            'capture',
+            'checked',
+            'disabled',
+            'form',
+            'formaction',
+            'formenctype',
+            'formmethod',
+            'formnovalidate',
+            'formtarget',
+            'height',
+            'inputmode',
+            'ismap',
+            'list',
+            'max',
+            'maxlength',
+            'min',
+            'minlength',
+            'multiple',
+            'name',
+            'pattern',
+            'placeholder',
+            'readonly',
+            'required',
+            'selectionDirection',
+            'selectionEnd',
+            'selectionStart',
+            'size',
+            'spellcheck',
+            'src',
+            'step',
+            'type',
+            'usemap',
+            'value',
+            'width',
+        ],
         'ins'     => ['cite', 'datetime'],
         'isindex' => ['action', 'prompt'],
         // J
@@ -863,8 +992,24 @@ class HtmlFilter
         'noframes' => [],
         'noscript' => [],
         // O
-        'object' => ['archive', 'border', 'classid', 'codebase', 'codetype', 'data', 'declare', 'form', 'height',
-            'hspace', 'name', 'standby', 'type', 'typemustmatch', 'usemap', 'width', ],
+        'object' => [
+            'archive',
+            'border',
+            'classid',
+            'codebase',
+            'codetype',
+            'data',
+            'declare',
+            'form',
+            'height',
+            'hspace',
+            'name',
+            'standby',
+            'type',
+            'typemustmatch',
+            'usemap',
+            'width',
+        ],
         'ol'       => ['compact', 'reversed', 'start', 'type'],
         'optgroup' => ['disabled', 'label'],
         'option'   => ['disabled', 'label', 'selected', 'value'],
@@ -885,8 +1030,18 @@ class HtmlFilter
         // S
         's'      => [],
         'samp'   => [],
-        'script' => ['async', 'charset', 'crossorigin', 'defer', 'integrity', 'language', 'nomodule', 'nonce',
-            'src', 'type', ],
+        'script' => [
+            'async',
+            'charset',
+            'crossorigin',
+            'defer',
+            'integrity',
+            'language',
+            'nomodule',
+            'nonce',
+            'src',
+            'type',
+        ],
         'section' => [],
         'select'  => ['autofocus', 'disabled', 'form', 'multiple', 'name', 'required', 'size'],
         'small'   => [],
@@ -901,14 +1056,53 @@ class HtmlFilter
         // T
         'table' => ['align', 'bgcolor', 'border', 'cellpadding', 'cellspacing', 'frame', 'rules', 'summary', 'width'],
         'tbody' => ['align', 'bgcolor', 'char', 'charoff', 'valign'],
-        'td'    => ['abbr', 'align', 'axis', 'bgcolor', 'char', 'charoff', 'colspan', 'headers', 'nowrap',
-            'rowspan', 'scope', 'valign', 'width', ],
+        'td'    => [
+            'abbr',
+            'align',
+            'axis',
+            'bgcolor',
+            'char',
+            'charoff',
+            'colspan',
+            'headers',
+            'nowrap',
+            'rowspan',
+            'scope',
+            'valign',
+            'width',
+        ],
         'template' => [],
-        'textarea' => ['autocomplete', 'autofocus', 'cols', 'disabled', 'form', 'maxlength', 'minlength', 'name',
-            'placeholder', 'readonly', 'rows', 'spellcheck', 'wrap', ],
+        'textarea' => [
+            'autocomplete',
+            'autofocus',
+            'cols',
+            'disabled',
+            'form',
+            'maxlength',
+            'minlength',
+            'name',
+            'placeholder',
+            'readonly',
+            'rows',
+            'spellcheck',
+            'wrap',
+        ],
         'tfoot' => ['align', 'bgcolor', 'char', 'charoff', 'valign'],
-        'th'    => ['abbr', 'align', 'axis', 'bgcolor', 'char', 'charoff', 'colspan', 'headers', 'nowrap',
-            'rowspan', 'scope', 'valign', 'width', ],
+        'th'    => [
+            'abbr',
+            'align',
+            'axis',
+            'bgcolor',
+            'char',
+            'charoff',
+            'colspan',
+            'headers',
+            'nowrap',
+            'rowspan',
+            'scope',
+            'valign',
+            'width',
+        ],
         'thead' => ['align', 'bgcolor', 'char', 'charoff', 'valign'],
         'time'  => ['datetime'],
         'title' => [],
@@ -920,8 +1114,21 @@ class HtmlFilter
         'ul' => ['compact', 'type'],
         // V
         'var'   => [],
-        'video' => ['autoplay', 'buffered', 'controls', 'crossorigin', 'height', 'loop', 'muted', 'played',
-            'playsinline', 'preload', 'poster', 'src', 'width', ],
+        'video' => [
+            'autoplay',
+            'buffered',
+            'controls',
+            'crossorigin',
+            'height',
+            'loop',
+            'muted',
+            'played',
+            'playsinline',
+            'preload',
+            'poster',
+            'src',
+            'width',
+        ],
         // W
         'wbr' => [],
         // X
