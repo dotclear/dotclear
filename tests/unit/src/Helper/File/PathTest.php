@@ -112,25 +112,6 @@ class PathTest extends TestCase
     {
         $info = \Dotclear\Helper\File\Path::info($this->testDirectory . DIRECTORY_SEPARATOR . '1-one.txt');
 
-        $this->assertNotEmpty(
-            $info
-        );
-        $this->assertArrayHasKey(
-            'dirname',
-            $info
-        );
-        $this->assertArrayHasKey(
-            'basename',
-            $info
-        );
-        $this->assertArrayHasKey(
-            'extension',
-            $info
-        );
-        $this->assertArrayHasKey(
-            'base',
-            $info
-        );
         $this->assertEquals(
             $this->testDirectory,
             $info['dirname']

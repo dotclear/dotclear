@@ -17,9 +17,12 @@ class StaticRecordEdgeTest extends TestCase
         $empty->lexicalSort('id');
         $this->assertSame([], $empty->rows());
 
-        $scalars = StaticRecord::newFromArray([2, 1]);
-        $scalars->lexicalSort('id');
-        $this->assertSame([2, 1], $scalars->rows());
+        $scalars = StaticRecord::newFromArray([
+            ['value' => 2],
+            ['value' => 1],
+        ]);
+        $scalars->lexicalSort('value');
+        $this->assertSame([['value' => 1], ['value' => 2]], $scalars->rows());
 
         $irregular = StaticRecord::newFromArray([
             ['value' => 1],

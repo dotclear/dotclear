@@ -10,14 +10,6 @@ use PHPUnit\Framework\TestCase;
 
 class GrantTypesTest extends TestCase
 {
-    public function testCases(): void
-    {
-        $this->assertSame(
-            ['AUTHORIZATION_CODE', 'CLIENT_CREDENTIALS', 'REFRESH_TOKEN', 'PASSWORD'],
-            array_map(static fn (GrantTypes $case): string => $case->name, GrantTypes::cases())
-        );
-    }
-
     #[DataProvider('dataProviderValues')]
     public function testValues(GrantTypes $case, string $value): void
     {

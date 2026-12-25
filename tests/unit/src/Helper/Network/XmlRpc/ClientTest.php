@@ -42,7 +42,7 @@ class ClientTest extends TestCase
 
     public function testInvalidUrlAndMalformedResponse(): void
     {
-        $this->assertInstanceOf(\Dotclear\Helper\Network\XmlRpc\Client::class, new \Dotclear\Helper\Network\XmlRpc\Client('invalid-url'));
+        new \Dotclear\Helper\Network\XmlRpc\Client('invalid-url');
 
         $client = new ClientTester();
         $client->setResponse(200, 'OK', '<broken');

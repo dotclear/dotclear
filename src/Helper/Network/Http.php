@@ -246,6 +246,8 @@ class Http
      * Client language
      *
      * Returns a two letters language code take from HTTP_ACCEPT_LANGUAGE.
+     *
+     * @phpstan-impure
      */
     public static function getAcceptLanguage(): string
     {
@@ -268,6 +270,7 @@ class Http
      * can be a two letters language code or a xx-xx variant.
      *
      * @return array<string>
+     * @phpstan-impure
      */
     public static function getAcceptLanguages(): array
     {

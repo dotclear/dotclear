@@ -46,7 +46,6 @@ class DecimalTest extends TestCase
         // Decimal is an Input component (as Number, Email, …) rendered as an <input> element
         $this->assertSame(\Dotclear\Helper\Html\Form\Input::class, $component->getType());
         $this->assertSame('input', $component->getElement());
-        $this->assertInstanceOf(\Dotclear\Helper\Html\Form\Input::class, $component);
     }
 
     /**

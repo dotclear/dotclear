@@ -6,7 +6,6 @@ namespace Dotclear\Tests\Database;
 
 use Dotclear\Database\AbstractHandler;
 use Dotclear\Database\AbstractSchema;
-use Dotclear\Database\Cursor;
 use Dotclear\Database\Record;
 use PHPUnit\Framework\TestCase;
 
@@ -240,7 +239,6 @@ class AbstractHandlerTest extends TestCase
         $this->assertNotNull($con->link());
 
         $record = $con->select('SELECT id');
-        $this->assertInstanceOf(Record::class, $record);
         $this->assertSame(1, $record->count());
         $this->assertSame(7, $record->field('id'));
         $this->assertSame(['id'], $record->columns());
@@ -268,7 +266,7 @@ class AbstractHandlerTest extends TestCase
         $this->assertSame(['first' => "a\\'b", 'second' => ''], $con->escape(['first' => "a'b", 'second' => new \stdClass()]));
         $this->assertSame('NULL', $con->formatValue(null));
         $this->assertSame('', $con->formatValue(new \stdClass()));
-        $this->assertInstanceOf(Cursor::class, $con->openCursor('items'));
+        $con->openCursor('items');
         $con->vacuum('items');
 
         $this->assertSame(0, $con->locks);

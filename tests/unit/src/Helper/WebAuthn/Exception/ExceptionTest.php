@@ -7,11 +7,9 @@ namespace Dotclear\Tests\Helper\WebAuthn\Exception;
 use Dotclear\Helper\WebAuthn\Exception\CertificatesException;
 use Dotclear\Helper\WebAuthn\Exception\RequirementException;
 use Dotclear\Helper\WebAuthn\Exception\StoreException;
-use Exception;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
-use Throwable;
 
 /**
  * WebAuthn exceptions which are not covered by other WebAuthn tests
@@ -28,19 +26,6 @@ class ExceptionTest extends TestCase
             'requirement'  => [RequirementException::class, 'Invalid installation requirements'],
             'store'        => [StoreException::class, 'Invalid store query'],
         ];
-    }
-
-    /**
-     * @param   class-string<CertificatesException|RequirementException|StoreException>   $class
-     */
-    #[DataProvider('dataProviderExceptions')]
-    public function testInheritance(string $class, string $message): void
-    {
-        $exception = new $class();
-
-        $this->assertInstanceOf(Throwable::class, $exception);
-        // Direct child of Exception
-        $this->assertSame(Exception::class, get_parent_class($exception));
     }
 
     /**

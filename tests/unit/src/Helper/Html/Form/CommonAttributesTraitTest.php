@@ -241,16 +241,16 @@ class CommonAttributesTraitTest extends TestCase
     {
         $component = new Input('my');
 
-        $this->assertInstanceOf(Input::class, $component->id('id'));
-        $this->assertInstanceOf(Input::class, $component->name('name'));
-        $this->assertInstanceOf(Input::class, $component->class('class'));
-        $this->assertInstanceOf(Input::class, $component->data(['key' => 'value']));
-        $this->assertInstanceOf(Input::class, $component->hidden(false));
-        $this->assertInstanceOf(Input::class, $component->max(1));
-        $this->assertInstanceOf(Input::class, $component->min(0));
-        $this->assertInstanceOf(Input::class, $component->popover(false));
-        $this->assertInstanceOf(Input::class, $component->type('text'));
-        $this->assertInstanceOf(Input::class, $component->value('value'));
+        $this->assertSame($component, $component->id('id'));
+        $this->assertSame($component, $component->name('name'));
+        $this->assertSame($component, $component->class('class'));
+        $this->assertSame($component, $component->data(['key' => 'value']));
+        $this->assertSame($component, $component->hidden(false));
+        $this->assertSame($component, $component->max(1));
+        $this->assertSame($component, $component->min(0));
+        $this->assertSame($component, $component->popover(false));
+        $this->assertSame($component, $component->type('text'));
+        $this->assertSame($component, $component->value('value'));
     }
 
     public function testRenderAttributesOrder(): void
@@ -369,6 +369,6 @@ class CommonAttributesTraitTest extends TestCase
             );
         }
 
-        $this->assertSame(' class="0 other"', $rendered);
+        $this->assertThat($rendered, self::equalTo(' class="0 other"'));
     }
 }

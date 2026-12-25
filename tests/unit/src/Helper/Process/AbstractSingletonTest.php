@@ -47,9 +47,7 @@ class AbstractSingletonTest extends TestCase
 {
     public function testStartedTwice(): void
     {
-        $instance = new AbstractSingletonFirstTester();
-
-        $this->assertInstanceOf(AbstractSingleton::class, $instance);
+        new AbstractSingletonFirstTester();
 
         $this->expectException(ContextException::class);
         $this->expectExceptionMessage('AbstractSingletonFirstTester can not be started twice.');
@@ -61,11 +59,8 @@ class AbstractSingletonTest extends TestCase
     public function testChildClassIsWatchedSeparately(): void
     {
         // The watchdog relies on static::class, so a child class has its own entry
-        $parent = new AbstractSingletonSecondTester();
-        $child  = new AbstractSingletonChildTester();
-
-        $this->assertInstanceOf(AbstractSingletonSecondTester::class, $parent);
-        $this->assertInstanceOf(AbstractSingletonSecondTester::class, $child);
+        new AbstractSingletonSecondTester();
+        new AbstractSingletonChildTester();
 
         $this->expectException(ContextException::class);
         $this->expectExceptionMessage('AbstractSingletonChildTester can not be started twice.');

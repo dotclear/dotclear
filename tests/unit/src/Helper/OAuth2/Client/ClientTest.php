@@ -342,15 +342,9 @@ class ClientTest extends TestCase
             }
 
             // Refresh grant request sent with the stored refresh token
-            $this->assertCount(1, $requests);
-            $this->assertSame(Methods::POST, $requests[0]['method']);
-            $this->assertSame('https://provider.test/token', $requests[0]['url']);
-            $this->assertIsArray($requests[0]['parameters']);
-            $this->assertSame('refresh_token', $requests[0]['parameters']['grant_type']);
-            $this->assertSame($stored, $requests[0]['parameters']['refresh_token']);
+            $this->assertRefreshRequest($requests, $store->tokenWrites, $stored);
 
             // New token saved once
-            $this->assertCount(1, $store->tokenWrites);
             $token = $store->getToken(OAuth2UnitClientFlowProvider::PROVIDER_ID, 'local-user');
             $this->assertSame('new-access', $token->get('access_token'));
             $this->assertSame($expected, $token->get('refresh_token'));
@@ -409,5 +403,20 @@ class ClientTest extends TestCase
                 $_SESSION = $previousSession;
             }
         }
+    }
+
+    /**
+     * @param list<array{method: Methods, url: string, parameters: string|array<string, mixed>, headers: array<string, mixed>}> $requests
+     * @param list<array{provider: string, user_id: string, token: ?Token}> $tokenWrites
+     */
+    private function assertRefreshRequest(array $requests, array $tokenWrites, string $stored): void
+    {
+        $this->assertCount(1, $requests);
+        $this->assertSame(Methods::POST, $requests[0]['method']);
+        $this->assertSame('https://provider.test/token', $requests[0]['url']);
+        $this->assertIsArray($requests[0]['parameters']);
+        $this->assertSame('refresh_token', $requests[0]['parameters']['grant_type']);
+        $this->assertSame($stored, $requests[0]['parameters']['refresh_token']);
+        $this->assertCount(1, $tokenWrites);
     }
 }

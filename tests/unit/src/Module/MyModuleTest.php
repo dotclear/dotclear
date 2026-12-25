@@ -52,7 +52,7 @@ class MyModuleTest extends TestCase
         $this->assertSame('undefined', FixtureUnconfiguredModule::name());
         $this->assertSame([], FixturePlugin::icons());
         $this->assertSame([], FixturePlugin::icons('dark'));
-        $this->assertInstanceOf(\Dotclear\Core\Backend\Icon::class, FixturePlugin::icon());
+        $this->assertSame(Icon::FALLBACK, FixturePlugin::icon()->getIcons());
         $this->assertSame('', FixturePlugin::manageUrl());
         $this->assertSame([], FixturePlugin::hiddenFields());
         $this->assertSame('', FixturePlugin::parsedHiddenFields());
@@ -151,7 +151,7 @@ class MyModuleTest extends TestCase
             $fields = FixturePlugin::hiddenFields(['extra' => 'value']);
             $this->assertNotEmpty($fields);
             $this->assertStringContainsString('value', FixturePlugin::parsedHiddenFields(['extra' => 'value']));
-            $this->assertInstanceOf(Icon::class, FixturePlugin::icon());
+            $this->assertSame($icons, FixturePlugin::icon()->getIcons());
             FixturePlugin::addBackendMenuItem(Menus::MENU_PLUGINS, ['tab' => 'example'], '(&.*)?$', 'custom');
         } finally {
             $contexts->setValue($task, $previous);

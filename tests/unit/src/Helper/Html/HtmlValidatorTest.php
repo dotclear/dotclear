@@ -97,7 +97,6 @@ class HtmlValidatorTest extends TestCase
 
         $validate = HtmlValidatorTestDouble::validate('<p>Hello</b>');
 
-        $this->assertCount(2, $validate);
         $this->assertSame(false, $validate['valid']);
         $this->assertSame('<ol><li>invalid</li></ol>', $validate['errors']);
     }

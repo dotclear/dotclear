@@ -126,8 +126,12 @@ class OptionTest extends TestCase
         $get = new stdClass();
         $selection->parseCredentialTypeOptions(CredentialMethodEnum::GET, $get);
         $this->assertSame(UserVerificationEnum::REQUIRED->value, $get->userVerification);
-        $this->assertTrue((new AuthenticatorSelectionOption())->requireUserPresent());
-        $this->assertSame(AuthenticatorAttachmentEnum::ANY, AuthenticatorAttachmentEnum::DEFAULT);
+        $defaultSelection = new AuthenticatorSelectionOption();
+        $this->assertTrue($defaultSelection->requireUserPresent());
+        $defaultArguments = new stdClass();
+        $defaultSelection->parseCredentialTypeOptions(CredentialMethodEnum::CREATE, $defaultArguments);
+        $this->assertInstanceOf(stdClass::class, $defaultArguments->authenticatorSelection);
+        $this->assertObjectNotHasProperty('authenticatorAttachment', $defaultArguments->authenticatorSelection);
 
         $timeout = (new TimeoutOption())->configure(['timeout' => 12]);
         $args = new stdClass();

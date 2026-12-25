@@ -407,12 +407,6 @@ class HelperDateTest extends TestCase
         $tzs = \Dotclear\Helper\Date::getZones(true, true);
 
         $this->assertNotEmpty(
-            $tzs
-        );
-        $this->assertNotEmpty(
-            $tzs['Europe']
-        );
-        $this->assertNotEmpty(
             $tzs['Europe']['Europe/Paris']
         );
     }

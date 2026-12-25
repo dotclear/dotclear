@@ -188,7 +188,6 @@ class ContainerInterfacesTest extends TestCase
             $this->fail('Expected an undefined service to be rejected');
         } catch (NotFoundExceptionInterface $notFoundException) {
             $this->assertInstanceOf(NotFoundException::class, $notFoundException);
-            $this->assertInstanceOf(ContainerExceptionInterface::class, $notFoundException);
             $this->assertSame('Call to undefined factory service missing', $notFoundException->getMessage());
         }
 

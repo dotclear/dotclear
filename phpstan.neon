@@ -11,6 +11,8 @@ includes:
 # Experimental analysis (uncomment next line to use it)
   - phar://phpstan.phar/conf/bleedingEdge.neon
   - vendor/phpstan/phpstan-strict-rules/rules.neon
+  - vendor/phpstan/phpstan-phpunit/extension.neon
+#  - vendor/phpstan/phpstan-phpunit/rules.neon
 
 parameters:
   level: max
@@ -32,6 +34,7 @@ parameters:
   checkFunctionNameCase: true
   checkImplicitMixed: true
   checkInternalClassCaseSensitivity: true
+#  checkMissingCallableSignature: true
 #  checkMissingOverrideMethodAttribute: true
 #  checkMissingOverridePropertyAttribute: true
   checkStrictPrintfPlaceholderTypes: true
@@ -45,6 +48,7 @@ parameters:
   rememberPossiblyImpureFunctionValues: true
   reportAlwaysTrueInLastCondition: true
   reportAnyTypeWideningInVarTag: true
+#  reportIgnoresWithoutComments: true
   reportMaybesInMethodSignatures: true
   reportMaybesInPropertyPhpDocTypes: true
   reportNonIntStringArrayKey: true
@@ -53,6 +57,10 @@ parameters:
   reportStaticMethodSignatures: true
 #  reportUnsafeArrayStringKeyCasting: detect  # later: prevent
   reportWrongPhpDocTypeInVarTag: true
+
+  exceptions:
+    check:
+#      missingCheckedExceptionInThrows: true
 
   bootstrapFiles:
     - phpstan.bootstrap

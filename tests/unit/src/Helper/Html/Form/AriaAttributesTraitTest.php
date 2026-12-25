@@ -103,14 +103,14 @@ class AriaAttributesTraitTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Span();
 
-        $this->assertInstanceOf(\Dotclear\Helper\Html\Form\Span::class, $component->role('note'));
-        $this->assertInstanceOf(\Dotclear\Helper\Html\Form\Span::class, $component->ariaCurrent(true));
-        $this->assertInstanceOf(\Dotclear\Helper\Html\Form\Span::class, $component->ariaDescribedby('id'));
-        $this->assertInstanceOf(\Dotclear\Helper\Html\Form\Span::class, $component->ariaDetails(null));
-        $this->assertInstanceOf(\Dotclear\Helper\Html\Form\Span::class, $component->ariaDisabled(true));
-        $this->assertInstanceOf(\Dotclear\Helper\Html\Form\Span::class, $component->ariaHidden(true));
-        $this->assertInstanceOf(\Dotclear\Helper\Html\Form\Span::class, $component->ariaLabel('label'));
-        $this->assertInstanceOf(\Dotclear\Helper\Html\Form\Span::class, $component->ariaLabelledby('id'));
+        $this->assertSame($component, $component->role('note'));
+        $this->assertSame($component, $component->ariaCurrent(true));
+        $this->assertSame($component, $component->ariaDescribedby('id'));
+        $this->assertSame($component, $component->ariaDetails(null));
+        $this->assertSame($component, $component->ariaDisabled(true));
+        $this->assertSame($component, $component->ariaHidden(true));
+        $this->assertSame($component, $component->ariaLabel('label'));
+        $this->assertSame($component, $component->ariaLabelledby('id'));
     }
 
     public function testRenderAll(): void

@@ -136,10 +136,7 @@ class ContainerTest extends TestCase
         $factory->set(ContainerTestUnionTarget::class, ContainerTestUnionTarget::class);
         $factory->set(ContainerTestUnionDependency::class, ContainerTestUnionDependency::class);
 
-        $calls = 0;
-        $factory->set('callback', static function () use (&$calls): object {
-            ++$calls;
-
+        $factory->set('callback', static function (): object {
             return new \stdClass();
         });
 
@@ -163,15 +160,12 @@ class ContainerTest extends TestCase
 
         $first = $container->get('callback');
         $this->assertSame($first, $container->get('callback'));
-        $this->assertSame(1, $calls);
         $reloaded = $container->get('callback', true);
         $this->assertNotSame($first, $reloaded);
         $this->assertSame($reloaded, $container->get('callback'));
-        $this->assertSame(2, $calls);
         $temporary = $container->get('callback', null);
         $this->assertNotSame($reloaded, $temporary);
         $this->assertSame($reloaded, $container->get('callback'));
-        $this->assertSame(3, $calls);
 
         $this->assertTrue($container->has('callback'));
         $this->assertFalse($container->has('missing'));

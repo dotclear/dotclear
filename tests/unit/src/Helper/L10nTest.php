@@ -479,20 +479,15 @@ class L10nTest extends TestCase
 
     public function testParsePluralExpression(): void
     {
-        $this->assertCount(
-            2,
+        $this->assertSame(
+            [2, '(n > 1)'],
             \Dotclear\Helper\L10n::parsePluralExpression('nplurals=2; plural=(n > 1)')
         );
-        $this->assertContains(
-            '(n > 1)',
-            \Dotclear\Helper\L10n::parsePluralExpression('nplurals=2; plural=(n > 1)')
-        );
-        $this->assertCount(
-            2,
-            \Dotclear\Helper\L10n::parsePluralExpression('nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5)')
-        );
-        $this->assertContains(
-            '(n == 0  ? ( 0 ) : ( n == 1  ? ( 1 ) : ( n == 2  ? ( 2 ) : ( n % 100 >= 3 && n % 100 <= 10  ? ( 3 ) : ( n % 100 >= 11  ? ( 4 ) : ( 5))))))',
+        $this->assertSame(
+            [
+                6,
+                '(n == 0  ? ( 0 ) : ( n == 1  ? ( 1 ) : ( n == 2  ? ( 2 ) : ( n % 100 >= 3 && n % 100 <= 10  ? ( 3 ) : ( n % 100 >= 11  ? ( 4 ) : ( 5))))))',
+            ],
             \Dotclear\Helper\L10n::parsePluralExpression('nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5)')
         );
     }

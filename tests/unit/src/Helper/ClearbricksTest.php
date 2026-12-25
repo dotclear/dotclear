@@ -52,7 +52,6 @@ class ClearbricksTest extends TestCase
 
         $lib = Clearbricks::lib();
 
-        $this->assertInstanceOf(Clearbricks::class, $lib);
         $this->assertSame($lib, Clearbricks::lib());
         $this->assertSame('2.0', constant('CLEARBRICKS_VERSION'));
     }

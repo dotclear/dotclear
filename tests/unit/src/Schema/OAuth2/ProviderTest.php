@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Dotclear\Tests\Schema\OAuth2;
 
-use Dotclear\Helper\OAuth2\Client\{Consumer, Http, Methods, Token, User};
+use Dotclear\Helper\OAuth2\Client\{Consumer, Http, Methods, Token};
 use Dotclear\App;
 use Dotclear\Schema\OAuth2\Auth0Connect;
 use Dotclear\Schema\OAuth2\GithubConnect;
@@ -134,7 +134,6 @@ class ProviderTest extends TestCase
         $this->assertSame('OAUTH2', $class::getProtocol());
         $user = $provider->getUser(new Token());
         $this->assertSame('42', $user->get('uid'));
-        $this->assertInstanceOf(User::class, $user);
     }
 
     public function testProviderSpecificTokenRequestFormats(): void
