@@ -47,6 +47,7 @@ use Throwable;
  * @since   2.28, blog could be (un)load in same instance
  * @since   2.28, container services have been added to constructor
  * @since   2.36, constructor arguments has been replaced by Core instance
+ * @since   2.41, public properties become protected
  */
 class Blog implements BlogInterface
 {
@@ -56,100 +57,100 @@ class Blog implements BlogInterface
     /**
      * Database table prefix.
      *
-     * @deprecated  since 2.28, use App::db()->con()->prefix() instead
+     * @since 2.41, protected, use App::db()->con()->prefix()
      */
-    public readonly string $prefix;
+    protected readonly string $prefix;
 
     /**
      * Blog ID.
      *
-     * @deprecated  since 2.28, use App::blog()->id() instead
+     * @since 2.41, protected, use App::blog()->id()
      */
-    public string $id;
+    protected string $id;
 
     /**
      * Blog unique ID.
      *
-     * @deprecated  since 2.28, use App::blog()->uid() instead
+     * @since 2.41, protected, use App::blog()->uid()
      */
-    public string $uid;
+    protected string $uid;
 
     /**
      * Blog name.
      *
-     * @deprecated  since 2.28, use App::blog()->name() instead
+     * @since 2.41, protected, use App::blog()->name()
      */
-    public string $name;
+    protected string $name;
 
     /**
      * Blog description.
      *
-     * @deprecated  since 2.28, use App::blog()->desc() instead
+     * @since 2.41, protected, use App::blog()->desc()
      */
-    public string $desc;
+    protected string $desc;
 
     /**
      * Blog URL.
      *
-     * @deprecated  since 2.28, use App::blog()->url() instead
+     * @since 2.41, protected, use App::blog()->url()
      */
-    public string $url;
+    protected string $url;
 
     /**
      * Blog host.
      *
-     * @deprecated  since 2.28, use App::blog()->host() instead
+     * @since 2.41, protected, use App::blog()->host()
      */
-    public string $host;
+    protected string $host;
 
     /**
      * Blog creation date.
      *
-     * @deprecated  since 2.28, use App::blog()->creadt() instead
+     * @since 2.41, protected, use App::blog()->creadt()
      */
-    public int $creadt;
+    protected int $creadt;
 
     /**
      * Blog last update date.
      *
-     * @deprecated  since 2.28, use App::blog()->upddt() instead
+     * @since 2.41, protected, use App::blog()->upddt()
      */
-    public int $upddt;
+    protected int $upddt;
 
     /**
      * Blog status.
      *
-     * @deprecated  since 2.28, use App::blog()->status() instead
+     * @since 2.41, protected, use App::blog()->status()
      */
-    public int $status;
+    protected int $status;
 
     /**
      * Blog theme path.
      *
-     * @deprecated  since 2.28, use App::blog()->themesPath() instead
+     * @since 2.41, protected, use App::blog()->themesPath()
      */
-    public string $themes_path;
+    protected string $themes_path;
 
     /**
      * Blog public path.
      *
-     * @deprecated since 2.28, use App::blog()->publicPath() instead
+     * @since 2.41, protected, use App::blog()->publicPath()
      */
-    public string $public_path;
+    protected string $public_path;
 
     /**
      * Disallow entries password protection.
      *
-     * @deprecated since 2.28, use App::blog()->withoutPassword() instead
+     * @since 2.41, protected, use App::blog()->withoutPassword()
      */
-    public bool $without_password = true;
+    protected bool $without_password = true;
 
     /**
      * Blog settings
      *
-     * @deprecated  since 2.28, use App::blog()->settings() instead
+     * @since 2.41, protected, use App::blog()->settings()
      */
-    public BlogSettingsInterface $settings;
+    protected BlogSettingsInterface $settings;
 
     /**
      * Blog categories.

@@ -61,6 +61,7 @@ class Rest
         App::rest()->addFunction('getMeta', self::getMeta(...));
         App::rest()->addFunction('delMeta', self::delMeta(...));
         App::rest()->addFunction('setPostMeta', self::setPostMeta(...));
+        // @phpstan-ignore staticMethod.deprecated
         App::rest()->addFunction('searchMeta', self::searchMeta(...));
         App::rest()->addFunction('searchMetadata', self::searchMetadata(...));
         App::rest()->addFunction('setSectionFold', self::setSectionFold(...));

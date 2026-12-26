@@ -105,7 +105,7 @@ class FilterTest extends TestCase
     public function testBadId(): void
     {
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('not a valid id');
+        $this->expectExceptionMessageIsOrContains('not a valid id');
         $this->assertSame('abc~def', (new \Dotclear\Helper\Stack\Filter('abc~def'))->getId());
     }
 

@@ -52,6 +52,7 @@ class HtmlFilter
     {
         $this->parser = xml_parser_create('UTF-8');
         if (PHP_VERSION_ID < 80400) {
+            // @phpstan-ignore function.deprecated
             xml_set_object($this->parser, $this); // No more needed with PHP 8.4
         }
 

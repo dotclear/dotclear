@@ -95,6 +95,7 @@ class DatabaseHelpersTest extends TestCase
             $this->assertSame('', $con->orderBy(['field' => '']));
             $this->assertSame('LOWER(id),LOWER(name)', $con->lexFields('id', 'name'));
             $this->assertSame('first || second', $con->concat('first', 'second'));
+            // @phpstan-ignore method.deprecated
             $this->assertSame(['first' => "a''b", 'second' => '', 'third' => '3'], $con->escape(['first' => "a'b", 'second' => new \stdClass(), 'third' => 3]));
             $this->assertSame("'a''b'", $con->escapeSystem("a'b"));
             $this->assertSame('1', $con->formatValue(true));

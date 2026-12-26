@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Process\Backend;
@@ -54,15 +55,13 @@ class BlogTheme
 
         // Backward compatibility
         App::backend()->list = App::backend()->themesList();
-        // deprecated since 2.26
-        App::backend()->themesList()::$distributed_modules = explode(',', App::config()->distributedThemes());
 
         $disabled = App::themes()->disableDepModules();
 
         if ($disabled !== []) {
             $list = (new Ul())
                 ->items(array_map(fn (string $item): Li => (new Li())->text($item), $disabled))
-            ->render();
+                ->render();
 
             App::backend()->notices()->addWarningNotice(
                 __('The following themes have been disabled :') . $list,
@@ -96,8 +95,8 @@ class BlogTheme
                 __('Blog appearance'),
                 App::backend()->page()->jsPageTabs() .
 
-                # --BEHAVIOR-- themesToolsHeaders -- bool
-                App::behavior()->callBehavior('themesToolsHeadersV2', true),
+                    # --BEHAVIOR-- themesToolsHeaders -- bool
+                    App::behavior()->callBehavior('themesToolsHeadersV2', true),
                 App::backend()->page()->breadcrumb(
                     [
                         // Active links
@@ -220,13 +219,13 @@ class BlogTheme
                 empty($_GET['nocache']) && empty($_GET['showupdate']) ?
                 App::backend()->page()->jsJson('module_update_url', App::backend()->url()->get('admin.blog.theme', ['showupdate' => 1]) . '#update') : ''
             ) .
-            App::backend()->page()->jsModal() .
-            App::backend()->page()->jsLoad('js/_blog_theme.js') .
-            App::backend()->page()->jsWebAuthnVerify('your_pwd') .
-            App::backend()->page()->jsPageTabs() .
+                App::backend()->page()->jsModal() .
+                App::backend()->page()->jsLoad('js/_blog_theme.js') .
+                App::backend()->page()->jsWebAuthnVerify('your_pwd') .
+                App::backend()->page()->jsPageTabs() .
 
-            # --BEHAVIOR-- themesToolsHeaders -- bool
-            App::behavior()->callBehavior('themesToolsHeadersV2', false),
+                # --BEHAVIOR-- themesToolsHeaders -- bool
+                App::behavior()->callBehavior('themesToolsHeadersV2', false),
             App::backend()->page()->breadcrumb(
                 [
                     Html::escapeHTML(App::blog()->name())                            => '',
@@ -269,13 +268,13 @@ class BlogTheme
                                 ->method('post')
                                 ->fields([
                                     (new Para())
-                                    ->class('form-buttons')
-                                    ->items([
-                                        (new Hidden('nocache', '1')),
-                                        (new Hidden(['process'], 'BlogTheme')),
-                                        (new Submit('add-distributed', __('Add distributed themes here'))),
-                                        App::nonce()->formNonce(),
-                                    ]),
+                                        ->class('form-buttons')
+                                        ->items([
+                                            (new Hidden('nocache', '1')),
+                                            (new Hidden(['process'], 'BlogTheme')),
+                                            (new Submit('add-distributed', __('Add distributed themes here'))),
+                                            App::nonce()->formNonce(),
+                                        ]),
                                 ]);
 
                             break;
@@ -371,35 +370,34 @@ class BlogTheme
                         ->method('get')
                         ->fields([
                             (new Para())
-                            ->class('form-buttons')
-                            ->items([
-                                (new Hidden('nocache', '1')),
-                                (new Hidden(['process'], 'BlogTheme')),
-                                (new Submit('force-checking-update', __('Force checking update of themes'))),
-                            ]),
+                                ->class('form-buttons')
+                                ->items([
+                                    (new Hidden('nocache', '1')),
+                                    (new Hidden(['process'], 'BlogTheme')),
+                                    (new Submit('force-checking-update', __('Force checking update of themes'))),
+                                ]),
                         ]),
                     $defines === [] ?
                         (new Note())
-                            ->text(__('No updates available for themes.')) :
-                        (new Set())
-                            ->items([
-                                (new Note())
-                                    ->text(sprintf(
-                                        __(
-                                            'There is one theme update available:',
-                                            'There are %s theme updates available:',
-                                            count($defines)
-                                        ),
+                        ->text(__('No updates available for themes.')) : (new Set())
+                        ->items([
+                            (new Note())
+                                ->text(sprintf(
+                                    __(
+                                        'There is one theme update available:',
+                                        'There are %s theme updates available:',
                                         count($defines)
-                                    )),
-                                (new Capture($list)),
-                                (new Note())
-                                    ->class(['info', 'vertical-separator'])
-                                    ->text(sprintf(
-                                        __('Visit %s themes repository.'),
-                                        '<a href="https://dotclear.org/theme/list">Dotclear</a>'
-                                    )),
-                            ]),
+                                    ),
+                                    count($defines)
+                                )),
+                            (new Capture($list)),
+                            (new Note())
+                                ->class(['info', 'vertical-separator'])
+                                ->text(sprintf(
+                                    __('Visit %s themes repository.'),
+                                    '<a href="https://dotclear.org/theme/list">Dotclear</a>'
+                                )),
+                        ]),
                 ]);
         }
 
@@ -456,7 +454,7 @@ class BlogTheme
 
         echo (new Set())
             ->items($parts)
-        ->render();
+            ->render();
 
         # --BEHAVIOR-- themesToolsTabs --
         App::behavior()->callBehavior('themesToolsTabsV2');
@@ -466,7 +464,7 @@ class BlogTheme
             echo (new Note())
                 ->class('warning')
                 ->text(__('Some functions are disabled, please give write access to your themes directory to enable them.'))
-            ->render();
+                ->render();
         }
 
         App::backend()->page()->helpBlock('core_blog_theme');

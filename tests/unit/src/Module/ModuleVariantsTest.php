@@ -137,7 +137,9 @@ class ModuleVariantsTest extends TestCase
         $this->assertStringContainsString('Original (copy #2)', (string) file_get_contents($copy . '/_define.php'));
         $this->assertStringContainsString('namespace themes\\original_copy_2;', (string) file_get_contents($copy . '/src/Example.php'));
         $this->assertStringContainsString('namespace Dotclear\\Theme\\original_copy_2;', (string) file_get_contents($copy . '/src/Modern.php'));
+        // @phpstan-ignore method.deprecated
         $this->assertTrue($themes->isOverloadable('original'));
+        // @phpstan-ignore method.deprecated
         $this->assertFalse($themes->isOverloadable('unknown'));
     }
 

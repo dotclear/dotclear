@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core;
@@ -277,6 +278,7 @@ class Auth implements AuthInterface
          *      ...<string, mixed>
          * }    $options
          */
+        // @phpstan-ignore method.deprecated
         $options            = $rs->options();
         $this->user_options = array_merge($this->core->users()->userDefaults(), $options);
 
@@ -373,7 +375,8 @@ class Auth implements AuthInterface
             $this->checkUser($sess_user_id);
             $uid = $uid ?: Http::browserUID($this->core->config()->masterKey());
 
-            if ($this->userID() === ''
+            if (
+                $this->userID() === ''
                 || $uid !== $this->core->session()->get('sess_browser_uid')
             ) {
                 $welcome = false;
@@ -516,7 +519,8 @@ class Auth implements AuthInterface
 
     public function findUserBlog(?string $blog_id = null, bool $all_status = true): false|string
     {
-        if (!empty($blog_id)
+        if (
+            !empty($blog_id)
             && $this->getPermissions($blog_id) !== false
         ) {
             if ($all_status || $this->isSuperAdmin()) {
@@ -524,7 +528,8 @@ class Auth implements AuthInterface
             }
 
             $rs = $this->core->blogs()->getBlog($blog_id);
-            if ($rs->count() > 0
+            if (
+                $rs->count() > 0
                 && !$this->core->status()->blog()->isRestricted($rs->intField('blog_status'))
             ) {
                 return $blog_id;

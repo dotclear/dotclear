@@ -116,7 +116,7 @@ class FileZipEdgeCasesTest extends TestCase
     public function testUnsupportedCompressionMethods(int $method, string $message): void
     {
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage($message);
+        $this->expectExceptionMessageIsOrContains($message);
 
         (new FileZipEdgeCasesUnzipTester($this->directory . '/unused.zip'))->uncompress('', $method, 0);
     }
@@ -172,7 +172,7 @@ class FileZipEdgeCasesTest extends TestCase
 
         $missing = new Unzip($this->directory . '/missing.zip');
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Unable to open file.');
+        $this->expectExceptionMessageIsOrContains('Unable to open file.');
         $missing->getList();
     }
 

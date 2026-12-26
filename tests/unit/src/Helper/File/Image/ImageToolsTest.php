@@ -553,7 +553,7 @@ namespace Dotclear\Tests\Helper\File\Image {
             $tool = new \Dotclear\Helper\File\Image\ImageTools();
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Unable to load image');
+            $this->expectExceptionMessageIsOrContains('Unable to load image');
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.bmp']));
         }
@@ -563,7 +563,7 @@ namespace Dotclear\Tests\Helper\File\Image {
             $tool = new \Dotclear\Helper\File\Image\ImageTools();
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Image doest not exists');
+            $this->expectExceptionMessageIsOrContains('Image doest not exists');
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'unknown.jpg']));
         }
@@ -574,7 +574,7 @@ namespace Dotclear\Tests\Helper\File\Image {
             FunctionExistsMock::set(fn (string $function): bool => $function === 'imagegd2' ? false : \function_exists($function));
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('GD is not installed');
+            $this->expectExceptionMessageIsOrContains('GD is not installed');
 
             new \Dotclear\Helper\File\Image\ImageTools();
 
@@ -622,6 +622,7 @@ namespace Dotclear\Tests\Helper\File\Image {
             $this->assertFalse($tool->output('png', $this->root . DIRECTORY_SEPARATOR . 'missing' . DIRECTORY_SEPARATOR . 'image.png'));
 
             FunctionExistsMock::set(fn (string $function): bool => $function === 'imagewebp' ? false : \function_exists($function));
+
             try {
                 $this->assertFalse($tool->output('webp'));
                 $this->assertFalse($tool->output('webp', $this->root . DIRECTORY_SEPARATOR . 'unsupported.webp'));
@@ -645,7 +646,7 @@ namespace Dotclear\Tests\Helper\File\Image {
             FunctionExistsMock::set(fn (string $function): bool => $function === 'imagecreatefromwebp' ? false : \function_exists($function));
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('WebP image format not supported');
+            $this->expectExceptionMessageIsOrContains('WebP image format not supported');
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.webp']));
 
@@ -662,7 +663,7 @@ namespace Dotclear\Tests\Helper\File\Image {
             FunctionExistsMock::set(fn (string $function): bool => $function === 'imagecreatefromavif' ? false : \function_exists($function));
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('AVIF image format not supported');
+            $this->expectExceptionMessageIsOrContains('AVIF image format not supported');
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.avif']));
 

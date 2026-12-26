@@ -207,6 +207,7 @@ class DivTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Div('my');
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel');
+        // @phpstan-ignore method.deprecated
         $component->attachLabel($label);
         $attached = $component->getLabel();
         $this->assertInstanceOf(Label::class, $attached);
@@ -223,6 +224,7 @@ class DivTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Div('my');
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel');
+        // @phpstan-ignore method.deprecated
         $component->attachLabel($label, Label::IL_TF);
         $attached = $component->getLabel();
         $this->assertInstanceOf(Label::class, $attached);
@@ -239,7 +241,9 @@ class DivTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Div('my');
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel');
+        // @phpstan-ignore method.deprecated
         $component->attachLabel($label);
+        // @phpstan-ignore method.deprecated
         $component->attachLabel();
 
         $rendered = $component->render();
@@ -255,7 +259,9 @@ class DivTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Div('my');
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel');
+        // @phpstan-ignore method.deprecated
         $component->attachLabel($label);
+        // @phpstan-ignore method.deprecated
         $component->detachLabel();
 
         $this->assertNull(

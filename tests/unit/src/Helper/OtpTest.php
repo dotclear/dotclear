@@ -369,7 +369,7 @@ class OtpTest extends TestCase
         $otp->setLeeway(30);
 
         $this->expectException(\Exception::class);
-        $this->expectExceptionMessage('Invalid time leeway');
+        $this->expectExceptionMessageIsOrContains('Invalid time leeway');
 
         $otp->verifyCode('');
     }
@@ -381,7 +381,7 @@ class OtpTest extends TestCase
         $otp->setLeeway($otp->getTimestamp() + 2);
 
         $this->expectException(\Exception::class);
-        $this->expectExceptionMessage('Invalid time leeway');
+        $this->expectExceptionMessageIsOrContains('Invalid time leeway');
 
         $otp->verifyCode('');
     }

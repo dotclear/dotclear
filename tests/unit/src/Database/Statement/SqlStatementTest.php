@@ -810,7 +810,7 @@ class SqlStatementTest extends TestCase
         );
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Unknown property syntaxEngine');
+        $this->expectExceptionMessageIsOrContains('Unknown property syntaxEngine');
 
         $sql->__set('syntaxEngine', 'Hello');
     }
@@ -822,7 +822,7 @@ class SqlStatementTest extends TestCase
         $sql = new SqlStatementTestSubject($con, $syntax);
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Unknown property syntaxEngine');
+        $this->expectExceptionMessageIsOrContains('Unknown property syntaxEngine');
 
         $sql->__get('syntaxEngine');
     }

@@ -82,8 +82,8 @@ class MetaRecordTest extends TestCase
         $mock->method('link')->willReturn($mock);
         $mock->method('select')->willReturn(
             !str_starts_with($driver, 'pdo') ?
-            new \Dotclear\Database\Record([], $info) :
-            new \Dotclear\Database\StaticRecord([], $info)
+                new \Dotclear\Database\Record([], $info) :
+                new \Dotclear\Database\StaticRecord([], $info)
         );
         $mock->method('openCursor')->willReturn(new \Dotclear\Database\Cursor($mock, 'dc_table'));
         $mock->method('changes')->willReturn(1);
@@ -126,8 +126,8 @@ class MetaRecordTest extends TestCase
 
         return new DatabaseTestMetaRecord(
             $static ?
-            new \Dotclear\Database\StaticRecord($rows, $info) :
-            new \Dotclear\Database\Record($rows, $info)
+                new \Dotclear\Database\StaticRecord($rows, $info) :
+                new \Dotclear\Database\Record($rows, $info)
         );
     }
 
@@ -397,6 +397,7 @@ class MetaRecordTest extends TestCase
         $record = $this->createRecord($driver, $driver_folder, $syntax, $rows, $info, $valid, $pointer);
 
         $static = $record->toStatic();
+        // @phpstan-ignore method.deprecated
         $double = $static->toExtStatic();
 
         // Info
@@ -524,7 +525,7 @@ class MetaRecordTest extends TestCase
         );
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Call to undefined method unknown()');
+        $this->expectExceptionMessageIsOrContains('Call to undefined method unknown()');
 
         $record->unknown();
     }
@@ -1049,7 +1050,7 @@ class MetaRecordTest extends TestCase
         );
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Call to undefined method unknown()');
+        $this->expectExceptionMessageIsOrContains('Call to undefined method unknown()');
 
         $record->unknown();
     }
@@ -1100,8 +1101,7 @@ class MetaRecordTest extends TestCase
     {
         // Sample data
         $rows = [
-            [
-            ],
+            [],
         ];
 
         // Mock db_result_seek and db_fetch_assoc

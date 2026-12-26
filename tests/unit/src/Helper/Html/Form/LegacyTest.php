@@ -11,12 +11,15 @@ use PHPUnit\Framework\TestCase;
  * Test the form class.
  * formSelectOptions is implicitly tested with testCombo
  */
+// @phpstan-ignore classConstant.deprecatedClass
 #[CoversClass(\formSelectOption::class)]
+// @phpstan-ignore classConstant.deprecatedClass
 #[CoversClass(\form::class)]
 class LegacyTest extends TestCase
 {
     public function testOption(): void
     {
+        // @phpstan-ignore new.deprecatedClass, method.deprecatedClass
         $component = new \formSelectOption('un', 1, 'classme', 'data-test="This Is A Test"');
         $rendered  = $component->render('0');
 
@@ -47,6 +50,7 @@ class LegacyTest extends TestCase
 
     public function testOptionOpt(): void
     {
+        // @phpstan-ignore new.deprecatedClass, method.deprecatedClass
         $component = new \formSelectOption('deux', 2);
         $rendered  = $component->render('0');
 
@@ -80,6 +84,7 @@ class LegacyTest extends TestCase
      */
     public function testCombo(): void
     {
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::combo('testID', [], '', 'classme', 'atabindex', true, 'data-test="This Is A Test"');
 
         $this->assertStringContainsString(
@@ -115,6 +120,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::combo('testID', [], '', 'classme', 'atabindex', false, 'data-test="This Is A Test"');
 
         $this->assertStringNotContainsString(
@@ -122,6 +128,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::combo('testID', ['one', 'two', 'three'], 'one');
 
         $this->assertMatchesRegularExpression(
@@ -133,8 +140,11 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::combo('testID', [
+            // @phpstan-ignore new.deprecatedClass, method.deprecatedClass
             new \formSelectOption('Un', 1),
+            // @phpstan-ignore new.deprecatedClass, method.deprecatedClass
             new \formSelectOption('Deux', 2),
         ]);
 
@@ -147,6 +157,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::combo(['aName', 'anID'], []);
 
         $this->assertStringContainsString(
@@ -158,6 +169,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::combo('testID', ['onetwo' => ['one' => 'one', 'two' => 'two']]);
 
         $this->assertMatchesRegularExpression(
@@ -173,6 +185,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::combo(
             'testID',
             [],
@@ -194,6 +207,7 @@ class LegacyTest extends TestCase
      */
     public function testRadio(): void
     {
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::radio('testID', 'testvalue', true, 'aclassname', 'atabindex', true, 'data-test="A test"');
 
         $this->assertStringContainsString(
@@ -229,6 +243,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::radio(['aName', 'testID'], 'testvalue', true, 'aclassname', 'atabindex', false, 'data-test="A test"');
 
         $this->assertStringContainsString(
@@ -240,6 +255,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::radio('testID', 'testvalue', true, 'aclassname', 'atabindex', false, 'data-test="A test"');
 
         $this->assertStringNotContainsString(
@@ -247,6 +263,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::radio('testID', 'testvalue', tabindex: 'atabindex', disabled: true);
 
         $this->assertStringContainsString(
@@ -263,6 +280,7 @@ class LegacyTest extends TestCase
      */
     public function testCheckbox(): void
     {
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::checkbox('testID', 'testvalue', true, 'aclassname', 'atabindex', true, 'data-test="A test"');
 
         $this->assertStringContainsString(
@@ -298,6 +316,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::checkbox(['aName', 'testID'], 'testvalue', true, 'aclassname', 'atabindex', false, 'data-test="A test"');
 
         $this->assertStringContainsString(
@@ -309,6 +328,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::checkbox('testID', 'testvalue', true, 'aclassname', 'atabindex', false, 'data-test="A test"');
 
         $this->assertStringNotContainsString(
@@ -316,6 +336,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::checkbox(
             'testID',
             'testvalue',
@@ -335,6 +356,7 @@ class LegacyTest extends TestCase
 
     public function testField(): void
     {
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::field('testID', 10, 20, 'testvalue', 'aclassname', 'atabindex', true, 'data-test="A test"', true, autocomplete: 'username');
 
         $this->assertStringContainsString(
@@ -386,6 +408,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::field(['aName', 'testID'], 10, 20, 'testvalue', 'aclassname', 'atabindex', true, 'data-test="A test"', true);
 
         $this->assertStringContainsString(
@@ -397,6 +420,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::field('testID', 10, 20, 'testvalue', 'aclassname', 'atabindex', false, 'data-test="A test"', true);
 
         $this->assertStringNotContainsString(
@@ -404,6 +428,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::field(
             'testID',
             10,
@@ -424,6 +449,7 @@ class LegacyTest extends TestCase
 
     public function testPassword(): void
     {
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::password('testID', 10, 20, 'testvalue', 'aclassname', 'atabindex', true, 'data-test="A test"', true, autocomplete: 'password');
 
         $this->assertStringContainsString(
@@ -475,6 +501,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::password(['aName', 'testID'], 10, 20, 'testvalue', 'aclassname', 'atabindex', true, 'data-test="A test"', true);
 
         $this->assertStringContainsString(
@@ -486,6 +513,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::password('testID', 10, 20, 'testvalue', 'aclassname', 'atabindex', false, 'data-test="A test"', true);
 
         $this->assertStringNotContainsString(
@@ -493,6 +521,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::password(
             'testID',
             10,
@@ -516,6 +545,7 @@ class LegacyTest extends TestCase
      */
     public function testColor(): void
     {
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::color('testID', 10, 20, '#f369a3', 'aclassname', 'atabindex', true, 'data-test="A test"', true, autocomplete: 'color');
 
         $this->assertStringContainsString(
@@ -567,6 +597,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::color(['aName', 'testID'], 10, 20, '#f369a3', 'aclassname', 'atabindex', true, 'data-test="A test"', true);
 
         $this->assertStringContainsString(
@@ -578,6 +609,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::color('testID', 10, 20, '#f369a3', 'aclassname', 'atabindex', false, 'data-test="A test"', true);
 
         $this->assertStringNotContainsString(
@@ -585,6 +617,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::color(
             'testID',
             tabindex:'atabindex',
@@ -614,6 +647,7 @@ class LegacyTest extends TestCase
      */
     public function testEmail(): void
     {
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::email('testID', 10, 20, 'me@example.com', 'aclassname', 'atabindex', true, 'data-test="A test"', true, autocomplete: 'email');
 
         $this->assertStringContainsString(
@@ -665,6 +699,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::email(['aName', 'testID'], 10, 20, 'me@example.com', 'aclassname', 'atabindex', true, 'data-test="A test"', true);
 
         $this->assertStringContainsString(
@@ -676,6 +711,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::email('testID', 10, 20, 'me@example.com', 'aclassname', 'atabindex', false, 'data-test="A test"', true);
 
         $this->assertStringNotContainsString(
@@ -683,6 +719,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::email(
             'testID',
             tabindex:'atabindex',
@@ -704,6 +741,7 @@ class LegacyTest extends TestCase
      */
     public function testUrl(): void
     {
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::url('testID', 10, 20, 'https://example.com/', 'aclassname', 'atabindex', true, 'data-test="A test"', true, autocomplete: 'url');
 
         $this->assertStringContainsString(
@@ -755,6 +793,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::url(['aName', 'testID'], 10, 20, 'https://example.com/', 'aclassname', 'atabindex', true, 'data-test="A test"', true);
 
         $this->assertStringContainsString(
@@ -766,6 +805,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::url('testID', 10, 20, 'https://example.com/', 'aclassname', 'atabindex', false, 'data-test="A test"', true);
 
         $this->assertStringNotContainsString(
@@ -773,6 +813,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::url(
             'testID',
             tabindex:'atabindex',
@@ -794,6 +835,7 @@ class LegacyTest extends TestCase
      */
     public function testDatetime(): void
     {
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::datetime('testID', 10, 20, '1962-05-13T02:15', 'aclassname', 'atabindex', true, 'data-test="A test"', true, autocomplete: 'datetime');
 
         $this->assertStringContainsString(
@@ -853,6 +895,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::datetime(['aName', 'testID'], 10, 20, '1962-05-13T02:15', 'aclassname', 'atabindex', true, 'data-test="A test"', true);
 
         $this->assertStringContainsString(
@@ -864,6 +907,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::datetime('testID', 10, 20, '1962-05-13T02:15', 'aclassname', 'atabindex', false, 'data-test="A test"', true);
 
         $this->assertStringNotContainsString(
@@ -871,6 +915,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::datetime(
             'testID',
             tabindex:'atabindex',
@@ -892,6 +937,7 @@ class LegacyTest extends TestCase
      */
     public function testDate(): void
     {
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::date('testID', 10, 20, '1962-05-13', 'aclassname', 'atabindex', true, 'data-test="A test"', true, autocomplete: 'date');
 
         $this->assertStringContainsString(
@@ -951,6 +997,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::date(['aName', 'testID'], 10, 20, '1962-05-13', 'aclassname', 'atabindex', true, 'data-test="A test"', true);
 
         $this->assertStringContainsString(
@@ -962,6 +1009,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::date('testID', 10, 20, '1962-05-13', 'aclassname', 'atabindex', false, 'data-test="A test"', true);
 
         $this->assertStringNotContainsString(
@@ -969,6 +1017,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::date(
             'testID',
             tabindex:'atabindex',
@@ -990,6 +1039,7 @@ class LegacyTest extends TestCase
      */
     public function testTime(): void
     {
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::time('testID', 10, 20, '02:15', 'aclassname', 'atabindex', true, 'data-test="A test"', true, autocomplete: 'time');
 
         $this->assertStringContainsString(
@@ -1049,6 +1099,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::time(['aName', 'testID'], 10, 20, '02:15', 'aclassname', 'atabindex', true, 'data-test="A test"', true);
 
         $this->assertStringContainsString(
@@ -1060,6 +1111,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::time('testID', 10, 20, '02:15', 'aclassname', 'atabindex', false, 'data-test="A test"', true);
 
         $this->assertStringNotContainsString(
@@ -1067,6 +1119,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::time(
             'testID',
             tabindex:'atabindex',
@@ -1088,6 +1141,7 @@ class LegacyTest extends TestCase
      */
     public function testFile(): void
     {
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::file('testID', 'filename.ext', 'aclassname', 'atabindex', true, 'data-test="A test"', true);
 
         $this->assertStringContainsString(
@@ -1127,6 +1181,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::file(['aName', 'testID'], 'filename.ext', 'aclassname', 'atabindex', true, 'data-test="A test"', true);
 
         $this->assertStringContainsString(
@@ -1138,6 +1193,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::file('testID', 'filename.ext', 'aclassname', 'atabindex', false, 'data-test="A test"', true);
 
         $this->assertStringNotContainsString(
@@ -1145,6 +1201,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::file(
             'testID',
             tabindex:'atabindex',
@@ -1163,6 +1220,7 @@ class LegacyTest extends TestCase
 
     public function testNumber(): void
     {
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::number('testID', 0, 99, '13', 'aclassname', 'atabindex', true, 'data-test="A test"', true, autocomplete: 'number');
 
         $this->assertStringContainsString(
@@ -1214,6 +1272,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::number(['aName', 'testID'], 0, 99, '13', 'aclassname', 'atabindex', true, 'data-test="A test"', true);
 
         $this->assertStringContainsString(
@@ -1225,6 +1284,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::number('testID', 0, 99, '13', 'aclassname', 'atabindex', false, 'data-test="A test"', true);
 
         $this->assertStringNotContainsString(
@@ -1232,6 +1292,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::number(
             'testID',
             tabindex:'atabindex',
@@ -1258,6 +1319,7 @@ class LegacyTest extends TestCase
 
     public function testTextArea(): void
     {
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::textArea('testID', 10, 20, 'testvalue', 'aclassname', 'atabindex', true, 'data-test="A test"', true, autocomplete: 'none');
 
         $this->assertMatchesRegularExpression(
@@ -1305,6 +1367,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::textArea(['aName', 'testID'], 10, 20, 'testvalue', 'aclassname', 'atabindex', true, 'data-test="A test"', true);
 
         $this->assertStringContainsString(
@@ -1316,6 +1379,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::textArea('testID', 10, 20, 'testvalue', 'aclassname', 'atabindex', false, 'data-test="A test"', true);
 
         $this->assertStringNotContainsString(
@@ -1323,6 +1387,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::textArea(
             'testID',
             10,
@@ -1343,6 +1408,7 @@ class LegacyTest extends TestCase
 
     public function testHidden(): void
     {
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::hidden('testID', 'testvalue');
 
         $this->assertStringContainsString(
@@ -1362,6 +1428,7 @@ class LegacyTest extends TestCase
             $rendered
         );
 
+        // @phpstan-ignore staticMethod.deprecatedClass
         $rendered = \form::hidden(['aName', 'testID'], 'testvalue');
 
         $this->assertStringContainsString(

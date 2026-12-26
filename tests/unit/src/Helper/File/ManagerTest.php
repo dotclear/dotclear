@@ -202,7 +202,7 @@ namespace Dotclear\Tests\Helper\File {
         public function testUnknown(): void
         {
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Invalid root directory.');
+            $this->expectExceptionMessageIsOrContains('Invalid root directory.');
 
             new \Dotclear\Helper\File\Manager($this->root . DIRECTORY_SEPARATOR . 'unknown');
         }
@@ -218,11 +218,11 @@ namespace Dotclear\Tests\Helper\File {
 
             $this->assertEquals(
                 $this->root,
-                $manager->root
+                $manager->getRoot()
             );
             $this->assertEquals(
                 $this->url,
-                $manager->root_url
+                $manager->getRootUrl()
             );
             $this->assertEquals(
                 [
@@ -252,7 +252,7 @@ namespace Dotclear\Tests\Helper\File {
             $manager = new \Dotclear\Helper\File\Manager($this->root, $this->url);
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Invalid directory.');
+            $this->expectExceptionMessageIsOrContains('Invalid directory.');
 
             $manager->chdir('unknown');
 
@@ -269,7 +269,7 @@ namespace Dotclear\Tests\Helper\File {
             $manager->addExclusion($this->root . DIRECTORY_SEPARATOR . 'sub');
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Directory is excluded.');
+            $this->expectExceptionMessageIsOrContains('Directory is excluded.');
 
             $manager->chdir('sub');
 
@@ -307,7 +307,7 @@ namespace Dotclear\Tests\Helper\File {
             $manager->addExclusion([$this->root . DIRECTORY_SEPARATOR . 'private']);
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Invalid directory.');
+            $this->expectExceptionMessageIsOrContains('Invalid directory.');
 
             $manager->chdir($this->root . DIRECTORY_SEPARATOR . 'private');
 
@@ -346,7 +346,7 @@ namespace Dotclear\Tests\Helper\File {
                 count($manager->getFiles())
             );
             // Extract basenames
-            $dirs = [];
+            $dirs  = [];
             $files = [];
             foreach ($manager->getDirs() as $dir) {
                 $dirs[] = $dir->relname;
@@ -399,7 +399,7 @@ namespace Dotclear\Tests\Helper\File {
                 count($manager->getFiles())
             );
             // Extract basenames
-            $dirs = [];
+            $dirs  = [];
             $files = [];
             foreach ($manager->getDirs() as $dir) {
                 $dirs[] = $dir->basename;
@@ -434,6 +434,7 @@ namespace Dotclear\Tests\Helper\File {
         {
             $manager = new \Dotclear\Helper\File\Manager($this->root, $this->url);
             $manager->addExclusion([$this->root . DIRECTORY_SEPARATOR . 'private']);
+            // @phpstan-ignore method.deprecated
             $manager->setExcludePattern('/excluded\.md$/');
 
             $manager->getDir();
@@ -451,7 +452,7 @@ namespace Dotclear\Tests\Helper\File {
                 count($manager->getFiles())
             );
             // Extract basenames
-            $dirs = [];
+            $dirs  = [];
             $files = [];
             foreach ($manager->getDirs() as $dir) {
                 $dirs[] = $dir->relname;
@@ -514,6 +515,7 @@ namespace Dotclear\Tests\Helper\File {
         public function testUploadFile(): void
         {
             $manager = new \Dotclear\Helper\File\Manager($this->root, $this->url);
+            // @phpstan-ignore method.deprecated
             $manager->setExcludePattern('/stop\.md$/');
 
             if (file_exists($this->root . DIRECTORY_SEPARATOR . 'valid-clone.md')) {
@@ -540,7 +542,7 @@ namespace Dotclear\Tests\Helper\File {
             MoveUploadedFileMock::set(fn (string $from, string $to): bool => false);
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('An error occurred while writing the file.');
+            $this->expectExceptionMessageIsOrContains('An error occurred while writing the file.');
 
             $manager->uploadFile($this->root . DIRECTORY_SEPARATOR . 'valid.md', 'valid-clone.md', true);
 
@@ -548,7 +550,7 @@ namespace Dotclear\Tests\Helper\File {
             MoveUploadedFileMock::set(fn (string $from, string $to): bool => copy($from, $to));
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('File already exists.');
+            $this->expectExceptionMessageIsOrContains('File already exists.');
 
             $manager->uploadFile($this->root . DIRECTORY_SEPARATOR . 'valid.md', 'valid-clone.md');
 
@@ -560,7 +562,7 @@ namespace Dotclear\Tests\Helper\File {
             MoveUploadedFileMock::set(fn (string $from, string $to): bool => copy($from, $to));
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Uploading this file is not allowed.');
+            $this->expectExceptionMessageIsOrContains('Uploading this file is not allowed.');
 
             $manager->uploadFile($this->root . DIRECTORY_SEPARATOR . 'valid.md', 'stop.md');
 
@@ -576,7 +578,7 @@ namespace Dotclear\Tests\Helper\File {
             MoveUploadedFileMock::set(fn (string $from, string $to): bool => copy($from, $to));
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Cannot write in this directory.');
+            $this->expectExceptionMessageIsOrContains('Cannot write in this directory.');
 
             $manager->uploadFile($this->root . DIRECTORY_SEPARATOR . 'valid.md', 'valid-clone.md');
 
@@ -594,6 +596,7 @@ namespace Dotclear\Tests\Helper\File {
         public function testUploadBits(): void
         {
             $manager = new \Dotclear\Helper\File\Manager($this->root, $this->url);
+            // @phpstan-ignore method.deprecated
             $manager->setExcludePattern('/warning\.md$/');
 
             if (file_exists($this->root . DIRECTORY_SEPARATOR . 'valid-bits.md')) {
@@ -618,7 +621,7 @@ namespace Dotclear\Tests\Helper\File {
             // Test exceptions
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Uploading this file is not allowed.');
+            $this->expectExceptionMessageIsOrContains('Uploading this file is not allowed.');
 
             $manager->uploadBits('warning.md', 'I\'m validl!');
 
@@ -631,7 +634,7 @@ namespace Dotclear\Tests\Helper\File {
             chmod($manager->getPwd(), 0o400);
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Cannot write in this directory.');
+            $this->expectExceptionMessageIsOrContains('Cannot write in this directory.');
 
             $manager->uploadBits('valid-bits.md', 'I\'m validl!');
 
@@ -646,7 +649,7 @@ namespace Dotclear\Tests\Helper\File {
             chmod($manager->getPwd() . DIRECTORY_SEPARATOR . 'valid-bits.md', 0o400);
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('An error occurred while writing the file.');
+            $this->expectExceptionMessageIsOrContains('An error occurred while writing the file.');
 
             $manager->uploadBits('valid-bits.md', 'I\'m validl!');
 
@@ -705,7 +708,7 @@ namespace Dotclear\Tests\Helper\File {
             // Test exceptions
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Source file does not exist.');
+            $this->expectExceptionMessageIsOrContains('Source file does not exist.');
 
             $manager->moveFile('hello.md', 'hello-clone.md');
 
@@ -715,7 +718,7 @@ namespace Dotclear\Tests\Helper\File {
             chmod($manager->getPwd(), 0o500);
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Destination directory is not writable.');
+            $this->expectExceptionMessageIsOrContains('Destination directory is not writable.');
 
             $manager->moveFile('sub' . DIRECTORY_SEPARATOR . 'valid.md', 'sub' . DIRECTORY_SEPARATOR . 'valid-clone.md');
 
@@ -731,7 +734,7 @@ namespace Dotclear\Tests\Helper\File {
             RenameMock::set(fn (string $from, string $to, $context = null): bool => false);
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Unable to rename file.');
+            $this->expectExceptionMessageIsOrContains('Unable to rename file.');
 
             $manager->moveFile('valid.md', 'valid-error.md');
 
@@ -755,6 +758,7 @@ namespace Dotclear\Tests\Helper\File {
             );
 
             IsWritableMock::set(static fn (string $filename): bool => false);
+
             try {
                 $this->assertExceptionMessage(
                     'Cannot write in this directory.',
@@ -778,6 +782,7 @@ namespace Dotclear\Tests\Helper\File {
             );
 
             MoveUploadedFileMock::set(static fn (string $from, string $to): bool => false);
+
             try {
                 $this->assertExceptionMessage(
                     'An error occurred while writing the file.',
@@ -841,7 +846,7 @@ namespace Dotclear\Tests\Helper\File {
             UnlinkMock::set(fn (string $filename, $context = null): bool => false);
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('File cannot be removed.');
+            $this->expectExceptionMessageIsOrContains('File cannot be removed.');
 
             $manager->removeFile('valid-unlink.md');
 
@@ -859,7 +864,7 @@ namespace Dotclear\Tests\Helper\File {
             $manager = new \Dotclear\Helper\File\Manager($this->root, $this->url);
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('File is not in jail.');
+            $this->expectExceptionMessageIsOrContains('File is not in jail.');
 
             $manager->removeFile('valid-injail.md');
         }
@@ -878,7 +883,7 @@ namespace Dotclear\Tests\Helper\File {
             chmod($manager->getPwd(), 0o500);
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('File cannot be removed.');
+            $this->expectExceptionMessageIsOrContains('File cannot be removed.');
 
             $manager->removeFile('valid-perm.md');
 
@@ -922,7 +927,7 @@ namespace Dotclear\Tests\Helper\File {
             RmdirMock::set(fn (string $filename, $context = null): bool => false);
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Directory cannot be removed.');
+            $this->expectExceptionMessageIsOrContains('Directory cannot be removed.');
 
             $manager->removeDir('dir-rmdir');
 
@@ -940,7 +945,7 @@ namespace Dotclear\Tests\Helper\File {
             $manager = new \Dotclear\Helper\File\Manager($this->root, $this->url);
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Directory is not in jail.');
+            $this->expectExceptionMessageIsOrContains('Directory is not in jail.');
 
             $manager->removeDir('dir-jail');
         }
@@ -960,7 +965,7 @@ namespace Dotclear\Tests\Helper\File {
             IsWritableMock::set(fn (string $filename): bool => false);
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Directory cannot be removed.');
+            $this->expectExceptionMessageIsOrContains('Directory cannot be removed.');
 
             $manager->removeDir('dir-perm');
 

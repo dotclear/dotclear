@@ -20,7 +20,7 @@ class ClientMulticallTest extends TestCase
             Exception::class
         );
         $client->query();
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'HTTP Error. 404 Not Found'
         );
     }

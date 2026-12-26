@@ -64,7 +64,7 @@ class StoreTest extends TestCase
             substr($hash, 2, 2),
             $hash
         );
-        mkdir(dirname($file), 0777, true);
+        mkdir(dirname($file), 0o777, true);
         file_put_contents($file, serialize($parser));
 
         return $file;
@@ -90,7 +90,7 @@ class StoreTest extends TestCase
     public function testSearchRankingAndCompatibilityResults(): void
     {
         $modules = $this->createStub(ModulesInterface::class);
-        $store = new FixtureStore($modules, null);
+        $store   = new FixtureStore($modules, null);
 
         $best = (new ModuleDefine('plugin-search'))
             ->set('name', 'Search toolkit')
@@ -108,7 +108,9 @@ class StoreTest extends TestCase
         $this->assertGreaterThan($other->get('score'), $best->get('score'));
         $this->assertSame([$other, $best], $store->getDefines());
         $this->assertSame([$best], $store->getDefines(true));
+        // @phpstan-ignore method.deprecated
         $this->assertSame(['plugin-export', 'plugin-search'], array_keys($store->get()));
+        // @phpstan-ignore method.deprecated
         $this->assertSame(['plugin-search'], array_keys($store->get(true)));
         $this->assertFalse($store->hasNewUdpates());
     }
@@ -116,7 +118,7 @@ class StoreTest extends TestCase
     public function testEmptyQueryAndNullRepositoryAreHandled(): void
     {
         $modules = $this->createStub(ModulesInterface::class);
-        $store = new Store($modules, null);
+        $store   = new Store($modules, null);
         $this->assertFalse($store->check());
 
         $store = new FixtureStore($modules, 'https://repository.example.test/dcstore.xml');
@@ -127,7 +129,7 @@ class StoreTest extends TestCase
 
     public function testCheckSeparatesNewModulesAndUpdatesFromCachedFeed(): void
     {
-        $url = 'https://repository.example.test/' . bin2hex(random_bytes(8)) . '.xml';
+        $url        = 'https://repository.example.test/' . bin2hex(random_bytes(8)) . '.xml';
         $cacheFiles = [$this->cacheParser($url, new StoreParser(
             '<modules>' .
             '<module id="fresh"><name>Fresh</name><version>1.0</version></module>' .
@@ -136,7 +138,7 @@ class StoreTest extends TestCase
             '</modules>'
         ))];
         $upgradeRepository = 'https://upgrade-repo.example.test/dcstore.xml';
-        $cacheFiles[]       = $this->cacheParser($upgradeRepository, new StoreParser(
+        $cacheFiles[]      = $this->cacheParser($upgradeRepository, new StoreParser(
             '<modules><module id="upgrade"><name>Upgrade</name><version>3.0</version></module></modules>'
         ));
         $externalRepository = 'https://third-party.example.test';
@@ -174,8 +176,11 @@ class StoreTest extends TestCase
             $this->assertSame('1.0', $updates[0]->get('current_version'));
             $this->assertSame('1.1', $updates[0]->get('version'));
             $this->assertTrue($updates[0]->get('repository'));
+            // @phpstan-ignore method.deprecated
             $this->assertArrayHasKey('fresh', $store->get());
+            // @phpstan-ignore method.deprecated
             $this->assertArrayHasKey('upgrade', $store->get(true));
+            // @phpstan-ignore method.deprecated
             $this->assertArrayHasKey('external', $store->get(true));
             $this->assertFalse($store->hasNewUdpates());
             $this->assertSame(StoreReader::READ_FROM_CACHE, StoreReader::readCode());
@@ -193,6 +198,7 @@ class StoreTest extends TestCase
         $module  = (new ModuleDefine('plugin-search'))->set('name', 'Search extension');
         $store->setResults([$module]);
 
+        // @phpstan-ignore method.deprecated
         $this->assertSame(['plugin-search'], array_keys($store->search('search')));
 
         $store->agent('Unit test agent');
@@ -206,7 +212,7 @@ class StoreTest extends TestCase
         $store = new Store($this->createStub(ModulesInterface::class), null);
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('An error occurred while downloading the file.');
+        $this->expectExceptionMessageIsOrContains('An error occurred while downloading the file.');
         $store->download('::invalid::', '/tmp/unused-module.zip');
     }
 
@@ -215,7 +221,7 @@ class StoreTest extends TestCase
         $store = new Store($this->createStub(ModulesInterface::class), null);
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('An error occurred while downloading the file.');
+        $this->expectExceptionMessageIsOrContains('An error occurred while downloading the file.');
         $store->process('::invalid::', '/tmp/unused-module.zip');
     }
 }

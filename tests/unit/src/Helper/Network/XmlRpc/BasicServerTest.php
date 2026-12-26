@@ -30,7 +30,7 @@ namespace Dotclear\Tests\Helper\Network\XmlRpc {
 
             new \Dotclear\Helper\Network\XmlRpc\BasicServer();
 
-            $this->expectExceptionMessage(
+            $this->expectExceptionMessageIsOrContains(
                 'XML-RPC server accepts POST requests only.'
             );
             $this->expectExceptionCode(
@@ -68,7 +68,7 @@ namespace Dotclear\Tests\Helper\Network\XmlRpc {
             $request = '<methodCall><methodName>test.echo</methodName><params><param><value><string>ok</string></value></param></params></methodCall>';
 
             $this->expectOutputRegex('/<string>ok<\\/string>/');
-            $this->expectExceptionMessage('Exit application');
+            $this->expectExceptionMessageIsOrContains('Exit application');
 
             new \Dotclear\Helper\Network\XmlRpc\BasicServer(['test.echo' => static fn (string $value): string => $value], $request);
         }
@@ -76,7 +76,7 @@ namespace Dotclear\Tests\Helper\Network\XmlRpc {
         public function testServeParserErrorOutput(): void
         {
             $this->expectOutputRegex('/<name>faultCode<\\/name>/');
-            $this->expectExceptionMessage('Exit application');
+            $this->expectExceptionMessageIsOrContains('Exit application');
 
             new \Dotclear\Helper\Network\XmlRpc\BasicServer([], '<invalid/>');
         }
@@ -88,7 +88,7 @@ namespace Dotclear\Tests\Helper\Network\XmlRpc {
             unset($_SERVER['HTTP_HOST']);
 
             $this->expectOutputString('No Host Specified');
-            $this->expectExceptionMessage('Exit application');
+            $this->expectExceptionMessageIsOrContains('Exit application');
 
             new \Dotclear\Helper\Network\XmlRpc\BasicServer();
         }
@@ -116,6 +116,7 @@ namespace Dotclear\Tests\Helper\Network\XmlRpc {
             $_SERVER = $server;
             ob_start();
             $exception = null;
+
             try {
                 (new StrictBasicServerTester())->process();
             } catch (Exception $caughtException) {

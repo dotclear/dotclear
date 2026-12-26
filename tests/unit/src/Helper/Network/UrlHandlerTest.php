@@ -100,7 +100,7 @@ class UrlHandlerTest extends TestCase
         $url->register('exception', '', '.*', [static::class, 'exceptionHandler']);
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'Error Processing Request'
         );
 
@@ -116,7 +116,7 @@ class UrlHandlerTest extends TestCase
         $url->unregister('my');
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'Unknown URL type'
         );
 
@@ -128,21 +128,21 @@ class UrlHandlerTest extends TestCase
         $url = new \Dotclear\Helper\Network\UrlHandler();
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'Undefined default URL handler'
         );
 
         $url->callDefaultHandler();
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'Unknown URL type'
         );
 
         $url->callHandler('default');
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'Unknown URL type'
         );
 
@@ -473,7 +473,7 @@ class UrlHandlerTest extends TestCase
         });
         $propagating->registerError(static fn (?string $args, string $type, Exception $exception): bool => false);
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('handler failed');
+        $this->expectExceptionMessageIsOrContains('handler failed');
         $propagating->callHandler('post', '43');
     }
 }

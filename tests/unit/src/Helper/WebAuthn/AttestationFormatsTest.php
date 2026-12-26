@@ -226,7 +226,7 @@ class AttestationFormatsTest extends TestCase
         $mismatchedKey = new Apple($mismatchedAuthenticator);
         $mismatchedKey->initFormat(['attStmt' => ['x5c' => [ByteBuffer::fromBinary($certificate)]]]);
         $this->expectException(AttestationException::class);
-        $this->expectExceptionMessage('credential public key doesn\'t equal the Subject Public Key of credCert');
+        $this->expectExceptionMessageIsOrContains('credential public key doesn\'t equal the Subject Public Key of credCert');
         $mismatchedKey->validateAttestation($clientHash);
     }
 

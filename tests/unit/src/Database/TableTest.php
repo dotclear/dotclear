@@ -291,7 +291,7 @@ class TableTest extends TestCase
         );
 
         $this->expectException(DatabaseException::class);
-        $this->expectExceptionMessage('Field unknown does not exist in table dc_table');
+        $this->expectExceptionMessageIsOrContains('Field unknown does not exist in table dc_table');
 
         $table->unique('pk_unknown', 'unknown');
     }
@@ -337,7 +337,7 @@ class TableTest extends TestCase
         );
 
         $this->expectException(DatabaseException::class);
-        $this->expectExceptionMessage('Table dc_table already has a primary key');
+        $this->expectExceptionMessageIsOrContains('Table dc_table already has a primary key');
 
         $table->primary('pk_uid', 'uid');
     }
@@ -365,7 +365,7 @@ class TableTest extends TestCase
         ;
 
         $this->expectException(DatabaseException::class);
-        $this->expectExceptionMessage('Invalid data type weird in schema');
+        $this->expectExceptionMessageIsOrContains('Invalid data type weird in schema');
 
         $table->field('bizarre', 'weird', 0, true, '');
     }

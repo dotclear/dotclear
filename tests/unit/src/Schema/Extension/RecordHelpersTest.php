@@ -99,13 +99,16 @@ class RecordHelpersTest extends TestCase
 
     public function testUserOptionsHandleSerializedAndInvalidValues(): void
     {
-        $valid = MetaRecord::newFromArray([['user_options' => serialize(['theme' => 'dark'])]]);
+        $valid   = MetaRecord::newFromArray([['user_options' => serialize(['theme' => 'dark'])]]);
         $invalid = MetaRecord::newFromArray([['user_options' => 'not serialized']]);
 
+        // @phpstan-ignore staticMethod.deprecated
         $this->assertSame(['theme' => 'dark'], User::options($valid));
         $this->assertSame('dark', User::option($valid, 'theme'));
         $this->assertNull(User::option($valid, 'missing'));
+        // @phpstan-ignore staticMethod.deprecated
         $this->assertSame([], User::options($invalid));
+        // @phpstan-ignore staticMethod.deprecated
         $this->assertSame([], User::options(MetaRecord::newFromArray([['user_options' => '']])));
         $this->assertSame(AuthInterface::PERMISSION_SUPERADMIN, User::admin(MetaRecord::newFromArray([['user_super' => 1]])));
         $this->assertSame('', User::admin(MetaRecord::newFromArray([['user_super' => 0, 'user_id' => '']])));
@@ -121,8 +124,10 @@ class RecordHelpersTest extends TestCase
         $this->assertSame('id', Credential::getUserCN(MetaRecord::newFromArray([['user_id' => 'id', 'user_name' => null, 'user_firstname' => null, 'user_displayname' => null]])));
 
         $blogRecord = MetaRecord::newFromArray([['id' => 1]]);
+        // @phpstan-ignore staticMethod.deprecated
         $this->assertSame($blogRecord, Blog::toExtStatic($blogRecord));
         $this->assertTrue($blogRecord->hasStatic());
+        // @phpstan-ignore staticMethod.deprecated
         $this->assertSame($record, User::toExtStatic($record));
         $this->assertTrue($record->hasStatic());
     }

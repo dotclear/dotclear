@@ -69,8 +69,8 @@ class StructureTest extends TestCase
         $mock->method('execute')->willReturn(true);
         $mock->method('select')->willReturn(
             !str_starts_with($driver, 'pdo') ?
-            new \Dotclear\Database\Record(null, $info) :
-            new \Dotclear\Database\StaticRecord(null, $info)
+                new \Dotclear\Database\Record(null, $info) :
+                new \Dotclear\Database\StaticRecord(null, $info)
         );
 
         return $mock;
@@ -200,6 +200,7 @@ class StructureTest extends TestCase
     public function testSynchronize(string $driver, string $driver_folder, string $syntax, string $schema_folder, array $data, array $info, array $sql, array $sql_bis): void
     {
         if ($syntax === 'sqlite') {
+            // @phpstan-ignore method.deprecated (how to replace with #[DoesNotPerformAssertions] attribute?)
             $this->expectNotToPerformAssertions();
         } else {
             $con = $this->getConnection($driver, $driver_folder, $syntax);
@@ -266,6 +267,7 @@ class StructureTest extends TestCase
     public function testSynchronizeWithModifications(string $driver, string $driver_folder, string $syntax, string $schema_folder, array $data, array $info, array $sql, array $sql_bis): void
     {
         if ($syntax === 'sqlite') {
+            // @phpstan-ignore method.deprecated (how to replace with #[DoesNotPerformAssertions] attribute?)
             $this->expectNotToPerformAssertions();
         } else {
             $con    = $this->getConnection($driver, $driver_folder, $syntax);
@@ -439,7 +441,8 @@ class StructureTest extends TestCase
                 ['description', 'TEXT', 0, true, null],
             ],
             'primary' => [
-                'pk_id', 'id',
+                'pk_id',
+                'id',
             ],
             'unique' => [
                 ['uk_uid', 'id', 'uid'],
@@ -519,7 +522,13 @@ class StructureTest extends TestCase
 
         return [
             // driver, driver_folder, syntax_folder, queries
-            ['mysqli', 'Mysqli', 'mysql', 'Mysqli', $data, $info,
+            [
+                'mysqli',
+                'Mysqli',
+                'mysql',
+                'Mysqli',
+                $data,
+                $info,
                 [
                     // Init
                     'CREATE TABLE `dc_dc_table` (
@@ -567,7 +576,13 @@ class StructureTest extends TestCase
                     'ALTER TABLE `dc_dc_table` ADD CONSTRAINT dc_fk_uid FOREIGN KEY (`uid`) REFERENCES `dc_dc_uid` (`uid`) ON UPDATE cascade ON DELETE cascade',
                 ],
             ],
-            ['mysqlimb4', 'Mysqlimb4', 'mysql', 'Mysqlimb4', $data, $info,
+            [
+                'mysqlimb4',
+                'Mysqlimb4',
+                'mysql',
+                'Mysqlimb4',
+                $data,
+                $info,
                 [
                     // Init
                     'CREATE TABLE `dc_dc_table` (
@@ -616,7 +631,13 @@ class StructureTest extends TestCase
                 ],
             ],
 
-            ['pgsql', 'Pgsql', 'postgresql', 'Pgsql', $data, $info,
+            [
+                'pgsql',
+                'Pgsql',
+                'postgresql',
+                'Pgsql',
+                $data,
+                $info,
                 [
                     // Init
                     'CREATE TABLE "dc_dc_table" (
@@ -665,7 +686,13 @@ extra text NULL DEFAULT NULL
                 ],
             ],
 
-            ['pdosqlite', 'PdoQqlite', 'sqlite', 'PdoSqlite', $data, $info,
+            [
+                'pdosqlite',
+                'PdoQqlite',
+                'sqlite',
+                'PdoSqlite',
+                $data,
+                $info,
                 [
                     // Init
                     'CREATE TABLE dc_dc_table (id integer NOT NULL DEFAULT 0, status integer NULL DEFAULT -1, uid integer NULL DEFAULT NULL, cost float NULL DEFAULT NULL, discount real NULL DEFAULT NULL, number numeric NULL DEFAULT NULL, date timestamp NULL DEFAULT NULL, hour timestamp NULL DEFAULT NULL, ts timestamp NULL DEFAULT \'1970-01-01 00:00:00\', name char(255) NULL DEFAULT NULL, fullname varchar NULL DEFAULT NULL, description text NULL DEFAULT NULL, CONSTRAINT dc_pk_id PRIMARY KEY (id), CONSTRAINT dc_uk_uid UNIQUE (id,uid))',

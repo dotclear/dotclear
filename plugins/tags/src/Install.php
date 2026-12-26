@@ -35,6 +35,7 @@ class Install
 
         if (!App::auth()->prefs()->get('interface')->prefExists('tag_list_format', true)) {
             // Migrate old option if possible
+            // @phpstan-ignore method.deprecated
             $format = App::auth()->getOption('tag_list_format') ?? 'more';
             App::auth()->prefs()->get('interface')->put(
                 'tag_list_format',

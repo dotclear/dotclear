@@ -95,7 +95,7 @@ namespace Dotclear\Tests\Helper\Network\Mail {
                 QUIT
 
                 EOT;
-            self::$nosocket = false;
+            self::$nosocket                                       = false;
             \Dotclear\Helper\Network\Mail\MailSocket::$smtp_relay = null;
         }
 
@@ -168,7 +168,7 @@ namespace Dotclear\Tests\Helper\Network\Mail {
         public function testFromValidationAndSMTPFailures(): void
         {
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('No valid from e-mail address');
+            $this->expectExceptionMessageIsOrContains('No valid from e-mail address');
             \Dotclear\Helper\Network\Mail\MailSocket::mail('security@example.test', 'Subject', 'Content', 'From: invalid');
         }
 
@@ -208,6 +208,7 @@ namespace Dotclear\Tests\Helper\Network\Mail {
                 ],
             ] as $responses) {
                 self::setResponses($responses);
+
                 try {
                     \Dotclear\Helper\Network\Mail\MailSocket::mail(
                         'security@example.test',

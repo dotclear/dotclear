@@ -457,8 +457,8 @@ class SelectStatementTest extends TestCase
         ;
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Undefined array key 0');
-        $this->expectExceptionMessage('SQL SELECT requires a FROM source');
+        $this->expectExceptionMessageIsOrContains('Undefined array key 0');
+        $this->expectExceptionMessageIsOrContains('SQL SELECT requires a FROM source');
 
         $sql->statement();
     }

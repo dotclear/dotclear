@@ -89,7 +89,7 @@ class TemplateTest extends TestCase
             );
         } else {
             $this->expectException(\Exception::class);
-            $this->expectExceptionMessage(trim($t['exception']));
+            $this->expectExceptionMessageIsOrContains(trim($t['exception']));
             $tpl->getData($basetpl);
         }
 
@@ -199,8 +199,8 @@ class TemplateTest extends TestCase
 
     public function testTemplatePathAndCallbackHelpers(): void
     {
-        $root = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'template-unit-' . bin2hex(random_bytes(6));
-        $first = $root . DIRECTORY_SEPARATOR . 'first';
+        $root   = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'template-unit-' . bin2hex(random_bytes(6));
+        $first  = $root . DIRECTORY_SEPARATOR . 'first';
         $second = $root . DIRECTORY_SEPARATOR . 'second';
         mkdir($first, 0o777, true);
         mkdir($second, 0o777, true);
@@ -287,9 +287,9 @@ class TemplateTest extends TestCase
 
     public function testCachedTemplateAndSuppressedInclude(): void
     {
-        $root      = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'template-cache-unit-' . bin2hex(random_bytes(6));
+        $root        = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'template-cache-unit-' . bin2hex(random_bytes(6));
         $templateDir = $root . DIRECTORY_SEPARATOR . 'templates';
-        $cacheDir  = $root . DIRECTORY_SEPARATOR . 'cache';
+        $cacheDir    = $root . DIRECTORY_SEPARATOR . 'cache';
         mkdir($templateDir, 0o777, true);
         mkdir($cacheDir, 0o777, true);
         file_put_contents($templateDir . DIRECTORY_SEPARATOR . 'main.tpl', 'cached output');

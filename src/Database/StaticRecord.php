@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Database;
@@ -301,6 +302,7 @@ class StaticRecord extends Record
             }
 
             // Will throw a deprecated notice on PHP 8.6 because of using strcoll
+            // @phpstan-ignore function.deprecated (should be coped by Collator, see above)
             return strcoll(
                 mb_strtolower($first_value),
                 mb_strtolower($second_value)

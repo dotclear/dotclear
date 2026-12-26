@@ -43,7 +43,7 @@ class MessageTest extends TestCase
 
         $this->expectException(Exception::class);
         $msg->parse();
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'XML Parser Error. Empty message'
         );
     }
@@ -55,7 +55,7 @@ class MessageTest extends TestCase
 
         $this->expectException(Exception::class);
         $msg->parse();
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'XML Parser Error.'
         );
     }
@@ -67,7 +67,7 @@ class MessageTest extends TestCase
 
         $this->expectException(Exception::class);
         $msg->parse();
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'XML Parser Error.'
         );
     }
@@ -79,7 +79,7 @@ class MessageTest extends TestCase
 
         $this->expectException(Exception::class);
         $msg->parse();
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'XML Parser Error.'
         );
     }
@@ -91,7 +91,7 @@ class MessageTest extends TestCase
 
         $this->expectException(Exception::class);
         $msg->parse();
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'XML Parser Error.'
         );
     }

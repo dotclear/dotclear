@@ -30,7 +30,8 @@ class HtmlValidatorTest extends TestCase
         $validator->expects($this->exactly(2))->method('post');
 
         $this->expectException(\Exception::class);
-        $this->expectExceptionMessage('Status code line invalid.');
+        // @phpstan-ignore method.deprecated
+        $this->expectExceptionMessageIsOrContains('Status code line invalid.');
 
         $doc = $validator->getDocument('<p>Hello</p>');
         $validator->perform($doc);

@@ -151,6 +151,7 @@ class User
                  *      ...<string, mixed>
                  * } $options
                  */
+                // @phpstan-ignore method.deprecated
                 $options = self::$rs->options();
 
                 self::$user_options = array_merge(self::$user_options, $options);

@@ -262,7 +262,7 @@ namespace Dotclear\Tests\Helper\File\Image {
         public function testUnreadable(): void
         {
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Unable to read file');
+            $this->expectExceptionMessageIsOrContains('Unable to read file');
 
             \Dotclear\Helper\File\Image\ImageMeta::readMeta(implode(DIRECTORY_SEPARATOR, [$this->root, 'none.jpg']));
         }

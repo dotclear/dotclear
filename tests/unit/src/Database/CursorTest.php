@@ -65,8 +65,8 @@ class CursorTest extends TestCase
         $mock->method('link')->willReturn($mock);
         $mock->method('select')->willReturn(
             !str_starts_with($driver, 'pdo') ?
-            new \Dotclear\Database\Record([], $info) :
-            new \Dotclear\Database\StaticRecord([], $info)
+                new \Dotclear\Database\Record([], $info) :
+                new \Dotclear\Database\StaticRecord([], $info)
         );
         $mock->method('openCursor')->willReturn(new \Dotclear\Database\Cursor($mock, 'dc_table'));
         $mock->method('changes')->willReturn(1);
@@ -158,7 +158,7 @@ class CursorTest extends TestCase
         $cursor = new \Dotclear\Database\Cursor($con, '');
 
         $this->expectException(DatabaseException::class);
-        $this->expectExceptionMessage('No table name.');
+        $this->expectExceptionMessageIsOrContains('No table name.');
 
         $cursor->insert();
     }
@@ -170,7 +170,7 @@ class CursorTest extends TestCase
         $cursor = new \Dotclear\Database\Cursor($con, '');
 
         $this->expectException(DatabaseException::class);
-        $this->expectExceptionMessage('No table name.');
+        $this->expectExceptionMessageIsOrContains('No table name.');
 
         $cursor->update('');
     }

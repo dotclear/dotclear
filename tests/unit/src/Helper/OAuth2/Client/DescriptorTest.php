@@ -124,22 +124,22 @@ class DescriptorTest extends TestCase
     public static function dataProviderWrongType(): array
     {
         return [
-            'int for string'    => ['secret', 123, ''],
-            'string for int'    => ['count', '42', 0],
-            'float for int'     => ['count', 4.2, 0],
-            'int for float'     => ['ratio', 1, 0.0],
-            'int for bool'      => ['enabled', 1, false],
-            'string for array'  => ['list', 'a,b', []],
-            'array for string'  => ['secret', ['x'], ''],
-            'null for string'   => ['secret', null, ''],
-            'bool for string'   => ['secret', true, ''],
+            'int for string'   => ['secret', 123, ''],
+            'string for int'   => ['count', '42', 0],
+            'float for int'    => ['count', 4.2, 0],
+            'int for float'    => ['ratio', 1, 0.0],
+            'int for bool'     => ['enabled', 1, false],
+            'string for array' => ['list', 'a,b', []],
+            'array for string' => ['secret', ['x'], ''],
+            'null for string'  => ['secret', null, ''],
+            'bool for string'  => ['secret', true, ''],
         ];
     }
 
     public function testMissingRequiredKeyThrows(): void
     {
         $this->expectException(InvalidClient::class);
-        $this->expectExceptionMessage('name');
+        $this->expectExceptionMessageIsOrContains('name');
 
         new DescriptorTester(['secret' => 's3cr3t']);
     }

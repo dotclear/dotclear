@@ -82,8 +82,8 @@ class RecordTest extends TestCase
         $mock->method('link')->willReturn($mock);
         $mock->method('select')->willReturn(
             !str_starts_with($driver, 'pdo') ?
-            new \Dotclear\Database\Record([], $info) :
-            new \Dotclear\Database\StaticRecord([], $info)
+                new \Dotclear\Database\Record([], $info) :
+                new \Dotclear\Database\StaticRecord([], $info)
         );
         $mock->method('openCursor')->willReturn(new \Dotclear\Database\Cursor($mock, 'dc_table'));
         $mock->method('changes')->willReturn(1);
@@ -514,7 +514,7 @@ class RecordTest extends TestCase
         );
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Call to undefined method Record::unknown()');
+        $this->expectExceptionMessageIsOrContains('Call to undefined method Record::unknown()');
 
         $record->unknown();
     }

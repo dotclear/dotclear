@@ -354,6 +354,7 @@ class Favorites
             $menu[Menus::MENU_FAVORITES]?->addItem(
                 $favorite->title()    ?? '',
                 $favorite->url()      ?? '',
+                // @phpstan-ignore method.deprecated
                 $favorite->menuIcon() ?? $favorite->smallIcon() ?? '',
                 $favorite->active(),
                 true,
@@ -385,6 +386,7 @@ class Favorites
             $icons[$favorite_id] = new ArrayObject([
                 $favorite->title()     ?? '',
                 $favorite->url()       ?? '',
+                // @phpstan-ignore method.deprecated
                 $favorite->largeIcon() ?? '',
                 null,
                 $favorite->dashboardIcon(),

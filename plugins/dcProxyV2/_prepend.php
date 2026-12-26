@@ -38,6 +38,7 @@ class dcProxyV2
      */
     public static function loadBehaviors(string $class, string $file): void
     {
+        // @phpstan-ignore method.deprecated, staticMethod.deprecated
         Clearbricks::lib()->autoload([$class => $file]);
 
         $reflectionCore = new ReflectionClass($class);
@@ -76,6 +77,7 @@ dcProxyV2::loadBehaviors('dcProxyV2CoreBehaviors', __DIR__ . '/inc/class.core.be
 dcProxyV2::loadBehaviors('dcProxyV2PublicBehaviors', __DIR__ . '/inc/class.public.behaviors.php');  // Load public stuff
 
 // Core proxy classes
+// @phpstan-ignore staticMethod.deprecated, method.deprecated
 Clearbricks::lib()->autoload([
     'dcAntispam'   => __DIR__ . '/inc/antispam.php',
     'dcSpamFilter' => __DIR__ . '/inc/antispam.php',
@@ -90,6 +92,7 @@ if (!App::task()->checkContext('BACKEND')) {
 dcProxyV2::loadBehaviors('dcProxyV2AdminBehaviors', __DIR__ . '/inc/class.admin.behaviors.php');  // Load admin stuff
 
 // Admin proxy classes
+// @phpstan-ignore staticMethod.deprecated, method.deprecated
 Clearbricks::lib()->autoload([
     'adminGenericFilter' => __DIR__ . '/inc/lib.adminfilters.php',
     'adminGenericList'   => __DIR__ . '/inc/lib.pager.php',

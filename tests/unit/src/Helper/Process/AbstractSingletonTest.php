@@ -50,7 +50,7 @@ class AbstractSingletonTest extends TestCase
         new AbstractSingletonFirstTester();
 
         $this->expectException(ContextException::class);
-        $this->expectExceptionMessage('AbstractSingletonFirstTester can not be started twice.');
+        $this->expectExceptionMessageIsOrContains('AbstractSingletonFirstTester can not be started twice.');
         $this->expectExceptionCode(553);
 
         new AbstractSingletonFirstTester();
@@ -63,7 +63,7 @@ class AbstractSingletonTest extends TestCase
         new AbstractSingletonChildTester();
 
         $this->expectException(ContextException::class);
-        $this->expectExceptionMessage('AbstractSingletonChildTester can not be started twice.');
+        $this->expectExceptionMessageIsOrContains('AbstractSingletonChildTester can not be started twice.');
 
         new AbstractSingletonChildTester();
     }
@@ -77,7 +77,7 @@ class AbstractSingletonTest extends TestCase
         $this->assertTrue($first->start());
 
         $this->expectException(ContextException::class);
-        $this->expectExceptionMessage('AbstractSingletonMethodTester can not be started twice.');
+        $this->expectExceptionMessageIsOrContains('AbstractSingletonMethodTester can not be started twice.');
 
         $second->start();
     }

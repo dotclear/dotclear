@@ -108,6 +108,7 @@ class TextareaTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Textarea('my');
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel');
+        // @phpstan-ignore method.deprecated
         $component->attachLabel($label);
         $rendered = $component->render();
 
@@ -122,6 +123,7 @@ class TextareaTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Textarea('my');
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel', \Dotclear\Helper\Html\Form\Label::OUTSIDE_LABEL_BEFORE);
+        // @phpstan-ignore method.deprecated
         $component->attachLabel($label);
         $rendered = $component->render();
 
@@ -136,7 +138,9 @@ class TextareaTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Textarea('my');
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel');
+        // @phpstan-ignore method.deprecated
         $component->attachLabel($label);
+        // @phpstan-ignore method.deprecated
         $component->detachLabel();
 
         $this->assertNull(
@@ -188,6 +192,7 @@ class TextareaTest extends TestCase
         $component->method('checkMandatoryAttributes')->willReturn(true);
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel', \Dotclear\Helper\Html\Form\Label::OL_TF);
+        // @phpstan-ignore method.deprecated
         $component->attachLabel($label);
         $rendered = $component->render();
 

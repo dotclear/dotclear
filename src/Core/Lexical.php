@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core;
@@ -108,6 +109,7 @@ class Lexical implements LexicalInterface
         }
 
         // Will throw a deprecated notice on PHP 8.6 because of using strcoll
+        // @phpstan-ignore function.deprecated (should be coped by Collator, see above)
         return strcoll(mb_strtolower($a), mb_strtolower($b));
     }
 }

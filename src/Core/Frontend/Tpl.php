@@ -87,12 +87,14 @@ class Tpl extends Template
         $this->addValue('BlogEditor', $this->BlogEditor(...));
         $this->addValue('BlogFeedID', $this->BlogFeedID(...));
         $this->addValue('BlogFeedURL', $this->BlogFeedURL(...));
+        // @phpstan-ignore method.deprecated
         $this->addValue('BlogRSDURL', $this->BlogRSDURL(...));
         $this->addValue('BlogName', $this->BlogName(...));
         $this->addValue('BlogLanguage', $this->BlogLanguage(...));
         $this->addValue('BlogLanguageDirection', $this->BlogLanguageDirection(...));
         $this->addValue('BlogLanguageURL', $this->BlogLanguageURL(...));
         $this->addValue('BlogThemeURL', $this->BlogThemeURL(...));
+        // @phpstan-ignore method.deprecated
         $this->addValue('BlogParentThemeURL', $this->BlogParentThemeURL(...));
         $this->addValue('BlogUpdateDate', $this->BlogUpdateDate(...));
         $this->addValue('BlogID', $this->BlogID(...));

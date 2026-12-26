@@ -36,6 +36,7 @@ class User implements RecordExtensionInterface
      */
     public static function option(MetaRecord $rs, string $name): mixed
     {
+        // @phpstan-ignore staticMethod.deprecated
         $options = self::options($rs);
 
         return $options[$name] ?? null;

@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core;
@@ -67,6 +68,7 @@ class Task extends AbstractSingleton implements TaskInterface
         // Initialize lang definition
         $this->core->lang();
         if (!App::config()->modern()) {
+            // @phpstan-ignore staticMethod.deprecated (will disappear in 2.45)
             $this->core->lang()->legacy();
         }
 
@@ -131,7 +133,7 @@ class Task extends AbstractSingleton implements TaskInterface
                 throw new AppException($e->getMessage(), (int) $e->getCode(), new AppException(
                     sprintf(
                         __('<p>This either means that the username and password information in your <strong>config.php</strong> file is incorrect or we can\'t contact the database server at "<em>%1$s</em>". This could mean your ' .
-                        'host\'s database server is down.</p><ul><li>Are you sure you have the correct username and password?</li><li>Are you sure that you have typed the correct hostname?</li><li>Are you sure that the database server is running?</li></ul><p>If you\'re unsure what these terms mean you should probably contact your host. If you still need help you can always visit the <a href="%2$s">Dotclear Support Forums</a>.</p>'),
+                            'host\'s database server is down.</p><ul><li>Are you sure you have the correct username and password?</li><li>Are you sure that you have typed the correct hostname?</li><li>Are you sure that the database server is running?</li></ul><p>If you\'re unsure what these terms mean you should probably contact your host. If you still need help you can always visit the <a href="%2$s">Dotclear Support Forums</a>.</p>'),
                         $this->core->config()->dbHost() ?: 'localhost',
                         'https://dotclear.org/forum'
                     ),
@@ -158,7 +160,8 @@ class Task extends AbstractSingleton implements TaskInterface
         // Process app utility. If any.
         if ($utility_response && $this->utility::process()) {
             // Try to load utility process, the _REQUEST process as priority on method process.
-            if (!empty($_REQUEST['process'])
+            if (
+                !empty($_REQUEST['process'])
                 && is_string($_REQUEST['process'])
                 && (bool) preg_match('/^[A-Za-z]+$/', $_REQUEST['process'])
             ) {

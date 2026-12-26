@@ -7,6 +7,7 @@
  * @copyright AGPL-3.0
  * @version 2.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper;
@@ -43,6 +44,7 @@ class Clearbricks
         // Load old CB classes
         $legacy_form_root = implode(DIRECTORY_SEPARATOR, [__DIR__, 'Html', 'Form']);
 
+        // @phpstan-ignore method.deprecated (will disappear in 2.44)
         $this->add([
             // Common helpers legacy classes
             'form'             => $legacy_form_root . DIRECTORY_SEPARATOR . 'Legacy.php',

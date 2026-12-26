@@ -33,7 +33,9 @@ class StoreParserTest extends TestCase
         $this->assertSame('More information', $defines[0]->get('details'));
         $this->assertSame('Tools', $defines[0]->get('section'));
         $this->assertSame('utilities', $defines[0]->get('tags'));
+        // @phpstan-ignore method.deprecated
         $this->assertSame(['sample'], array_keys($parser->getModules()));
+        // @phpstan-ignore method.deprecated
         $this->assertSame('1.2', $parser->getModules()['sample']['version']);
     }
 
@@ -51,9 +53,10 @@ class StoreParserTest extends TestCase
         ));
 
         set_error_handler(static fn (int $errno, string $message): bool => true);
+
         try {
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Wrong data feed.');
+            $this->expectExceptionMessageIsOrContains('Wrong data feed.');
             new StoreParser('<broken>');
         } finally {
             restore_error_handler();
@@ -75,6 +78,7 @@ class StoreParserTest extends TestCase
         $this->assertSame('Legacy', $define->get('label'));
         $this->assertSame('', $define->get('dc_min'));
         $this->assertSame('', $define->get('tags'));
+        // @phpstan-ignore method.deprecated
         $this->assertSame(['legacy'], array_keys($parser->getModules()));
     }
 }

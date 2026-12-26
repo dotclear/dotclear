@@ -295,6 +295,7 @@ class L10nTest extends TestCase
     public function testLegacyAliases(): void
     {
         \Dotclear\Helper\L10n::init();
+        // @phpstan-ignore staticMethod.deprecated
         \Dotclear\Helper\L10n::legacy();
 
         $this->assertIsArray($GLOBALS['__l10n']);

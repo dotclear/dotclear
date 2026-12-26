@@ -85,7 +85,7 @@ namespace Dotclear\Tests\Helper\Network\Mail {
             }
             if (!is_null($additional_headers)) {
                 $expected_header = 'Content-Type: text/plain; charset=UTF-8;';
-                if (is_string($additional_headers) && $additional_headers !== $expected_header
+                if (is_string($additional_headers)   && $additional_headers   !== $expected_header
                     || is_array($additional_headers) && $additional_headers !== [] && $additional_headers[0] !== $expected_header
                 ) {
                     throw new Exception('Unable to send email');
@@ -148,9 +148,10 @@ namespace Dotclear\Tests\Helper\Network\Mail {
         public function testSendMailRejectsTransportFailure(): void
         {
             self::$failMail = true;
+
             try {
                 $this->expectException(Exception::class);
-                $this->expectExceptionMessage('Unable to send email');
+                $this->expectExceptionMessageIsOrContains('Unable to send email');
                 \Dotclear\Helper\Network\Mail\Mail::sendMail('contact@example.com', 'Subject', 'Content');
             } finally {
                 self::$failMail = false;

@@ -36,7 +36,7 @@ class ClientTest extends TestCase
         $client->setResponse(200, 'OK', '<methodResponse><fault><value><struct><member><name>faultCode</name><value><int>42</int></value></member><member><name>faultString</name><value><string>fault response</string></value></member></struct></value></fault></methodResponse>');
 
         $this->expectException(XmlRpcException::class);
-        $this->expectExceptionMessage('fault response');
+        $this->expectExceptionMessageIsOrContains('fault response');
         $client->query('failing.method');
     }
 
@@ -48,7 +48,7 @@ class ClientTest extends TestCase
         $client->setResponse(200, 'OK', '<broken');
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('XML Parser Error.');
+        $this->expectExceptionMessageIsOrContains('XML Parser Error.');
         $client->query('malformed.response');
     }
 }
@@ -73,7 +73,7 @@ class ClientTester extends \Dotclear\Helper\Network\XmlRpc\Client
 
     public function setResponse(int $status, string $message, string $content): void
     {
-        $this->responseStatus   = $status;
+        $this->responseStatus  = $status;
         $this->responseMessage = $message;
         $this->responseContent = $content;
     }

@@ -64,9 +64,9 @@ class WebAuthnTest extends TestCase
      */
     private function noneAttestation(string $rpId = 'example.test', int $flags = 0x41): string
     {
-        $x = str_repeat("\x11", 32);
-        $y = str_repeat("\x22", 32);
-        $cose = "\xa5\x01\x02\x03\x26\x20\x01\x21\x58\x20" . $x . "\x22\x58\x20" . $y;
+        $x        = str_repeat("\x11", 32);
+        $y        = str_repeat("\x22", 32);
+        $cose     = "\xa5\x01\x02\x03\x26\x20\x01\x21\x58\x20" . $x . "\x22\x58\x20" . $y;
         $authData = hash('sha256', $rpId, true) . chr($flags) . pack('N', 0)
             . str_repeat("\0", 16) . pack('n', 1) . 'c' . $cose;
 
@@ -80,7 +80,7 @@ class WebAuthnTest extends TestCase
             WebAuthnContainer::CONTAINER_ID,
             AuthenticatorSelectionOptionInterface::class,
             fn (): \Dotclear\Helper\WebAuthn\Credentials\Option\AuthenticatorSelectionOption => (new AuthenticatorSelectionOption())->configure([
-                'resident_key' => $residentKey,
+                'resident_key'      => $residentKey,
                 'user_verification' => $verification,
             ])
         );
@@ -141,7 +141,7 @@ class WebAuthnTest extends TestCase
     public function testCreateRejectsIncorrectTypeChallengeAndOrigin(): void
     {
         $webauthn = $this->configuredWebAuthn();
-        $cases = [
+        $cases    = [
             [$this->clientData('webauthn.get'), 'invalid type'],
             [json_encode(['type' => 'webauthn.create', 'challenge' => 'd3Jvbmc', 'origin' => 'https://example.test'], JSON_THROW_ON_ERROR), 'invalid challenge'],
             [json_encode(['type' => 'webauthn.create', 'challenge' => 'bm9uY2U', 'origin' => 'http://example.test'], JSON_THROW_ON_ERROR), 'invalid origin'],
@@ -149,6 +149,7 @@ class WebAuthnTest extends TestCase
 
         foreach ($cases as [$client, $message]) {
             $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
+
             try {
                 $webauthn->processCreate($client, '', '', '');
                 $this->fail('Invalid create request must be rejected');
@@ -162,6 +163,7 @@ class WebAuthnTest extends TestCase
     {
         $webauthn = $this->configuredWebAuthn();
         $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
+
         try {
             $webauthn->processCreate($this->clientData('webauthn.create'), $this->noneAttestation('other.test'), '', '');
             $this->fail('Incorrect RP ID hash must be rejected');
@@ -170,6 +172,7 @@ class WebAuthnTest extends TestCase
         }
 
         $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
+
         try {
             $webauthn->processCreate($this->clientData('webauthn.create'), $this->noneAttestation('example.test', 0x40), '', '');
             $this->fail('Missing user presence must be rejected');
@@ -185,15 +188,15 @@ class WebAuthnTest extends TestCase
         $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
 
         $this->expectException(AuthenticatorException::class);
-        $this->expectExceptionMessage('user not verified during authentication');
+        $this->expectExceptionMessageIsOrContains('user not verified during authentication');
         $webauthn->processCreate($this->clientData('webauthn.create'), $this->noneAttestation(), '', '');
     }
 
     public function testGetRejectsClientAndAuthenticatorValidationFailures(): void
     {
-        $webauthn = $this->configuredWebAuthn();
+        $webauthn          = $this->configuredWebAuthn();
         $authenticatorData = hash('sha256', 'example.test', true) . "\x01" . pack('N', 1);
-        $cases = [
+        $cases             = [
             ['not-json', 'invalid client data'],
             [$this->clientData('webauthn.create'), 'invalid type'],
             [json_encode(['type' => 'webauthn.get', 'challenge' => 'd3Jvbmc', 'origin' => 'https://example.test'], JSON_THROW_ON_ERROR), 'invalid challenge'],
@@ -202,6 +205,7 @@ class WebAuthnTest extends TestCase
 
         foreach ($cases as [$client, $message]) {
             $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
+
             try {
                 $webauthn->processGet('', $client, $authenticatorData, '', '');
                 $this->fail('Invalid get request must be rejected');
@@ -211,6 +215,7 @@ class WebAuthnTest extends TestCase
         }
 
         $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
+
         try {
             $webauthn->processGet('', $this->clientData('webauthn.get'), str_repeat("\0", 32) . "\x01" . pack('N', 1), '', '');
             $this->fail('Incorrect RP ID hash must be rejected');
@@ -227,7 +232,7 @@ class WebAuthnTest extends TestCase
         $authenticatorData = hash('sha256', 'example.test', true) . "\x01" . pack('N', 1);
 
         $this->expectException(AuthenticatorException::class);
-        $this->expectExceptionMessage('user not verified during authentication');
+        $this->expectExceptionMessageIsOrContains('user not verified during authentication');
         $webauthn->processGet('', $this->clientData('webauthn.get'), $authenticatorData, '', '');
     }
 
@@ -236,7 +241,7 @@ class WebAuthnTest extends TestCase
         $webauthn = $this->configuredWebAuthn();
         $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
         TestWebAuthnStore::$credentials = [];
-        $authenticatorData = hash('sha256', 'example.test', true) . "\x01" . pack('N', 0);
+        $authenticatorData              = hash('sha256', 'example.test', true) . "\x01" . pack('N', 0);
 
         $this->assertSame('', $webauthn->processGet('', $this->clientData('webauthn.get'), $authenticatorData, '', ''));
         $this->assertNull($webauthn->getAuthenticatedCredential());
@@ -244,17 +249,17 @@ class WebAuthnTest extends TestCase
 
     public function testGetRejectsInvalidStoredPublicKey(): void
     {
-        $webauthn = $this->configuredWebAuthn();
+        $webauthn                       = $this->configuredWebAuthn();
         TestWebAuthnStore::$credentials = [(new Credential($webauthn->rpOption()))->newFromArray([
-            'credentialId' => 'credential',
+            'credentialId'        => 'credential',
             'credentialPublicKey' => 'not-a-public-key',
-            'signatureCounter' => 0,
+            'signatureCounter'    => 0,
         ])];
         $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
         $authenticatorData = hash('sha256', 'example.test', true) . "\x01" . pack('N', 1);
 
         $this->expectException(AuthenticatorException::class);
-        $this->expectExceptionMessage('invalid public key');
+        $this->expectExceptionMessageIsOrContains('invalid public key');
         $webauthn->processGet('credential', $this->clientData('webauthn.get'), $authenticatorData, 'signature', 'user');
     }
 
@@ -273,9 +278,9 @@ class WebAuthnTest extends TestCase
         $webauthn = $this->configuredWebAuthn();
         $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
 
-        $x = str_repeat("\x11", 32);
-        $y = str_repeat("\x22", 32);
-        $cose = "\xa5\x01\x02\x03\x26\x20\x01\x21\x58\x20" . $x . "\x22\x58\x20" . $y;
+        $x        = str_repeat("\x11", 32);
+        $y        = str_repeat("\x22", 32);
+        $cose     = "\xa5\x01\x02\x03\x26\x20\x01\x21\x58\x20" . $x . "\x22\x58\x20" . $y;
         $authData = hash('sha256', 'example.test', true) . "\x41" . pack('N', 0)
             . str_repeat("\0", 16) . pack('n', 1) . 'c' . $cose;
         $attestation = "\xa3\x63fmt\x64none\x67attStmt\xa0\x68authData"
@@ -289,22 +294,22 @@ class WebAuthnTest extends TestCase
 
     public function testGetAssertionVerifiesSignatureAndUpdatesCounter(): void
     {
-        $webauthn = $this->configuredWebAuthn();
+        $webauthn   = $this->configuredWebAuthn();
         $privateKey = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
         $this->assertNotFalse($privateKey);
         openssl_pkey_export($privateKey, $privatePem);
         $this->assertIsString($privatePem);
         $details = openssl_pkey_get_details($privateKey);
         $this->assertIsArray($details);
-        $publicPem = $details['key'];
+        $publicPem                      = $details['key'];
         TestWebAuthnStore::$credentials = [(new Credential($webauthn->rpOption()))->newFromArray([
-            'credentialId' => 'credential',
+            'credentialId'        => 'credential',
             'credentialPublicKey' => $publicPem,
-            'signatureCounter' => 0,
+            'signatureCounter'    => 0,
         ])];
 
         $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
-        $client = $this->clientData('webauthn.get');
+        $client   = $this->clientData('webauthn.get');
         $authData = hash('sha256', 'example.test', true) . "\x01" . pack('N', 1);
         openssl_sign($authData . hash('sha256', $client, true), $signature, $privatePem, OPENSSL_ALGO_SHA256);
         $this->assertIsString($signature);
@@ -368,7 +373,7 @@ class WebAuthnTest extends TestCase
 
     public function testGetAssertionRejectsBadSignatureAndNonIncreasingCounter(): void
     {
-        $webauthn = $this->configuredWebAuthn();
+        $webauthn   = $this->configuredWebAuthn();
         $privateKey = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
         $this->assertNotFalse($privateKey);
         openssl_pkey_export($privateKey, $privatePem);
@@ -376,17 +381,18 @@ class WebAuthnTest extends TestCase
         $details = openssl_pkey_get_details($privateKey);
         $this->assertIsArray($details);
         $publicPem = $details['key'];
-        $client = $this->clientData('webauthn.get');
-        $authData = hash('sha256', 'example.test', true) . "\x01" . pack('N', 1);
+        $client    = $this->clientData('webauthn.get');
+        $authData  = hash('sha256', 'example.test', true) . "\x01" . pack('N', 1);
         openssl_sign($authData . hash('sha256', $client, true), $signature, $privatePem, OPENSSL_ALGO_SHA256);
         $this->assertIsString($signature);
         TestWebAuthnStore::$credentials = [(new Credential($webauthn->rpOption()))->newFromArray([
-            'credentialId' => 'credential',
+            'credentialId'        => 'credential',
             'credentialPublicKey' => $publicPem,
-            'signatureCounter' => 1,
+            'signatureCounter'    => 1,
         ])];
 
         $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
+
         try {
             $webauthn->processGet('credential', $client, $authData, 'bad-signature', 'user');
             $this->fail('Invalid signatures must fail authentication');

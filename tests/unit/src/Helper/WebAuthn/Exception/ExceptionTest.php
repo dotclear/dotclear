@@ -101,7 +101,7 @@ class ExceptionTest extends TestCase
     public function testThrow(string $class, string $message): void
     {
         $this->expectException($class);
-        $this->expectExceptionMessage($message);
+        $this->expectExceptionMessageIsOrContains($message);
         $this->expectExceptionCode(0);
 
         throw new $class();

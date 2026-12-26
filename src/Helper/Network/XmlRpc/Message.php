@@ -154,6 +154,7 @@ class Message
 
         # Set XML parser callback functions
         if (PHP_VERSION_ID < 80400) {
+            // @phpstan-ignore function.deprecated
             xml_set_object($this->_parser, $this); // No more needed with PHP 8.4
         }
 

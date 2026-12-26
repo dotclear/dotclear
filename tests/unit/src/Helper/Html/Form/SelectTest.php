@@ -194,6 +194,7 @@ class SelectTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Select('my');
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel');
+        // @phpstan-ignore method.deprecated
         $component->attachLabel($label);
         $rendered = $component->render();
 
@@ -208,6 +209,7 @@ class SelectTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Select('my');
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel', \Dotclear\Helper\Html\Form\Label::OUTSIDE_LABEL_BEFORE);
+        // @phpstan-ignore method.deprecated
         $component->attachLabel($label);
         $rendered = $component->render();
 
@@ -222,6 +224,7 @@ class SelectTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Select('my', null, false);
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel');
+        // @phpstan-ignore method.deprecated
         $component->attachLabel($label);
         $rendered = $component->render();
 
@@ -236,7 +239,9 @@ class SelectTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Select('my');
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel');
+        // @phpstan-ignore method.deprecated
         $component->attachLabel($label);
+        // @phpstan-ignore method.deprecated
         $component->detachLabel();
 
         $this->assertNull(
@@ -254,6 +259,7 @@ class SelectTest extends TestCase
         $component->method('checkMandatoryAttributes')->willReturn(true);
 
         $label = new \Dotclear\Helper\Html\Form\Label('mylabel', \Dotclear\Helper\Html\Form\Label::OL_TF);
+        // @phpstan-ignore method.deprecated
         $component->attachLabel($label);
         $rendered = $component->render();
 

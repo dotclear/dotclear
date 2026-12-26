@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\File;
@@ -24,20 +25,16 @@ class Manager
     /**
      * Files manager root path
      *
-     * @deprecated since 2.28, use self::getRoot() instead
-     *
-     * @var string  $root
+     * @since 2.41, protected, use Manager::getRoot()
      */
-    public $root;
+    protected string $root;
 
     /**
      * Files manager root URL
      *
-     * @deprecated since 2.28, use self::getRootUrl() instead
-     *
-     * @var string  $root_url
+     * @since 2.41, use Manager::getRootUrl()
      */
-    public $root_url;
+    protected string $root_url;
 
     /**
      * Working (current) directory
@@ -68,7 +65,7 @@ class Manager
     /**
      * Current directory content array
      *
-     * @deprecated since 2.28, use self::getDirs() or self::getFiles();
+     * @since 2.41, protected, use self::getDirs() or self::getFiles();
      *
      * @var        array<string, File[]>    $dir
      */

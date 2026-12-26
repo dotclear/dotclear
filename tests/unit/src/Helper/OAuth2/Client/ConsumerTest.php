@@ -15,7 +15,7 @@ class ConsumerTest extends TestCase
 
         $consumer = new \Dotclear\Helper\OAuth2\Client\Consumer();
 
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'Missing client configuration key "provider"'
         );
 

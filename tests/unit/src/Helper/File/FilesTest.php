@@ -17,15 +17,15 @@ class FilesTest extends TestCase
     public const TEST_FOLDER = 'dotclear_temp_files';
 
     // Permissions
-    public const WRITE_ONLY                    = 0o200;
+    public const WRITE_ONLY = 0o200;
 
-    public const READ_ONLY                     = 0o400;
+    public const READ_ONLY = 0o400;
 
-    public const READ_WRITE_EXECUTE            = 0o700;
+    public const READ_WRITE_EXECUTE = 0o700;
 
     public const READ_WRITE_EXECUTE_USER_GROUP = 0o770;
 
-    public const FULL_ACCESS                   = 0o777;
+    public const FULL_ACCESS = 0o777;
 
     private string $testDirectory;
 
@@ -546,7 +546,7 @@ class FilesTest extends TestCase
         clearstatcache(true, $filename);
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('File is not writable.');
+        $this->expectExceptionMessageIsOrContains('File is not writable.');
 
         \Dotclear\Helper\File\Files::putContent($filename, 'unwritable');
 
@@ -632,7 +632,7 @@ class FilesTest extends TestCase
     public function testUploadStatusErrors(?int $error, string $message): void
     {
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage($message);
+        $this->expectExceptionMessageIsOrContains($message);
 
         \Dotclear\Helper\File\Files::uploadStatus($this->uploadedFile($error));
     }
@@ -715,14 +715,14 @@ class FilesTest extends TestCase
         \Dotclear\Helper\File\Files::deltree(implode(DIRECTORY_SEPARATOR, [$dir, 'testGetDirList']));
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage(sprintf('%s is not a directory.', $dir . DIRECTORY_SEPARATOR . 'void'));
+        $this->expectExceptionMessageIsOrContains(sprintf('%s is not a directory.', $dir . DIRECTORY_SEPARATOR . 'void'));
 
         \Dotclear\Helper\File\Files::getDirList($dir . DIRECTORY_SEPARATOR . 'void', $arr);
     }
 
     public function testGetDirListExcludesRepositoryFolders(): void
     {
-        $dir = $this->getTempDir();
+        $dir              = $this->getTempDir();
         $repositoryFolder = $dir . DIRECTORY_SEPARATOR . '.git';
         mkdir($repositoryFolder);
         touch($repositoryFolder . DIRECTORY_SEPARATOR . 'ignored.txt');

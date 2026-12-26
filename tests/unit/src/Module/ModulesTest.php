@@ -518,22 +518,31 @@ class ModulesTest extends TestCase
         $this->assertSame(['enabled' => $modules->getDefine('enabled')->dump()], $modules->getDefines(['id' => 'enabled'], true));
         $this->assertTrue($modules->moduleExists('enabled'));
         $this->assertSame('2.0', $modules->moduleInfo('enabled', 'version'));
+        // @phpstan-ignore method.deprecated
         $this->assertSame($root, $modules->moduleRoot('enabled'));
+        // @phpstan-ignore method.deprecated
         $this->assertSame('enabled', $modules->getModules('enabled')['id']);
+        // @phpstan-ignore method.deprecated
         $this->assertSame(['enabled', 'soft', 'hard'], array_keys($modules->getAnyModules()));
+        // @phpstan-ignore method.deprecated
         $this->assertSame('hard', $modules->getAnyModules('hard')['id']);
+        // @phpstan-ignore method.deprecated
         $this->assertSame(['soft', 'hard'], array_keys($modules->getDisabledModules()));
+        // @phpstan-ignore method.deprecated
         $this->assertSame(['hard'], array_keys($modules->getHardDisabledModules()));
+        // @phpstan-ignore method.deprecated
         $this->assertSame(['soft'], array_keys($modules->getSoftDisabledModules()));
         $this->assertSame(['soft', 'hard'], array_map(
             static fn (ModuleDefine $define): string => $define->getId(),
             $modules->getDefines(['state' => '!' . ModuleDefine::STATE_ENABLED])
         ));
         $modules->safeMode(true);
+        // @phpstan-ignore method.deprecated
         $this->assertSame(['soft'], array_keys($modules->getModules()));
         $modules->loadModuleL10N('enabled', null, 'main');
         $modules->loadModuleL10Nresources('enabled', 'fr');
         $modules->safeMode(false);
+        // @phpstan-ignore method.deprecated
         $modules->loadNsFiles('upgrade');
         $modules->loadNsFile('enabled', 'unknown');
         $this->assertSame('', $modules->loadNsClass('unknown', 'Admin'));

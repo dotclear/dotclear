@@ -96,30 +96,30 @@ class Media extends MediaManager implements MediaInterface
     /**
      * Thumbnail file pattern
      *
-     * @deprecated since 2.28, use self::getThumbnailFilePattern()
+     * @since 2.41, protected, use Media::getThumbnailFilePattern()
      */
-    public string $thumb_tp;
+    protected string $thumb_tp;
 
     /**
      * Thumbnail file pattern (PNG with alpha layer)
      *
-     * @deprecated since 2.28, use self::getThumbnailFilePattern('alpha')
+     * @since 2.41, protected, use Media::getThumbnailFilePattern('alpha')
      */
-    public string $thumb_tp_alpha;
+    protected string $thumb_tp_alpha;
 
     /**
      * Thumbnail file pattern (WebP)
      *
-     * @deprecated since 2.28, use self::getThumbnailFilePattern('wepb')
+     * @since 2.41, protected, use Media::getThumbnailFilePattern('wepb')
      */
-    public string $thumb_tp_webp;
+    protected string $thumb_tp_webp;
 
     /**
      * Thumbnail file pattern (Avif)
      *
-     * @deprecated since 2.28, use self::getThumbnailFilePattern('avif')
+     * @since 2.41, protected, use Media::getThumbnailFilePattern('avif')
      */
-    public string $thumb_tp_avif;
+    protected string $thumb_tp_avif;
 
     /**
      * Get available thumb sizes.
@@ -130,7 +130,7 @@ class Media extends MediaManager implements MediaInterface
      * - t: thumbnail image
      * - sq: square image
      *
-     * @deprecated since 2.28, use self::getThumbnailCombo()
+     * @since 2.41, protected, use Media::getThumbnailCombo()
      *
      * @var array<string, array{0:int, 1:string, 2:string, 3?:string}>  $thumb_sizes
      *
@@ -139,7 +139,7 @@ class Media extends MediaManager implements MediaInterface
      * 2: translated label
      * 3: english label
      */
-    public array $thumb_sizes = [
+    protected array $thumb_sizes = [
         'm'  => [448, 'ratio', 'medium'],
         's'  => [240, 'ratio', 'small'],
         't'  => [100, 'ratio', 'thumbnail'],

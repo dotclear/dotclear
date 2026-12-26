@@ -83,8 +83,8 @@ class DropStatementTest extends TestCase
         $sql = new \Dotclear\Database\Statement\DropStatement($con, $syntax);
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Undefined array key 0');
-        $this->expectExceptionMessage('SQL DROP TABLE requires a FROM source');
+        $this->expectExceptionMessageIsOrContains('Undefined array key 0');
+        $this->expectExceptionMessageIsOrContains('SQL DROP TABLE requires a FROM source');
 
         $sql->statement();
     }

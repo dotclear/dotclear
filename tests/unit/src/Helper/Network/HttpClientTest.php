@@ -117,11 +117,11 @@ namespace Dotclear\Tests\Helper\Network {
 
         protected function setUp(): void
         {
-            self::$no_ssl          = false;
+            self::$no_ssl           = false;
             self::$simulate_timeout = false;
-            self::$mock_enabled    = true;
-            self::$responses       = [];
-            self::$connections     = [];
+            self::$mock_enabled     = true;
+            self::$responses        = [];
+            self::$connections      = [];
         }
 
         /**
@@ -305,7 +305,7 @@ namespace Dotclear\Tests\Helper\Network {
             self::$simulate_timeout = true;
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Socket timeout');
+            $this->expectExceptionMessageIsOrContains('Socket timeout');
 
             (new \Dotclear\Helper\Network\HttpClient('example.com'))->get('/');
         }
@@ -591,7 +591,7 @@ namespace Dotclear\Tests\Helper\Network {
             $client->setHostResolver(fn (string $host): array => []);
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Unable to resolve host: example.net');
+            $this->expectExceptionMessageIsOrContains('Unable to resolve host: example.net');
 
             $client->get('/');
         }
@@ -645,7 +645,7 @@ namespace Dotclear\Tests\Helper\Network {
             $client->setRedirectValidator(Trackback::checkPublicURL(...));
 
             $this->expectException(BadRequestException::class);
-            $this->expectExceptionMessage('Source URL must target a public host.');
+            $this->expectExceptionMessageIsOrContains('Source URL must target a public host.');
 
             $client->get('/');
         }
@@ -686,7 +686,7 @@ namespace Dotclear\Tests\Helper\Network {
 
             $client->get('/');
 
-            $this->expectExceptionMessage('Number of redirects exceeded maximum (1)');
+            $this->expectExceptionMessageIsOrContains('Number of redirects exceeded maximum (1)');
         }
 
         public function testInvalidStatusLine(): void
@@ -695,7 +695,7 @@ namespace Dotclear\Tests\Helper\Network {
             $client = new \Dotclear\Helper\Network\HttpClient('example.com', 80);
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('Status code line invalid: not an HTTP status');
+            $this->expectExceptionMessageIsOrContains('Status code line invalid: not an HTTP status');
             $client->get('/');
         }
 
@@ -705,6 +705,7 @@ namespace Dotclear\Tests\Helper\Network {
             $client->setDebug(true);
 
             ob_start();
+
             try {
                 $this->assertTrue($client->get('/'));
                 $this->assertStringContainsString('HttpClient Debug:', (string) ob_get_contents());
@@ -716,11 +717,11 @@ namespace Dotclear\Tests\Helper\Network {
         #[RunInSeparateProcess]
         public function testSSLDisabled(): void
         {
-            $client = new \Dotclear\Helper\Network\HttpClient('example.com', 80);
+            $client       = new \Dotclear\Helper\Network\HttpClient('example.com', 80);
             self::$no_ssl = true;
 
             $this->expectException(Exception::class);
-            $this->expectExceptionMessage('SSL support is not available');
+            $this->expectExceptionMessageIsOrContains('SSL support is not available');
             $client->useSSL(true);
         }
     }

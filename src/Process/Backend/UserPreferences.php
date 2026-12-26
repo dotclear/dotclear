@@ -300,6 +300,7 @@ class UserPreferences
             }
         }
 
+        // @phpstan-ignore method.deprecated
         $user_options = App::auth()->getOptions();
 
         $available_formats = ['' => ''];
@@ -1656,12 +1657,14 @@ class UserPreferences
                 $icon = $fav->menuIcon() instanceof Icon ? $fav->menuIcon()->getComponent()->render() : '';
                 if ($icon === '') {
                     // Fallback to legacy icon
+                    // @phpstan-ignore method.deprecated, method.deprecated
                     $icon = $fav->smallIcon() !== null ? App::backend()->helper()->adminIcon($fav->smallIcon()) : $id;
                 }
 
                 $zoom = $fav->dashboardIcon() instanceof Icon ? $fav->dashboardIcon()->getComponent('')->render() : '';
                 if ($zoom === '') {
                     // Fallback to legacy icon
+                    // @phpstan-ignore method.deprecated, method.deprecated
                     $zoom = $fav->largeIcon() !== null ? App::backend()->helper()->adminIcon($fav->largeIcon(), false) : '';
                 }
 
@@ -1738,6 +1741,7 @@ class UserPreferences
             ));
         } else {
             // Will throw a deprecated notice on PHP 8.6 because of using strcoll
+            // @phpstan-ignore function.deprecated
             uasort($avail_fav, fn ($a, $b): int => strcoll(
                 mb_strtolower((string) $a->title()),
                 mb_strtolower((string) $b->title())
@@ -1757,12 +1761,14 @@ class UserPreferences
             $icon = $fav->menuIcon() !== null ? $fav->menuIcon()->getComponent()->render() : '';
             if ($icon === '') {
                 // Fallback to legacy icon
+                // @phpstan-ignore method.deprecated
                 $icon = App::backend()->helper()->adminIcon($fav->smallIcon());
             }
 
             $zoom = $fav->dashboardIcon() !== null ? $fav->dashboardIcon()->getComponent('')->render() : '';
             if ($zoom === '') {
                 // Fallback to legacy icon
+                // @phpstan-ignore method.deprecated
                 $zoom = App::backend()->helper()->adminIcon($fav->largeIcon(), false);
             }
 

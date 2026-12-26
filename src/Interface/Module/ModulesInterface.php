@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 /**
@@ -48,7 +49,7 @@ interface ModulesInterface
     /**
      * Name of module old style initialization file.
      *
-     * @deprecated  since 2.28, use My and a namespaced class to declare module for constants instead
+     * @since 2.28, use My and a namespaced class to declare module for constants instead
      *
      * @var     string  MODULE_FILE_INIT
      */

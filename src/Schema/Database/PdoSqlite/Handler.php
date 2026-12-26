@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Schema\Database\PdoSqlite;
@@ -61,9 +62,11 @@ class Handler extends AbstractPdoHandler
     {
         $this->db_exec($handle, 'PRAGMA short_column_names = 1');
         $this->db_exec($handle, 'PRAGMA encoding = "UTF-8"');
+        // @phpstan-ignore method.deprecated
         $handle->sqliteCreateFunction('now', $this->now(...), 0);
         if (class_exists('Collator')) {
             $this->utf8_unicode_ci = new Collator('root');
+            // @phpstan-ignore method.deprecated
             if (!$handle->sqliteCreateCollation('utf8_unicode_ci', $this->utf8_unicode_ci->compare(...))) {
                 $this->utf8_unicode_ci = null;
             }

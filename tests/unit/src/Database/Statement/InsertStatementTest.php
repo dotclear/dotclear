@@ -111,8 +111,8 @@ class InsertStatementTest extends TestCase
         $sql = new \Dotclear\Database\Statement\InsertStatement($con, $syntax);
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Undefined array key 0');
-        $this->expectExceptionMessage('SQL INSERT requires an INTO source');
+        $this->expectExceptionMessageIsOrContains('Undefined array key 0');
+        $this->expectExceptionMessageIsOrContains('SQL INSERT requires an INTO source');
 
         $sql->statement();
     }

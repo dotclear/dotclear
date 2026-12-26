@@ -77,11 +77,11 @@ class ModulesList
     /**
      * List of modules distributed with Dotclear
      *
-     * @deprecated  since 2.26, use Modules::getDefine($id)->distributed instead
+     * @since 2.41, protected, use Modules::getDefine($id)->distributed instead
      *
      * @var        string[]    $distributed_modules
      */
-    public static array $distributed_modules = [];
+    protected static array $distributed_modules = [];
 
     /**
      * Current list ID

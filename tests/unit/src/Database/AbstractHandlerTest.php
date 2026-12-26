@@ -262,7 +262,9 @@ class AbstractHandlerTest extends TestCase
         $this->assertSame('left || right', $con->concat('left', 'right'));
         $this->assertSame("a\\'b", $con->escapeStr("a'b"));
         $this->assertSame('"a"b"', $con->escapeSystem('a"b'));
+        // @phpstan-ignore method.deprecated
         $this->assertSame("a\\'b", $con->escape("a'b"));
+        // @phpstan-ignore method.deprecated
         $this->assertSame(['first' => "a\\'b", 'second' => ''], $con->escape(['first' => "a'b", 'second' => new \stdClass()]));
         $this->assertSame('NULL', $con->formatValue(null));
         $this->assertSame('', $con->formatValue(new \stdClass()));

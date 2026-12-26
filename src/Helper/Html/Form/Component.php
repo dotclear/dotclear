@@ -36,7 +36,7 @@ abstract class Component
      *
      * @var ?Iterable<array-key, Component> $items
      *
-     * @deprecated since 2.41 its protected now so use $this->hasItems(), $this->getItems()
+     * @since since 2.41 its protected now so use $this->hasItems(), $this->getItems()
      */
     protected ?Iterable $items = null;
 

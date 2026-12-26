@@ -52,7 +52,7 @@ class IntrospectionServerTest extends TestCase
         $this->assertSame('value', $server->invoke('sample.string', 'value'));
 
         $this->expectException(XmlRpcException::class);
-        $this->expectExceptionMessage('Server error. Wrong number of method parameters');
+        $this->expectExceptionMessageIsOrContains('Server error. Wrong number of method parameters');
         $server->invoke('sample.string', ['one', 'two']);
     }
 
@@ -69,7 +69,7 @@ class IntrospectionServerTest extends TestCase
         }
 
         $this->expectException(XmlRpcException::class);
-        $this->expectExceptionMessage('Server error. Requested method "missing" not specified.');
+        $this->expectExceptionMessageIsOrContains('Server error. Requested method "missing" not specified.');
         $server->invoke('missing', []);
     }
 
@@ -99,7 +99,7 @@ class IntrospectionServerTest extends TestCase
         $server = new IntrospectionServerTester();
 
         $this->expectException(XmlRpcException::class);
-        $this->expectExceptionMessage('Server error. Requested method "missing" not specified.');
+        $this->expectExceptionMessageIsOrContains('Server error. Requested method "missing" not specified.');
         $server->signature('missing');
     }
 }

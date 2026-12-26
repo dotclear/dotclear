@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Process\Backend;
@@ -48,8 +49,6 @@ class Plugins
         App::backend()->list = App::backend()->modulesList();
 
         App::backend()->modulesList()::$allow_multi_install = App::config()->allowMultiModules();
-        // deprecated since 2.26
-        App::backend()->modulesList()::$distributed_modules = explode(',', App::config()->distributedPlugins());
 
         $disabled = App::plugins()->disableDepModules();
         if ($disabled !== []) {
@@ -63,7 +62,7 @@ class Plugins
                                 array_map(fn (string $item): Li => (new Li())->text($item), $disabled)
                             ),
                     ])
-                ->render(),
+                    ->render(),
                 ['divtag' => true, 'with_ts' => false]
             );
 
@@ -110,12 +109,12 @@ class Plugins
                 empty($_GET['nocache']) && empty($_GET['showupdate']) ?
                 App::backend()->page()->jsJson('module_update_url', App::backend()->url()->get('admin.plugins', ['showupdate' => 1]) . '#update') : ''
             ) .
-            App::backend()->page()->jsLoad('js/_plugins.js') .
-            App::backend()->page()->jsWebAuthnVerify('your_pwd') .
-            App::backend()->page()->jsPageTabs() .
+                App::backend()->page()->jsLoad('js/_plugins.js') .
+                App::backend()->page()->jsWebAuthnVerify('your_pwd') .
+                App::backend()->page()->jsPageTabs() .
 
-            # --BEHAVIOR-- pluginsToolsHeaders -- bool
-            App::behavior()->callBehavior('pluginsToolsHeadersV2', false),
+                # --BEHAVIOR-- pluginsToolsHeaders -- bool
+                App::behavior()->callBehavior('pluginsToolsHeadersV2', false),
             App::backend()->page()->breadcrumb(
                 [
                     __('System')             => '',
@@ -142,7 +141,7 @@ class Plugins
                                 array_map(fn (string $item): Li => (new Li())->text($item), $success)
                             ),
                     ])
-                ->render(),
+                    ->render(),
                 false,
                 true
             );
@@ -165,7 +164,7 @@ class Plugins
                                 array_map(fn (string $item): Li => (new Li())->text($item), $failure)
                             ),
                     ])
-                ->render(),
+                    ->render(),
                 false,
                 true
             );
@@ -188,7 +187,7 @@ class Plugins
                     (new Text(
                         'h3',
                         (App::auth()->isSuperAdmin() ? __('Activated plugins') : __('Installed plugins')) .
-                        (App::backend()->modulesList()->modules->safeMode() ? ' ' . __('(in normal mode)') : '')
+                            (App::backend()->modulesList()->modules->safeMode() ? ' ' . __('(in normal mode)') : '')
                     )),
                     (new Note())
                         ->class('more-info')
@@ -296,13 +295,13 @@ class Plugins
                         ->method('get')
                         ->fields([
                             (new Para())
-                            ->items([
-                                (new Hidden('nocache', '1')),
-                                (new Hidden(['process'], 'Plugins')),
-                                (new Submit('force-checking-update', __('Force checking update of plugins'))),
-                            ]),
+                                ->items([
+                                    (new Hidden('nocache', '1')),
+                                    (new Hidden(['process'], 'Plugins')),
+                                    (new Submit('force-checking-update', __('Force checking update of plugins'))),
+                                ]),
                         ]),
-                    ... $parts,
+                    ...$parts,
                 ]);
         }
 
@@ -360,14 +359,14 @@ class Plugins
 
         echo (new Set())
             ->items($multi_parts)
-        ->render();
+            ->render();
 
         # -- Notice for super admin --
         if (App::auth()->isSuperAdmin() && !App::backend()->modulesList()->isWritablePath()) {
             echo (new Note())
                 ->class('warning')
                 ->text(__('Some functions are disabled, please give write access to your plugins directory to enable them.'))
-            ->render();
+                ->render();
         }
 
         App::backend()->page()->helpBlock('core_plugins');

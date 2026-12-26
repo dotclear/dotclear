@@ -50,8 +50,10 @@ class ClearbricksTest extends TestCase
     {
         $this->assertFalse(defined('CLEARBRICKS_VERSION'));
 
+        // @phpstan-ignore staticMethod.deprecated
         $lib = Clearbricks::lib();
 
+        // @phpstan-ignore staticMethod.deprecated
         $this->assertSame($lib, Clearbricks::lib());
         $this->assertSame('2.0', constant('CLEARBRICKS_VERSION'));
     }
@@ -68,16 +70,18 @@ class ClearbricksTest extends TestCase
         $this->assertSame(realpath($legacy), realpath($lib->stack['formSelectOption']));
 
         // lib() returns the instance created with new
+        // @phpstan-ignore staticMethod.deprecated
         $this->assertSame($lib, Clearbricks::lib());
     }
 
     #[RunInSeparateProcess]
     public function testConstructorTwice(): void
     {
+        // @phpstan-ignore staticMethod.deprecated
         Clearbricks::lib();
 
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Library can not be loaded twice.');
+        $this->expectExceptionMessageIsOrContains('Library can not be loaded twice.');
         $this->expectExceptionCode(500);
 
         new Clearbricks();
@@ -90,8 +94,10 @@ class ClearbricksTest extends TestCase
 
         $this->assertFalse(class_exists($class, false));
 
+        // @phpstan-ignore method.deprecated, staticMethod.deprecated
         Clearbricks::lib()->autoload([$class => $file]);
 
+        // @phpstan-ignore staticMethod.deprecated
         $this->assertSame($file, Clearbricks::lib()->stack[$class]);
         $this->assertFalse(class_exists($class, false));
 
@@ -109,7 +115,9 @@ class ClearbricksTest extends TestCase
         [$first, $first_file]   = $this->createClassFile();
         [$second, $second_file] = $this->createClassFile();
 
+        // @phpstan-ignore staticMethod.deprecated
         $lib = Clearbricks::lib();
+        // @phpstan-ignore method.deprecated
         $lib->add([
             $first  => $first_file,
             $second => $second_file,
@@ -127,8 +135,11 @@ class ClearbricksTest extends TestCase
     {
         [$class, $file] = $this->createClassFile();
 
+        // @phpstan-ignore staticMethod.deprecated
         $lib = Clearbricks::lib();
+        // @phpstan-ignore method.deprecated
         $lib->add([$class => $this->root . DIRECTORY_SEPARATOR . 'other.php']);
+        // @phpstan-ignore method.deprecated
         $lib->add([$class => $file]);
 
         // Last given file wins
@@ -141,7 +152,9 @@ class ClearbricksTest extends TestCase
     {
         [$class, $file] = $this->createClassFile();
 
+        // @phpstan-ignore staticMethod.deprecated
         $lib = Clearbricks::lib();
+        // @phpstan-ignore method.deprecated
         $lib->add([$class => $file]);
 
         // Direct call, without autoloader
@@ -158,6 +171,7 @@ class ClearbricksTest extends TestCase
     #[RunInSeparateProcess]
     public function testLoadClassUnknown(): void
     {
+        // @phpstan-ignore staticMethod.deprecated
         $lib    = Clearbricks::lib();
         $before = get_declared_classes();
 
@@ -172,7 +186,9 @@ class ClearbricksTest extends TestCase
     {
         $class = 'ClearbricksUnitTestMissing' . bin2hex(random_bytes(6));
 
+        // @phpstan-ignore staticMethod.deprecated
         $lib = Clearbricks::lib();
+        // @phpstan-ignore method.deprecated
         $lib->add([$class => $this->root . DIRECTORY_SEPARATOR . 'missing.php']);
 
         // Missing file is silently ignored (no warning, no error)
@@ -187,7 +203,9 @@ class ClearbricksTest extends TestCase
         $class = 'ClearbricksUnitTestDirectory' . bin2hex(random_bytes(6));
         mkdir($this->root . DIRECTORY_SEPARATOR . $class . '.php');
 
+        // @phpstan-ignore staticMethod.deprecated
         $lib = Clearbricks::lib();
+        // @phpstan-ignore method.deprecated
         $lib->add([$class => $this->root . DIRECTORY_SEPARATOR . $class . '.php']);
 
         // Only regular files are loaded
