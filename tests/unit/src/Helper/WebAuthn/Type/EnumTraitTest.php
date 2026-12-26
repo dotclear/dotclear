@@ -74,7 +74,7 @@ class EnumTraitTest extends TestCase
         $files = glob(dirname(__DIR__, 6) . '/src/Helper/WebAuthn/Type/*Enum.php');
 
         $this->assertIsArray($files);
-        $this->assertNotEmpty($files);
+        $this->assertNotCount(0, $files);
 
         foreach ($files as $file) {
             $enum = 'Dotclear\\Helper\\WebAuthn\\Type\\' . basename($file, '.php');

@@ -171,55 +171,55 @@ namespace Dotclear\Tests\Helper\Network\Mail {
         {
             $header = \Dotclear\Helper\Network\Mail\Mail::B64Header('dotclear');
 
-            $this->assertEquals(
+            $this->assertSame(
                 'dotclear',
                 $header
             );
 
             $header = \Dotclear\Helper\Network\Mail\Mail::B64Header('dotclear=');
 
-            $this->assertEquals(
+            $this->assertSame(
                 '=?UTF-8?B?ZG90Y2xlYXI9?=',
                 $header
             );
 
             $header = \Dotclear\Helper\Network\Mail\Mail::B64Header('génial');
 
-            $this->assertEquals(
+            $this->assertSame(
                 '=?UTF-8?B?Z8OpbmlhbA==?=',
                 $header
             );
 
             $header = \Dotclear\Helper\Network\Mail\Mail::B64Header('génial=');
 
-            $this->assertEquals(
+            $this->assertSame(
                 '=?UTF-8?B?Z8OpbmlhbD0=?=',
                 $header
             );
 
             $header = \Dotclear\Helper\Network\Mail\Mail::B64Header('des œufs', 'UTF-8');
 
-            $this->assertEquals(
+            $this->assertSame(
                 '=?UTF-8?B?ZGVzIMWTdWZz?=',
                 $header
             );
 
             $header = \Dotclear\Helper\Network\Mail\Mail::B64Header('des œufs', 'UTF-8');
 
-            $this->assertEquals(
+            $this->assertSame(
                 '=?UTF-8?B?ZGVzIMWTdWZz?=',
                 $header
             );
             $header = \Dotclear\Helper\Network\Mail\Mail::B64Header('des œufs', 'iso-8859-1');
 
-            $this->assertEquals(
+            $this->assertSame(
                 '=?iso-8859-1?B?ZGVzIMWTdWZz?=',
                 $header
             );
 
             $header = \Dotclear\Helper\Network\Mail\Mail::B64Header('des œufs', 'iso-8859-1');
 
-            $this->assertEquals(
+            $this->assertSame(
                 '=?iso-8859-1?B?ZGVzIMWTdWZz?=',
                 $header
             );

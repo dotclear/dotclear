@@ -13,7 +13,7 @@ class SpanTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Span('TEXT');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '<span>TEXT</span>',
             $rendered
         );
@@ -23,7 +23,7 @@ class SpanTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Span();
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );
@@ -40,7 +40,7 @@ class SpanTest extends TestCase
             ]);
         $rendered = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '<span><a href="#">FIRST</a> - <a href="#">SECOND</a></span>',
             $rendered
         );

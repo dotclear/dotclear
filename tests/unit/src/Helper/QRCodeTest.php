@@ -35,10 +35,10 @@ class QRCodeTest extends TestCase
 
     public function testMagicSetterAcceptsDeclaredScalarTypes(): void
     {
-        $qr = new QRCode();
+        $qr      = new QRCode();
         $options = [
-            'w' => 10, 'h' => 11, 'sf' => 2, 'sx' => 3, 'sy' => 4,
-            'p' => 1, 'pv' => 2, 'ph' => 3, 'pt' => 4, 'pl' => 5,
+            'w'  => 10, 'h' => 11, 'sf' => 2, 'sx' => 3, 'sy' => 4,
+            'p'  => 1, 'pv' => 2, 'ph' => 3, 'pt' => 4, 'pl' => 5,
             'pr' => 6, 'pb' => 7, 'bc' => '#FFFFFF', 'dc' => '#CCCCCC',
             'md' => 0.5, 'wq' => 1, 'wm' => 2, 's' => 'qrm',
         ];
@@ -121,7 +121,7 @@ class QRCodeTest extends TestCase
         );
 
         $largerCode = $qr->invokeProtectedArray('dispatch_encode', str_repeat('A', 30), ['s' => 'qrl']);
-        $sizes = $largerCode['s'];
+        $sizes      = $largerCode['s'];
         $this->assertIsArray($sizes);
         $this->assertGreaterThan(21, $sizes[0]);
     }
@@ -144,18 +144,18 @@ class QRCodeTest extends TestCase
         $qr = new TestableQRCode();
 
         foreach ([0, 1, 2] as $group) {
-            $this->assertNotEmpty($qr->invokeProtectedArray('qr_encode_numeric', '1234567', $group));
-            $this->assertNotEmpty($qr->invokeProtectedArray('qr_encode_alphanumeric', 'AB12', $group));
-            $this->assertNotEmpty($qr->invokeProtectedArray('qr_encode_binary', 'a', $group));
-            $this->assertNotEmpty($qr->invokeProtectedArray('qr_encode_kanji', "\x81\x40", $group));
+            $this->assertNotCount(0, $qr->invokeProtectedArray('qr_encode_numeric', '1234567', $group));
+            $this->assertNotCount(0, $qr->invokeProtectedArray('qr_encode_alphanumeric', 'AB12', $group));
+            $this->assertNotCount(0, $qr->invokeProtectedArray('qr_encode_binary', 'a', $group));
+            $this->assertNotCount(0, $qr->invokeProtectedArray('qr_encode_kanji', "\x81\x40", $group));
         }
 
-        $this->assertNotEmpty($qr->invokeProtectedArray('qr_encode_numeric', '12', 0));
-        $this->assertNotEmpty($qr->invokeProtectedArray('qr_encode_numeric', '1', 0));
-        $this->assertNotEmpty($qr->invokeProtectedArray('qr_encode_alphanumeric', 'A', 0));
-        $this->assertNotEmpty($qr->invokeProtectedArray('qr_encode_kanji', "\xE0\x40", 0));
-        $this->assertNotEmpty($qr->invokeProtectedArray('qr_encode_kanji', "\xEB\x40", 0));
-        $this->assertNotEmpty($qr->invokeProtectedArray('qr_encode_kanji', "\x00\x00", 0));
+        $this->assertNotCount(0, $qr->invokeProtectedArray('qr_encode_numeric', '12', 0));
+        $this->assertNotCount(0, $qr->invokeProtectedArray('qr_encode_numeric', '1', 0));
+        $this->assertNotCount(0, $qr->invokeProtectedArray('qr_encode_alphanumeric', 'A', 0));
+        $this->assertNotCount(0, $qr->invokeProtectedArray('qr_encode_kanji', "\xE0\x40", 0));
+        $this->assertNotCount(0, $qr->invokeProtectedArray('qr_encode_kanji', "\xEB\x40", 0));
+        $this->assertNotCount(0, $qr->invokeProtectedArray('qr_encode_kanji', "\x00\x00", 0));
     }
 
     public function testFullEncodingAcrossModesAndCorrectionLevels(): void
@@ -167,7 +167,9 @@ class QRCodeTest extends TestCase
                 $encoded = $qr->invokeProtectedArray('qr_encode_data', $data, $level);
                 $this->assertContains($encoded[0], [0, 1, 2, 3]);
                 $this->assertGreaterThanOrEqual(1, $encoded[1]);
+                // @phpstan-ignore phpunit.assertEmpty
                 $this->assertNotEmpty($encoded[2]);
+                // @phpstan-ignore phpunit.assertEmpty
                 $this->assertNotEmpty($encoded[3]);
             }
         }
@@ -177,7 +179,7 @@ class QRCodeTest extends TestCase
     {
         $qr = new TestableQRCode();
 
-        $defaults = $qr->invokeProtectedArray('encode_and_calculate_size', 'data', []);
+        $defaults   = $qr->invokeProtectedArray('encode_and_calculate_size', 'data', []);
         $dimensions = $defaults[1];
         $this->assertIsArray($dimensions);
         $this->assertSame(1, $dimensions[0]);
@@ -187,7 +189,7 @@ class QRCodeTest extends TestCase
 
         $custom = $qr->invokeProtectedArray('encode_and_calculate_size', 'data', [
             'wq' => 2, 'wm' => 3, 'sf' => 2, 'sx' => 4, 'sy' => 5,
-            'p' => 1, 'pv' => 2, 'ph' => 3, 'pt' => 4, 'pl' => 5,
+            'p'  => 1, 'pv' => 2, 'ph' => 3, 'pt' => 4, 'pl' => 5,
             'pr' => 6, 'pb' => 7, 'w' => 80, 'h' => 90,
         ]);
 
@@ -200,7 +202,7 @@ class QRCodeTest extends TestCase
 
     public function testMatrixCreationAndFinalization(): void
     {
-        $qr = new TestableQRCode();
+        $qr   = new TestableQRCode();
         $data = array_fill(0, 10000, 1);
 
         foreach ([1, 2, 7] as $version) {
@@ -218,7 +220,7 @@ class QRCodeTest extends TestCase
             $this->assertLessThanOrEqual(7, $mask);
             $this->assertCount($size, $masked);
 
-            $final = $qr->invokeProtectedArray('qr_finalize_matrix', $masked, $size, 0, $mask, $version);
+            $final     = $qr->invokeProtectedArray('qr_finalize_matrix', $masked, $size, 0, $mask, $version);
             $formatRow = $final[8];
             $this->assertIsArray($formatRow);
             $this->assertContains($formatRow[0], [0, 1]);
@@ -246,7 +248,7 @@ class QRCodeTest extends TestCase
 
     public function testPenaltyScoringPatterns(): void
     {
-        $qr = new TestableQRCode();
+        $qr     = new TestableQRCode();
         $matrix = array_fill(0, 11, array_fill(0, 11, 4));
 
         $this->assertGreaterThan(0, $qr->invokeProtectedInt('qr_penalty_1', $matrix, 11));
@@ -268,7 +270,7 @@ class QRCodeTest extends TestCase
 
     public function testPngRenderingAndConvenienceMethods(): void
     {
-        $qr = new QRCode('render me', ['w' => 80, 'h' => 50, 'bc' => '#FFFFFF', 'fc' => '#123456', 'md' => 0.5]);
+        $qr    = new QRCode('render me', ['w' => 80, 'h' => 50, 'bc' => '#FFFFFF', 'fc' => '#123456', 'md' => 0.5]);
         $image = $qr->render_image();
 
         $this->assertInstanceOf(\GdImage::class, $image);

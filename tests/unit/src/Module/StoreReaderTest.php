@@ -182,7 +182,7 @@ class StoreReaderTest extends TestCase
         $this->assertInstanceOf(StoreParser::class, $cached);
         $this->assertSame('cached', $cached->getDefines()[0]->getId());
         $this->assertSame(StoreReader::READ_FROM_CACHE, StoreReader::readCode());
-        $this->assertNotEmpty(array_filter($reader->requestHeaders(), static fn (string $header): bool => str_starts_with($header, 'If-Modified-Since:')));
+        $this->assertNotCount(0, array_filter($reader->requestHeaders(), static fn (string $header): bool => str_starts_with($header, 'If-Modified-Since:')));
 
         touch($cachedFile, 1);
         $reader = new FixtureStoreReader(false, false);
@@ -235,7 +235,7 @@ class StoreReaderTest extends TestCase
         $reader->fetchSucceeds = false;
         $this->assertFalse($reader->parse($url));
         $this->assertSame(1, $reader->fetchCount);
-        $this->assertNotEmpty(array_filter($reader->logs, static fn (string $message): bool => str_contains($message, 'grace period expired')));
+        $this->assertNotCount(0, array_filter($reader->logs, static fn (string $message): bool => str_contains($message, 'grace period expired')));
 
         $reader = new FixtureStoreReader(true, false);
         $reader->seedHost($host, 5, time());
@@ -249,7 +249,7 @@ class StoreReaderTest extends TestCase
         $reader = new FixtureNetworkStoreReader(false, false);
 
         $this->assertFalse($reader->parse('not a valid repository URL'));
-        $this->assertNotEmpty(array_filter(
+        $this->assertNotCount(0, array_filter(
             $reader->logs,
             static fn (string $message): bool => str_contains($message, 'Malformed repository XML feed URL')
         ));

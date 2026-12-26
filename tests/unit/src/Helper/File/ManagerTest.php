@@ -188,11 +188,11 @@ namespace Dotclear\Tests\Helper\File {
         {
             $manager = new \Dotclear\Helper\File\Manager($this->root, $this->url);
 
-            $this->assertEquals(
+            $this->assertSame(
                 $this->root,
                 $manager->getRoot()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 $this->url,
                 $manager->getRootUrl()
             );
@@ -216,11 +216,11 @@ namespace Dotclear\Tests\Helper\File {
                 'files' => $manager->getFiles(),
             ];
 
-            $this->assertEquals(
+            $this->assertSame(
                 $this->root,
                 $manager->getRoot()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 $this->url,
                 $manager->getRootUrl()
             );
@@ -256,7 +256,7 @@ namespace Dotclear\Tests\Helper\File {
 
             $manager->chdir('unknown');
 
-            $this->assertEquals(
+            $this->assertSame(
                 $this->root,
                 $manager->getPwd()
             );
@@ -273,7 +273,7 @@ namespace Dotclear\Tests\Helper\File {
 
             $manager->chdir('sub');
 
-            $this->assertEquals(
+            $this->assertSame(
                 $this->root,
                 $manager->getPwd()
             );
@@ -311,7 +311,7 @@ namespace Dotclear\Tests\Helper\File {
 
             $manager->chdir($this->root . DIRECTORY_SEPARATOR . 'private');
 
-            $this->assertEquals(
+            $this->assertSame(
                 $this->root,
                 $manager->getPwd()
             );
@@ -332,7 +332,7 @@ namespace Dotclear\Tests\Helper\File {
 
             $manager->getDir();
 
-            $this->assertEquals(
+            $this->assertSame(
                 $this->root,
                 $manager->getPwd()
             );
@@ -439,7 +439,7 @@ namespace Dotclear\Tests\Helper\File {
 
             $manager->getDir();
 
-            $this->assertEquals(
+            $this->assertSame(
                 $this->root,
                 $manager->getPwd()
             );

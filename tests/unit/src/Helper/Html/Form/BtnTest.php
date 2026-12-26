@@ -152,7 +152,7 @@ class BtnTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Btn('My Btn');
 
-        $this->assertEquals(
+        $this->assertSame(
             'button',
             $component->getDefaultElement()
         );
@@ -162,11 +162,11 @@ class BtnTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Btn('My Btn');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Btn::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Btn::class,
             $component->getType()
         );
@@ -176,7 +176,7 @@ class BtnTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Btn('My Btn');
 
-        $this->assertEquals(
+        $this->assertSame(
             'button',
             $component->getElement()
         );
@@ -186,7 +186,7 @@ class BtnTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Btn('myid', 'My Btn', 'span');
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );

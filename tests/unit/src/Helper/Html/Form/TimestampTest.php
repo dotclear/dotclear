@@ -72,7 +72,7 @@ class TimestampTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Timestamp('My timestamp');
 
-        $this->assertEquals(
+        $this->assertSame(
             'time',
             $component->getDefaultElement()
         );
@@ -82,11 +82,11 @@ class TimestampTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Timestamp('My timestamp');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Timestamp::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Timestamp::class,
             $component->getType()
         );
@@ -96,7 +96,7 @@ class TimestampTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Timestamp('My timestamp');
 
-        $this->assertEquals(
+        $this->assertSame(
             'time',
             $component->getElement()
         );
@@ -106,7 +106,7 @@ class TimestampTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Timestamp('My timestamp', 'span');
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );

@@ -109,7 +109,7 @@ class NavTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Nav();
 
-        $this->assertEquals(
+        $this->assertSame(
             'nav',
             $component->getDefaultElement()
         );
@@ -119,11 +119,11 @@ class NavTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Nav();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Nav::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Nav::class,
             $component->getType()
         );
@@ -133,7 +133,7 @@ class NavTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Nav();
 
-        $this->assertEquals(
+        $this->assertSame(
             'nav',
             $component->getElement()
         );
@@ -143,7 +143,7 @@ class NavTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Nav('my', 'div');
 
-        $this->assertEquals(
+        $this->assertSame(
             'div',
             $component->getElement()
         );

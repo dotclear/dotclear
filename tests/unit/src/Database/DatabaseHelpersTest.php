@@ -109,7 +109,7 @@ class DatabaseHelpersTest extends TestCase
             $con->execute('CREATE INDEX idx_sample_value ON sample (value)');
             $this->assertSame(1, $con->changes());
             $record = $con->select('SELECT id, value FROM sample');
-            $this->assertSame(1, $record->count());
+            $this->assertCount(1, $record);
             $this->assertSame('first', $record->field('value'));
             $this->assertSame(['id', 'value'], $record->columns());
             $this->assertSame([], $con->nullRecord()->rows());
@@ -132,7 +132,7 @@ class DatabaseHelpersTest extends TestCase
             $current = new \Dotclear\Database\Structure($con);
             $current->reverse();
             $this->assertTrue($current->tableExists('sample'));
-            $this->assertNotEmpty($current->table('sample')->getIndexes());
+            $this->assertNotCount(0, $current->table('sample')->getIndexes());
 
             $target      = new \Dotclear\Database\Structure($con);
             $targetTable = $target->table('sample');
@@ -237,7 +237,7 @@ class DatabaseHelpersTest extends TestCase
                 $con->db_query($handle, 'INVALID SQL');
                 $this->fail('Expected invalid SQL to throw');
             } catch (DatabaseException $exception) {
-                $this->assertNotEmpty($exception->getMessage());
+                $this->assertNotSame('', $exception->getMessage());
             }
 
             try {

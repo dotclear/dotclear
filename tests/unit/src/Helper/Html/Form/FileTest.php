@@ -59,7 +59,7 @@ class FileTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\File();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -70,7 +70,7 @@ class FileTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\File(null, 'value');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );

@@ -190,7 +190,7 @@ class StaticRecordTest extends TestCase
         $this->assertFalse(
             $record->exists('Country')
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -293,7 +293,7 @@ class StaticRecordTest extends TestCase
         $this->assertFalse(
             $record->exists('Country')
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -331,7 +331,7 @@ class StaticRecordTest extends TestCase
         $this->assertFalse(
             $record->exists('Country')
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );

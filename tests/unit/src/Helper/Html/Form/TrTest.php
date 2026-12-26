@@ -87,7 +87,7 @@ class TrTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Tr();
 
-        $this->assertEquals(
+        $this->assertSame(
             'tr',
             $component->getDefaultElement()
         );
@@ -97,11 +97,11 @@ class TrTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Tr();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Tr::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Tr::class,
             $component->getType()
         );
@@ -111,7 +111,7 @@ class TrTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Tr();
 
-        $this->assertEquals(
+        $this->assertSame(
             'tr',
             $component->getElement()
         );
@@ -121,7 +121,7 @@ class TrTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Tr('my', 'div');
 
-        $this->assertEquals(
+        $this->assertSame(
             'div',
             $component->getElement()
         );

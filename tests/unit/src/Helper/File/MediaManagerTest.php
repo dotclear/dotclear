@@ -27,18 +27,18 @@ class MediaManagerTest extends TestCase
         $manager = new \Dotclear\Helper\File\MediaManager($this->root, $this->url);
         $manager->addExclusion([$this->root . DIRECTORY_SEPARATOR . 'private']);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->root,
             $manager->getRoot()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $this->url,
             $manager->getRootUrl()
         );
 
         $manager->getDir();
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->root,
             $manager->getPwd()
         );

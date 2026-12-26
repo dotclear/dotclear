@@ -95,7 +95,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my', 'slot');
 
-        $this->assertEquals(
+        $this->assertSame(
             'div',
             $component->getDefaultElement()
         );
@@ -156,11 +156,11 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Div::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Div::class,
             $component->getType()
         );
@@ -171,11 +171,11 @@ class DivTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->setType(\Dotclear\Helper\Html\Form\Text::class);
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Text::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Text::class,
             $component->getType()
         );
@@ -185,7 +185,7 @@ class DivTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Div('my');
 
-        $this->assertEquals(
+        $this->assertSame(
             'div',
             $component->getElement()
         );
@@ -196,7 +196,7 @@ class DivTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Div('my');
         $component->setElement('slot');
 
-        $this->assertEquals(
+        $this->assertSame(
             'slot',
             $component->getElement()
         );
@@ -213,7 +213,7 @@ class DivTest extends TestCase
         $this->assertInstanceOf(Label::class, $attached);
         $rendered = $attached->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '<label>mylabel</label>',
             $rendered
         );

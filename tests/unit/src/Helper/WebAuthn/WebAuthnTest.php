@@ -92,7 +92,7 @@ class WebAuthnTest extends TestCase
         $container = new WebAuthnContainer();
 
         $this->assertSame(WebAuthnContainer::CONTAINER_ID, $container->getFactory()->id);
-        $this->assertNotEmpty($container->getDefaultServices());
+        $this->assertNotCount(0, $container->getDefaultServices());
         $this->assertSame($container->store(), $container->store());
         $this->assertInstanceOf(\Dotclear\Helper\WebAuthn\Attestation\Format\Tpm::class, $container->get(FormatTpmInterface::class));
 

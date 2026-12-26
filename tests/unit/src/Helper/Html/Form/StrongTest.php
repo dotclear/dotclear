@@ -13,7 +13,7 @@ class StrongTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Strong('TEXT');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '<strong>TEXT</strong>',
             $rendered
         );
@@ -23,7 +23,7 @@ class StrongTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Strong();
 
-        $this->assertEquals(
+        $this->assertSame(
             'strong',
             $component->getElement()
         );
@@ -40,7 +40,7 @@ class StrongTest extends TestCase
             ]);
         $rendered = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '<strong><a href="#">FIRST</a> - <a href="#">SECOND</a></strong>',
             $rendered
         );

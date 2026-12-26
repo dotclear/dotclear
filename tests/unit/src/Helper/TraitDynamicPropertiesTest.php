@@ -26,7 +26,7 @@ class TraitDynamicPropertiesTest extends TestCase
         );
 
         $tdp->myProperty = 42;
-        $this->assertEquals(
+        $this->assertSame(
             42,
             $tdp->myProperty
         );

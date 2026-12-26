@@ -109,7 +109,7 @@ class DatalistTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Datalist('My datalist');
 
-        $this->assertEquals(
+        $this->assertSame(
             'datalist',
             $component->getDefaultElement()
         );
@@ -119,11 +119,11 @@ class DatalistTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Datalist('My datalist');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Datalist::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Datalist::class,
             $component->getType()
         );
@@ -133,7 +133,7 @@ class DatalistTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Datalist('My datalist');
 
-        $this->assertEquals(
+        $this->assertSame(
             'datalist',
             $component->getElement()
         );
@@ -143,7 +143,7 @@ class DatalistTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Datalist('My datalist', 'span');
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );

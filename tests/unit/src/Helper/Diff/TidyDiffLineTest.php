@@ -12,7 +12,7 @@ class TidyDiffLineTest extends TestCase
     {
         $component = new \Dotclear\Helper\Diff\TidyDiffLine('context', [3, 4], 'content');
 
-        $this->assertEquals(
+        $this->assertSame(
             'context',
             $component->type
         );
@@ -22,7 +22,7 @@ class TidyDiffLineTest extends TestCase
             $component->lines
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'content',
             $component->content
         );
@@ -46,8 +46,7 @@ class TidyDiffLineTest extends TestCase
     {
         $component = new \Dotclear\Helper\Diff\TidyDiffLine('unknown', [3, 4], 'content');
 
-        $this->assertEquals(
-            '',
+        $this->assertNull(
             $component->type
         );
 
@@ -108,7 +107,7 @@ class TidyDiffLineTest extends TestCase
 
         $component->overwrite('new content');
 
-        $this->assertEquals(
+        $this->assertSame(
             'new content',
             $component->content
         );
@@ -120,7 +119,7 @@ class TidyDiffLineTest extends TestCase
 
         $component->overwrite(null);
 
-        $this->assertEquals(
+        $this->assertSame(
             'content',
             $component->content
         );

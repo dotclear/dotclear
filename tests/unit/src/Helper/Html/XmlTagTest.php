@@ -12,7 +12,7 @@ class XmlTagTest extends TestCase
     {
         $xml = new \Dotclear\Helper\Html\XmlTag();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $xml->toXML()
         );
@@ -22,7 +22,7 @@ class XmlTagTest extends TestCase
     {
         $xml = new \Dotclear\Helper\Html\XmlTag('mytag');
 
-        $this->assertEquals(
+        $this->assertSame(
             '<mytag/>',
             $xml->toXML()
         );
@@ -32,7 +32,7 @@ class XmlTagTest extends TestCase
     {
         $xml = new \Dotclear\Helper\Html\XmlTag(null, 'myvalue');
 
-        $this->assertEquals(
+        $this->assertSame(
             'myvalue',
             $xml->toXML()
         );
@@ -42,7 +42,7 @@ class XmlTagTest extends TestCase
     {
         $xml = new \Dotclear\Helper\Html\XmlTag('mytag', 'myvalue');
 
-        $this->assertEquals(
+        $this->assertSame(
             '<mytag>myvalue</mytag>',
             $xml->toXML()
         );
@@ -52,7 +52,7 @@ class XmlTagTest extends TestCase
     {
         $xml = new \Dotclear\Helper\Html\XmlTag(null, true);
 
-        $this->assertEquals(
+        $this->assertSame(
             '1',
             $xml->toXML()
         );
@@ -62,7 +62,7 @@ class XmlTagTest extends TestCase
     {
         $xml = new \Dotclear\Helper\Html\XmlTag(null, false);
 
-        $this->assertEquals(
+        $this->assertSame(
             '0',
             $xml->toXML()
         );
@@ -72,7 +72,7 @@ class XmlTagTest extends TestCase
     {
         $xml = new \Dotclear\Helper\Html\XmlTag(null, ['mystring' => 13, 'myvalue' => 42]);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<mystring>13</mystring><myvalue>42</myvalue>',
             $xml->toXML()
         );
@@ -82,7 +82,7 @@ class XmlTagTest extends TestCase
     {
         $xml = new \Dotclear\Helper\Html\XmlTag('mytag', new \Dotclear\Helper\Html\XmlTag('node', 'nodevalue'));
 
-        $this->assertEquals(
+        $this->assertSame(
             '<mytag><node>nodevalue</node></mytag>',
             $xml->toXML()
         );
@@ -95,7 +95,7 @@ class XmlTagTest extends TestCase
         // @phpstan-ignore argument.type (int key tested on purpose: it must throw a TypeError)
         $xml = new \Dotclear\Helper\Html\XmlTag(null, ['mystring' => 13, 'myvalue' => 42, -1]);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<mystring>13</mystring><myvalue>42</myvalue>',
             $xml->toXML()
         );
@@ -107,7 +107,7 @@ class XmlTagTest extends TestCase
 
         $xml->insertAttr('myattr', 42);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<mytag myattr="42"/>',
             $xml->toXML()
         );
@@ -119,7 +119,7 @@ class XmlTagTest extends TestCase
 
         $xml->myattr = 42;
 
-        $this->assertEquals(
+        $this->assertSame(
             '<mytag myattr="42"/>',
             $xml->toXML()
         );
@@ -131,7 +131,7 @@ class XmlTagTest extends TestCase
 
         $xml->insertNode();
 
-        $this->assertEquals(
+        $this->assertSame(
             '<mytag></mytag>',
             $xml->toXML()
         );
@@ -143,7 +143,7 @@ class XmlTagTest extends TestCase
 
         $xml->insertNode('mynode');
 
-        $this->assertEquals(
+        $this->assertSame(
             '<mytag>mynode</mytag>',
             $xml->toXML()
         );
@@ -155,7 +155,7 @@ class XmlTagTest extends TestCase
 
         $xml->myattr(42);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<mytag><myattr>42</myattr></mytag>',
             $xml->toXML()
         );
@@ -167,7 +167,7 @@ class XmlTagTest extends TestCase
 
         $this->assertFalse($xml->MYATTR(42));
 
-        $this->assertEquals(
+        $this->assertSame(
             '<mytag/>',
             $xml->toXML()
         );
@@ -179,7 +179,7 @@ class XmlTagTest extends TestCase
 
         $xml->myattr();
 
-        $this->assertEquals(
+        $this->assertSame(
             '<mytag><myattr/></mytag>',
             $xml->toXML()
         );
@@ -191,7 +191,7 @@ class XmlTagTest extends TestCase
 
         $xml->CDATA('mydata');
 
-        $this->assertEquals(
+        $this->assertSame(
             '<mytag>mydata</mytag>',
             $xml->toXML()
         );
@@ -201,7 +201,7 @@ class XmlTagTest extends TestCase
     {
         $xml = new \Dotclear\Helper\Html\XmlTag('mytag', 'myvalue');
 
-        $this->assertEquals(
+        $this->assertSame(
             '<?xml version="1.0" encoding="UTF-8" ?>' . "\n" . '<mytag>myvalue</mytag>',
             $xml->toXML(true)
         );
@@ -211,7 +211,7 @@ class XmlTagTest extends TestCase
     {
         $xml = new \Dotclear\Helper\Html\XmlTag('mytag', 'myvalue');
 
-        $this->assertEquals(
+        $this->assertSame(
             '<?xml version="1.0" encoding="ISO-8859-1" ?>' . "\n" . '<mytag>myvalue</mytag>',
             $xml->toXML(true, 'ISO-8859-1')
         );
@@ -221,7 +221,7 @@ class XmlTagTest extends TestCase
     {
         $xml = new \Dotclear\Helper\Html\XmlTag();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $xml->toXML(true)
         );

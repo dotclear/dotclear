@@ -38,7 +38,7 @@ namespace Dotclear\Tests\Helper\Network {
             $_SERVER['HTTP_HOST']   = 'localhost';
             $_SERVER['SERVER_PORT'] = 80;
 
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost',
                 \Dotclear\Helper\Network\Http::getHost()
             );
@@ -46,7 +46,7 @@ namespace Dotclear\Tests\Helper\Network {
             // On a different port
             $_SERVER['SERVER_PORT'] = 8080;
 
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost:8080',
                 \Dotclear\Helper\Network\Http::getHost()
             );
@@ -55,7 +55,7 @@ namespace Dotclear\Tests\Helper\Network {
             $_SERVER['HTTP_HOST']   = 'localhost:8080';
             $_SERVER['SERVER_PORT'] = 80;
 
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost:8080',
                 \Dotclear\Helper\Network\Http::getHost()
             );
@@ -64,7 +64,7 @@ namespace Dotclear\Tests\Helper\Network {
             $_SERVER['HTTP_HOST']   = 'localhost:80';
             $_SERVER['SERVER_PORT'] = 8080;
 
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost',
                 \Dotclear\Helper\Network\Http::getHost()
             );
@@ -82,7 +82,7 @@ namespace Dotclear\Tests\Helper\Network {
             // On secure via $_SERVER
             $_SERVER['HTTPS'] = 'on';
 
-            $this->assertEquals(
+            $this->assertSame(
                 'https://localhost',
                 \Dotclear\Helper\Network\Http::getHost()
             );
@@ -91,7 +91,7 @@ namespace Dotclear\Tests\Helper\Network {
             $_SERVER['SERVER_PORT']                             = 443;
             \Dotclear\Helper\Network\Http::$https_scheme_on_443 = true;
 
-            $this->assertEquals(
+            $this->assertSame(
                 'https://localhost',
                 \Dotclear\Helper\Network\Http::getHost()
             );
@@ -112,13 +112,13 @@ namespace Dotclear\Tests\Helper\Network {
 
         public function testGetHostFromURL(): void
         {
-            $this->assertEquals(
+            $this->assertSame(
                 'https://www.dotclear.org',
                 \Dotclear\Helper\Network\Http::getHostFromURL('https://www.dotclear.org/is-good-for-you/')
             );
 
             // Note: An empty string might be confuse
-            $this->assertEquals(
+            $this->assertSame(
                 '',
                 \Dotclear\Helper\Network\Http::getHostFromURL('http:/www.dotclear.org/is-good-for-you/')
             );
@@ -131,7 +131,7 @@ namespace Dotclear\Tests\Helper\Network {
             $_SERVER['SERVER_PORT'] = 80;
             $_SERVER['REQUEST_URI'] = '/test.html';
 
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost/test.html',
                 \Dotclear\Helper\Network\Http::getSelfURI()
             );
@@ -139,7 +139,7 @@ namespace Dotclear\Tests\Helper\Network {
             // It's usually unlikly, but unlikly is not impossible.
             $_SERVER['REQUEST_URI'] = 'test.html';
 
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost/test.html',
                 \Dotclear\Helper\Network\Http::getSelfURI()
             );
@@ -150,7 +150,7 @@ namespace Dotclear\Tests\Helper\Network {
             $_SERVER['SERVER_PORT'] = 80;
             $_SERVER['REQUEST_URI'] = '/test.html';
 
-            $this->assertEquals(
+            $this->assertSame(
                 'https://localhost/test.html',
                 \Dotclear\Helper\Network\Http::getSelfURI()
             );
@@ -161,7 +161,7 @@ namespace Dotclear\Tests\Helper\Network {
             $_SERVER['SERVER_PORT'] = 443;
             $_SERVER['REQUEST_URI'] = '/test.html';
 
-            $this->assertEquals(
+            $this->assertSame(
                 'https://localhost/test.html',
                 \Dotclear\Helper\Network\Http::getSelfURI()
             );
@@ -173,7 +173,7 @@ namespace Dotclear\Tests\Helper\Network {
             $_SERVER['SERVER_PORT'] = 80;
             $_SERVER['REQUEST_URI'] = '/test.html';
 
-            $this->assertEquals(
+            $this->assertSame(
                 'https://localhost/test.html',
                 \Dotclear\Helper\Network\Http::getSelfURI()
             );
@@ -182,7 +182,7 @@ namespace Dotclear\Tests\Helper\Network {
             $_SERVER['SERVER_PORT'] = 443;
             $_SERVER['REQUEST_URI'] = '/test.html';
 
-            $this->assertEquals(
+            $this->assertSame(
                 'https://localhost/test.html',
                 \Dotclear\Helper\Network\Http::getSelfURI()
             );
@@ -226,51 +226,51 @@ namespace Dotclear\Tests\Helper\Network {
 
         public function testConcatURL(): void
         {
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost/index.html',
                 \Dotclear\Helper\Network\Http::concatURL('http://localhost', 'index.html')
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost/page/index.html',
                 \Dotclear\Helper\Network\Http::concatURL('http://localhost', 'page/index.html')
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost/page/index.html',
                 \Dotclear\Helper\Network\Http::concatURL('http://localhost', '/page/index.html')
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost/index.html',
                 \Dotclear\Helper\Network\Http::concatURL('http://localhost/', 'index.html')
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost/page/index.html',
                 \Dotclear\Helper\Network\Http::concatURL('http://localhost/', 'page/index.html')
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost/page/index.html',
                 \Dotclear\Helper\Network\Http::concatURL('http://localhost/', '/page/index.html')
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost/admin/index.html',
                 \Dotclear\Helper\Network\Http::concatURL('http://localhost/admin', 'index.html')
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost/admin/page/index.html',
                 \Dotclear\Helper\Network\Http::concatURL('http://localhost/admin', 'page/index.html')
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost/page/index.html',
                 \Dotclear\Helper\Network\Http::concatURL('http://localhost/admin', '/page/index.html')
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost/admin/index.html',
                 \Dotclear\Helper\Network\Http::concatURL('http://localhost/admin/', 'index.html')
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost/admin/page/index.html',
                 \Dotclear\Helper\Network\Http::concatURL('http://localhost/admin/', 'page/index.html')
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://localhost/page/index.html',
                 \Dotclear\Helper\Network\Http::concatURL('http://localhost/admin/', '/page/index.html')
             );
@@ -296,28 +296,28 @@ namespace Dotclear\Tests\Helper\Network {
         {
             unset($_SERVER['HTTP_USER_AGENT'], $_SERVER['HTTP_ACCEPT_CHARSET']);
 
-            $this->assertEquals(
+            $this->assertSame(
                 'd82ae3c43cf5af4d0a8a8bc1f691ee5cc89332fd',
                 \Dotclear\Helper\Network\Http::browserUID('dotclear')
             );
 
             $_SERVER['HTTP_USER_AGENT'] = 'Dotclear';
 
-            $this->assertEquals(
+            $this->assertSame(
                 'ef1c4702c3b684637a95d482e39536a943fef7a1',
                 \Dotclear\Helper\Network\Http::browserUID('dotclear')
             );
 
             $_SERVER['HTTP_ACCEPT_CHARSET'] = 'ISO-8859-1,utf-8;q=0.7,*;q=0.3';
 
-            $this->assertEquals(
+            $this->assertSame(
                 'ce3880093944405b1c217b4e2fba05e93ccc07e4',
                 \Dotclear\Helper\Network\Http::browserUID('dotclear')
             );
 
             unset($_SERVER['HTTP_USER_AGENT']);
 
-            $this->assertEquals(
+            $this->assertSame(
                 'c1bb85ca96d62726648053f97922eee5ceda78e9',
                 \Dotclear\Helper\Network\Http::browserUID('dotclear')
             );
@@ -328,14 +328,14 @@ namespace Dotclear\Tests\Helper\Network {
         {
             unset($_SERVER['HTTP_ACCEPT_LANGUAGE']);
 
-            $this->assertEquals(
+            $this->assertSame(
                 '',
                 \Dotclear\Helper\Network\Http::getAcceptLanguage()
             );
 
             $_SERVER['HTTP_ACCEPT_LANGUAGE'] = 'fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7';
 
-            $this->assertEquals(
+            $this->assertSame(
                 'fr',
                 \Dotclear\Helper\Network\Http::getAcceptLanguage()
             );
@@ -346,8 +346,8 @@ namespace Dotclear\Tests\Helper\Network {
         {
             unset($_SERVER['HTTP_ACCEPT_LANGUAGE']);
 
-            $this->assertEmpty(
-                \Dotclear\Helper\Network\Http::getAcceptLanguages()
+            $this->assertCount(
+                0, \Dotclear\Helper\Network\Http::getAcceptLanguages()
             );
 
             $_SERVER['HTTP_ACCEPT_LANGUAGE'] = 'fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7';

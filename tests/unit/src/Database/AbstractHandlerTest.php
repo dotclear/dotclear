@@ -239,7 +239,7 @@ class AbstractHandlerTest extends TestCase
         $this->assertNotNull($con->link());
 
         $record = $con->select('SELECT id');
-        $this->assertSame(1, $record->count());
+        $this->assertCount(1, $record);
         $this->assertSame(7, $record->field('id'));
         $this->assertSame(['id'], $record->columns());
         $this->assertSame([], $con->nullRecord()->rows());
@@ -304,7 +304,7 @@ class AbstractHandlerTest extends TestCase
         $con->fetchResult = false;
 
         $record = $con->select('SELECT id');
-        $this->assertSame(1, $record->count());
+        $this->assertCount(1, $record);
         $this->assertNull($record->field('id'));
 
         $disconnected = new Record(null, [

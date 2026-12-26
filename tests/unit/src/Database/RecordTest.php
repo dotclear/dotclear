@@ -181,7 +181,7 @@ class RecordTest extends TestCase
         $record = $this->createRecord($driver, $driver_folder, $syntax, $rows, $info, $valid, $pointer);
 
         // Initial index
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -190,7 +190,7 @@ class RecordTest extends TestCase
         $this->assertTrue(
             $record->fetch()
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -199,7 +199,7 @@ class RecordTest extends TestCase
         $this->assertTrue(
             $record->fetch()
         );
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
@@ -207,7 +207,7 @@ class RecordTest extends TestCase
         // Back to beginning
         $record->next();
 
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->key()
         );
@@ -218,7 +218,7 @@ class RecordTest extends TestCase
         // Rewind to start
         $record->rewind();
 
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -284,7 +284,7 @@ class RecordTest extends TestCase
         // Moves
         $record->moveEnd();
 
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
@@ -297,7 +297,7 @@ class RecordTest extends TestCase
 
         $record->moveNext();
 
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
@@ -310,7 +310,7 @@ class RecordTest extends TestCase
 
         $record->moveStart();
 
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -323,28 +323,28 @@ class RecordTest extends TestCase
 
         $record->moveNext();
 
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
 
         $record->moveNext();
 
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
 
         $record->movePrev();
 
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
 
         $record->movePrev();
 
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -449,7 +449,7 @@ class RecordTest extends TestCase
         $record = $this->createRecord($driver, $driver_folder, $syntax, $rows, $info, $valid, $pointer);
 
         // Initial index
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -458,7 +458,7 @@ class RecordTest extends TestCase
         $this->assertTrue(
             $record->fetch()
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -483,7 +483,7 @@ class RecordTest extends TestCase
         $this->assertTrue(
             $record->fetch()
         );
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
@@ -494,7 +494,7 @@ class RecordTest extends TestCase
         // Rewind to start
         $record->rewind();
 
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );

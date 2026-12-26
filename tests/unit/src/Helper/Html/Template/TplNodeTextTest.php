@@ -12,7 +12,7 @@ class TtplNodeTextTest extends TestCase
     {
         $instance = new \Dotclear\Helper\Html\Template\TplNodeText('content');
 
-        $this->assertEquals(
+        $this->assertSame(
             'TEXT',
             $instance->getTag()
         );

@@ -72,7 +72,7 @@ class LiTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Li();
 
-        $this->assertEquals(
+        $this->assertSame(
             'li',
             $component->getDefaultElement()
         );
@@ -82,11 +82,11 @@ class LiTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Li();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Li::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Li::class,
             $component->getType()
         );
@@ -96,7 +96,7 @@ class LiTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Li();
 
-        $this->assertEquals(
+        $this->assertSame(
             'li',
             $component->getElement()
         );
@@ -106,7 +106,7 @@ class LiTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Li('my', 'span');
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );

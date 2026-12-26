@@ -13,7 +13,7 @@ class TextTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Text(null, 'TEXT');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             'TEXT',
             $rendered
         );
@@ -52,7 +52,7 @@ class TextTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Text();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $component->getDefaultElement()
         );
@@ -62,11 +62,11 @@ class TextTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Text();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Text::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Text::class,
             $component->getType()
         );
@@ -76,7 +76,7 @@ class TextTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Text();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $component->getElement()
         );
@@ -86,7 +86,7 @@ class TextTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Text('span');
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );
@@ -103,7 +103,7 @@ class TextTest extends TestCase
             ]);
         $rendered = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             'TEXT<span>FIRST</span> - <span>SECOND</span>',
             $rendered
         );
@@ -120,7 +120,7 @@ class TextTest extends TestCase
             ]);
         $rendered = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '<var>TEXT<span>FIRST</span> - <span>SECOND</span></var>',
             $rendered
         );

@@ -50,7 +50,7 @@ class TableTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Table('my', 'slot');
 
-        $this->assertEquals(
+        $this->assertSame(
             'table',
             $component->getDefaultElement()
         );
@@ -60,11 +60,11 @@ class TableTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Table('my');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Table::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Table::class,
             $component->getType()
         );
@@ -74,7 +74,7 @@ class TableTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Table('my');
 
-        $this->assertEquals(
+        $this->assertSame(
             'table',
             $component->getElement()
         );
@@ -84,7 +84,7 @@ class TableTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Table('my', 'div');
 
-        $this->assertEquals(
+        $this->assertSame(
             'div',
             $component->getElement()
         );

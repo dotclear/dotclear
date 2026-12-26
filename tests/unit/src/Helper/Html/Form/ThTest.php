@@ -134,7 +134,7 @@ class ThTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Th();
 
-        $this->assertEquals(
+        $this->assertSame(
             'th',
             $component->getDefaultElement()
         );
@@ -144,11 +144,11 @@ class ThTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Th();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Th::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Th::class,
             $component->getType()
         );
@@ -158,7 +158,7 @@ class ThTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Th();
 
-        $this->assertEquals(
+        $this->assertSame(
             'th',
             $component->getElement()
         );
@@ -168,7 +168,7 @@ class ThTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Th('my', 'span');
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );

@@ -17,7 +17,7 @@ class L10nTest extends TestCase
 
     public function testWithEmpty(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             '',
             __('')
         );
@@ -33,7 +33,7 @@ class L10nTest extends TestCase
             Verum ad istam omnem orationem brevis est defensio. Nam quoad aetas M. Caeli dare potuit isti suspicioni locum, fuit primum ipsius pudore, deinde etiam patris diligentia disciplinaque munita. Qui ut huic virilem togam deditšnihil dicam hoc loco de me; tantum sit, quantum vos existimatis; hoc dicam, hunc a patre continuo ad me esse deductum; nemo hunc M. Caelium in illo aetatis flore vidit nisi aut cum patre aut mecum aut in M. Crassi castissima domo, cum artibus honestissimis erudiretur.
             TEXT;
 
-        $this->assertEquals(
+        $this->assertSame(
             $text,
             __($text)
         );
@@ -44,7 +44,7 @@ class L10nTest extends TestCase
         \Dotclear\Helper\L10n::init();
         \Dotclear\Helper\L10n::set(implode(DIRECTORY_SEPARATOR, [$this->l10n_dir, 'fr','core']));
 
-        $this->assertEquals(
+        $this->assertSame(
             'Dotclear a été mis à jour.',
             __('Dotclear has been upgraded.')
         );
@@ -54,7 +54,7 @@ class L10nTest extends TestCase
     {
         \Dotclear\Helper\L10n::init();
 
-        $this->assertEquals(
+        $this->assertSame(
             'plural',
             __('singular', 'plural', 0)
         );
@@ -65,11 +65,11 @@ class L10nTest extends TestCase
         \Dotclear\Helper\L10n::init();
         \Dotclear\Helper\L10n::set(implode(DIRECTORY_SEPARATOR, [$this->l10n_dir, 'fr','main']));
 
-        $this->assertEquals(
+        $this->assertSame(
             'Catégories supprimées avec succès.',
             __('The category has been successfully removed.', 'The categories have been successfully removed.', 0)
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Temps: %1 secondes',
             __('Time: %1 second', 'Time: %1 seconds and Next', 2)
         );
@@ -81,7 +81,7 @@ class L10nTest extends TestCase
         \Dotclear\Helper\L10n::set(implode(DIRECTORY_SEPARATOR, [$this->l10n_dir, 'fr','main']));
         \Dotclear\Helper\L10n::lang('fr');
 
-        $this->assertEquals(
+        $this->assertSame(
             'Catégorie supprimée avec succès.',
             __('The category has been successfully removed.', 'The categories have been successfully removed.', 0)
         );
@@ -92,7 +92,7 @@ class L10nTest extends TestCase
         \Dotclear\Helper\L10n::init();
         \Dotclear\Helper\L10n::set(implode(DIRECTORY_SEPARATOR, [$this->l10n_dir, 'fr','main']));
 
-        $this->assertEquals(
+        $this->assertSame(
             'Dotclear a été mis à jour (pluriel).',
             __('Dotclear has been upgraded.', 'Dotclear has been upgraded (plural).', 0)
         );
@@ -117,7 +117,7 @@ class L10nTest extends TestCase
     {
         \Dotclear\Helper\L10n::init('en');
 
-        $this->assertEquals(
+        $this->assertSame(
             'en',
             \Dotclear\Helper\L10n::lang('xx')
         );
@@ -127,7 +127,7 @@ class L10nTest extends TestCase
     {
         \Dotclear\Helper\L10n::init();
 
-        $this->assertEquals(
+        $this->assertSame(
             'Français',
             \Dotclear\Helper\L10n::getLanguageName('fr')
         );
@@ -137,15 +137,15 @@ class L10nTest extends TestCase
     {
         \Dotclear\Helper\L10n::init();
 
-        $this->assertEquals(
+        $this->assertSame(
             'fr',
             \Dotclear\Helper\L10n::getCode('Français')
         );
-        $this->assertEquals(
+        $this->assertSame(
             'es',
             \Dotclear\Helper\L10n::getCode(\Dotclear\Helper\L10n::getLanguageName('es'))
         );
-        $this->assertEquals(
+        $this->assertSame(
             'ja',
             \Dotclear\Helper\L10n::getCode(\Dotclear\Helper\L10n::getLanguageName('ja'))
         );
@@ -164,7 +164,7 @@ class L10nTest extends TestCase
         \Dotclear\Helper\L10n::init();
         \Dotclear\Helper\L10n::set(implode(DIRECTORY_SEPARATOR, [$this->l10n_dir, 'fr','php-format']));
 
-        $this->assertEquals(
+        $this->assertSame(
             sprintf('Message envoyé avec succès à %s.', $text),
             sprintf(__('The e-mail was sent successfully to %s.'), $text)
         );
@@ -175,11 +175,11 @@ class L10nTest extends TestCase
         \Dotclear\Helper\L10n::init();
         \Dotclear\Helper\L10n::set(implode(DIRECTORY_SEPARATOR, [$this->l10n_dir, 'dummy']));
 
-        $this->assertEquals(
+        $this->assertSame(
             'The category has been successfully removed.',
             __('The category has been successfully removed.', 'The categories have been successfully removed.', 1)
         );
-        $this->assertEquals(
+        $this->assertSame(
             'The categories have been successfully removed.',
             __('The category has been successfully removed.', 'The categories have been successfully removed.', 2)
         );
@@ -190,11 +190,11 @@ class L10nTest extends TestCase
         \Dotclear\Helper\L10n::init();
         \Dotclear\Helper\L10n::set(implode(DIRECTORY_SEPARATOR, [$this->l10n_dir, 'empty']));
 
-        $this->assertEquals(
+        $this->assertSame(
             'The category has been successfully removed.',
             __('The category has been successfully removed.', 'The categories have been successfully removed.', 1)
         );
-        $this->assertEquals(
+        $this->assertSame(
             'The categories have been successfully removed.',
             __('The category has been successfully removed.', 'The categories have been successfully removed.', 2)
         );
@@ -204,11 +204,11 @@ class L10nTest extends TestCase
     {
         \Dotclear\Helper\L10n::init();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\L10n::getLanguagePluralsNumber('en'),
             \Dotclear\Helper\L10n::getLanguagePluralsNumber('aa')
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\L10n::getLanguagePluralExpression('en'),
             \Dotclear\Helper\L10n::getLanguagePluralExpression('aa')
         );
@@ -226,11 +226,11 @@ class L10nTest extends TestCase
         msgstr[1] "Catégories supprimées avec succès."
          */
 
-        $this->assertEquals(
+        $this->assertSame(
             'Catégorie supprimée avec succès.',
             __('The category has been successfully removed.', 'The categories have been successfully removed.', 1)
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Catégories supprimées avec succès.',
             __('The category has been successfully removed.', 'The categories have been successfully removed.', 2)
         );
@@ -247,11 +247,11 @@ class L10nTest extends TestCase
         msgstr "カテゴリを削除しました。"
         */
 
-        $this->assertEquals(
+        $this->assertSame(
             'カテゴリを削除しました。',
             __('The category has been successfully removed.', 'The categories have been successfully removed.', 1)
         );
-        $this->assertEquals(
+        $this->assertSame(
             'カテゴリを削除しました。',
             __('The category has been successfully removed.', 'The categories have been successfully removed.', 2)
         );
@@ -262,7 +262,7 @@ class L10nTest extends TestCase
         \Dotclear\Helper\L10n::init();
         \Dotclear\Helper\L10n::set(implode(DIRECTORY_SEPARATOR, [$this->l10n_dir, 'dummy']));
 
-        $this->assertEquals(
+        $this->assertSame(
             'Dotclear has been upgraded.',
             __('Dotclear has been upgraded.')
         );
@@ -273,7 +273,7 @@ class L10nTest extends TestCase
         \Dotclear\Helper\L10n::init();
         \Dotclear\Helper\L10n::set(implode(DIRECTORY_SEPARATOR, [$this->l10n_dir, 'fr','nopo']));
 
-        $this->assertEquals(
+        $this->assertSame(
             'Dotclear a été mis à jour.',
             __('Dotclear has been upgraded.')
         );
@@ -384,7 +384,7 @@ class L10nTest extends TestCase
         $tmp_file = $this->tempPoFile($content);
         \Dotclear\Helper\L10n::set(str_replace('.po', '', (string) $tmp_file));
 
-        $this->assertEquals(
+        $this->assertSame(
             'Pas vraiment une très longue phrase',
             __($en_str)
         );
@@ -408,7 +408,7 @@ class L10nTest extends TestCase
         $tmp_file = $this->tempPoFile($content);
         \Dotclear\Helper\L10n::set(str_replace('.po', '', (string) $tmp_file));
 
-        $this->assertEquals(
+        $this->assertSame(
             $fr_str,
             __($en_str)
         );
@@ -468,11 +468,11 @@ class L10nTest extends TestCase
         \Dotclear\Helper\L10n::generatePhpFileFromPo($file);
         \Dotclear\Helper\L10n::set($file);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Catégorie supprimée avec succès.',
             __('The category has been successfully removed.', 'The categories have been successfully removed.', 1)
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Catégories supprimées avec succès.',
             __('The category has been successfully removed.', 'The categories have been successfully removed.', 12)
         );
@@ -515,11 +515,11 @@ class L10nTest extends TestCase
 
     public function testGetTextDirection(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'ltr',
             \Dotclear\Helper\L10n::getLanguageTextDirection('fr')
         );
-        $this->assertEquals(
+        $this->assertSame(
             'rtl',
             \Dotclear\Helper\L10n::getLanguageTextDirection('ar')
         );
@@ -527,11 +527,11 @@ class L10nTest extends TestCase
 
     public function testGetLanguagesDefinitions(): void
     {
-        $this->assertNotEmpty(
-            $this->getLanguagesDefinitions(0)
+        $this->assertNotCount(
+            0, $this->getLanguagesDefinitions(0)
         );
-        $this->assertEmpty(
-            $this->getLanguagesDefinitions(13)
+        $this->assertCount(
+            0, $this->getLanguagesDefinitions(13)
         );
         $this->assertContains(
             'fr',

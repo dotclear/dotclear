@@ -12,7 +12,7 @@ class Base64Test extends TestCase
     {
         $data = new \Dotclear\Helper\Network\XmlRpc\Base64('data');
 
-        $this->assertEquals(
+        $this->assertSame(
             '<base64>ZGF0YQ==</base64>',
             $data->getXml()
         );

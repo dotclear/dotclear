@@ -28,20 +28,20 @@ class PathTest extends TestCase
     {
         if (DIRECTORY_SEPARATOR === '\\') {
             // Hack to make it works under Windows
-            $this->assertEquals(
+            $this->assertSame(
                 $this->testDirectory,
                 str_replace('/', '\\', \Dotclear\Helper\File\Path::real(__DIR__ . '/../../../fixtures/src/Helper/File', false))
             );
-            $this->assertEquals(
+            $this->assertSame(
                 '/tests/unit/fixtures/src/Helper/File',
                 str_replace('/', '\\', \Dotclear\Helper\File\Path::real('tests/unit/fixtures/files', false))
             );
-            $this->assertEquals(
+            $this->assertSame(
                 '/tests/unit/fixtures/src/Helper/File',
                 str_replace('/', '\\', \Dotclear\Helper\File\Path::real('tests/./unit/fixtures/files', false))
             );
         } else {
-            $this->assertEquals(
+            $this->assertSame(
                 $this->testDirectory,
                 \Dotclear\Helper\File\Path::real(__DIR__ . '/../../../fixtures/src/Helper/File', false)
             );
@@ -60,7 +60,7 @@ class PathTest extends TestCase
     {
         if (DIRECTORY_SEPARATOR === '\\') {
             // Hack to make it works under Windows
-            $this->assertEquals(
+            $this->assertSame(
                 $this->testDirectory,
                 str_replace('/', '\\', (string) \Dotclear\Helper\File\Path::real(__DIR__ . '/../fixtures/files', true))
             );
@@ -76,12 +76,12 @@ class PathTest extends TestCase
     {
         if (DIRECTORY_SEPARATOR === '\\') {
             // Hack to make it works under Windows
-            $this->assertEquals(
+            $this->assertSame(
                 $this->testDirectory,
                 str_replace('/', '\\', \Dotclear\Helper\File\Path::reduce([__DIR__, '/../fixtures/files']))
             );
         } else {
-            $this->assertEquals(
+            $this->assertSame(
                 $this->testDirectory,
                 \Dotclear\Helper\File\Path::reduce([__DIR__, '/../../../../fixtures/src/Helper/File'])
             );
@@ -90,19 +90,19 @@ class PathTest extends TestCase
 
     public function testClean(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             DIRECTORY_SEPARATOR . 'testDirectory',
             \Dotclear\Helper\File\Path::clean('..' . DIRECTORY_SEPARATOR . 'testDirectory')
         );
-        $this->assertEquals(
+        $this->assertSame(
             DIRECTORY_SEPARATOR . 'testDirectory',
             \Dotclear\Helper\File\Path::clean(DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'testDirectory' . DIRECTORY_SEPARATOR)
         );
-        $this->assertEquals(
+        $this->assertSame(
             DIRECTORY_SEPARATOR . 'testDirectory',
             \Dotclear\Helper\File\Path::clean(DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . DIRECTORY_SEPARATOR . 'testDirectory' . DIRECTORY_SEPARATOR)
         );
-        $this->assertEquals(
+        $this->assertSame(
             DIRECTORY_SEPARATOR . 'testDirectory',
             \Dotclear\Helper\File\Path::clean(DIRECTORY_SEPARATOR . 'testDirectory' . DIRECTORY_SEPARATOR . '..')
         );
@@ -112,19 +112,19 @@ class PathTest extends TestCase
     {
         $info = \Dotclear\Helper\File\Path::info($this->testDirectory . DIRECTORY_SEPARATOR . '1-one.txt');
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->testDirectory,
             $info['dirname']
         );
-        $this->assertEquals(
+        $this->assertSame(
             '1-one.txt',
             $info['basename']
         );
-        $this->assertEquals(
+        $this->assertSame(
             'txt',
             $info['extension']
         );
-        $this->assertEquals(
+        $this->assertSame(
             '1-one',
             $info['base']
         );
@@ -132,11 +132,11 @@ class PathTest extends TestCase
 
     public function testFullFromRoot(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             '/test',
             \Dotclear\Helper\File\Path::fullFromRoot('/test', '/')
         );
-        $this->assertEquals(
+        $this->assertSame(
             '/home/sweethome/test/string',
             \Dotclear\Helper\File\Path::fullFromRoot('test/string', '/home/sweethome')
         );
@@ -191,7 +191,7 @@ class PathTest extends TestCase
             $target,
             \Dotclear\Helper\File\Path::dirWithSym($target)
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             \Dotclear\Helper\File\Path::dirWithSym($this->testDirectory . DIRECTORY_SEPARATOR . '1-one.txt')
         );

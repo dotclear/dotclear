@@ -31,7 +31,7 @@ class ImgTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Img('img.jpg');
 
-        $this->assertEquals(
+        $this->assertSame(
             'img',
             $component->getDefaultElement()
         );
@@ -42,7 +42,7 @@ class ImgTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Img('img.jpg');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '<img src="img.jpg">',
             $rendered
         );
@@ -55,7 +55,7 @@ class ImgTest extends TestCase
 
         $rendered = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '<img src="img.jpg" alt="textual alternative">',
             $rendered
         );

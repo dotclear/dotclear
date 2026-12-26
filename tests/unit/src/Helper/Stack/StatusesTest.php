@@ -12,7 +12,7 @@ class StatusesTest extends TestCase
     {
         $statuses = new \Dotclear\Helper\Stack\Statuses('column');
 
-        $this->assertEquals(
+        $this->assertSame(
             'column',
             $statuses->column()
         );
@@ -42,15 +42,15 @@ class StatusesTest extends TestCase
             '<label for="status" class="ib">Status:</label> <select name="status" id="status" value="">' . "\n" . '<option selected value="">-</option>' . "\n" . '</select>',
             $filter->html
         );
-        $this->assertEquals(
+        $this->assertSame(
             '<img src="">',
             $statuses->image('status_one')->render()
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $statuses->image('status_one', true)->render()
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $statuses->threshold()
         );
@@ -65,11 +65,11 @@ class StatusesTest extends TestCase
         ];
         $statuses = new \Dotclear\Helper\Stack\Statuses('column', $list, 1);
 
-        $this->assertEquals(
+        $this->assertSame(
             'column',
             $statuses->column()
         );
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $statuses->threshold()
         );
@@ -110,11 +110,11 @@ class StatusesTest extends TestCase
             '<label for="status" class="ib">Status:</label> <select name="status" id="status" value="">' . "\n" . '<option selected value="">-</option>' . "\n" . '<option value="-1">first</option>' . "\n" . '<option value="0">second</option>' . "\n" . '<option value="1">third</option>' . "\n" . '</select>',
             $filter->html
         );
-        $this->assertEquals(
+        $this->assertSame(
             '<img src="icon_one" alt="first" class="mark mark-one light-only"><img src="icon_one_dark" alt="first" class="mark mark-one dark-only">',
             $statuses->image('one')->render()
         );
-        $this->assertEquals(
+        $this->assertSame(
             '<img src="icon_one" alt="first" class="mark mark-one light-only"><img src="icon_one_dark" alt="first" class="mark mark-one dark-only"> first',
             $statuses->image('one', true)->render()
         );
@@ -165,41 +165,41 @@ class StatusesTest extends TestCase
         );
 
         // Test level
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $statuses->level('three')
         );
 
         // Test id
-        $this->assertEquals(
+        $this->assertSame(
             'three',
             $statuses->id(-2)
         );
 
         // Test name
-        $this->assertEquals(
+        $this->assertSame(
             'third',
             $statuses->name(-2)
         );
 
         // Test icon
-        $this->assertEquals(
+        $this->assertSame(
             'icon_four',
             $statuses->icon('four')
         );
 
         // Test iconDark
-        $this->assertEquals(
+        $this->assertSame(
             'icon_four_dark',
             $statuses->iconDark('four')
         );
 
         // Test image with no dark icon
-        $this->assertEquals(
+        $this->assertSame(
             '<img src="icon_one" alt="first" class="mark mark-one">',
             $statuses->image('one')->render()
         );
-        $this->assertEquals(
+        $this->assertSame(
             '<img src="icon_one" alt="first" class="mark mark-one"> first',
             $statuses->image('one', true)->render()
         );

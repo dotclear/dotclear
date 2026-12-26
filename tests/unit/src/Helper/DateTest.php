@@ -94,11 +94,11 @@ class HelperDateTest extends TestCase
     {
         $ts = strtotime('2021-09-28 12:00:00 UTC');
 
-        $this->assertNotEmpty(\Dotclear\Helper\Date::strftime('%A', $ts, 'en_US'));
-        $this->assertNotEmpty(\Dotclear\Helper\Date::strftime('%B', $ts, 'en_US'));
-        $this->assertNotEmpty(\Dotclear\Helper\Date::strftime('%c', $ts, 'en_US'));
-        $this->assertNotEmpty(\Dotclear\Helper\Date::strftime('%x', $ts, 'en_US'));
-        $this->assertNotEmpty(\Dotclear\Helper\Date::strftime('%X', $ts, 'en_US'));
+        $this->assertNotSame('', \Dotclear\Helper\Date::strftime('%A', $ts, 'en_US'));
+        $this->assertNotSame('', \Dotclear\Helper\Date::strftime('%B', $ts, 'en_US'));
+        $this->assertNotSame('', \Dotclear\Helper\Date::strftime('%c', $ts, 'en_US'));
+        $this->assertNotSame('', \Dotclear\Helper\Date::strftime('%x', $ts, 'en_US'));
+        $this->assertNotSame('', \Dotclear\Helper\Date::strftime('%X', $ts, 'en_US'));
     }
 
     public function testStrftimeUnknownSpecifierThrows(): void
@@ -151,7 +151,7 @@ class HelperDateTest extends TestCase
     {
         \Dotclear\Helper\Date::setTZ('UTC');
 
-        $this->assertEquals(
+        $this->assertSame(
             '01011970',
             \Dotclear\Helper\Date::str('%d%m%Y', 1)
         );
@@ -166,7 +166,7 @@ class HelperDateTest extends TestCase
     {
         \Dotclear\Helper\Date::setTZ('UTC');
 
-        $this->assertEquals(
+        $this->assertSame(
             3,
             (int) \Dotclear\Helper\Date::str('%H', 1, 'Indian/Reunion') - (int) \Dotclear\Helper\Date::str('%H', 1, 'Europe/Paris')
         );
@@ -182,7 +182,7 @@ class HelperDateTest extends TestCase
     {
         \Dotclear\Helper\Date::setTZ('UTC');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Date::str('%Y', 1),
             \Dotclear\Helper\Date::dt2str('%Y', '1970-01-01')
         );
@@ -200,7 +200,8 @@ class HelperDateTest extends TestCase
     {
         \Dotclear\Helper\Date::setTZ('Indian/Reunion');
 
-        $this->assertNotEmpty(
+        $this->assertNotSame(
+            '',
             \Dotclear\Helper\Date::getTZ()
         );
     }
@@ -213,7 +214,7 @@ class HelperDateTest extends TestCase
     {
         \Dotclear\Helper\Date::setTZ('UTC');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Date::str('%Y'),
             \Dotclear\Helper\Date::dt2str('%Y', 'Everything but a time')
         );
@@ -228,7 +229,7 @@ class HelperDateTest extends TestCase
     {
         \Dotclear\Helper\Date::setTZ('UTC');
 
-        $this->assertEquals(
+        $this->assertSame(
             '1970-01-01T00:00:01+00:00',
             \Dotclear\Helper\Date::iso8601(1, 'UTC')
         );
@@ -259,7 +260,7 @@ class HelperDateTest extends TestCase
     {
         \Dotclear\Helper\Date::setTZ('UTC');
 
-        $this->assertEquals(
+        $this->assertSame(
             '1970-01-01T00:00:01+04:00',
             \Dotclear\Helper\Date::iso8601(1, 'Indian/Reunion')
         );
@@ -282,7 +283,7 @@ class HelperDateTest extends TestCase
     {
         \Dotclear\Helper\Date::setTZ('UTC');
 
-        $this->assertEquals(
+        $this->assertSame(
             'Thu, 01 Jan 1970 00:00:01 +0400',
             \Dotclear\Helper\Date::rfc822(1, 'Indian/Reunion')
         );
@@ -292,7 +293,7 @@ class HelperDateTest extends TestCase
     {
         \Dotclear\Helper\Date::setTZ('UTC');
 
-        $this->assertEquals(
+        $this->assertSame(
             4 * 3600,
             \Dotclear\Helper\Date::getTimeOffset('Indian/Reunion')
         );
@@ -302,7 +303,7 @@ class HelperDateTest extends TestCase
     {
         \Dotclear\Helper\Date::setTZ('Indian/Reunion'); // UTC + 4
 
-        $this->assertEquals(
+        $this->assertSame(
             0,
             \Dotclear\Helper\Date::toUTC(4 * 3600)
         );
@@ -350,14 +351,14 @@ class HelperDateTest extends TestCase
     {
         \Dotclear\Helper\Date::setTZ('UTC');
 
-        $this->assertEquals(
+        $this->assertSame(
             4 * 3600,
             \Dotclear\Helper\Date::addTimeZone('Indian/Reunion', 0)
         );
 
         \Dotclear\Helper\Date::setTZ('UTC');
 
-        $this->assertEquals(
+        $this->assertSame(
             0,
             \Dotclear\Helper\Date::addTimeZone('Indian/Reunion') - time() - \Dotclear\Helper\Date::getTimeOffset('Indian/Reunion')
         );
@@ -370,20 +371,22 @@ class HelperDateTest extends TestCase
     public function testGetZones(): void
     {
         $tzs = \Dotclear\Helper\Date::getZones();
-        $this->assertNotEmpty(
+        $this->assertNotCount(
+            0,
             $tzs
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Europe/Paris',
             $tzs['Europe/Paris']
         );
 
         // Test another call
         $tzs = \Dotclear\Helper\Date::getZones();
-        $this->assertNotEmpty(
+        $this->assertNotCount(
+            0,
             $tzs
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Indian/Reunion',
             $tzs['Indian/Reunion']
         );
@@ -393,10 +396,11 @@ class HelperDateTest extends TestCase
     {
         $tzs = \Dotclear\Helper\Date::getZones(true, false);
 
-        $this->assertNotEmpty(
+        $this->assertNotCount(
+            0,
             $tzs
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Europe/Paris',
             $tzs['Europe/Paris']
         );
@@ -406,7 +410,8 @@ class HelperDateTest extends TestCase
     {
         $tzs = \Dotclear\Helper\Date::getZones(true, true);
 
-        $this->assertNotEmpty(
+        $this->assertNotSame(
+            '',
             $tzs['Europe']['Europe/Paris']
         );
     }
@@ -441,7 +446,7 @@ class HelperDateTest extends TestCase
     {
         \Dotclear\Helper\Date::setTZ('UTC');
 
-        $this->assertEquals(
+        $this->assertSame(
             '_Thu Thursday _Jan January',
             \Dotclear\Helper\Date::str('%a %A %b %B', 1)
         );

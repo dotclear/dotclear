@@ -97,7 +97,7 @@ class TextareaTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Textarea();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -152,7 +152,7 @@ class TextareaTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Textarea('myid');
 
-        $this->assertEquals(
+        $this->assertSame(
             'textarea',
             $component->getDefaultElement()
         );
@@ -162,11 +162,11 @@ class TextareaTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Textarea('myid');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Textarea::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Textarea::class,
             $component->getType()
         );
@@ -176,7 +176,7 @@ class TextareaTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Textarea('myid');
 
-        $this->assertEquals(
+        $this->assertSame(
             'textarea',
             $component->getElement()
         );

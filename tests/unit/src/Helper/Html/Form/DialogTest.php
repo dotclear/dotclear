@@ -54,7 +54,7 @@ class DialogTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Dialog('my', 'slot');
 
-        $this->assertEquals(
+        $this->assertSame(
             'dialog',
             $component->getDefaultElement()
         );
@@ -64,11 +64,11 @@ class DialogTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Dialog('my');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Dialog::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Dialog::class,
             $component->getType()
         );
@@ -78,7 +78,7 @@ class DialogTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Dialog('my');
 
-        $this->assertEquals(
+        $this->assertSame(
             'dialog',
             $component->getElement()
         );
@@ -88,7 +88,7 @@ class DialogTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Dialog('my', 'div');
 
-        $this->assertEquals(
+        $this->assertSame(
             'div',
             $component->getElement()
         );

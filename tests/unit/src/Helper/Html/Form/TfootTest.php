@@ -87,7 +87,7 @@ class TFootTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Tfoot();
 
-        $this->assertEquals(
+        $this->assertSame(
             'tfoot',
             $component->getDefaultElement()
         );
@@ -97,11 +97,11 @@ class TFootTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Tfoot();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Tfoot::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Tfoot::class,
             $component->getType()
         );
@@ -111,7 +111,7 @@ class TFootTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Tfoot();
 
-        $this->assertEquals(
+        $this->assertSame(
             'tfoot',
             $component->getElement()
         );
@@ -121,7 +121,7 @@ class TFootTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Tfoot('my', 'div');
 
-        $this->assertEquals(
+        $this->assertSame(
             'div',
             $component->getElement()
         );

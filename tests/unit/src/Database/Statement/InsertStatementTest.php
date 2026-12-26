@@ -77,7 +77,7 @@ class InsertStatementTest extends TestCase
             ->line('\'Hilaire\', \'Savary\', \'Conie-Molitard\', 58')
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'INSERT INTO MyTable (prenom, nom, ville, age) VALUES (\'Rébecca\', \'Armand\', \'Saint-Didier-des-Bois\', 24), (\'Aimée\', \'Hebert\', \'Marigny-le-Châtel\', 36), (\'Marielle\', \'Ribeiro\', \'Maillères\', 27), (\'Hilaire\', \'Savary\', \'Conie-Molitard\', 58)',
             $sql->statement()
         );
@@ -86,7 +86,7 @@ class InsertStatementTest extends TestCase
             ->line('\'Hilaire\', \'Savary\', \'Conie-Molitard\', 58', true)
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'INSERT INTO MyTable (prenom, nom, ville, age) VALUES (\'Hilaire\', \'Savary\', \'Conie-Molitard\', 58)',
             $sql->statement()
         );
@@ -98,7 +98,7 @@ class InsertStatementTest extends TestCase
             ], true)
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'INSERT INTO MyTable (prenom, nom, ville, age) VALUES (\'Marielle\', NULL, \'Maillères\', 27), (\'Hilaire\', NULL, \'Conie-Molitard\', 58)',
             $sql->statement()
         );

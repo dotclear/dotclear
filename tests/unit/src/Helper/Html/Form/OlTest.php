@@ -105,7 +105,7 @@ class OlTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Ol();
 
-        $this->assertEquals(
+        $this->assertSame(
             'ol',
             $component->getDefaultElement()
         );
@@ -115,11 +115,11 @@ class OlTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Ol();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Ol::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Ol::class,
             $component->getType()
         );
@@ -129,7 +129,7 @@ class OlTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Ol();
 
-        $this->assertEquals(
+        $this->assertSame(
             'ol',
             $component->getElement()
         );
@@ -139,7 +139,7 @@ class OlTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Ol('my', 'span');
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );

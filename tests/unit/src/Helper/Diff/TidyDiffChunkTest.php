@@ -12,8 +12,8 @@ class TidyDiffChunkTest extends TestCase
     {
         $component = new \Dotclear\Helper\Diff\TidyDiffChunk();
 
-        $this->assertEmpty(
-            $component->getLines()
+        $this->assertCount(
+            0, $component->getLines()
         );
 
         $this->assertEquals(

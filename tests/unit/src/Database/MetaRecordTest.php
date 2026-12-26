@@ -185,7 +185,7 @@ class MetaRecordTest extends TestCase
         $record = $this->createRecord($driver, $driver_folder, $syntax, $rows, $info, $valid, $pointer);
 
         // Initial index
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -194,7 +194,7 @@ class MetaRecordTest extends TestCase
         $this->assertTrue(
             $record->fetch()
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -203,14 +203,14 @@ class MetaRecordTest extends TestCase
         $this->assertTrue(
             $record->fetch()
         );
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
 
         // Back to beginning
         $record->next();
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->key()
         );
@@ -220,7 +220,7 @@ class MetaRecordTest extends TestCase
 
         // Rewind to start
         $record->rewind();
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -285,7 +285,7 @@ class MetaRecordTest extends TestCase
 
         // Moves
         $record->moveEnd();
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
@@ -296,7 +296,7 @@ class MetaRecordTest extends TestCase
             $record->isStart()
         );
         $record->moveNext();
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
@@ -307,7 +307,7 @@ class MetaRecordTest extends TestCase
             $record->isStart()
         );
         $record->moveStart();
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -318,22 +318,22 @@ class MetaRecordTest extends TestCase
             $record->isStart()
         );
         $record->moveNext();
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
         $record->moveNext();
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
         $record->movePrev();
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
         $record->movePrev();
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -460,7 +460,7 @@ class MetaRecordTest extends TestCase
         $record = $this->createRecord($driver, $driver_folder, $syntax, $rows, $info, $valid, $pointer);
 
         // Initial index
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -469,7 +469,7 @@ class MetaRecordTest extends TestCase
         $this->assertTrue(
             $record->fetch()
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -494,7 +494,7 @@ class MetaRecordTest extends TestCase
         $this->assertTrue(
             $record->fetch()
         );
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
@@ -504,7 +504,7 @@ class MetaRecordTest extends TestCase
 
         // Rewind to start
         $record->rewind();
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -665,7 +665,7 @@ class MetaRecordTest extends TestCase
         );
 
         // Initial index
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -674,7 +674,7 @@ class MetaRecordTest extends TestCase
         $this->assertTrue(
             $record->fetch()
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -683,14 +683,14 @@ class MetaRecordTest extends TestCase
         $this->assertTrue(
             $record->fetch()
         );
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
 
         // Back to beginning
         $record->next();
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->key()
         );
@@ -700,7 +700,7 @@ class MetaRecordTest extends TestCase
 
         // Rewind to start
         $record->rewind();
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -759,7 +759,7 @@ class MetaRecordTest extends TestCase
 
         // Moves
         $record->moveEnd();
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
@@ -770,7 +770,7 @@ class MetaRecordTest extends TestCase
             $record->isStart()
         );
         $record->moveNext();
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
@@ -781,7 +781,7 @@ class MetaRecordTest extends TestCase
             $record->isStart()
         );
         $record->moveStart();
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -792,22 +792,22 @@ class MetaRecordTest extends TestCase
             $record->isStart()
         );
         $record->moveNext();
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
         $record->moveNext();
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
         $record->movePrev();
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
         $record->movePrev();
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -852,7 +852,7 @@ class MetaRecordTest extends TestCase
         $this->assertFalse(
             $record->exists('Country')
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -956,7 +956,7 @@ class MetaRecordTest extends TestCase
         $this->assertFalse(
             $record->exists('Country')
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -994,7 +994,7 @@ class MetaRecordTest extends TestCase
         $this->assertFalse(
             $record->exists('Country')
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -1031,7 +1031,7 @@ class MetaRecordTest extends TestCase
         $this->assertFalse(
             $record->exists('Country')
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $record->index()
         );
@@ -1133,8 +1133,7 @@ class MetaRecordTest extends TestCase
             0,
             $record->cardinal()
         );
-        $this->assertSame(
-            null,
+        $this->assertNull(
             $record->cardinal(false)
         );
     }
@@ -1181,7 +1180,7 @@ class MetaRecordTest extends TestCase
             2,
             $record->count()
         );
-        $this->assertEquals(
+        $this->assertSame(
             42,
             $record->cardinal()
         );
@@ -1189,16 +1188,16 @@ class MetaRecordTest extends TestCase
         $record->fetch();
         $record->fetch();   // Go to 2nd record
 
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
-        $this->assertEquals(
+        $this->assertSame(
             42,
             $record->cardinal()
         );
         // Ensure index position has not change
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $record->index()
         );
@@ -1289,8 +1288,7 @@ class MetaRecordTest extends TestCase
             0,
             $record->intField('null')
         );
-        $this->assertSame(
-            null,
+        $this->assertNull(
             $record->intField('null', true)
         );
         $this->assertSame(
@@ -1313,8 +1311,7 @@ class MetaRecordTest extends TestCase
             '',
             $record->strField('country')
         );
-        $this->assertSame(
-            null,
+        $this->assertNull(
             $record->strField('country', true)
         );
         $this->assertSame(
@@ -1325,28 +1322,22 @@ class MetaRecordTest extends TestCase
             '',
             $record->strField('street', true)
         );
-        $this->assertSame(
-            true,
+        $this->assertTrue(
             $record->boolField('true')
         );
-        $this->assertSame(
-            true,
+        $this->assertTrue(
             $record->boolField('true', true)
         );
-        $this->assertSame(
-            false,
+        $this->assertFalse(
             $record->boolField('false')
         );
-        $this->assertSame(
-            false,
+        $this->assertFalse(
             $record->boolField('false', true)
         );
-        $this->assertSame(
-            false,
+        $this->assertFalse(
             $record->boolField('unknown')
         );
-        $this->assertSame(
-            null,
+        $this->assertNull(
             $record->boolField('unknown', true)
         );
         $this->assertSame(
@@ -1361,8 +1352,7 @@ class MetaRecordTest extends TestCase
             0.0,
             $record->floatField('null')
         );
-        $this->assertSame(
-            null,
+        $this->assertNull(
             $record->floatField('null', true)
         );
     }

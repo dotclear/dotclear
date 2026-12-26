@@ -50,7 +50,7 @@ class FieldsetTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Fieldset('my', 'slot');
 
-        $this->assertEquals(
+        $this->assertSame(
             'fieldset',
             $component->getDefaultElement()
         );
@@ -60,11 +60,11 @@ class FieldsetTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Fieldset('my');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Fieldset::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Fieldset::class,
             $component->getType()
         );
@@ -74,7 +74,7 @@ class FieldsetTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Fieldset('my');
 
-        $this->assertEquals(
+        $this->assertSame(
             'fieldset',
             $component->getElement()
         );
@@ -84,7 +84,7 @@ class FieldsetTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Fieldset('my', 'div');
 
-        $this->assertEquals(
+        $this->assertSame(
             'div',
             $component->getElement()
         );

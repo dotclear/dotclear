@@ -38,11 +38,11 @@ class FileTest extends TestCase
             $this->root . DIRECTORY_SEPARATOR . 'valid.md',
             $file->file
         );
-        $this->assertEquals(
+        $this->assertSame(
             'valid.md',
             $file->basename
         );
-        $this->assertEquals(
+        $this->assertSame(
             $this->root,
             $file->dir
         );
@@ -50,26 +50,26 @@ class FileTest extends TestCase
             $this->url . 'valid.md',
             $file->file_url
         );
-        $this->assertEquals(
+        $this->assertSame(
             rtrim($this->url, '/'),
             $file->dir_url
         );
-        $this->assertEquals(
+        $this->assertSame(
             'md',
             $file->extension
         );
-        $this->assertEquals(
+        $this->assertSame(
             'valid.md',
             $file->relname
         );
         $this->assertFalse(
             $file->parent
         );
-        $this->assertEquals(
+        $this->assertSame(
             'application/octet-stream',
             $file->type
         );
-        $this->assertEquals(
+        $this->assertSame(
             'application',
             $file->type_prefix
         );
@@ -77,7 +77,7 @@ class FileTest extends TestCase
             0,
             $file->mtime
         );
-        $this->assertEquals(
+        $this->assertSame(
             12,
             $file->size
         );
@@ -119,11 +119,11 @@ class FileTest extends TestCase
             $this->root . DIRECTORY_SEPARATOR . 'sub',
             $file->file
         );
-        $this->assertEquals(
+        $this->assertSame(
             'sub',
             $file->basename
         );
-        $this->assertEquals(
+        $this->assertSame(
             $this->root,
             $file->dir
         );
@@ -131,26 +131,26 @@ class FileTest extends TestCase
             $this->url . 'sub',
             $file->file_url
         );
-        $this->assertEquals(
+        $this->assertSame(
             rtrim($this->url, '/'),
             $file->dir_url
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $file->extension
         );
-        $this->assertEquals(
+        $this->assertSame(
             'sub',
             $file->relname
         );
         $this->assertFalse(
             $file->parent
         );
-        $this->assertEquals(
+        $this->assertSame(
             'application/octet-stream',
             $file->type
         );
-        $this->assertEquals(
+        $this->assertSame(
             'application',
             $file->type_prefix
         );
@@ -201,7 +201,7 @@ class FileTest extends TestCase
             $this->root . DIRECTORY_SEPARATOR . 'sub' . DIRECTORY_SEPARATOR . 'valid.md',
             $file->file
         );
-        $this->assertEquals(
+        $this->assertSame(
             'valid.md',
             $file->basename
         );
@@ -213,26 +213,26 @@ class FileTest extends TestCase
             $this->url . 'sub/valid.md',
             $file->file_url
         );
-        $this->assertEquals(
+        $this->assertSame(
             rtrim($this->url . 'sub', '/'),
             $file->dir_url
         );
-        $this->assertEquals(
+        $this->assertSame(
             'md',
             $file->extension
         );
-        $this->assertEquals(
+        $this->assertSame(
             'sub/valid.md',
             $file->relname
         );
         $this->assertFalse(
             $file->parent
         );
-        $this->assertEquals(
+        $this->assertSame(
             'application/octet-stream',
             $file->type
         );
-        $this->assertEquals(
+        $this->assertSame(
             'application',
             $file->type_prefix
         );
@@ -282,11 +282,11 @@ class FileTest extends TestCase
             $this->root . DIRECTORY_SEPARATOR . 'sub',
             $file->file
         );
-        $this->assertEquals(
+        $this->assertSame(
             'sub',
             $file->basename
         );
-        $this->assertEquals(
+        $this->assertSame(
             $this->root,
             $file->dir
         );
@@ -294,26 +294,26 @@ class FileTest extends TestCase
             $this->url . 'sub',
             $file->file_url
         );
-        $this->assertEquals(
+        $this->assertSame(
             rtrim($this->url, '/'),
             $file->dir_url
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $file->extension
         );
-        $this->assertEquals(
+        $this->assertSame(
             'sub',
             $file->relname
         );
         $this->assertFalse(
             $file->parent
         );
-        $this->assertEquals(
+        $this->assertSame(
             'application/octet-stream',
             $file->type
         );
-        $this->assertEquals(
+        $this->assertSame(
             'application',
             $file->type_prefix
         );

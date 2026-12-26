@@ -46,7 +46,7 @@ Ligne 4
 
         $patch = \Dotclear\Helper\Diff\Diff::uniDiff($src, $dst);
 
-        $this->assertEquals(
+        $this->assertSame(
             $udiff,
             $patch
         );
@@ -128,7 +128,7 @@ Ligne 4
         $patch = \Dotclear\Helper\Diff\Diff::uniDiff($src, $dst);
         $new   = \Dotclear\Helper\Diff\Diff::uniPatch($src, $patch);
 
-        $this->assertEquals(
+        $this->assertSame(
             $dst,
             $new
         );

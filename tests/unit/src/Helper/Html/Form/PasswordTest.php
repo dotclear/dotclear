@@ -71,7 +71,7 @@ class PasswordTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Password();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -82,7 +82,7 @@ class PasswordTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Password(null, 'value');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );

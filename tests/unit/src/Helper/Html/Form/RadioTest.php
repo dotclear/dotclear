@@ -59,7 +59,7 @@ class RadioTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Radio();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -93,7 +93,7 @@ class RadioTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Radio(null, true);
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );

@@ -87,7 +87,7 @@ class TbodyTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Tbody();
 
-        $this->assertEquals(
+        $this->assertSame(
             'tbody',
             $component->getDefaultElement()
         );
@@ -97,11 +97,11 @@ class TbodyTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Tbody();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Tbody::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Tbody::class,
             $component->getType()
         );
@@ -111,7 +111,7 @@ class TbodyTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Tbody();
 
-        $this->assertEquals(
+        $this->assertSame(
             'tbody',
             $component->getElement()
         );
@@ -121,7 +121,7 @@ class TbodyTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Tbody('my', 'div');
 
-        $this->assertEquals(
+        $this->assertSame(
             'div',
             $component->getElement()
         );

@@ -157,19 +157,19 @@ class UrlHandlerTest extends TestCase
         $url->register('post', 'post', '^post/(.+)$', [static::class, 'altHandler']);
         $url->registerError([static::class, 'catchHandler']);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $url->getBase('lang')
         );
-        $this->assertEquals(
+        $this->assertSame(
             'post',
             $url->getBase('post')
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $url->getBase('top')
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $url->getBase('default')
         );
@@ -213,7 +213,7 @@ class UrlHandlerTest extends TestCase
 
         $url->getArgs($_SERVER['URL_REQUEST_PART'], $type, $args);
 
-        $this->assertEquals(
+        $this->assertSame(
             'lang',
             $type
         );
@@ -233,11 +233,11 @@ class UrlHandlerTest extends TestCase
 
         $url->getArgs($_SERVER['URL_REQUEST_PART'], $type, $args);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $type
         );
-        $this->assertEquals(
+        $this->assertSame(
             'top=2',
             $args
         );
@@ -264,11 +264,11 @@ class UrlHandlerTest extends TestCase
 
         $url->getArgs($_SERVER['URL_REQUEST_PART'], $type, $args);
 
-        $this->assertEquals(
+        $this->assertSame(
             'post',
             $type
         );
-        $this->assertEquals(
+        $this->assertSame(
             '2023/03/26/mypost&pub=1',
             $args
         );
@@ -296,11 +296,11 @@ class UrlHandlerTest extends TestCase
 
         $url->getArgs($_SERVER['URL_REQUEST_PART'], $type, $args);
 
-        $this->assertEquals(
+        $this->assertSame(
             'post',
             $type
         );
-        $this->assertEquals(
+        $this->assertSame(
             '2023/03/26/mypost&pub=1',
             $args
         );
@@ -425,23 +425,23 @@ class UrlHandlerTest extends TestCase
             $_REQUEST
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'default',
             $url->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             'query_string',
             $url->getMode()
         );
 
         $url->setType('static');
-        $this->assertEquals(
+        $this->assertSame(
             'static',
             $url->getType()
         );
 
         $url->setMode('path_info');
-        $this->assertEquals(
+        $this->assertSame(
             'path_info',
             $url->getMode()
         );

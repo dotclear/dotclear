@@ -74,7 +74,7 @@ class LegendTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Legend('My Legend');
 
-        $this->assertEquals(
+        $this->assertSame(
             'legend',
             $component->getDefaultElement()
         );
@@ -84,11 +84,11 @@ class LegendTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Legend('My Legend');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Legend::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Legend::class,
             $component->getType()
         );
@@ -98,7 +98,7 @@ class LegendTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Legend('My Legend');
 
-        $this->assertEquals(
+        $this->assertSame(
             'legend',
             $component->getElement()
         );
@@ -108,7 +108,7 @@ class LegendTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Legend('My Legend', 'myid', 'span');
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );

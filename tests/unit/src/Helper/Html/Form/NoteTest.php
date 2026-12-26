@@ -55,7 +55,7 @@ class NoteTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Note();
 
-        $this->assertEquals(
+        $this->assertSame(
             'p',
             $component->getDefaultElement()
         );
@@ -65,11 +65,11 @@ class NoteTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Note();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Note::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Note::class,
             $component->getType()
         );
@@ -79,7 +79,7 @@ class NoteTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Note();
 
-        $this->assertEquals(
+        $this->assertSame(
             'p',
             $component->getElement()
         );
@@ -89,7 +89,7 @@ class NoteTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Note('my', 'span');
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );

@@ -11,17 +11,17 @@ class ZipTest extends TestCase
 {
     public const ZIP_LEGACY = 'legacy.zip';
 
-    public const ZIP_FOLDER    = 'dotclear-temp-zip';
+    public const ZIP_FOLDER = 'dotclear-temp-zip';
 
     public const ZIP_SUBFOLDER = 'subfolder';
 
-    public const ZIP_FILE_1    = 'file_1.txt';
+    public const ZIP_FILE_1 = 'file_1.txt';
 
-    public const ZIP_FILE_2    = 'file_2.txt';
+    public const ZIP_FILE_2 = 'file_2.txt';
 
-    public const ZIP_SECRET_1  = 'secret.notyours';
+    public const ZIP_SECRET_1 = 'secret.notyours';
 
-    public const ZIP_SECRET_2  = 'secret.notmine';
+    public const ZIP_SECRET_2 = 'secret.notmine';
 
     public const ZIP_NAME = 'dotclear';
 
@@ -157,7 +157,8 @@ class ZipTest extends TestCase
         $content = ob_get_contents();
         ob_end_clean();
 
-        $this->assertNotEmpty(
+        $this->assertNotSame(
+            '',
             $content
         );
     }

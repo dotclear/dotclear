@@ -109,7 +109,7 @@ class AsideTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Aside();
 
-        $this->assertEquals(
+        $this->assertSame(
             'aside',
             $component->getDefaultElement()
         );
@@ -119,11 +119,11 @@ class AsideTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Aside();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Aside::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Aside::class,
             $component->getType()
         );
@@ -133,7 +133,7 @@ class AsideTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Aside();
 
-        $this->assertEquals(
+        $this->assertSame(
             'aside',
             $component->getElement()
         );
@@ -143,7 +143,7 @@ class AsideTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Aside('my', 'div');
 
-        $this->assertEquals(
+        $this->assertSame(
             'div',
             $component->getElement()
         );

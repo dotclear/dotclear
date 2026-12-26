@@ -55,7 +55,7 @@ class DdTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Dd();
 
-        $this->assertEquals(
+        $this->assertSame(
             'dd',
             $component->getDefaultElement()
         );
@@ -65,11 +65,11 @@ class DdTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Dd();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Dd::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Dd::class,
             $component->getType()
         );
@@ -79,7 +79,7 @@ class DdTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Dd();
 
-        $this->assertEquals(
+        $this->assertSame(
             'dd',
             $component->getElement()
         );
@@ -89,7 +89,7 @@ class DdTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Dd('my', 'span');
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );

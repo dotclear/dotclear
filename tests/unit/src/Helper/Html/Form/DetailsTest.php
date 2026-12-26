@@ -54,7 +54,7 @@ class DetailsTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Details('my', 'slot');
 
-        $this->assertEquals(
+        $this->assertSame(
             'details',
             $component->getDefaultElement()
         );
@@ -64,11 +64,11 @@ class DetailsTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Details('my');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Details::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Details::class,
             $component->getType()
         );
@@ -78,7 +78,7 @@ class DetailsTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Details('my');
 
-        $this->assertEquals(
+        $this->assertSame(
             'details',
             $component->getElement()
         );
@@ -88,7 +88,7 @@ class DetailsTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Details('my', 'div');
 
-        $this->assertEquals(
+        $this->assertSame(
             'div',
             $component->getElement()
         );

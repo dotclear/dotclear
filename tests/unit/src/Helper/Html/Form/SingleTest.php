@@ -13,7 +13,7 @@ class SingleTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Single('hr');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '<hr>',
             $rendered
         );
@@ -24,7 +24,7 @@ class SingleTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Single('');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -55,7 +55,7 @@ class SingleTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Single('');
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $component->getDefaultElement()
         );
@@ -65,11 +65,11 @@ class SingleTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Single('');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Single::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Single::class,
             $component->getType()
         );
@@ -79,7 +79,7 @@ class SingleTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Single('');
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $component->getElement()
         );
@@ -89,7 +89,7 @@ class SingleTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Single('br');
 
-        $this->assertEquals(
+        $this->assertSame(
             'br',
             $component->getElement()
         );

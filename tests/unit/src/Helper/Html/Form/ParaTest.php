@@ -109,7 +109,7 @@ class ParaTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Para();
 
-        $this->assertEquals(
+        $this->assertSame(
             'p',
             $component->getDefaultElement()
         );
@@ -119,11 +119,11 @@ class ParaTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Para();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Para::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Para::class,
             $component->getType()
         );
@@ -133,7 +133,7 @@ class ParaTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Para();
 
-        $this->assertEquals(
+        $this->assertSame(
             'p',
             $component->getElement()
         );
@@ -143,7 +143,7 @@ class ParaTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Para('my', 'div');
 
-        $this->assertEquals(
+        $this->assertSame(
             'div',
             $component->getElement()
         );

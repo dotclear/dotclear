@@ -32,12 +32,10 @@ class AbstractProcessTest extends TestCase
 {
     public function test(): void
     {
-        $this->assertEquals(
-            true,
+        $this->assertTrue(
             AbstractProcessTester::init()
         );
-        $this->assertEquals(
-            true,
+        $this->assertTrue(
             AbstractProcessTester::process()
         );
         $this->expectOutputString('<p>Hello</p>');

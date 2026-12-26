@@ -59,7 +59,7 @@ class SubmitTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Submit();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -70,7 +70,7 @@ class SubmitTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Submit(null, 'value');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );

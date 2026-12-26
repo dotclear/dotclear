@@ -73,7 +73,7 @@ class DeleteStatementTest extends TestCase
             ->sql('OR (MyCounter = 0)')
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'DELETE FROM MyTable WHERE MyField IS NULL AND MyID > 0 OR (MyCounter = 0)',
             $sql->statement()
         );
@@ -92,12 +92,12 @@ class DeleteStatementTest extends TestCase
         ;
 
         if ($syntax !== 'sqlite') {
-            $this->assertEquals(
+            $this->assertSame(
                 'DELETE FROM MyTable WHERE TRUE AND MyID > 0 OR (MyCounter = 0)',
                 $sql->statement()
             );
         } else {
-            $this->assertEquals(
+            $this->assertSame(
                 'DELETE FROM MyTable WHERE 1 AND MyID > 0 OR (MyCounter = 0)',
                 $sql->statement()
             );

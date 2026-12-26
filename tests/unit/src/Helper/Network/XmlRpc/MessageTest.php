@@ -104,11 +104,11 @@ class MessageTest extends TestCase
         $this->assertTrue(
             $msg->parse()
         );
-        $this->assertEquals(
+        $this->assertSame(
             42,
             $msg->faultCode
         );
-        $this->assertEquals(
+        $this->assertSame(
             'I\'m afraid I can\'t do that Dave!',
             $msg->faultString
         );

@@ -25,7 +25,7 @@ class DateTest extends TestCase
             '<dateTime.iso8601>' . $ref_date->format('Ymd\TH\:i\:s') . '</dateTime.iso8601>',
             $date->getXml()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $ref_date->getTimestamp(),
             $date->getTimestamp()
         );
@@ -46,7 +46,7 @@ class DateTest extends TestCase
             '<dateTime.iso8601>' . $ref_date->format('Ymd\TH\:i\:s') . '</dateTime.iso8601>',
             $date->getXml()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $ref_date->getTimestamp(),
             $date->getTimestamp()
         );

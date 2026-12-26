@@ -119,7 +119,7 @@ class OptionTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Option('My option', 'value');
 
-        $this->assertEquals(
+        $this->assertSame(
             'option',
             $component->getDefaultElement()
         );
@@ -129,11 +129,11 @@ class OptionTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Option('My option', 'value');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Option::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Option::class,
             $component->getType()
         );
@@ -143,7 +143,7 @@ class OptionTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Option('My option', 'value');
 
-        $this->assertEquals(
+        $this->assertSame(
             'option',
             $component->getElement()
         );
@@ -153,7 +153,7 @@ class OptionTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Option('My option', 'value', 'slot');
 
-        $this->assertEquals(
+        $this->assertSame(
             'slot',
             $component->getElement()
         );

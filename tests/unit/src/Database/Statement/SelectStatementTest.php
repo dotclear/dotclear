@@ -90,12 +90,12 @@ class SelectStatementTest extends TestCase
             ->from(['MyTableSix', 'MyTableSeven'], false, true)
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'SELECT MyFieldOne, MyFieldTwo, MyFieldThree, MyFieldFour, MyFieldFive, MyFieldSix FROM MyTableSix, MyTableSeven, MyTableFive, MyTable, MyTableOne, MyTableTwo, MyTableThree, MyTableFour WHERE MyField = 42 AND MyFieldOne = 17 AND MyFieldTwo <> 19 AND MyOtherField = -1 AND MyNullField IS NULL AND MyAndField <> 0 OR (MyFieldOne = 42 AND MyFieldTwo = -1) AND (MyFieldOne = -2 OR MyFieldTwo = 43) AND MyAlias IS NULL AND MyAliasTwo IS NULL AND MyAliasThree IS NULL GROUP BY MyField, MyFieldOne, MyFieldTwo',
             $sql->statement()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'MyField IN (SELECT * FROM MySecondTable)',
             $sql->inSelect('MyField', (new \Dotclear\Database\Statement\SelectStatement($con, $syntax))->from('MySecondTable'))
         );
@@ -122,7 +122,7 @@ class SelectStatementTest extends TestCase
             ->sql('OR H IS NULL', true)
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'SELECT K, L FROM U WHERE D = 0 OR F = -1 OR H IS NULL',
             $sql->statement()
         );
@@ -186,12 +186,12 @@ class SelectStatementTest extends TestCase
         ;
 
         if ($syntax !== 'sqlite') {
-            $this->assertEquals(
+            $this->assertSame(
                 'SELECT * FROM TableC C JOIN TableP P ON C.cat_id = P.cat_id AND P.blog_id = \'default\'',
                 $sql->statement()
             );
         } else {
-            $this->assertEquals(
+            $this->assertSame(
                 'SELECT * FROM TableC AS C JOIN TableP AS P ON C.cat_id = P.cat_id AND P.blog_id = \'default\'',
                 $sql->statement()
             );
@@ -213,12 +213,12 @@ class SelectStatementTest extends TestCase
         ;
 
         if ($syntax !== 'sqlite') {
-            $this->assertEquals(
+            $this->assertSame(
                 'SELECT * FROM TableC C JOIN TableP P ON C.cat_id = P.cat_id AND P.blog_id = \'default\' JOIN TableQ Q ON C.cat_id = Q.cat_id AND Q.blog_id = \'default\'',
                 $sql->statement()
             );
         } else {
-            $this->assertEquals(
+            $this->assertSame(
                 'SELECT * FROM TableC AS C JOIN TableP AS P ON C.cat_id = P.cat_id AND P.blog_id = \'default\' JOIN TableQ AS Q ON C.cat_id = Q.cat_id AND Q.blog_id = \'default\'',
                 $sql->statement()
             );
@@ -242,12 +242,12 @@ class SelectStatementTest extends TestCase
         ;
 
         if ($syntax !== 'sqlite') {
-            $this->assertEquals(
+            $this->assertSame(
                 'SELECT * FROM TableC C UNION SELECT * FROM TableU U WHERE user_super = 1',
                 $sql->statement()
             );
         } else {
-            $this->assertEquals(
+            $this->assertSame(
                 'SELECT * FROM TableC AS C UNION SELECT * FROM TableU AS U WHERE user_super = 1',
                 $sql->statement()
             );
@@ -268,12 +268,12 @@ class SelectStatementTest extends TestCase
         ;
 
         if ($syntax !== 'sqlite') {
-            $this->assertEquals(
+            $this->assertSame(
                 'SELECT * FROM TableC C, TableC C UNION SELECT * FROM TableU U WHERE user_super = 1 UNION SELECT * FROM TableV V WHERE user_admin = 1',
                 $sql->statement()
             );
         } else {
-            $this->assertEquals(
+            $this->assertSame(
                 'SELECT * FROM TableC AS C, TableC AS C UNION SELECT * FROM TableU AS U WHERE user_super = 1 UNION SELECT * FROM TableV AS V WHERE user_admin = 1',
                 $sql->statement()
             );
@@ -296,7 +296,7 @@ class SelectStatementTest extends TestCase
             ->having($sql->count('CustomerID') . ' > 5')
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'SELECT COUNT(CustomerID), Country FROM Customers GROUP BY Country HAVING COUNT(CustomerID) > 5',
             $sql->statement()
         );
@@ -308,7 +308,7 @@ class SelectStatementTest extends TestCase
             ], true)
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'SELECT COUNT(CustomerID), Country FROM Customers GROUP BY Country HAVING COUNT(CustomerID) > 17 AND MAX(CustomerID) > 4',
             $sql->statement()
         );
@@ -326,7 +326,7 @@ class SelectStatementTest extends TestCase
             ->order('blog_id ASC')
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'SELECT blog_id, user_id FROM TableB ORDER BY blog_id ASC',
             $sql->statement()
         );
@@ -338,7 +338,7 @@ class SelectStatementTest extends TestCase
             ], true)
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'SELECT blog_id, user_id FROM TableB ORDER BY blog_id DESC, user_id ASC',
             $sql->statement()
         );
@@ -356,7 +356,7 @@ class SelectStatementTest extends TestCase
             ->groupBy('blog_id')
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'SELECT blog_id, user_id FROM TableB GROUP BY blog_id',
             $sql->statement()
         );
@@ -368,7 +368,7 @@ class SelectStatementTest extends TestCase
             ], true)
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'SELECT blog_id, user_id FROM TableB GROUP BY blog_id, user_id',
             $sql->statement()
         );
@@ -386,7 +386,7 @@ class SelectStatementTest extends TestCase
             ->limit(1)
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'SELECT blog_id, user_id FROM TableB LIMIT 1',
             $sql->statement()
         );
@@ -395,7 +395,7 @@ class SelectStatementTest extends TestCase
             ->limit([4])
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'SELECT blog_id, user_id FROM TableB LIMIT 4',
             $sql->statement()
         );
@@ -404,7 +404,7 @@ class SelectStatementTest extends TestCase
             ->limit([10, 5])
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'SELECT blog_id, user_id FROM TableB LIMIT 5 OFFSET 10',
             $sql->statement()
         );
@@ -422,7 +422,7 @@ class SelectStatementTest extends TestCase
             ->offset(10)
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'SELECT blog_id, user_id FROM TableB OFFSET 10',
             $sql->statement()
         );
@@ -440,7 +440,7 @@ class SelectStatementTest extends TestCase
             ->distinct(true)
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'SELECT DISTINCT blog_id, user_id FROM TableB',
             $sql->statement()
         );
@@ -476,12 +476,12 @@ class SelectStatementTest extends TestCase
         ;
 
         if ($syntax !== 'sqlite') {
-            $this->assertEquals(
+            $this->assertSame(
                 'SELECT blog_id, user_id FROM TableB WHERE TRUE AND blog_id IS NULL',
                 $sql->statement()
             );
         } else {
-            $this->assertEquals(
+            $this->assertSame(
                 'SELECT blog_id, user_id FROM TableB WHERE 1 AND blog_id IS NULL',
                 $sql->statement()
             );

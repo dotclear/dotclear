@@ -42,7 +42,7 @@ class UlTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Ul();
 
-        $this->assertEquals(
+        $this->assertSame(
             'ul',
             $component->getDefaultElement()
         );
@@ -52,11 +52,11 @@ class UlTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Ul();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Ul::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Ul::class,
             $component->getType()
         );
@@ -66,7 +66,7 @@ class UlTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Ul();
 
-        $this->assertEquals(
+        $this->assertSame(
             'ul',
             $component->getElement()
         );
@@ -76,7 +76,7 @@ class UlTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Ul('my', 'span');
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );

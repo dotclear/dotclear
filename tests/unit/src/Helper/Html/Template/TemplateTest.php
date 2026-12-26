@@ -83,7 +83,7 @@ class TemplateTest extends TestCase
         mockTemplates::register($tpl);
         if ($t['exception'] === false) {
             $result = $tpl->getData($basetpl);
-            $this->assertEquals(
+            $this->assertSame(
                 mockTemplates::trimHereDoc($t['outputs'][0][1]),
                 mockTemplates::trimHereDoc($result)
             );

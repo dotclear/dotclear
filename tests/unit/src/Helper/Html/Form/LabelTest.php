@@ -117,7 +117,7 @@ class LabelTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Label('My Label');
 
-        $this->assertEquals(
+        $this->assertSame(
             'label',
             $component->getDefaultElement()
         );
@@ -127,11 +127,11 @@ class LabelTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Label('My Label');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Label::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Label::class,
             $component->getType()
         );
@@ -141,7 +141,7 @@ class LabelTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Label('My Label');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Label::INSIDE_TEXT_BEFORE,
             $component->getPosition()
         );
@@ -152,7 +152,7 @@ class LabelTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Label('My Label');
         $component->setPosition(\Dotclear\Helper\Html\Form\Label::INSIDE_TEXT_BEFORE);
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Label::INSIDE_TEXT_BEFORE,
             $component->getPosition()
         );
@@ -163,7 +163,7 @@ class LabelTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Label('My Label');
         $component->setPosition(99);
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Label::INSIDE_TEXT_BEFORE,
             $component->getPosition()
         );

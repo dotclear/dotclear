@@ -14,14 +14,14 @@ class HttpCacheStackTest extends TestCase
 
         $instance->addFile('file1');
 
-        $this->assertNotEmpty(
-            $instance->getFiles()
+        $this->assertNotCount(
+            0, $instance->getFiles()
         );
 
         $instance->resetFiles();
 
-        $this->assertEmpty(
-            $instance->getFiles()
+        $this->assertCount(
+            0, $instance->getFiles()
         );
     }
 
@@ -69,14 +69,14 @@ class HttpCacheStackTest extends TestCase
 
         $instance->addTime(1234567890);
 
-        $this->assertNotEmpty(
-            $instance->getTimes()
+        $this->assertNotCount(
+            0, $instance->getTimes()
         );
 
         $instance->resetTimes();
 
-        $this->assertEmpty(
-            $instance->getTimes()
+        $this->assertCount(
+            0, $instance->getTimes()
         );
     }
 

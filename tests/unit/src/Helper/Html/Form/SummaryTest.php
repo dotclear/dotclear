@@ -74,7 +74,7 @@ class SummaryTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Summary('My summary');
 
-        $this->assertEquals(
+        $this->assertSame(
             'summary',
             $component->getDefaultElement()
         );
@@ -84,11 +84,11 @@ class SummaryTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Summary('My summary');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Summary::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Summary::class,
             $component->getType()
         );
@@ -98,7 +98,7 @@ class SummaryTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Summary('My summary');
 
-        $this->assertEquals(
+        $this->assertSame(
             'summary',
             $component->getElement()
         );
@@ -108,7 +108,7 @@ class SummaryTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Summary('My summary', 'myid', 'span');
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );

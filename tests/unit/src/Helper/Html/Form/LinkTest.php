@@ -164,7 +164,7 @@ class LinkTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Link();
 
-        $this->assertEquals(
+        $this->assertSame(
             'a',
             $component->getDefaultElement()
         );
@@ -174,11 +174,11 @@ class LinkTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Link();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Link::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Link::class,
             $component->getType()
         );
@@ -188,7 +188,7 @@ class LinkTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Link();
 
-        $this->assertEquals(
+        $this->assertSame(
             'a',
             $component->getElement()
         );
@@ -198,7 +198,7 @@ class LinkTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Link('my', 'slot');
 
-        $this->assertEquals(
+        $this->assertSame(
             'slot',
             $component->getElement()
         );

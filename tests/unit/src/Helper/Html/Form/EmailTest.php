@@ -67,7 +67,7 @@ class EmailTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Email();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -78,7 +78,7 @@ class EmailTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Email(null, 'value');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );

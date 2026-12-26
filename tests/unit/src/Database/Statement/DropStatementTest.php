@@ -70,7 +70,7 @@ class DropStatementTest extends TestCase
             ->from('MyTable')
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'DROP TABLE MyTable',
             $sql->statement()
         );

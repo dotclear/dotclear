@@ -76,12 +76,12 @@ class UpdateStatementTest extends TestCase
             ->sql('OR (group = 0)')
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'UPDATE client SET prenom = \'Rébecca\', nom = \'Armand\', ville = \'Saint-Didier-des-Bois\', age = 24 WHERE id = 2 AND super IS NULL OR (group = 0)',
             $sql->statement()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'WHERE id = 2 AND super IS NULL OR (group = 0)',
             $sql->whereStatement()
         );
@@ -90,7 +90,7 @@ class UpdateStatementTest extends TestCase
             ->values('Irma', true)
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'UPDATE client SET prenom = \'Irma\' WHERE id = 2 AND super IS NULL OR (group = 0)',
             $sql->statement()
         );
@@ -99,7 +99,7 @@ class UpdateStatementTest extends TestCase
             ->sets('age = 13')
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'UPDATE client SET prenom = \'Irma\', age = 13 WHERE id = 2 AND super IS NULL OR (group = 0)',
             $sql->statement()
         );
@@ -126,7 +126,7 @@ class UpdateStatementTest extends TestCase
             )
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             "UPDATE MyTable SET name = 'Rébecca', age = 24, updated_at = CURRENT_TIMESTAMP, cat_lft = MIN(cat_lft) - 1, cat_rgt = CASE WHEN cat_rgt BETWEEN 1 AND 5 THEN cat_rgt + 1 ELSE cat_rgt END",
             $sql->statement()
         );
@@ -145,12 +145,12 @@ class UpdateStatementTest extends TestCase
         ;
 
         if ($syntax !== 'sqlite') {
-            $this->assertEquals(
+            $this->assertSame(
                 'UPDATE client SET age = 13 WHERE TRUE AND super IS NULL',
                 $sql->statement()
             );
         } else {
-            $this->assertEquals(
+            $this->assertSame(
                 'UPDATE client SET age = 13 WHERE 1 AND super IS NULL',
                 $sql->statement()
             );
@@ -172,24 +172,24 @@ class UpdateStatementTest extends TestCase
         ;
 
         if ($syntax !== 'sqlite') {
-            $this->assertEquals(
+            $this->assertSame(
                 'UPDATE client SET prenom = \'Rébecca\', nom = \'Armand\', ville = \'Saint-Didier-des-Bois\', age = 24 WHERE TRUE AND super IS NULL',
                 $sql->statement()
             );
         } else {
-            $this->assertEquals(
+            $this->assertSame(
                 'UPDATE client SET prenom = \'Rébecca\', nom = \'Armand\', ville = \'Saint-Didier-des-Bois\', age = 24 WHERE 1 AND super IS NULL',
                 $sql->statement()
             );
         }
 
         if ($syntax !== 'sqlite') {
-            $this->assertEquals(
+            $this->assertSame(
                 'WHERE TRUE AND super IS NULL',
                 $sql->whereStatement()
             );
         } else {
-            $this->assertEquals(
+            $this->assertSame(
                 'WHERE 1 AND super IS NULL',
                 $sql->whereStatement()
             );

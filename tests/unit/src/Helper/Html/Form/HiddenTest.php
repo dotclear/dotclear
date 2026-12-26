@@ -59,7 +59,7 @@ class HiddenTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Hidden();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -70,7 +70,7 @@ class HiddenTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Hidden(null, 'value');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );

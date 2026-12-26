@@ -12,7 +12,7 @@ class TtplNodeValueParentTest extends TestCase
     {
         $instance = new \Dotclear\Helper\Html\Template\TplNodeValueParent('tag', ['attr' => true], 'str_attr');
 
-        $this->assertEquals(
+        $this->assertSame(
             'tag',
             $instance->getTag()
         );

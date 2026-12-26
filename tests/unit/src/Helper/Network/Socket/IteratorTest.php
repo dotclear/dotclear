@@ -27,7 +27,7 @@ class IteratorTest extends TestCase
         $this->assertTrue(
             $iterator->valid()
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $iterator->key()
         );
@@ -39,7 +39,7 @@ class IteratorTest extends TestCase
             "\n",
             $iterator->current()
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $iterator->key()
         );
@@ -53,7 +53,7 @@ class IteratorTest extends TestCase
         $this->assertFalse(
             $iterator->valid()
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $iterator->key()
         );
@@ -63,7 +63,7 @@ class IteratorTest extends TestCase
         $this->assertFalse(
             $iterator->valid()
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $iterator->key()
         );
@@ -72,7 +72,7 @@ class IteratorTest extends TestCase
         $this->assertFalse(
             $iterator->valid()
         );
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $iterator->key()
         );

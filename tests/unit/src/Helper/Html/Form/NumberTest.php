@@ -188,7 +188,7 @@ class NumberTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Number();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -199,7 +199,7 @@ class NumberTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Number(null, null, null, 50);
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );

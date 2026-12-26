@@ -31,15 +31,15 @@ class OtpTest extends TestCase
     {
         $otp = new OtpTester();
 
-        $this->assertEquals(
+        $this->assertSame(
             'totp',
             $otp->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Undefined',
             $otp->getDomain()
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $otp->getUser()
         );
@@ -47,7 +47,7 @@ class OtpTest extends TestCase
             (new DateTimeImmutable('now'))->getTimestamp(),
             $otp->getTimestamp()
         );
-        $this->assertEquals(
+        $this->assertSame(
             'image/png',
             $otp->getQrCodeMimeType()
         );
@@ -67,14 +67,14 @@ class OtpTest extends TestCase
             56,
             mb_strlen($otp->getSecret())
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $otp->getCounter()
         );
         $this->assertFalse(
             $otp->isVerified()
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $otp->getLeeway()
         );
@@ -89,38 +89,38 @@ class OtpTest extends TestCase
     {
         $otp = new OtpTester();
 
-        $this->assertEquals(
+        $this->assertSame(
             'Undefined',
             $otp->getDomain()
         );
 
         $otp->setDomain('dotclear');
 
-        $this->assertEquals(
+        $this->assertSame(
             'dotclear',
             $otp->getDomain()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $otp->getUser()
         );
 
         $otp->setUser('admin');
 
-        $this->assertEquals(
+        $this->assertSame(
             'admin',
             $otp->getUser()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $otp->getLeeway()
         );
 
         $otp->setLeeway(30);
 
-        $this->assertEquals(
+        $this->assertSame(
             30,
             $otp->getLeeway()
         );
@@ -390,7 +390,7 @@ class OtpTest extends TestCase
     {
         $otp = new OtpTester(false);
 
-        $this->assertEquals(
+        $this->assertSame(
             'hotp',
             $otp->getType()
         );
@@ -408,7 +408,7 @@ class OtpTest extends TestCase
         ]);
 
         $code = $otp->getCode(0);
-        $this->assertEquals(
+        $this->assertSame(
             '734211',
             $code
         );
@@ -520,18 +520,18 @@ class OtpTest extends TestCase
     {
         $otp = new OtpTester();
 
-        $this->assertEquals(
+        $this->assertSame(
             $base32,
             $otp->base32Encode($value)
         );
-        $this->assertEquals(
+        $this->assertSame(
             rtrim($base32, '='),
             $otp->base32Encode($value, false)
         );
 
         // Converting a binary (\0 terminated) string to a PHP string - candidate to be done in method, one day
         $decode = rtrim($otp->base32Decode($base32), "\0");
-        $this->assertEquals(
+        $this->assertSame(
             $value,
             $decode
         );

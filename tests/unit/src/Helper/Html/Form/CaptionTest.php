@@ -74,7 +74,7 @@ class CaptionTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Caption('My Caption');
 
-        $this->assertEquals(
+        $this->assertSame(
             'caption',
             $component->getDefaultElement()
         );
@@ -84,11 +84,11 @@ class CaptionTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Caption('My Caption');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Caption::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Caption::class,
             $component->getType()
         );
@@ -98,7 +98,7 @@ class CaptionTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Caption('My Caption');
 
-        $this->assertEquals(
+        $this->assertSame(
             'caption',
             $component->getElement()
         );
@@ -108,7 +108,7 @@ class CaptionTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Caption('My Caption', 'myid', 'span');
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );

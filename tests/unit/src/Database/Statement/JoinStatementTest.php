@@ -74,7 +74,7 @@ class JoinStatementTest extends TestCase
             ->sql('AND H = 0')
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'INNER JOIN T ON F IS NULL OR G = 42 AND H = 0',
             $sql->statement()
         );
@@ -83,7 +83,7 @@ class JoinStatementTest extends TestCase
             ->left()
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'LEFT JOIN T ON F IS NULL OR G = 42 AND H = 0',
             $sql->statement()
         );
@@ -92,7 +92,7 @@ class JoinStatementTest extends TestCase
             ->right()
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'RIGHT JOIN T ON F IS NULL OR G = 42 AND H = 0',
             $sql->statement()
         );
@@ -101,7 +101,7 @@ class JoinStatementTest extends TestCase
             ->inner()
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             'INNER JOIN T ON F IS NULL OR G = 42 AND H = 0',
             $sql->statement()
         );

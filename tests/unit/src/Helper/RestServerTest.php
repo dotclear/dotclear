@@ -176,7 +176,7 @@ class RestServerTest extends TestCase
         $this->assertTrue(
             $ret
         );
-        $this->assertEquals(
+        $this->assertSame(
             '<?xml version="1.0" encoding="UTF-8" ?>' . "\n" . '<rsp status="ok">1</rsp>',
             $res
         );
@@ -193,7 +193,7 @@ class RestServerTest extends TestCase
         $this->assertTrue(
             $ret
         );
-        $this->assertEquals(
+        $this->assertSame(
             '{"success":true,"payload":{"check":false,"ret":true}}',
             $res
         );
@@ -210,7 +210,7 @@ class RestServerTest extends TestCase
         $this->assertTrue(
             $ret
         );
-        $this->assertEquals(
+        $this->assertSame(
             '<?xml version="1.0" encoding="UTF-8" ?>' . "\n" . '<rsp status="ok"><test check="" ret="1"/></rsp>',
             $res
         );
@@ -244,7 +244,7 @@ class RestServerTest extends TestCase
         $this->assertTrue(
             $ret
         );
-        $this->assertEquals(
+        $this->assertSame(
             '<?xml version="1.0" encoding="UTF-8" ?>' . "\n" . '<rsp status="ok">1</rsp>',
             $res
         );
@@ -261,7 +261,7 @@ class RestServerTest extends TestCase
         $this->assertTrue(
             $ret
         );
-        $this->assertEquals(
+        $this->assertSame(
             '<?xml version="1.0" encoding="ISO-8859-1" ?>' . "\n" . '<rsp status="ok">1</rsp>',
             $res
         );
@@ -278,7 +278,7 @@ class RestServerTest extends TestCase
         $this->assertTrue(
             $ret
         );
-        $this->assertEquals(
+        $this->assertSame(
             '<?xml version="1.0" encoding="UTF-8" ?>' . "\n" . '<rsp status="ok">0</rsp>',
             $res
         );
@@ -295,7 +295,7 @@ class RestServerTest extends TestCase
         $this->assertFalse(
             $ret
         );
-        $this->assertEquals(
+        $this->assertSame(
             '<?xml version="1.0" encoding="UTF-8" ?>' . "\n" . '<rsp status="failed"><message>Function does not exist</message></rsp>',
             $res
         );
@@ -312,7 +312,7 @@ class RestServerTest extends TestCase
         $this->assertFalse(
             $ret
         );
-        $this->assertEquals(
+        $this->assertSame(
             '<?xml version="1.0" encoding="UTF-8" ?>' . "\n" . '<rsp status="failed"><message>Error Processing Request</message></rsp>',
             $res
         );
@@ -329,7 +329,7 @@ class RestServerTest extends TestCase
         $this->assertFalse(
             $ret
         );
-        $this->assertEquals(
+        $this->assertSame(
             '<?xml version="1.0" encoding="UTF-8" ?>' . "\n" . '<rsp status="failed"><message>No function given</message></rsp>',
             $res
         );
@@ -346,7 +346,7 @@ class RestServerTest extends TestCase
         $this->assertFalse(
             $ret
         );
-        $this->assertEquals(
+        $this->assertSame(
             '<?xml version="1.0" encoding="UTF-8" ?>' . "\n" . '<rsp status="failed"><message>No function given</message></rsp>',
             $res
         );
@@ -363,7 +363,7 @@ class RestServerTest extends TestCase
         $this->assertFalse(
             $ret
         );
-        $this->assertEquals(
+        $this->assertSame(
             '{"success":false,"message":"Function does not exist"}',
             $res
         );
@@ -380,7 +380,7 @@ class RestServerTest extends TestCase
         $this->assertFalse(
             $ret
         );
-        $this->assertEquals(
+        $this->assertSame(
             '{"success":false,"message":"Error Processing Request"}',
             $res
         );
@@ -397,7 +397,7 @@ class RestServerTest extends TestCase
         $this->assertFalse(
             $ret
         );
-        $this->assertEquals(
+        $this->assertSame(
             '{"success":false,"message":"No function given"}',
             $res
         );
@@ -414,7 +414,7 @@ class RestServerTest extends TestCase
         $this->assertFalse(
             $ret
         );
-        $this->assertEquals(
+        $this->assertSame(
             '{"success":false,"message":"No function given"}',
             $res
         );

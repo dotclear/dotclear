@@ -23,7 +23,7 @@ class TtplNodeTest extends TestCase
         $dump = var_export($instance, true);
         $instance->setClosing();
 
-        $this->assertEquals(
+        $this->assertSame(
             $dump,
             var_export($instance, true)
         );

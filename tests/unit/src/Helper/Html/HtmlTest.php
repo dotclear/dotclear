@@ -13,12 +13,12 @@ class HtmlTest extends TestCase
     public function testEscapeHTML(): void
     {
         $str = '"<>&';
-        $this->assertEquals(
+        $this->assertSame(
             '&quot;&lt;&gt;&amp;',
             \Dotclear\Helper\Html\Html::escapeHTML($str)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             \Dotclear\Helper\Html\Html::escapeHTML(null)
         );
@@ -26,12 +26,12 @@ class HtmlTest extends TestCase
 
     public function testDecodeEntities(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             '&lt;body&gt;',
             \Dotclear\Helper\Html\Html::decodeEntities('&lt;body&gt;', true)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '<body>',
             \Dotclear\Helper\Html\Html::decodeEntities('&lt;body&gt;')
         );
@@ -43,7 +43,7 @@ class HtmlTest extends TestCase
      */
     public function testClean(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'test',
             \Dotclear\Helper\Html\Html::clean('<b>test</b>')
         );
@@ -51,7 +51,7 @@ class HtmlTest extends TestCase
 
     public function testEscapeJS(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             '&lt;script&gt;alert(\"Hello world\");&lt;/script&gt;',
             \Dotclear\Helper\Html\Html::escapeJS('<script>alert("Hello world");</script>')
         );
@@ -63,7 +63,7 @@ class HtmlTest extends TestCase
      */
     public function testEscapeURL(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'https://www.dotclear.org/?q=test&amp;test=1',
             \Dotclear\Helper\Html\Html::escapeURL('https://www.dotclear.org/?q=test&test=1')
         );
@@ -75,7 +75,7 @@ class HtmlTest extends TestCase
      */
     public function testSanitizeURL(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'https%3A//www.dotclear.org/',
             \Dotclear\Helper\Html\Html::sanitizeURL('https://www.dotclear.org/')
         );
@@ -86,12 +86,12 @@ class HtmlTest extends TestCase
      */
     public function testStripHostURL(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             '/best-blog-engine/',
             \Dotclear\Helper\Html\Html::stripHostURL('https://www.dotclear.org/best-blog-engine/')
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'dummy:/not-well-formed-url.d',
             \Dotclear\Helper\Html\Html::stripHostURL('dummy:/not-well-formed-url.d')
         );
@@ -101,32 +101,32 @@ class HtmlTest extends TestCase
     {
         \Dotclear\Helper\Html\Html::$absolute_regs[] = '/(<param\s+name="movie"\s+value=")(.*?)(")/msu';
 
-        $this->assertEquals(
+        $this->assertSame(
             '<a href="https://dotclear.org/best-blog-engine-ever/">Clickme</a>',
             \Dotclear\Helper\Html\Html::absoluteURLs('<a href="/best-blog-engine-ever/">Clickme</a>', 'https://dotclear.org/')
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '<a href="https://dotclear.org/best-blog-engine-ever/">Clickme</a>',
             \Dotclear\Helper\Html\Html::absoluteURLs('<a href="best-blog-engine-ever/">Clickme</a>', 'https://dotclear.org/')
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '<a href="https://dotclear.org/#anchor">Clickme</a>',
             \Dotclear\Helper\Html\Html::absoluteURLs('<a href="#anchor">Clickme</a>', 'https://dotclear.org/')
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '<a href="/index.php">Clickme</a>',
             \Dotclear\Helper\Html\Html::absoluteURLs('<a href="index.php">Clickme</a>', '/')
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '<a href="/var/lib">Clickme</a>',
             \Dotclear\Helper\Html\Html::absoluteURLs('<a href="lib">Clickme</a>', '/var/tmp')
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '<param name="movie" value="https://dotclear.org/my-movie.flv" />',
             \Dotclear\Helper\Html\Html::absoluteURLs('<param name="movie" value="my-movie.flv" />', 'https://dotclear.org/')
         );
@@ -134,7 +134,7 @@ class HtmlTest extends TestCase
 
     public function testJsJson(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             '<script type="application/json" id="data-data">' . "\n" .
             '{"text":"string","value":42,"flag":true}' . "\n" .
             '</script>' . "\n",

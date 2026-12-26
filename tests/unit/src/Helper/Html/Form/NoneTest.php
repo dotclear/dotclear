@@ -13,7 +13,7 @@ class NoneTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\None();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -23,7 +23,7 @@ class NoneTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\None();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $component->getDefaultElement()
         );
@@ -33,11 +33,11 @@ class NoneTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\None();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\None::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\None::class,
             $component->getType()
         );

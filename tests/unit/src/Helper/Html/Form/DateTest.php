@@ -91,7 +91,7 @@ class DateTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Date();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -102,7 +102,7 @@ class DateTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Date(null, 'value');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );

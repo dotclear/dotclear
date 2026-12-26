@@ -148,7 +148,7 @@ class OptgroupTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Optgroup('My Group');
 
-        $this->assertEquals(
+        $this->assertSame(
             'optgroup',
             $component->getDefaultElement()
         );
@@ -158,11 +158,11 @@ class OptgroupTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Optgroup('My Group');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Optgroup::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Optgroup::class,
             $component->getType()
         );
@@ -172,7 +172,7 @@ class OptgroupTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Optgroup('My Group');
 
-        $this->assertEquals(
+        $this->assertSame(
             'optgroup',
             $component->getElement()
         );
@@ -182,7 +182,7 @@ class OptgroupTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Optgroup('My Group', 'span');
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );

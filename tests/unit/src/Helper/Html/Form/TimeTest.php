@@ -91,7 +91,7 @@ class TimeTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Time();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -102,7 +102,7 @@ class TimeTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Time(null, 'value');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );

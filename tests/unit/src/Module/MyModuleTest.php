@@ -149,7 +149,7 @@ class MyModuleTest extends TestCase
             $this->assertStringContainsString('assets/theme.css', FixtureTheme::fileURL('/assets/theme.css'));
 
             $fields = FixturePlugin::hiddenFields(['extra' => 'value']);
-            $this->assertNotEmpty($fields);
+            $this->assertNotCount(0, $fields);
             $this->assertStringContainsString('value', FixturePlugin::parsedHiddenFields(['extra' => 'value']));
             $this->assertSame($icons, FixturePlugin::icon()->getIcons());
             FixturePlugin::addBackendMenuItem(Menus::MENU_PLUGINS, ['tab' => 'example'], '(&.*)?$', 'custom');

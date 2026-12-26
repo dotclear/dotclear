@@ -128,7 +128,7 @@ class StructureTest extends TestCase
 
         $structure = new \Dotclear\Database\Structure($con, 'dc_');
 
-        $this->assertEquals(
+        $this->assertSame(
             $driver,
             $structure->driver()
         );
@@ -215,7 +215,7 @@ class StructureTest extends TestCase
             $this->structure = $current_str;
             $this->info      = $info;
 
-            $this->assertEquals(
+            $this->assertSame(
                 0,
                 $current_str->synchronize($update_str)
             );
@@ -250,7 +250,8 @@ class StructureTest extends TestCase
 
             $synchro = $current_str->synchronize($update_str);
 
-            $this->assertEquals(
+            // @phpstan-ignore method.impossibleType
+            $this->assertSame(
                 4,
                 $synchro
             );
@@ -282,7 +283,7 @@ class StructureTest extends TestCase
             $this->structure = $current_str;
             $this->info      = $info;
 
-            $this->assertEquals(
+            $this->assertSame(
                 0,
                 $current_str->synchronize($update_str)
             );
@@ -305,7 +306,8 @@ class StructureTest extends TestCase
 
             $synchro = $current_str->synchronize($update_str);
 
-            $this->assertEquals(
+            // @phpstan-ignore method.impossibleType
+            $this->assertSame(
                 4,
                 $synchro
             );
@@ -361,7 +363,8 @@ class StructureTest extends TestCase
 
             // Check current structure
 
-            $this->assertNotEmpty(
+            $this->assertNotCount(
+                0,
                 $update_str->getTables()
             );
             $this->assertTrue(
@@ -390,7 +393,8 @@ class StructureTest extends TestCase
 
             // Check new structure
 
-            $this->assertNotEmpty(
+            $this->assertNotCount(
+                0,
                 $update_bis_str->getTables()
             );
             $this->assertTrue(
@@ -411,7 +415,7 @@ class StructureTest extends TestCase
             // Run synchronize again and test execute queries
             $synchro = $update_str->synchronize($update_bis_str);
 
-            $this->assertEquals(
+            $this->assertSame(
                 4,
                 $synchro
             );

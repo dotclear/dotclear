@@ -316,14 +316,14 @@ class TextTest extends TestCase
             ['test@Bücher.ch', false], // [279] true)
         ];
 
-        // @phpstan-ignore return.type (more than 256 entries: PHPStan generalizes such a constant array and loses its shape)
+        // @phpstan-ignore return.type (more than 256 entries: PHPStan generalizes such a constant array and loses its shape), argument.type, argument.type
         return $emailTest;
     }
 
     #[DataProvider('dataProviderIsEmailAll')]
     public function testIsEmailAll(string $payload, bool $expected): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             \Dotclear\Helper\Text::isEmail($payload)
         );
@@ -331,7 +331,7 @@ class TextTest extends TestCase
 
     public function testDeaccent(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'AAAECDEEIINOOOOESUUYZaaaecdeeiinooooesuuyyzss ee',
             \Dotclear\Helper\Text::deaccent('ÀÅÆÇÐÈËÌÏÑÒÖØŒŠÙÜÝŽàåæçðèëìïñòöøœšùüýÿžß éè')
         );
@@ -339,11 +339,11 @@ class TextTest extends TestCase
 
     public function testStr2URL(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'https://domaincom/AAAECDEEIINOOOOESUUYZaaaecdeeiinooooesuuyyzss/eehtml',
             \Dotclear\Helper\Text::str2URL('https://domain.com/ÀÅÆÇÐÈËÌÏÑÒÖØŒŠÙÜÝŽàåæçðèëìïñòöøœšùüýÿžß/éè.html')
         );
-        $this->assertEquals(
+        $this->assertSame(
             'https:-domaincom-AAAECDEEIINOOOOESUUYZaaaecdeeiinooooesuuyyzss-eehtml',
             \Dotclear\Helper\Text::str2URL('https://domain.com/ÀÅÆÇÐÈËÌÏÑÒÖØŒŠÙÜÝŽàåæçðèëìïñòöøœšùüýÿžß/éè.html', false)
         );
@@ -352,25 +352,25 @@ class TextTest extends TestCase
     public function testTidyURL(): void
     {
         // Keep /, no spaces
-        $this->assertEquals(
+        $this->assertSame(
             'Étrange-et-curieux/À-vous-!',
             \Dotclear\Helper\Text::tidyURL('Étrange et curieux/=À vous !')
         );
 
         // Keep /, keep spaces
-        $this->assertEquals(
+        $this->assertSame(
             'Étrange et curieux/À vous !',
             \Dotclear\Helper\Text::tidyURL('Étrange et curieux/=À vous !', true, true)
         );
 
         // No /, keep spaces
-        $this->assertEquals(
+        $this->assertSame(
             'Étrange et curieux-À vous !',
             \Dotclear\Helper\Text::tidyURL('Étrange et curieux/=À vous !', false, true)
         );
 
         // No /, no spaces
-        $this->assertEquals(
+        $this->assertSame(
             'Étrange-et-curieux-À-vous-!',
             \Dotclear\Helper\Text::tidyURL('Étrange et curieux/=À vous !', false, false)
         );
@@ -390,11 +390,11 @@ class TextTest extends TestCase
             200,
             mb_strlen(\Dotclear\Helper\Text::cutString($text, 200))
         );
-        $this->assertEquals(
+        $this->assertSame(
             'https:-domaincom-AAA',
             \Dotclear\Helper\Text::cutString('https:-domaincom-AAAECDEEIINOOOOESUUYZaaaecdeeiinooooesuuyyzss-eehtml', 20)
         );
-        $this->assertEquals(
+        $this->assertSame(
             'https domaincom',
             \Dotclear\Helper\Text::cutString('https domaincom AAAECDEEIINOOOOESUUYZaaaecdeeiinooooesuuyyzss eehtml', 20)
         );
@@ -407,33 +407,34 @@ class TextTest extends TestCase
             3,
             $test
         );
-        $this->assertEquals(
+        $this->assertSame(
             'étrange',
             $test[0]
         );
-        $this->assertEquals(
+        $this->assertSame(
             'curieux',
             $test[1]
         );
-        $this->assertEquals(
+        $this->assertSame(
             'vous',
             $test[2]
         );
 
-        $this->assertEmpty(
+        $this->assertCount(
+            0,
             \Dotclear\Helper\Text::splitWords(' ')
         );
     }
 
     public function testDetectEncoding(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'utf-8',
             \Dotclear\Helper\Text::detectEncoding('Étrange et curieux/=À vous !')
         );
 
         $test = mb_convert_encoding('Étrange et curieux/=À vous !', 'ISO-8859-1');
-        $this->assertEquals(
+        $this->assertSame(
             'iso-8859-1',
             \Dotclear\Helper\Text::detectEncoding($test)
         );
@@ -441,13 +442,13 @@ class TextTest extends TestCase
 
     public function testToUTF8(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'Étrange et curieux/=À vous !',
             \Dotclear\Helper\Text::toUTF8('Étrange et curieux/=À vous !')
         );
 
         $test = mb_convert_encoding('Étrange et curieux/=À vous !', 'ISO-8859-1');
-        $this->assertEquals(
+        $this->assertSame(
             'Étrange et curieux/=À vous !',
             \Dotclear\Helper\Text::toUTF8($test)
         );
@@ -492,11 +493,11 @@ class TextTest extends TestCase
 
     public function testCleanUTF8(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'Étrange et curieux/=À vous !',
             \Dotclear\Helper\Text::cleanUTF8('Étrange et curieux/=À vous !')
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Étrange et ? curieux/=À vous !',
             \Dotclear\Helper\Text::cleanUTF8('Étrange et ' . hex2bin('FF') . ' curieux/=À vous !')
         );
@@ -504,13 +505,13 @@ class TextTest extends TestCase
 
     public function testCleanStr(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'Étrange et curieux/=À vous !',
             \Dotclear\Helper\Text::cleanStr('Étrange et curieux/=À vous !')
         );
 
         $test = mb_convert_encoding('Étrange et curieux/=À vous !', 'ISO-8859-1');
-        $this->assertEquals(
+        $this->assertSame(
             'Étrange et curieux/=À vous !',
             \Dotclear\Helper\Text::cleanStr($test)
         );
@@ -518,7 +519,7 @@ class TextTest extends TestCase
 
     public function testRemoveDiacritics(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'AAAAEAOAUAVAYBCDDZDzEFGHIJKLLJLjMNNJNjOOEOIOOe',
             \Dotclear\Helper\Text::removeDiacritics('&#9398;&#42802;&#508;&#42804;&#42806;&#42810;&#42812;&#7682;&#262;&#393;&#497;&#453;&#518;&#65318;&#500;&#11381;&#407;&#65322;&#7728;&#319;&#455;&#456;&#7742;&#9411;&#458;&#459;&#492;&#338;&#418;&#42830;&#65349;')
         );

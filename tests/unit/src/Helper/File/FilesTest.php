@@ -89,20 +89,20 @@ class FilesTest extends TestCase
     {
         $dir = $this->getTempDir();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             \Dotclear\Helper\File\Files::lock('unknown.file')
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Can\'t create file',
             \Dotclear\Helper\File\Files::getlastLockError()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             \Dotclear\Helper\File\Files::lock($dir)
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Can\'t lock a directory',
             \Dotclear\Helper\File\Files::getlastLockError()
         );
@@ -184,11 +184,11 @@ class FilesTest extends TestCase
     #[Depends('testScanDir')]
     public function testExtension(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'txt',
             \Dotclear\Helper\File\Files::getExtension('fichier.txt')
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             \Dotclear\Helper\File\Files::getExtension('fichier')
         );
@@ -204,20 +204,20 @@ class FilesTest extends TestCase
     #[Depends('testExtension')]
     public function testGetMimeType(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'text/plain',
             \Dotclear\Helper\File\Files::getMimeType('fichier.txt')
         );
-        $this->assertEquals(
+        $this->assertSame(
             'text/css',
             \Dotclear\Helper\File\Files::getMimeType('fichier.css')
         );
-        $this->assertEquals(
+        $this->assertSame(
             'text/javascript',
             \Dotclear\Helper\File\Files::getMimeType('fichier.js')
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'application/octet-stream',
             \Dotclear\Helper\File\Files::getMimeType('fichier.dummy')
         );
@@ -229,7 +229,8 @@ class FilesTest extends TestCase
     #[Depends('testGetMimeType')]
     public function testMimeTypes(): void
     {
-        $this->assertNotEmpty(
+        $this->assertNotCount(
+            0,
             \Dotclear\Helper\File\Files::mimeTypes()
         );
     }
@@ -558,31 +559,31 @@ class FilesTest extends TestCase
     #[Depends('testPutContentException')]
     public function testSize(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             '512 B',
             \Dotclear\Helper\File\Files::size(512)
         );
-        $this->assertEquals(
+        $this->assertSame(
             '1 KB',
             \Dotclear\Helper\File\Files::size(1024)
         );
-        $this->assertEquals(
+        $this->assertSame(
             '2 KB',
             \Dotclear\Helper\File\Files::size(1024 + 1024 + 1)
         );
-        $this->assertEquals(
+        $this->assertSame(
             '1 MB',
             \Dotclear\Helper\File\Files::size(1024 * 1024)
         );
-        $this->assertEquals(
+        $this->assertSame(
             '1 GB',
             \Dotclear\Helper\File\Files::size(1024 * 1024 * 1024)
         );
-        $this->assertEquals(
+        $this->assertSame(
             '3 GB',
             \Dotclear\Helper\File\Files::size(1024 * 1024 * 1024 * 3)
         );
-        $this->assertEquals(
+        $this->assertSame(
             '1 TB',
             \Dotclear\Helper\File\Files::size(1024 * 1024 * 1024 * 1024)
         );
@@ -591,23 +592,23 @@ class FilesTest extends TestCase
     #[Depends('testSize')]
     public function testStr2Bytes(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             (float) 512,
             \Dotclear\Helper\File\Files::str2bytes('512B')
         );
-        $this->assertEquals(
+        $this->assertSame(
             (float) 512,
             \Dotclear\Helper\File\Files::str2bytes('512 B')
         );
-        $this->assertEquals(
+        $this->assertSame(
             (float) 1024,
             \Dotclear\Helper\File\Files::str2bytes('1k')
         );
-        $this->assertEquals(
+        $this->assertSame(
             (float) 1024 * 1024,
             \Dotclear\Helper\File\Files::str2bytes('1M')
         );
-        $this->assertEquals(
+        $this->assertSame(
             (float) 2 * 1024 * 1024 * 1024,
             \Dotclear\Helper\File\Files::str2bytes('2G')
         );
@@ -685,7 +686,8 @@ class FilesTest extends TestCase
         $arr = [];
         \Dotclear\Helper\File\Files::getDirList($dir, $arr);
 
-        $this->assertNotEmpty(
+        $this->assertNotSame(
+            [],
             $arr
         );
         $this->assertArrayHasKey(
@@ -696,10 +698,12 @@ class FilesTest extends TestCase
             'dirs',
             $arr
         );
-        $this->assertNotEmpty(
+        $this->assertNotSame(
+            [],
             $arr['files']
         );
-        $this->assertNotEmpty(
+        $this->assertNotSame(
+            [],
             $arr['dirs']
         );
 
@@ -708,7 +712,8 @@ class FilesTest extends TestCase
         mkdir($dirstructure, self::READ_WRITE_EXECUTE, true);
         \Dotclear\Helper\File\Files::getDirList(implode(DIRECTORY_SEPARATOR, [$dir, 'testGetDirList']), $arr);
 
-        $this->assertNotEmpty(
+        $this->assertNotSame(
+            [],
             $arr['dirs']
         );
 
@@ -835,7 +840,7 @@ class FilesTest extends TestCase
     #[Depends('testGetDirList')]
     public function testTidyFilename(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'a_test_file.txt',
             \Dotclear\Helper\File\Files::tidyFileName('a test file.txt')
         );

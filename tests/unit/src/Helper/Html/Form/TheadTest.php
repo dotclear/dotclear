@@ -87,7 +87,7 @@ class TheadTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Thead();
 
-        $this->assertEquals(
+        $this->assertSame(
             'thead',
             $component->getDefaultElement()
         );
@@ -97,11 +97,11 @@ class TheadTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Thead();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Thead::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Thead::class,
             $component->getType()
         );
@@ -111,7 +111,7 @@ class TheadTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Thead();
 
-        $this->assertEquals(
+        $this->assertSame(
             'thead',
             $component->getElement()
         );
@@ -121,7 +121,7 @@ class TheadTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Thead('my', 'div');
 
-        $this->assertEquals(
+        $this->assertSame(
             'div',
             $component->getElement()
         );

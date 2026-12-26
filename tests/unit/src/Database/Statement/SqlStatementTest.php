@@ -74,12 +74,12 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $sql->statement()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $sql()
         );
@@ -108,7 +108,7 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->escape($source)
         );
@@ -150,7 +150,7 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->quote($source, $escape)
         );
@@ -199,11 +199,11 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->alias($name, $alias)
         );
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->as($name, $alias)
         );
@@ -234,7 +234,7 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->in($values, $cast)
         );
@@ -379,7 +379,7 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->dateFormat($field, $pattern)
         );
@@ -407,7 +407,7 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->like($field, $pattern)
         );
@@ -435,7 +435,7 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->regexp($pattern)
         );
@@ -463,7 +463,7 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->unique($field)
         );
@@ -518,7 +518,7 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->count($field, $alias, $unique)
         );
@@ -574,7 +574,7 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->avg($field, $alias)
         );
@@ -612,7 +612,7 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->max($field, $alias)
         );
@@ -650,7 +650,7 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->min($field, $alias)
         );
@@ -688,7 +688,7 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->sum($field, $alias)
         );
@@ -726,7 +726,7 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->isNull($field)
         );
@@ -754,7 +754,7 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result,
             $sql->isNotNull($field)
         );
@@ -784,7 +784,7 @@ class SqlStatementTest extends TestCase
 
         $sql->syntax = 'Hello';
 
-        $this->assertEquals(
+        $this->assertSame(
             'Hello',
             $sql->syntax
         );
@@ -833,15 +833,15 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $sql->and([])->andGroup('')
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $sql->and('')->andGroup([])
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $sql->and(null)->andGroup([''])
         );
@@ -853,15 +853,15 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $sql->or([])->orGroup('')
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $sql->or('')->orGroup([])
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $sql->or(null)->orGroup([''])
         );
@@ -873,17 +873,17 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             ' NOT IN (1,2,3)',
             $sql->notIn([1, 2, 3])
         );
-        $this->assertEquals(
+        $this->assertSame(
             " NOT IN ('a','b')",
             $sql->notIn(['a', 'b'])
         );
 
         $select = (new \Dotclear\Database\Statement\SelectStatement($con, $syntax))->from('MySecondTable');
-        $this->assertEquals(
+        $this->assertSame(
             'MyField NOT IN (SELECT * FROM MySecondTable)',
             $sql->notInSelect('MyField', $select)
         );
@@ -895,19 +895,19 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals(
+        $this->assertSame(
             'C2.cat_lft BETWEEN C1.cat_lft AND C1.cat_rgt',
             $sql->betweenExpression('C2.cat_lft', 'C1.cat_lft', 'C1.cat_rgt')
         );
-        $this->assertEquals(
+        $this->assertSame(
             'C2.cat_lft BETWEEN C1.cat_lft AND C1.cat_rgt',
             $sql->betweenRaw('C2.cat_lft', 'C1.cat_lft', 'C1.cat_rgt')
         );
-        $this->assertEquals(
+        $this->assertSame(
             'MyField NOT BETWEEN 1 AND 5',
             $sql->notBetween('MyField', 1, 5)
         );
-        $this->assertEquals(
+        $this->assertSame(
             'MyField NOT BETWEEN MIN(MyField)-1 AND MAX(MyField)+1',
             $sql->notBetweenRaw('MyField', 'MIN(MyField)-1', 'MAX(MyField)+1')
         );
@@ -919,9 +919,9 @@ class SqlStatementTest extends TestCase
         $con = $this->getConnection($driver, $driver_folder, $syntax);
         $sql = new \Dotclear\Database\Statement\SqlStatement($con, $syntax);
 
-        $this->assertEquals('MIN(cat_lft) + 1', $sql->plus($sql->min('cat_lft'), 1));
-        $this->assertEquals('MAX(cat_rgt) - 1', $sql->minus($sql->max('cat_rgt'), 1));
-        $this->assertEquals('MIN(cat_lft) - 1', $sql->minus($sql->min('cat_lft'), 1));
+        $this->assertSame('MIN(cat_lft) + 1', $sql->plus($sql->min('cat_lft'), 1));
+        $this->assertSame('MAX(cat_rgt) - 1', $sql->minus($sql->max('cat_rgt'), 1));
+        $this->assertSame('MIN(cat_lft) - 1', $sql->minus($sql->min('cat_lft'), 1));
 
         $this->assertSame('1', $sql->formatValue(1));
         $this->assertSame("'1'", $sql->formatValue('1'));
@@ -944,7 +944,7 @@ class SqlStatementTest extends TestCase
         $this->assertEquals($q . 'MyTable' . $q, $sql->quoteName('MyTable'));
         $this->assertEquals($q . 'C1' . $q . '.' . $q . 'cat_lft' . $q, $sql->quoteName('C1.cat_lft'));
         $this->assertEquals($q . 'C1' . $q . '.*', $sql->quoteName('C1.*'));
-        $this->assertEquals($sql->quoteName('MyTable'), $sql->quoteIdentifier('MyTable'));
+        $this->assertSame($sql->quoteName('MyTable'), $sql->quoteIdentifier('MyTable'));
     }
 
     /**

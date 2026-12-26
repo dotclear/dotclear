@@ -70,7 +70,7 @@ class TruncateStatementTest extends TestCase
             ->from('MyTable')
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             $syntax === 'sqlite' ? 'DELETE FROM MyTable' : 'TRUNCATE TABLE MyTable',
             $sql->statement()
         );

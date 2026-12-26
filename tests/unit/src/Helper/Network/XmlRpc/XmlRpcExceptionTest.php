@@ -12,11 +12,11 @@ class XmlRpcExceptionTest extends TestCase
     {
         $elt = new \Dotclear\Helper\Network\XmlRpc\XmlRpcException('dotclear', 42);
 
-        $this->assertEquals(
+        $this->assertSame(
             'dotclear',
             $elt->getMessage()
         );
-        $this->assertEquals(
+        $this->assertSame(
             42,
             $elt->getCode()
         );

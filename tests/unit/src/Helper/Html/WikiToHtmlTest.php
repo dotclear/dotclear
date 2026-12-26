@@ -14,7 +14,7 @@ class WikiToHtmlTest extends TestCase
         $wiki = new \Dotclear\Helper\Html\WikiToHtml();
 
         $help = $wiki->help();
-        $this->assertNotEmpty($help);
+        $this->assertNotSame('', $help);
     }
 
     public function testAntispam(): void

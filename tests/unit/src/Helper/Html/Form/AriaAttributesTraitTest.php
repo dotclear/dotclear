@@ -127,7 +127,7 @@ class AriaAttributesTraitTest extends TestCase
             ->ariaLabelledby('my-title')
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             '<span role="note" aria-current="location" aria-describedby="my-desc" aria-details="my-details" aria-disabled="true" aria-hidden="true" aria-label="my-label" aria-labelledby="my-title">TEXT</span>',
             $component->render()
         );
@@ -138,7 +138,7 @@ class AriaAttributesTraitTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Span('TEXT');
         $component->ariaCurrent(true);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<span aria-current="true">TEXT</span>',
             $component->render()
         );
@@ -153,7 +153,7 @@ class AriaAttributesTraitTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Span('TEXT');
         $component->ariaCurrent($value);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<span aria-current="' . $value . '">TEXT</span>',
             $component->render()
         );
@@ -183,7 +183,7 @@ class AriaAttributesTraitTest extends TestCase
             ->ariaHidden(false)
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             '<span>TEXT</span>',
             $component->render()
         );
@@ -197,7 +197,7 @@ class AriaAttributesTraitTest extends TestCase
             ->ariaDetails(null)
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             '<span>TEXT</span>',
             $component->render()
         );
@@ -215,7 +215,7 @@ class AriaAttributesTraitTest extends TestCase
             ->ariaLabelledby('')
         ;
 
-        $this->assertEquals(
+        $this->assertSame(
             '<span>TEXT</span>',
             $component->render()
         );

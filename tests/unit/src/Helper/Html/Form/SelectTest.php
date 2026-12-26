@@ -183,7 +183,7 @@ class SelectTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Select();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -273,7 +273,7 @@ class SelectTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Select('myid');
 
-        $this->assertEquals(
+        $this->assertSame(
             'select',
             $component->getDefaultElement()
         );
@@ -283,11 +283,11 @@ class SelectTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Select('myid');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Select::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Select::class,
             $component->getType()
         );
@@ -297,7 +297,7 @@ class SelectTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Select('myid');
 
-        $this->assertEquals(
+        $this->assertSame(
             'select',
             $component->getElement()
         );
@@ -307,7 +307,7 @@ class SelectTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Select('myid', 'div');
 
-        $this->assertEquals(
+        $this->assertSame(
             'div',
             $component->getElement()
         );

@@ -54,7 +54,7 @@ class InputTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Input('my');
 
-        $this->assertEquals(
+        $this->assertSame(
             'input',
             $component->getDefaultElement()
         );
@@ -220,7 +220,7 @@ class InputTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Input();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -231,7 +231,7 @@ class InputTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Input(null, 'value');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );

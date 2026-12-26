@@ -59,7 +59,7 @@ class ButtonTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Button();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -70,7 +70,7 @@ class ButtonTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Button(null, 'value');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );

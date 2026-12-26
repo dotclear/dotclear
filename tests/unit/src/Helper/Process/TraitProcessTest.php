@@ -44,12 +44,10 @@ class TraitProcessTest extends TestCase
 {
     public function test(): void
     {
-        $this->assertEquals(
-            true,
+        $this->assertTrue(
             TraitProcessTester::init()
         );
-        $this->assertEquals(
-            true,
+        $this->assertTrue(
             TraitProcessTester::process()
         );
         $this->expectOutputString('<p>Hello</p>');
@@ -58,12 +56,10 @@ class TraitProcessTest extends TestCase
 
     public function testMini(): void
     {
-        $this->assertEquals(
-            false,
+        $this->assertFalse(
             TraitMiniProcessTester::init()
         );
-        $this->assertEquals(
-            false,
+        $this->assertFalse(
             TraitMiniProcessTester::process()
         );
         $this->expectOutputString('');

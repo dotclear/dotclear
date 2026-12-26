@@ -100,11 +100,11 @@ class ModuleVariantsTest extends TestCase
         $this->assertInstanceOf(ModuleDefine::class, $themes->registered);
         $this->assertSame('parent-theme', $themes->registered->get('parent'));
         $this->assertSame(15, $themes->registered->get('priority'));
-        $this->assertNotEmpty($themes->registered->get('permissions'));
+        $this->assertNotNull($themes->registered->get('permissions'));
 
         $themeRoot = $this->temporaryDirectory . '/original';
         mkdir($themeRoot);
-        mkdir($themeRoot . '/src', 0777, true);
+        mkdir($themeRoot . '/src', 0o777, true);
         file_put_contents(
             $themeRoot . '/_define.php',
             "<?php\n\$this->registerModule('Original', 'Description', 'Author', '1.0');\n"

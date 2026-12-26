@@ -59,7 +59,7 @@ class CheckboxTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Checkbox();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -93,7 +93,7 @@ class CheckboxTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Checkbox(null, true);
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );

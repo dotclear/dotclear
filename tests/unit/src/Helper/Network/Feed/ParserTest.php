@@ -32,31 +32,32 @@ class ParserTest extends TestCase
         $xml    = (string) file_get_contents($this->testDirectory . DIRECTORY_SEPARATOR . 'rss-1.0.xml');
         $parser = new \Dotclear\Helper\Network\Feed\Parser($xml);
 
-        $this->assertEquals(
+        $this->assertSame(
             'rss 1.0 (rdf)',
             $parser->feed_type
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Openweb.eu.org',
             $parser->title
         );
-        $this->assertEquals(
+        $this->assertSame(
             'http://www.openweb.eu.org/',
             $parser->link
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Description du site OpenWeb',
             $parser->description
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $parser->pubdate
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $parser->generator
         );
-        $this->assertNotEmpty(
+        $this->assertNotSame(
+            [],
             $parser->items
         );
         $this->assertEquals(
@@ -86,31 +87,32 @@ class ParserTest extends TestCase
         $xml    = (string) file_get_contents($this->testDirectory . DIRECTORY_SEPARATOR . 'rss-2.0.xml');
         $parser = new \Dotclear\Helper\Network\Feed\Parser($xml);
 
-        $this->assertEquals(
+        $this->assertSame(
             'rss 2.0',
             $parser->feed_type
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Example Feed',
             $parser->title
         );
-        $this->assertEquals(
+        $this->assertSame(
             'http://example.org/',
             $parser->link
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Insert witty or insightful remark here',
             $parser->description
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $parser->pubdate
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $parser->generator
         );
-        $this->assertNotEmpty(
+        $this->assertNotSame(
+            [],
             $parser->items
         );
         $this->assertEquals(
@@ -140,31 +142,32 @@ class ParserTest extends TestCase
         $xml    = (string) file_get_contents($this->testDirectory . DIRECTORY_SEPARATOR . 'atom-0.3.xml');
         $parser = new \Dotclear\Helper\Network\Feed\Parser($xml);
 
-        $this->assertEquals(
+        $this->assertSame(
             'atom 0.3',
             $parser->feed_type
         );
-        $this->assertEquals(
+        $this->assertSame(
             'The name of your data feed',
             $parser->title
         );
-        $this->assertEquals(
+        $this->assertSame(
             'http://www.example.com',
             $parser->link
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $parser->description
         );
-        $this->assertEquals(
+        $this->assertSame(
             '2005-10-11T18:30:02Z',
             $parser->pubdate
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $parser->generator
         );
-        $this->assertNotEmpty(
+        $this->assertNotSame(
+            [],
             $parser->items
         );
         $this->assertEquals(
@@ -193,11 +196,11 @@ class ParserTest extends TestCase
         $xml    = (string) file_get_contents($this->testDirectory . DIRECTORY_SEPARATOR . 'atom-1.0.xml');
         $parser = new \Dotclear\Helper\Network\Feed\Parser($xml);
 
-        $this->assertEquals(
+        $this->assertSame(
             'atom 1.0',
             $parser->feed_type
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Example Feed',
             $parser->title
         );
@@ -205,19 +208,20 @@ class ParserTest extends TestCase
         $this->assertNull(
             $parser->link
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $parser->description
         );
-        $this->assertEquals(
+        $this->assertSame(
             '2003-12-13T18:30:02Z',
             $parser->pubdate
         );
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $parser->generator
         );
-        $this->assertNotEmpty(
+        $this->assertNotSame(
+            [],
             $parser->items
         );
         $this->assertEquals(

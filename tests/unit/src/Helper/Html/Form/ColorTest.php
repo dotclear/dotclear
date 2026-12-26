@@ -75,7 +75,7 @@ class ColorTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Color();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -86,7 +86,7 @@ class ColorTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Color(null, 'value');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );

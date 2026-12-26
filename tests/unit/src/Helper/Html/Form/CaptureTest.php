@@ -41,7 +41,7 @@ class CaptureTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Capture($this->echoing(...));
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             'Buffer',
             $rendered
         );
@@ -52,7 +52,7 @@ class CaptureTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Capture($this->echoing(...), ['Output']);
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             'Output',
             $rendered
         );
@@ -62,7 +62,7 @@ class CaptureTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Capture($this->echoing(...));
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $component->getDefaultElement()
         );
@@ -72,11 +72,11 @@ class CaptureTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Capture($this->echoing(...));
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Capture::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Capture::class,
             $component->getType()
         );
@@ -87,7 +87,7 @@ class CaptureTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Capture($this->error(...));
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );

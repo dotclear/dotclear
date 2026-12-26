@@ -14,7 +14,7 @@ class ValueTest extends TestCase
     {
         $elt = new \Dotclear\Helper\Network\XmlRpc\Value($value, $type);
 
-        $this->assertEquals(
+        $this->assertSame(
             $xml,
             $elt->getXml()
         );

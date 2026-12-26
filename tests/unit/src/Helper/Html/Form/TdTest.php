@@ -106,7 +106,7 @@ class TdTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Td();
 
-        $this->assertEquals(
+        $this->assertSame(
             'td',
             $component->getDefaultElement()
         );
@@ -116,11 +116,11 @@ class TdTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Td();
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Td::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Td::class,
             $component->getType()
         );
@@ -130,7 +130,7 @@ class TdTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Td();
 
-        $this->assertEquals(
+        $this->assertSame(
             'td',
             $component->getElement()
         );
@@ -140,7 +140,7 @@ class TdTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Td('my', 'span');
 
-        $this->assertEquals(
+        $this->assertSame(
             'span',
             $component->getElement()
         );

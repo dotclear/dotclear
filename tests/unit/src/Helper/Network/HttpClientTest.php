@@ -217,14 +217,14 @@ namespace Dotclear\Tests\Helper\Network {
 
             $client->useSSL(false);
 
-            $this->assertEquals(
+            $this->assertSame(
                 'http://example.com:443',
                 $client->getRequestURL()
             );
 
             $client->useSSL(true);
 
-            $this->assertEquals(
+            $this->assertSame(
                 'https://example.com',
                 $client->getRequestURL()
             );
@@ -243,7 +243,7 @@ namespace Dotclear\Tests\Helper\Network {
             $user = '';
             $pass = '';
 
-            $this->assertEquals(
+            $this->assertSame(
                 $status,
                 \Dotclear\Helper\Network\HttpClient::readURL($url, $ssl, $host, $port, $path, $user, $pass)
             );
@@ -260,16 +260,27 @@ namespace Dotclear\Tests\Helper\Network {
         {
             return [
                 // URL, return value, [ssl, host, port=0, path=/, user=null, password=null]
+                // @phpstan-ignore argument.type
                 ['http://example.com', true, [false, 'example.com', 80, '/', null, null]],
+                // @phpstan-ignore argument.type
                 ['https://example.com', true, [true, 'example.com', 443, '/', null, null]],
+                // @phpstan-ignore argument.type
                 ['example.com', false, [false, '', 0, '', null, null]],
+                // @phpstan-ignore argument.type
                 ['http://example.com/debug', true, [false, 'example.com', 80, '/debug', null, null]],
+                // @phpstan-ignore argument.type
                 ['http://noname@example.com/debug', true, [false, 'example.com', 80, '/debug', 'noname', null]],
+                // @phpstan-ignore argument.type
                 ['http://noname:password@example.com/debug', true, [false, 'example.com', 80, '/debug', 'noname', 'password']],
+                // @phpstan-ignore argument.type
                 ['http://:password@example.com/debug', true, [false, 'example.com', 80, '/debug', '', 'password']],
+                // @phpstan-ignore argument.type
                 ['http://example.com:80', true, [false, 'example.com', 80, '/', null, null]],
+                // @phpstan-ignore argument.type
                 ['http://example.com:8080', true, [false, 'example.com', 8080, '/', null, null]],
+                // @phpstan-ignore argument.type
                 ['ssl://example.com', false, [false, '', 0, '', null, null]],
+                // @phpstan-ignore argument.type
                 ['http://noname@example.com/debug?my=42', true, [false, 'example.com', 80, '/debug?my=42', 'noname', null]],
             ];
         }
@@ -335,14 +346,14 @@ namespace Dotclear\Tests\Helper\Network {
             $this->assertTrue(
                 $client->get('/', ['my' => 42, 'tab' => ['a', 'b', 18]])
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://example.com/?my=42&tab=a&tab=b&tab=18',
                 $client->getRequestURL()
             );
             $this->assertTrue(
                 $client->get('/', 'single')
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://example.com/?single',
                 $client->getRequestURL()
             );
@@ -359,7 +370,7 @@ namespace Dotclear\Tests\Helper\Network {
             $this->assertTrue(
                 $client->get('/', ['my' => 42])
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://example.com/?my=42',
                 $client->getRequestURL()
             );
@@ -369,7 +380,7 @@ namespace Dotclear\Tests\Helper\Network {
             $this->assertTrue(
                 $client->get('/', ['my' => 42])
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://example.com/?my=42',
                 $client->getRequestURL()
             );
@@ -395,7 +406,7 @@ namespace Dotclear\Tests\Helper\Network {
             $this->assertTrue(
                 $client->post('/dotclear', ['my' => 42], 'UTF-8')
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://example.com/dotclear',
                 $client->getRequestURL()
             );
@@ -407,7 +418,7 @@ namespace Dotclear\Tests\Helper\Network {
                 'application/json',
                 $client->getHeader('content-type')
             );
-            $this->assertEquals(
+            $this->assertSame(
                 200,
                 $client->getStatus()
             );
@@ -662,7 +673,7 @@ namespace Dotclear\Tests\Helper\Network {
             $this->assertTrue(
                 $client->get('/')
             );
-            $this->assertEquals(
+            $this->assertSame(
                 'http://example.net/',
                 $client->getRequestURL()
             );
@@ -670,7 +681,7 @@ namespace Dotclear\Tests\Helper\Network {
                 'content-type',
                 $client->getHeaders()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 404,
                 $client->getStatus()
             );

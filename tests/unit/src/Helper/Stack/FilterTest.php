@@ -79,7 +79,7 @@ class FilterTest extends TestCase
         );
 
         $filter->value = 13;
-        $this->assertEquals(
+        $this->assertSame(
             13,
             $filter->value
         );

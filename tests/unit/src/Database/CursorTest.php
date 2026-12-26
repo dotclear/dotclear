@@ -114,7 +114,7 @@ class CursorTest extends TestCase
             $cursor->isField('Town')
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'INSERT INTO dc_table (Name,Age) VALUES (\'Dotclear\',42)',
             $this->normalizeSQL($cursor->getInsert())
         );
@@ -123,7 +123,7 @@ class CursorTest extends TestCase
             $cursor->insert()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'UPDATE dc_table SET Name = \'Dotclear\',Age = 42 WHERE Name = \'Dotclear\'',
             $this->normalizeSQL($cursor->getUpdate(' WHERE Name = \'Dotclear\''))
         );
@@ -135,7 +135,7 @@ class CursorTest extends TestCase
         $cursor->setField('Data', ['AVG(Age)']);
         $cursor->setField('Void', null);
 
-        $this->assertEquals(
+        $this->assertSame(
             'INSERT INTO dc_table (Name,Age,Data,Void) VALUES (\'Dotclear\',42,\'AVG(Age)\',NULL)',
             $this->normalizeSQL($cursor->getInsert())
         );

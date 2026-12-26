@@ -52,7 +52,7 @@ class FormTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Form('my', 'slot');
 
-        $this->assertEquals(
+        $this->assertSame(
             'form',
             $component->getDefaultElement()
         );
@@ -62,11 +62,11 @@ class FormTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Form('my');
 
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Form::class,
             $component->getType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             \Dotclear\Helper\Html\Form\Form::class,
             $component->getType()
         );
@@ -76,7 +76,7 @@ class FormTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Form('my');
 
-        $this->assertEquals(
+        $this->assertSame(
             'form',
             $component->getElement()
         );
@@ -86,7 +86,7 @@ class FormTest extends TestCase
     {
         $component = new \Dotclear\Helper\Html\Form\Form('my', 'div');
 
-        $this->assertEquals(
+        $this->assertSame(
             'div',
             $component->getElement()
         );
@@ -127,7 +127,7 @@ class FormTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Form();
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );
@@ -138,7 +138,7 @@ class FormTest extends TestCase
         $component = new \Dotclear\Helper\Html\Form\Form(null, 'div');
         $rendered  = $component->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $rendered
         );

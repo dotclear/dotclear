@@ -225,11 +225,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.png']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -291,11 +291,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -357,11 +357,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.gif']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -423,11 +423,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.webp']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -489,11 +489,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.avif']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -677,11 +677,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -692,11 +692,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 32,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 118,    // Ratio applied
                 $tool->getW()
             );
@@ -710,11 +710,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -725,11 +725,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 32,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 120,
                 $tool->getW()
             );
@@ -742,11 +742,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -757,11 +757,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 48,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 48,
                 $tool->getW()
             );
@@ -774,11 +774,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -789,11 +789,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 32,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 120,
                 $tool->getW()
             );
@@ -806,11 +806,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -821,11 +821,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 27,     // Ratio applied
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 100,
                 $tool->getW()
             );
@@ -838,11 +838,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -853,11 +853,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 28,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 103,    // Ratio applied
                 $tool->getW()
             );
@@ -871,11 +871,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -886,11 +886,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 27,     // Ratio applied
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 100,
                 $tool->getW()
             );
@@ -903,11 +903,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -918,11 +918,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 28,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 103,    // Ratio applied
                 $tool->getW()
             );
@@ -936,11 +936,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -951,11 +951,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,     // Ratio applied
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -968,11 +968,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -983,11 +983,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,    // Ratio applied
                 $tool->getW()
             );
@@ -1001,11 +1001,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -1016,11 +1016,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 480,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 1772,   // Ratio applied
                 $tool->getW()
             );
@@ -1034,11 +1034,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,    // Ratio = 3,69
                 $tool->getW()
             );
@@ -1049,11 +1049,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 200,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 800,    // Ratio = 4
                 $tool->getW()
             );
@@ -1067,11 +1067,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -1083,11 +1083,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -1098,11 +1098,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -1113,11 +1113,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -1129,11 +1129,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getW()
             );
@@ -1144,11 +1144,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -1159,11 +1159,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getW()
             );
@@ -1174,11 +1174,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -1187,11 +1187,11 @@ namespace Dotclear\Tests\Helper\File\Image {
             $tool->close();
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -1202,11 +1202,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 216,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 216,
                 $tool->getW()
             );
@@ -1221,11 +1221,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 216,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 216,
                 $tool->getW()
             );
@@ -1235,11 +1235,11 @@ namespace Dotclear\Tests\Helper\File\Image {
             $tool->close();
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.png']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -1250,11 +1250,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 216,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 216,
                 $tool->getW()
             );
@@ -1266,11 +1266,11 @@ namespace Dotclear\Tests\Helper\File\Image {
 
             $tool->loadImage(implode(DIRECTORY_SEPARATOR, [$this->root, 'image.jpg']));
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -1281,11 +1281,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -1300,11 +1300,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -1319,11 +1319,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );
@@ -1338,11 +1338,11 @@ namespace Dotclear\Tests\Helper\File\Image {
                 $this->fail();
             }
 
-            $this->assertEquals(
+            $this->assertSame(
                 65,
                 $tool->getH()
             );
-            $this->assertEquals(
+            $this->assertSame(
                 240,
                 $tool->getW()
             );

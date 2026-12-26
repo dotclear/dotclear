@@ -12,27 +12,27 @@ class StatusTest extends TestCase
     {
         $status = new \Dotclear\Helper\Stack\Status(0, 'status_id', 'status', 'statuses', 'icon', 'icon_dark', false);
 
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $status->level()
         );
-        $this->assertEquals(
+        $this->assertSame(
             'status_id',
             $status->id()
         );
-        $this->assertEquals(
+        $this->assertSame(
             'status',
             $status->name()
         );
-        $this->assertEquals(
+        $this->assertSame(
             'statuses',
             $status->pluralName()
         );
-        $this->assertEquals(
+        $this->assertSame(
             'icon',
             $status->icon()
         );
-        $this->assertEquals(
+        $this->assertSame(
             'icon_dark',
             $status->iconDark()
         );

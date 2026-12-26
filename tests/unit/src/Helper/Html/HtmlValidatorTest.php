@@ -74,17 +74,16 @@ class HtmlValidatorTest extends TestCase
         $validator->method('getStatus')->willReturn(200);
         $validator->method('getContent')->willReturn($response);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $validator->getErrors()
         );
 
-        $this->assertEquals(
-            false,
+        $this->assertFalse(
             $validator->perform($validator->getDocument($str))
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $err,
             $validator->getErrors()
         );
@@ -98,7 +97,7 @@ class HtmlValidatorTest extends TestCase
 
         $validate = HtmlValidatorTestDouble::validate('<p>Hello</b>');
 
-        $this->assertSame(false, $validate['valid']);
+        $this->assertFalse($validate['valid']);
         $this->assertSame('<ol><li>invalid</li></ol>', $validate['errors']);
     }
 
