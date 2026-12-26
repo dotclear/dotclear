@@ -19,7 +19,8 @@
     "rector/rector": "^2.9.4",
     "phpunit/phpunit": "^13.5.2",
     "phpunit/php-code-coverage": "^14.6.1",
-    "phpstan/phpstan-phpunit": "^2.1"
+    "phpstan/phpstan-phpunit": "^2.1",
+    "phpstan/phpstan-deprecation-rules": "^2.0"
   },
   "config": {
     "bin-dir": "bin/"
