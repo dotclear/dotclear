@@ -511,7 +511,7 @@ final class RulesScanner
                             [$cname, $cparent] = end($classes);
                             foreach ($this->chain($cname, $cparent, false) as $class) {
                                 $rule = $this->members[$class]['m:' . strtolower($sig[$j][1])] ?? null;
-                                if ($rule !== null) {
+                                if ($rule !== null && !$this->isCompatible($rule, $sig, $j + 1, $ns, $uses)) {
                                     $add($rule, $sig[$j][2], 'sure', 'override');
                                 }
                             }
@@ -1025,6 +1025,182 @@ final class RulesScanner
                 }
             }
         }
+    }
+
+    /**
+     * Is the declaration of a method in the module compatible with the new parameters of the core method.
+     *
+     * New parameters are read in the note of the rule: "(old) → (new)" or "More required parameters: (new)".
+     * Same checks as PHP, and names or default values changed by the core must be the new ones in the module.
+     * In doubt (other note, unknown type), it is not compatible: the finding is kept.
+     *
+     * @param   Rule                                                    $rule
+     * @param   array<int, array{0: int|string, 1: string, 2: int}>     $sig
+     * @param   int                                                     $open   Index of the opening parenthesis
+     * @param   array<string, string>                                   $uses
+     */
+    private function isCompatible(array $rule, array $sig, int $open, string $ns, array $uses): bool
+    {
+        if (preg_match('/^(?:Parameters changed[^(]*: \((?<old>.*)\) → |More required parameters: )\((?<new>.*)\)$/su', $rule['note'], $m) !== 1) {
+            return false;
+        }
+
+        $old  = $this->parameters($this->tokens('<?php (' . $m['old'] . ')'), 0);
+        $new  = $this->parameters($this->tokens('<?php (' . $m['new'] . ')'), 0);
+        $mine = $this->parameters($sig, $open, $ns, $uses);
+        $last = $mine === [] ? null : $mine[count($mine) - 1];
+
+        foreach ($new as $k => $param) {
+            // A variadic parameter accepts all the next ones
+            $own = $mine[$k] ?? ($last !== null && $last['variadic'] ? $last : null);
+            if ($own === null || $own['ref'] !== $param['ref'] || ($param['variadic'] && !$own['variadic'])) {
+                return false;
+            }
+
+            if ($param['default'] !== null && $own['default'] === null && !$own['variadic']) {
+                return false;
+            }
+
+            if (!$this->acceptsType($own['types'], $param['types'])) {
+                return false;
+            }
+
+            if (!$own['variadic']) {
+                // Changed by the core: a compatible declaration can have another meaning
+                if (($old[$k]['name'] ?? '') !== $param['name'] && $own['name'] !== $param['name']) {
+                    return false;
+                }
+
+                if (($old[$k]['default'] ?? null) !== $param['default'] && $own['default'] !== $param['default']) {
+                    return false;
+                }
+            }
+        }
+
+        // Parameters added by the module must be optional
+        foreach (array_slice($mine, count($new)) as $own) {
+            if ($own['default'] === null && !$own['variadic']) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Does a parameter type of the module accept all the values of the core one.
+     *
+     * @param   null|array<int, string>     $own    Types of the module, null if none
+     * @param   null|array<int, string>     $core   Types of the core, null if none
+     */
+    private function acceptsType(?array $own, ?array $core): bool
+    {
+        if ($own === null || in_array('mixed', $own, true)) {
+            return true;
+        }
+
+        if ($core === null) {
+            return false;
+        }
+
+        foreach ($core as $type) {
+            // Unknown here: relative to the class, intersection types
+            if (in_array($type, ['self', 'static', 'parent'], true) || strpbrk($type, '&()') !== false) {
+                return false;
+            }
+
+            if (!in_array($type, $own, true)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Read the parameters of a function.
+     *
+     * Types are in lower case, short names for classes (the core ones are not resolved in rules).
+     *
+     * @param   array<int, array{0: int|string, 1: string, 2: int}>     $sig
+     * @param   int                                                     $open   Index of the opening parenthesis
+     * @param   array<string, string>                                   $uses
+     *
+     * @return  array<int, array{name: string, types: null|array<int, string>, ref: bool, variadic: bool, default: null|string}>
+     */
+    private function parameters(array $sig, int $open, string $ns = '', array $uses = []): array
+    {
+        $params  = [];
+        $name    = '';
+        $type    = '';
+        $default = null;
+        $ref     = false;
+        $dots    = false;
+        $depth   = 0;
+        $counter = count($sig);
+        for ($i = $open + 1; $i < $counter; $i++) {
+            [$id, $text] = $sig[$i];
+
+            if ($depth === 0 && in_array($id, [',', ')'], true)) {
+                if ($name !== '') {
+                    $types = null;
+                    if ($type !== '') {
+                        $types = explode('|', str_starts_with($type, '?') ? substr($type, 1) . '|null' : $type);
+                        if ($default === 'null') {
+                            $types[] = 'null';
+                        }
+                        if (in_array('bool', $types, true)) {
+                            array_push($types, 'true', 'false');
+                        }
+                    }
+                    $params[] = ['name' => $name, 'types' => $types, 'ref' => $ref, 'variadic' => $dots, 'default' => $default];
+                }
+                if ($id === ')') {
+                    break;
+                }
+                $name    = '';
+                $type    = '';
+                $default = null;
+                $ref     = false;
+                $dots    = false;
+
+                continue;
+            }
+
+            if ($id === T_ATTRIBUTE) {
+                for ($level = 1, $i++; $i < $counter; $i++) {
+                    if ($sig[$i][0] === '[') {
+                        $level++;
+                    } elseif ($sig[$i][0] === ']' && --$level === 0) {
+                        break;
+                    }
+                }
+
+                continue;
+            }
+
+            if (in_array($id, ['(', '['], true)) {
+                $depth++;
+            } elseif (in_array($id, [')', ']'], true)) {
+                $depth--;
+            }
+
+            if ($default !== null) {
+                $default .= strtolower($text);
+            } elseif ($id === '=') {
+                $default = '';
+            } elseif ($id === T_VARIABLE) {
+                $name = $text;
+            } elseif ($id === T_ELLIPSIS) {
+                $dots = true;
+            } elseif ($id === T_AMPERSAND_FOLLOWED_BY_VAR_OR_VARARG) {
+                $ref = true;
+            } elseif (!in_array($id, [T_PUBLIC, T_PROTECTED, T_PRIVATE, T_READONLY], true)) {
+                $type .= strtolower($this->isName($id) ? $this->short($this->resolve($text, $ns, $uses)) : $text);
+            }
+        }
+
+        return $params;
     }
 
     /**
