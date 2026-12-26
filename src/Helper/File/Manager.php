@@ -46,21 +46,19 @@ class Manager
      *
      * @var string[]    $exclude_list
      */
-    protected $exclude_list = [];
+    protected array $exclude_list = [];
 
     /**
      * Files exclusion regexp pattern
-     *
-     * @var string      $exclude_pattern
      */
-    protected $exclude_pattern = '';
+    protected string $exclude_pattern = '';
 
     /**
      * Files exclusion regexp pattern list
      *
      * @var string[]    $exclude_pattern_list
      */
-    protected $exclude_pattern_list = [];
+    protected array $exclude_pattern_list = [];
 
     /**
      * Current directory content array
