@@ -834,13 +834,13 @@ class Media extends MediaManager implements MediaInterface
             throw new Exception('Unable to read directory.');
         }
 
-        $this->dir = [
+        $this->media_dir = [
             'dirs'  => $directories,
             'files' => $files,
         ];
 
         $f_res = [];
-        $p_dir = $this->dir;
+        $p_dir = $this->media_dir;
 
         # If type is set, remove items from p_dir
         if ($this->type !== '') {
@@ -893,8 +893,8 @@ class Media extends MediaManager implements MediaInterface
             }
         }
 
-        $this->dir['files'] = $f_res;
-        foreach ($this->dir['dirs'] as $v) {
+        $this->media_dir['files'] = $f_res;
+        foreach ($this->media_dir['dirs'] as $v) {
             $v->media_icon = sprintf($this->icon_img, ($v->parent ? 'folder-up' : 'folder'));
         }
 
@@ -919,7 +919,7 @@ class Media extends MediaManager implements MediaInterface
                     if ($id !== false) {
                         $gf = $this->getFile($id);
                         if ($gf instanceof MediaFile) {
-                            $this->dir['files'][] = $gf;
+                            $this->media_dir['files'][] = $gf;
                         }
                     }
                 }
@@ -932,7 +932,7 @@ class Media extends MediaManager implements MediaInterface
             $this->file_sort = 'dir-asc';  // Force sort order for folders on their relname (asc)
 
             try {
-                usort($this->dir['dirs'], $this->sortFileHandler(...));
+                usort($this->media_dir['dirs'], $this->sortFileHandler(...));
             } catch (Throwable) {
                 // Ignore exceptions
             }
@@ -943,7 +943,7 @@ class Media extends MediaManager implements MediaInterface
         // Finally sort final list of files (not sorted before, see above parent::getDir(...))
         if ($sort_files && $this->file_sort !== '') {
             try {
-                usort($this->dir['files'], $this->sortFileHandler(...));
+                usort($this->media_dir['files'], $this->sortFileHandler(...));
             } catch (Throwable) {
                 // Ignore exceptions
             }
@@ -1034,7 +1034,7 @@ class Media extends MediaManager implements MediaInterface
 
         $rs = $sql->select();
 
-        $this->dir = ['dirs' => [], 'files' => []];
+        $this->media_dir = ['dirs' => [], 'files' => []];
         $f_res     = [];
         if ($rs instanceof MetaRecord) {
             while ($rs->fetch()) {
@@ -1044,11 +1044,11 @@ class Media extends MediaManager implements MediaInterface
             }
         }
 
-        $this->dir['files'] = $f_res;
+        $this->media_dir['files'] = $f_res;
 
         if ($this->file_sort !== '') {
             try {
-                usort($this->dir['files'], $this->sortFileHandler(...));
+                usort($this->media_dir['files'], $this->sortFileHandler(...));
             } catch (Throwable) {
                 // Ignore exceptions
             }
@@ -1258,7 +1258,7 @@ class Media extends MediaManager implements MediaInterface
         $this->chdir($pwd);
         parent::getDir(false, false);
 
-        $dir = $this->dir;
+        $dir = $this->media_dir;
 
         if ($recursive) {
             foreach ($dir['dirs'] as $d) {
@@ -1289,7 +1289,7 @@ class Media extends MediaManager implements MediaInterface
         $this->chdir($pwd);
         parent::getDir();
 
-        $dir = $this->dir;
+        $dir = $this->media_dir;
 
         if ($recursive) {
             foreach ($dir['dirs'] as $d) {

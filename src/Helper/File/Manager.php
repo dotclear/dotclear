@@ -69,7 +69,7 @@ class Manager
      *
      * @var        array<string, File[]>    $dir
      */
-    protected $dir = [
+    protected array $dir = [
         'dirs'  => [],
         'files' => [],
     ];

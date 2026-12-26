@@ -23,10 +23,9 @@ class MediaManager extends Manager
     /**
      * Current directory content array
      *
-     * @var        array<string, MediaFile[]>    $dir
+     * @var        array<string, MediaFile[]>    $media_dir
      */
-    // @phpstan-ignore property.phpDocType
-    protected $dir = [
+    protected array $media_dir = [
         'dirs'  => [],
         'files' => [],
     ];
@@ -38,7 +37,7 @@ class MediaManager extends Manager
      */
     public function getDirs(): array
     {
-        return $this->dir['dirs'];
+        return $this->media_dir['dirs'];
     }
 
     /**
@@ -48,13 +47,31 @@ class MediaManager extends Manager
      */
     public function getFiles(): array
     {
-        return $this->dir['files'];
+        return $this->media_dir['files'];
+    }
+
+    /**
+     * File in files
+     *
+     * Returns true if file $file is in files array of {@link $media_dir}.
+     *
+     * @param string    $file            File to match (relative to root)
+     */
+    public function inFiles(string $file): bool
+    {
+        foreach ($this->media_dir['files'] as $item) {
+            if ($item->relname === $file) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
      * Directory list
      *
-     * Creates list of items in working directory and append it to {@link $dir}
+     * Creates list of items in working directory and append it to {@link $media_dir}
      *
      * @uses Dotclear\Helper\File\Manager::sortHandler()
      * @uses Dotclear\Helper\Helper\MediaFile
@@ -89,17 +106,17 @@ class MediaManager extends Manager
             throw new Exception('Unable to read directory.');
         }
 
-        $this->dir = [
+        $this->media_dir = [
             'dirs'  => $directories,
             'files' => $files,
         ];
 
         if ($sort_dirs) {
-            usort($this->dir['dirs'], $this->sortMediaHandler(...));
+            usort($this->media_dir['dirs'], $this->sortMediaHandler(...));
         }
 
         if ($sort_files) {
-            usort($this->dir['files'], $this->sortMediaHandler(...));
+            usort($this->media_dir['files'], $this->sortMediaHandler(...));
         }
     }
 
