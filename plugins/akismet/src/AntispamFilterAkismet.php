@@ -194,7 +194,7 @@ class AntispamFilterAkismet extends SpamFilter
      *
      * @param   string  $url    The GUI URL
      */
-    public function gui($url): string
+    public function gui(string $url): string
     {
         $ak_verified = null;
 

@@ -152,7 +152,7 @@ class SessionDB
      *
      * @return  list{0:string,1:string,2:int,3:string,4:string,5:bool}
      */
-    public function getCookieParameters($value = null, int $expire = 0): array
+    public function getCookieParameters(mixed $value = null, int $expire = 0): array
     {
         $value = is_string($value) ? $value : '';
 

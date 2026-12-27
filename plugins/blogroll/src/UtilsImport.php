@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\blogroll;
@@ -97,7 +98,7 @@ class UtilsImport
      *
      * @return  array<int,stdClass>
      */
-    protected static function parseXBEL($data): array
+    protected static function parseXBEL(string $data): array
     {
         $xml = @simplexml_load_string($data);
         if (!(bool) $xml) {

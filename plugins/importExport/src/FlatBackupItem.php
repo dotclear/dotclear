@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\importExport;
@@ -57,7 +58,7 @@ class FlatBackupItem
      *
      * @param      string  ...$args  The arguments
      */
-    public function drop(...$args): void
+    public function drop(string ...$args): void
     {
         foreach ($args as $n) {
             if (isset($this->__data[$n])) {
