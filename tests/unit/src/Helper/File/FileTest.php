@@ -359,8 +359,8 @@ class FileTest extends TestCase
     {
         $file = new \Dotclear\Helper\File\File($this->root . DIRECTORY_SEPARATOR . 'invalid.md', $this->root);
 
-        // @phpstan-ignore method.impossibleType
-        $this->assertNull(
+        $this->assertSame(
+            '',
             $file->file
         );
     }

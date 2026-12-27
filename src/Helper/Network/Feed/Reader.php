@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\Network\Feed;
@@ -36,24 +37,20 @@ class Reader extends HttpClient
 
     /**
      * User agent
-     *
-     * @var        string   $user_agent
      */
-    protected $user_agent = 'Dotclear Feed Reader/0.2';
+    protected string $user_agent = 'Dotclear Feed Reader/0.2';
 
     /**
      * Connection timeout (in seconds)
-     *
-     * @var        int      $timeout
      */
-    protected $timeout = 5;
+    protected int $timeout = 5;
 
     /**
      * HTTP Cache validators
      *
      * @var        array<string, string>|null   $validators
      */
-    protected $validators;
+    protected ?array $validators = null;
 
     /**
      * Cache directory path

@@ -33,14 +33,12 @@ abstract class AbstractHandler implements ConnectionInterface
     /**
      * Database driver version
      */
-    protected string $__version;
+    protected string $__version = '';
 
     /**
      * Database driver handle (resource)
-     *
-     * @var mixed   $__link
      */
-    protected $__link;
+    protected mixed $__link = null;
 
     /**
      * Database tables prefix.
@@ -49,20 +47,18 @@ abstract class AbstractHandler implements ConnectionInterface
 
     /**
      * Last result resource link
-     *
-     * @var mixed   $__last_result
      */
-    protected $__last_result;
+    protected mixed $__last_result = null;
 
     /**
      * Database name
      */
-    protected string $__database;
+    protected string $__database = '';
 
     /**
      * Transaction in progress flag
      */
-    protected bool $__transaction;
+    protected bool $__transaction = false;
 
     /**
      * Constructs a new instance.

@@ -23,7 +23,7 @@ class TidyDiffChunk
      *
      * @var array{context: int, delete: int, insert: int, range: array{start: int[], end: int[]}}    $__info
      */
-    protected $__info = [
+    protected array $__info = [
         'context' => 0,
         'delete'  => 0,
         'insert'  => 0,
@@ -38,7 +38,7 @@ class TidyDiffChunk
      *
      * @var array<TidyDiffLine>     $__data
      */
-    protected $__data = [];
+    protected array $__data = [];
 
     /**
      * Set chunk range

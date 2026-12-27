@@ -1426,7 +1426,7 @@ class QRCode
      *
      * @var array<array<int, int[]>>
      */
-    protected $qr_capacity = [
+    protected array $qr_capacity = [
         [
             [41, 25, 17, 10],
             [34, 20, 14, 8],
@@ -1683,7 +1683,7 @@ class QRCode
      *
      * @var array<int, int[]>
      */
-    protected $qr_ec_params = [
+    protected array $qr_ec_params = [
         [19, 7, 1, 19, 0, 0],
         [16, 10, 1, 16, 0, 0],
         [13, 13, 1, 13, 0, 0],
@@ -1849,7 +1849,7 @@ class QRCode
     /**
      * @var array<int, int[]>
      */
-    protected $qr_ec_polynomials = [
+    protected array $qr_ec_polynomials = [
         7 => [
             0,
             87,
@@ -2140,7 +2140,7 @@ class QRCode
     /**
      * @var int[]
      */
-    protected $qr_log = [
+    protected array $qr_log = [
         0,
         0,
         1,
@@ -2402,7 +2402,7 @@ class QRCode
     /**
      * @var int[]
      */
-    protected $qr_exp = [
+    protected array $qr_exp = [
         1,
         2,
         4,
@@ -2664,7 +2664,7 @@ class QRCode
     /**
      * @var int[]
      */
-    protected $qr_remainder_bits = [
+    protected array $qr_remainder_bits = [
         0,
         7,
         7,
@@ -2710,7 +2710,7 @@ class QRCode
     /**
      * @var array<int, int[]>
      */
-    protected $qr_alignment_patterns = [
+    protected array $qr_alignment_patterns = [
         [6, 18],
         [6, 22],
         [6, 26],
@@ -2759,7 +2759,7 @@ class QRCode
      *
      * @var array<int, int[]>
      */
-    protected $qr_format_info = [
+    protected array $qr_format_info = [
         [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0],
         [1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1],
         [1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0],
@@ -2799,7 +2799,7 @@ class QRCode
      *
      * @var array<int, int[]>
      */
-    protected $qr_version_info = [
+    protected array $qr_version_info = [
         [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0],
         [0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0],
         [0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1],

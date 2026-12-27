@@ -11,6 +11,8 @@ declare(strict_types=1);
 
 namespace Dotclear\Plugin\widgets;
 
+use Closure;
+
 /**
  * @brief   The widgets stack handler.
  * @ingroup widgets
@@ -88,8 +90,11 @@ class WidgetsStack
      */
     public function create(string $id, string $name, ?callable $callback, ?callable $append_callback = null, string $desc = '', string $plugin_id = ''): WidgetsElement
     {
-        $this->widgets[$id]                  = new WidgetsElement($id, $name, $callback, $desc, $plugin_id);
-        $this->widgets[$id]->append_callback = $append_callback;
+        $this->widgets[$id] = new WidgetsElement($id, $name, $callback, $desc, $plugin_id);
+
+        if (is_callable($append_callback)) {
+            $this->widgets[$id]->append_callback = Closure::fromCallable($append_callback);
+        }
 
         return $this->widgets[$id];
     }

@@ -21,7 +21,7 @@ class Clearbricks
      *
      * @var        array<string, string>    $stack
      */
-    public $stack = [];
+    public array $stack = [];
 
     /**
      * Instance singleton

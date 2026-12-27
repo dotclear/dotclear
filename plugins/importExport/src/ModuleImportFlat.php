@@ -40,10 +40,8 @@ class ModuleImportFlat extends Module
 {
     /**
      * Current import type (full|single).
-     *
-     * @var     string  $status
      */
-    protected $status = '';
+    protected string $status = '';
 
     protected function setInfo(): void
     {

@@ -22,7 +22,7 @@ class Html
      *
      * @var        string[]     $absolute_regs
      */
-    public static $absolute_regs = [
+    public static array $absolute_regs = [
         '/((?:action|cite|data|download|formaction|href|imagesrcset|itemid|itemprop|itemtype|ping|poster|src|srcset)=")(.*?)(")/msu',
     ];
 

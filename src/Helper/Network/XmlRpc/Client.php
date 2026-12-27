@@ -26,17 +26,13 @@ class Client extends HttpClient
 {
     /**
      * XML-RPC Request object
-     *
-     * @var Request     $request
      */
-    protected $request;
+    protected Request $request;
 
     /**
      * XML-RPC Message object
-     *
-     * @var Message     $message
      */
-    protected $message;
+    protected Message $message;
 
     /**
      * Constructor

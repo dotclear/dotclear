@@ -23,7 +23,7 @@ class Schema extends AbstractSchema
     /**
      * @var        array<string, string>    $ref_actions_map
      */
-    protected $ref_actions_map = [
+    protected array $ref_actions_map = [
         'a' => 'no action',
         'r' => 'restrict',
         'c' => 'cascade',

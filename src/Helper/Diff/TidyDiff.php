@@ -45,7 +45,7 @@ class TidyDiff
      *
      * @var        array<TidyDiffChunk>     $__data
      */
-    protected $__data = [];
+    protected array $__data = [];
 
     /**
      * Constructor

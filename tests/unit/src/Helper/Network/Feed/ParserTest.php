@@ -204,8 +204,8 @@ class ParserTest extends TestCase
             'Example Feed',
             $parser->title
         );
-        // @phpstan-ignore method.impossibleType
-        $this->assertNull(
+        $this->assertSame(
+            '',
             $parser->link
         );
         $this->assertSame(

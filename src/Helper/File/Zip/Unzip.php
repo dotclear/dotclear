@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\File\Zip;
@@ -46,9 +47,9 @@ class Unzip
     /**
      * @var ?resource    $fp
      */
-    protected $fp;
+    protected mixed $fp = null;
 
-    protected string|int $memory_limit;
+    protected string|int $memory_limit = 0;
 
     /**
      * Memory limit has been modified during process?
@@ -551,9 +552,9 @@ class Unzip
                         'compression_method' => $dir['compression_method'][1],
                         'lastmod_datetime'   => $this->getTimeStamp($lastmod_date, $lastmod_time),
                         'crc-32'             => str_pad(dechex(ord($dir['crc-32'][3])), 2, '0', STR_PAD_LEFT) .
-                        str_pad(dechex(ord($dir['crc-32'][2])), 2, '0', STR_PAD_LEFT) .
-                        str_pad(dechex(ord($dir['crc-32'][1])), 2, '0', STR_PAD_LEFT) .
-                        str_pad(dechex(ord($dir['crc-32'][0])), 2, '0', STR_PAD_LEFT),
+                            str_pad(dechex(ord($dir['crc-32'][2])), 2, '0', STR_PAD_LEFT) .
+                            str_pad(dechex(ord($dir['crc-32'][1])), 2, '0', STR_PAD_LEFT) .
+                            str_pad(dechex(ord($dir['crc-32'][0])), 2, '0', STR_PAD_LEFT),
                         'compressed_size'      => $dir['compressed_size'][1],
                         'uncompressed_size'    => $dir['uncompressed_size'][1],
                         'disk_number_start'    => $dir['disk_number_start'][1],
@@ -723,9 +724,9 @@ class Unzip
                 'version_needed'     => $version_needed,
                 'lastmod_datetime'   => (int) $this->getTimeStamp($lastmod_date, $lastmod_time),
                 'crc-32'             => str_pad(dechex(ord($file['crc-32'][3])), 2, '0', STR_PAD_LEFT) .
-                                        str_pad(dechex(ord($file['crc-32'][2])), 2, '0', STR_PAD_LEFT) .
-                                        str_pad(dechex(ord($file['crc-32'][1])), 2, '0', STR_PAD_LEFT) .
-                                        str_pad(dechex(ord($file['crc-32'][0])), 2, '0', STR_PAD_LEFT),
+                    str_pad(dechex(ord($file['crc-32'][2])), 2, '0', STR_PAD_LEFT) .
+                    str_pad(dechex(ord($file['crc-32'][1])), 2, '0', STR_PAD_LEFT) .
+                    str_pad(dechex(ord($file['crc-32'][0])), 2, '0', STR_PAD_LEFT),
                 'compressed_size'       => $compressed_size,
                 'uncompressed_size'     => $uncompressed_size,
                 'extra_field'           => $extra_field,
@@ -806,7 +807,8 @@ class Unzip
 
         $filename = str_replace('\\', '/', $filename);
 
-        if (str_contains($filename, "\0")
+        if (
+            str_contains($filename, "\0")
             || str_starts_with($filename, '/')
             || (bool) preg_match('#^[A-Za-z]:#', $filename) // Windows path including a drive
             || (bool) preg_match('#(?:^|/)\.{1,2}(?:/|$)#', $filename)

@@ -24,7 +24,7 @@ class Structure
      *
      * @var        array<string, Table>     $tables
      */
-    protected $tables = [];
+    protected array $tables = [];
 
     /**
      * Constructs a new instance.

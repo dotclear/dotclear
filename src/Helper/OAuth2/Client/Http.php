@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\OAuth2\Client;
@@ -22,24 +23,22 @@ class Http
 {
     /**
      * Request handler.
-     *
-     * @var     false|CurlHandle    $handler
      */
-    protected $handler;
+    protected false|CurlHandle $handler;
 
     /**
      * Response headers.
      *
      * @var     array<string, string[]>    $headers
      */
-    protected $headers = [];
+    protected array $headers = [];
 
     /**
      * Request options.
      *
      * @var     mixed[]     $curl_opt
      */
-    protected $curl_opt = [
+    protected array $curl_opt = [
         CURLOPT_USERAGENT      => 'Dotclear - OAuth2Client',
         CURLOPT_CONNECTTIMEOUT => 30,
         CURLOPT_TIMEOUT        => 30,

@@ -19,30 +19,27 @@ use Dotclear\Exception\DatabaseException;
  */
 class Table
 {
-    /**
-     * @var bool     $has_primary
-     */
-    protected $has_primary = false;
+    protected bool $has_primary = false;
 
     /**
      * @var array<string, array{type: string, len: int, default: mixed, null: bool}>  $fields
      */
-    protected $fields = [];
+    protected array $fields = [];
 
     /**
      * @var array<string, array{type: string, cols:string[]}>  $keys
      */
-    protected $keys = [];
+    protected array $keys = [];
 
     /**
      * @var array<string, array{type: string, cols: string[]}>  $indexes
      */
-    protected $indexes = [];
+    protected array $indexes = [];
 
     /**
      * @var array<string, array{c_cols: string[], p_table: string, p_cols: string[], update: false|string, delete: false|string}>  $references
      */
-    protected $references = [];
+    protected array $references = [];
 
     /**
      * Universal data types supported by AbstractSchema
@@ -64,7 +61,7 @@ class Table
      *
      * @var        string[]     $allowed_types
      */
-    protected $allowed_types = [
+    protected array $allowed_types = [
         'smallint', 'integer', 'bigint', 'real', 'float', 'numeric',
         'date', 'time', 'timestamp',
         'char', 'varchar', 'text',

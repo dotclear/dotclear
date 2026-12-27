@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\antispam;
@@ -48,10 +49,8 @@ class Antispam
 
     /**
      * Antispam Filters.
-     *
-     * @var     SpamFilters     $filters
      */
-    public static $filters;
+    public static SpamFilters $filters;
 
     /**
      * Initializes the filters.
@@ -137,8 +136,7 @@ class Antispam
 
             self::initFilters();
 
-            return
-            (new Para())->items([
+            return (new Para())->items([
                 (new Text())
                     ->separator(' ')
                     ->items([
@@ -146,7 +144,7 @@ class Antispam
                         (new Text(null, self::$filters->statusMessage($rs, $filter_name))),
                     ]),
             ])
-            ->render();
+                ->render();
         }
 
         return '';
@@ -166,7 +164,7 @@ class Antispam
                     (new Span(sprintf($str, $count)))
                         ->class('db-icon-title-spam'),
                 ])
-            ->render();
+                ->render();
         }
 
         return '';

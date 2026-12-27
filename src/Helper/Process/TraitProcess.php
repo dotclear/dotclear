@@ -28,10 +28,8 @@ trait TraitProcess
      * Keep track of parent status.
      *
      * @deprecated since 2.27, use self::status()
-     *
-     * @var     bool    $init
      */
-    protected static $init = false;
+    protected static bool $init = false;
 
     /**
      * All process statuses.

@@ -24,17 +24,13 @@ class ImageTools
 {
     /**
      * Image resource
-     *
-     * @var ?GdImage   $res
      */
-    protected $res;
+    protected ?GdImage $res = null;
 
     /**
      * Memory limit (example: '2048M')
-     *
-     * @var string|int    $memory_limit
      */
-    protected $memory_limit;
+    protected string|int $memory_limit;
 
     /**
      * Constructor, no parameters.

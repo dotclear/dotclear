@@ -79,7 +79,7 @@ class ModuleImportDc1 extends Module
      *     cat_ids: array<int, int>
      * }    $vars
      */
-    protected $vars;
+    protected array $vars;
 
     /**
      * @var array{
@@ -93,7 +93,7 @@ class ModuleImportDc1 extends Module
      *     cat_ids: array<int, int>
      * }    $base_vars
      */
-    protected $base_vars = [
+    protected array $base_vars = [
         'db_driver'  => 'mysqli',
         'db_host'    => '',
         'db_name'    => '',

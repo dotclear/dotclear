@@ -22,45 +22,35 @@ class Socket
 {
     /**
      * Server port
-     *
-     * @var int     $_port
      */
-    protected $_port;
+    protected int $_port = 0;
 
     /**
      * Server transport
-     *
-     * @var string  $_transport
      */
-    protected $_transport = '';
+    protected string $_transport = '';
 
     /**
      * Connection timeout
-     *
-     * @var int     $_timeout
      */
-    protected $_timeout;
+    protected int $_timeout = 0;
 
     /**
      * Resource handler
      *
      * @var resource|null   $_handle
      */
-    protected $_handle;
+    protected mixed $_handle = null;
 
     /**
      * Stream timeout
-     *
-     * @var int|null    $_stream_timeout
      */
-    protected $_stream_timeout;
+    protected ?int $_stream_timeout = null;
 
     /**
      * Verify peer
-     *
-     * @var bool|null   $_verify_peer
      */
-    protected $_verify_peer;
+    protected ?bool $_verify_peer = null;
 
     /**
      * IP addresses to connect to, instead of letting the system resolve the host again

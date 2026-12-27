@@ -52,66 +52,52 @@ class HttpClient extends Socket
 {
     /**
      * Server host
-     *
-     * @var string  $host
      */
-    protected $host;
+    protected string $host = '';
 
     /**
      * Server port
-     *
-     * @var int     $port
      */
-    protected $port;
+    protected int $port = 0;
 
     /**
      * Query path
-     *
-     * @var string  $path
      */
-    protected $path;
+    protected string $path = '';
 
     /**
      * HTTP method
-     *
-     * @var string  $method
      */
-    protected $method;
+    protected string $method = '';
 
     /**
      * HTTP POST data
-     *
-     * @var string  $postdata
      */
-    protected $postdata = '';
+    protected string $postdata = '';
 
     /**
      * HTTP POST charset
-     *
-     * @var string  $post_charset
      */
-    protected $post_charset;
+    protected string $post_charset = '';
 
     /**
      * Stack of cookies sent
      *
      * @var array<string, string>   $cookies array of cookie key => cookie value
      */
-    protected $cookies = [];
+    protected array $cookies = [];
 
     /**
      * HTTP referer
-     *
-     * @var string  $referer
      */
-    protected $referer;
+    protected string $referer = '';
 
     /**
      * HTTP accept mime-types
      *
      * @var string[]    $mime_types
      */
-    protected $mime_types = [
+    protected array $mime_types = [
         'text/xml',
         'application/xml',
         'application/xhtml+xml',
@@ -130,91 +116,69 @@ class HttpClient extends Socket
      *
      * Composed with $mime_types (see above)
      */
-    protected string $accept;
+    protected string $accept = '';
 
     /**
      * HTTP accept encoding
-     *
-     * @var string  $accept_encoding
      */
-    protected $accept_encoding = 'gzip';
+    protected string $accept_encoding = 'gzip';
 
     /**
      * HTTP accept language
-     *
-     * @var string  $accept_language
      */
-    protected $accept_language = 'en-us';
+    protected string $accept_language = 'en-us';
 
     /**
      * HTTP User Agent
-     *
-     * @var string  $user_agent
      */
-    protected $user_agent = 'Dotclear HTTP Client';
+    protected string $user_agent = 'Dotclear HTTP Client';
 
     /**
      * HTTP optional headers
      *
      * @var string[]    $more_headers
      */
-    protected $more_headers = [];
+    protected array $more_headers = [];
 
     /**
      * Connection timeout (in seconds)
-     *
-     * @var int     $timeout
      */
-    protected $timeout = 10;
+    protected int $timeout = 10;
 
     /**
      * Stream timeout (in seconds)
-     *
-     * @var int     $stream_timeout
      */
-    protected $stream_timeout;
+    protected int $stream_timeout = 10;
 
     /**
      * Use SSL connection
-     *
-     * @var bool    $use_ssl
      */
-    protected $use_ssl = false;
+    protected bool $use_ssl = false;
 
     /**
      * Use gzip transfert
-     *
-     * @var bool    $use_gzip
      */
-    protected $use_gzip = false;
+    protected bool $use_gzip = false;
 
     /**
      * Allow persistant cookies
-     *
-     * @var bool    $persist_cookies
      */
-    protected $persist_cookies = true;
+    protected bool $persist_cookies = true;
 
     /**
      * Allow persistant referers
-     *
-     * @var bool    $persist_referers
      */
-    protected $persist_referers = true;
+    protected bool $persist_referers = true;
 
     /**
      * Use debug mode
-     *
-     * @var bool    $debug
      */
-    protected $debug = false;
+    protected bool $debug = false;
 
     /**
      * Follow redirects
-     *
-     * @var bool    $handle_redirects
      */
-    protected $handle_redirects = true;
+    protected bool $handle_redirects = true;
 
     /**
      * Optional validator for redirect URLs.
@@ -228,31 +192,23 @@ class HttpClient extends Socket
 
     /**
      * Maximum redirects to follow
-     *
-     * @var int     $max_redirects
      */
-    protected $max_redirects = 5;
+    protected int $max_redirects = 5;
 
     /**
      * Retrieve only headers
-     *
-     * @var bool    $headers_only
      */
-    protected $headers_only = false;
+    protected bool $headers_only = false;
 
     /**
      * Authentication user name
-     *
-     * @var string  $username
      */
-    protected $username;
+    protected string $username = '';
 
     /**
      * Authentication password
-     *
-     * @var string  $password
      */
-    protected $password;
+    protected string $password = '';
 
     /**
      * Proxy server host
@@ -265,73 +221,56 @@ class HttpClient extends Socket
     protected ?int $proxy_port = null;
 
     // Response vars
-
     /**
      * HTTP Status code
-     *
-     * @var int     $status
      */
-    protected $status;
+    protected int $status = 0;
 
     /**
      * HTTP Status string
-     *
-     * @var string  $status_string
      */
-    protected $status_string;
+    protected string $status_string = '';
 
     /**
      * Response headers
      *
      * @var array<string, string|string[]>  $headers
      */
-    protected $headers = [];
+    protected array $headers = [];
 
     /**
      * Response body
-     *
-     * @var string  $content
      */
-    protected $content = '';
+    protected string $content = '';
 
     // Tracker variables
-
     /**
      * Internal redirects count
-     *
-     * @var int     $redirect_count
      */
-    protected $redirect_count = 0;
+    protected int $redirect_count = 0;
 
     /**
      * Internal cookie host
-     *
-     * @var string  $cookie_host
      */
-    protected $cookie_host = '';
+    protected string $cookie_host = '';
 
     // Output module (null is this->content)
-
     /**
      * Output stream name
-     *
-     * @var string|null     $output
      */
-    protected $output;
+    protected ?string $output = null;
 
     /**
      * Output resource
      *
      * @var resource|null|false     $output_h
      */
-    protected $output_h;
+    protected mixed $output_h = null;
 
     /**
      * Verify peer flag
-     *
-     * @var bool    $verify_peer
      */
-    protected $verify_peer = true;
+    protected bool $verify_peer = true;
 
     /**
      * Constructor.

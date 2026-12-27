@@ -33,17 +33,13 @@ class ModuleImportFeed extends Module
 {
     /**
      * Current status.
-     *
-     * @var     bool    $status
      */
-    protected $status = false;
+    protected bool $status = false;
 
     /**
      * Feed URL.
-     *
-     * @var     string  $feed_url
      */
-    protected $feed_url = '';
+    protected string $feed_url = '';
 
     /**
      * Get AAAA record for $host.

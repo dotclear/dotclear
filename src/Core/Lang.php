@@ -24,10 +24,8 @@ class Lang extends L10n implements LangInterface
 {
     /**
      * The lang code.
-     *
-     * @var     string  $lang
      */
-    protected $lang = self::DEFAULT_LANG;
+    protected string $lang = self::DEFAULT_LANG;
 
     /**
      * Constructs a new instance.

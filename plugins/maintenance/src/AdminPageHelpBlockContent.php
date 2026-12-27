@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\maintenance;
@@ -18,8 +19,5 @@ namespace Dotclear\Plugin\maintenance;
  */
 class AdminPageHelpBlockContent
 {
-    /**
-     * @var mixed   $content
-     */
-    public $content;
+    public string $content = '';
 }

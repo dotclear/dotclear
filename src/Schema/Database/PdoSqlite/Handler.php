@@ -44,10 +44,8 @@ class Handler extends AbstractPdoHandler
 
     /**
      * UTF-8 Collator (if class exists)
-     *
-     * @var        mixed    $utf8_unicode_ci
      */
-    protected $utf8_unicode_ci;
+    protected mixed $utf8_unicode_ci = null;
 
     protected bool $vacuum = false;
 

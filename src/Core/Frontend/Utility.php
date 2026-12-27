@@ -9,6 +9,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 /**
@@ -47,10 +48,8 @@ class Utility extends AbstractUtility
 
     /**
      * Searched term
-     *
-     * @var string|null     $search
      */
-    public $search;
+    public ?string $search = null;
 
     /**
      * Searched count
@@ -59,17 +58,13 @@ class Utility extends AbstractUtility
 
     /**
      * Current theme
-     *
-     * @var mixed   $theme
      */
-    public $theme;
+    public ?string $theme = null;
 
     /**
      * Current theme's parent, if any
-     *
-     * @var mixed   $parent_theme
      */
-    public $parent_theme;
+    public ?string $parent_theme = null;
 
     /**
      * Smilies definitions
@@ -106,7 +101,7 @@ class Utility extends AbstractUtility
             // Take care of blog URL for frontend session
             $url = parse_url(App::blog()->url());
             if (!is_array($url)) {
-                throw new BlogException(__('Something went wrong while trying to read blog URL.')) ;
+                throw new BlogException(__('Something went wrong while trying to read blog URL.'));
             }
 
             // configure frontend session
@@ -284,7 +279,7 @@ class Utility extends AbstractUtility
         # Defining theme if not defined
         App::frontend()->theme ??= App::blog()->settings()->get('system')->getStr('theme', false);
 
-        $theme = is_string($theme = App::frontend()->theme) ? $theme : '';
+        $theme = App::frontend()->theme;
         if ($theme === '' || !App::themes()->moduleExists($theme)) {
             $theme = App::config()->defaultTheme();
 
@@ -310,8 +305,8 @@ class Utility extends AbstractUtility
         if (!App::themes()->moduleExists($theme)) {
             throw new TemplateException(App::config()->debugMode() ?
                 __('This either means you removed your default theme or set a wrong theme ' .
-                'path in your blog configuration. Please check theme_path value in ' .
-                'about:config module or reinstall default theme (' . $theme . ').') :
+                    'path in your blog configuration. Please check theme_path value in ' .
+                    'about:config module or reinstall default theme (' . $theme . ').') :
                 __('Default theme not found.'));
         }
 

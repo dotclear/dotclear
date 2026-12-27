@@ -31,10 +31,8 @@ class HtmlFilter
 
     /**
      * HTML content
-     *
-     * @var string  $content
      */
-    public $content;
+    public string $content = '';
 
     /**
      * Current tag

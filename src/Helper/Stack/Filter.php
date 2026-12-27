@@ -35,7 +35,7 @@ class Filter
      *
      * @var     array{'id': string, 'value': mixed, 'form': string, 'prime': bool, 'title': string, 'options': array<string, string>|array<array-key, Optgroup|Option>, 'values': array<array-key, mixed>, 'html': string, 'params': array<array-key, array<int|string, mixed>>}     $properties
      */
-    protected $properties = [
+    protected array $properties = [
         'id'      => '',
         'value'   => null,
         'form'    => 'none',

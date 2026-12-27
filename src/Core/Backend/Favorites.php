@@ -65,7 +65,7 @@ class Favorites
      *
      * @var array<string, Favorite>    $user_favorites
      */
-    protected $user_favorites = [];
+    protected array $user_favorites = [];
 
     /**
      * Class constructor

@@ -104,7 +104,7 @@ abstract class MyModule
      *
      * @var     array<string,ModuleDefine>  $defines
      */
-    protected static $defines = [];
+    protected static array $defines = [];
 
     /**
      * Load (once) the module define.

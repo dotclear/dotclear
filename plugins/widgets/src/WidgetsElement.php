@@ -6,11 +6,13 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\widgets;
 
 use ArrayObject;
+use Closure;
 use Dotclear\App;
 use Dotclear\Helper\Html\Form\Checkbox;
 use Dotclear\Helper\Html\Form\Color;
@@ -62,17 +64,13 @@ class WidgetsElement
 
     /**
      * Widget callback.
-     *
-     * @var     null|callable(WidgetsElement,int=):string   $public_callback
      */
-    private $public_callback;
+    private readonly ?Closure $public_callback;
 
     /**
      * Widget append callback.
-     *
-     * @var     null|callable(WidgetsElement):void   $append_callback
      */
-    public $append_callback;
+    public ?Closure $append_callback = null;
 
     /**
      * Widget settings.
@@ -104,7 +102,7 @@ class WidgetsElement
             $callback = is_callable($widget['callback']) ? $widget['callback'] : null;
         }
 
-        $this->public_callback = $callback;
+        $this->public_callback = is_callable($callback) ? Closure::fromCallable($callback) : null;
     }
 
     /**
@@ -202,7 +200,7 @@ class WidgetsElement
         // Add widget class to others classes given
         $classes = [
             'widget',
-            ... array_filter(explode(' ', $class), fn ($v): bool => !empty($v)),
+            ...array_filter(explode(' ', $class), fn ($v): bool => !empty($v)),
         ];
 
         $theme = App::blog()->settings()->get('system')->getStr('theme', false);
@@ -229,7 +227,7 @@ class WidgetsElement
             ->items([
                 (new Text(null, $content)),
             ])
-        ->render();
+            ->render();
     }
 
     /**
@@ -723,7 +721,8 @@ class WidgetsElement
         $list = [
             __('All pages')           => self::ALL_PAGES,
             __('Home page only')      => self::HOME_ONLY,
-            __('Except on home page') => self::EXCEPT_HOME, ];
+            __('Except on home page') => self::EXCEPT_HOME,
+        ];
 
         if ($options !== null) {
             $list = array_merge($list, $options);
@@ -750,7 +749,7 @@ class WidgetsElement
         $homeonly = $this->getHomeOnly();
 
         return ($homeonly !== self::HOME_ONLY || App::url()->isHome($type))
-        && ($homeonly !== self::EXCEPT_HOME || !App::url()->isHome($type));
+            && ($homeonly !== self::EXCEPT_HOME || !App::url()->isHome($type));
     }
 
     /**

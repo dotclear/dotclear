@@ -25,17 +25,13 @@ class FilterMedia extends Filters
 {
     /**
      * The post type.
-     *
-     * @var     string  $post_type
      */
-    protected $post_type = '';
+    protected string $post_type = '';
 
     /**
      * The post_title.
-     *
-     * @var     string  $post_title
      */
-    protected $post_title = '';
+    protected string $post_title = '';
 
     /**
      * @var    string  MODE_GRID

@@ -26,45 +26,33 @@ class HtmlValidator extends HttpClient
 {
     /**
      * Validator host
-     *
-     * @var        string   $host
      */
-    protected $host = 'validator.w3.org';
+    protected string $host = 'validator.w3.org';
 
     /**
      * Validator path
-     *
-     * @var        string   $path
      */
-    protected $path = '/nu/';
+    protected string $path = '/nu/';
 
     /**
      * Use SSL
-     *
-     * @var        bool     $use_ssl
      */
-    protected $use_ssl = true;
+    protected bool $use_ssl = true;
 
     /**
      * User agent
-     *
-     * @var        string   $user_agent
      */
-    protected $user_agent = 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.3a) Gecko/20021207';
+    protected string $user_agent = 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.3a) Gecko/20021207';
 
     /**
      * Timeout (in seconds)
-     *
-     * @var        int      $timeout
      */
-    protected $timeout = 2;
+    protected int $timeout = 2;
 
     /**
      * Validation errors list (HTML)
-     *
-     * @var        string   $html_errors
      */
-    protected $html_errors = '';
+    protected string $html_errors = '';
 
     /**
      * Constructor, no parameters.

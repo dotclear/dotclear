@@ -22,24 +22,18 @@ class Http
 {
     /**
      * Force HTTPS scheme on server port 443 in {@link getHost()}
-     *
-     * @var        bool     $https_scheme_on_443
      */
-    public static $https_scheme_on_443 = false;
+    public static bool $https_scheme_on_443 = false;
 
     /**
      * Cache max age for {@link cache()}
-     *
-     * @var        int      $cache_max_age
      */
-    public static $cache_max_age = 0;
+    public static int $cache_max_age = 0;
 
     /**
      * use X-FORWARD headers on getHost()
-     *
-     * @var        bool     $reverse_proxy
      */
-    public static $reverse_proxy = false;
+    public static bool $reverse_proxy = false;
 
     /**
      * Self root URI, returns current scheme, host and port.

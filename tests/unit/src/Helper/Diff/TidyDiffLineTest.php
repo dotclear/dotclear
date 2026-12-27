@@ -46,17 +46,18 @@ class TidyDiffLineTest extends TestCase
     {
         $component = new \Dotclear\Helper\Diff\TidyDiffLine('unknown', [3, 4], 'content');
 
-        $this->assertNull(
+        $this->assertSame(
+            '',
             $component->type
         );
 
-        // @phpstan-ignore method.impossibleType
-        $this->assertNull(
+        $this->assertSame(
+            [],
             $component->lines
         );
 
-        // @phpstan-ignore method.impossibleType
-        $this->assertNull(
+        $this->assertSame(
+            '',
             $component->content
         );
     }
@@ -65,18 +66,18 @@ class TidyDiffLineTest extends TestCase
     {
         $component = new \Dotclear\Helper\Diff\TidyDiffLine('unknown', null, 'content');
 
-        // @phpstan-ignore method.impossibleType
-        $this->assertNull(
+        $this->assertSame(
+            '',
             $component->type
         );
 
-        // @phpstan-ignore method.impossibleType
-        $this->assertNull(
+        $this->assertSame(
+            [],
             $component->lines
         );
 
-        // @phpstan-ignore method.impossibleType
-        $this->assertNull(
+        $this->assertSame(
+            '',
             $component->content
         );
     }
@@ -85,18 +86,18 @@ class TidyDiffLineTest extends TestCase
     {
         $component = new \Dotclear\Helper\Diff\TidyDiffLine('unknown', [3, 4], null);
 
-        // @phpstan-ignore method.impossibleType
-        $this->assertNull(
+        $this->assertSame(
+            '',
             $component->type
         );
 
-        // @phpstan-ignore method.impossibleType
-        $this->assertNull(
+        $this->assertSame(
+            [],
             $component->lines
         );
 
-        // @phpstan-ignore method.impossibleType
-        $this->assertNull(
+        $this->assertSame(
+            '',
             $component->content
         );
     }

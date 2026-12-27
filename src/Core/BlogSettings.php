@@ -43,7 +43,7 @@ class BlogSettings implements BlogSettingsInterface
      *
      * @var     array<string, BlogWorkspaceInterface>   $workspaces
      */
-    protected $workspaces = [];
+    protected array $workspaces = [];
 
     /**
      * Constructs a new instance.

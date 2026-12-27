@@ -26,7 +26,7 @@ class ClientMulticall extends Client
      *
      * @var        array<int, array<string, mixed> >    $calls
      */
-    protected $calls = [];
+    protected array $calls = [];
 
     /**
      * Add call to stack

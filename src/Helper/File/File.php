@@ -20,145 +20,105 @@ class File
 {
     /**
      * Complete path to file
-     *
-     * @var string  $file
      */
-    public $file;
+    public string $file = '';
 
     /**
      * File basename
-     *
-     * @var string  $basename
      */
-    public $basename;
+    public string $basename = '';
 
     /**
      * File directory name
-     *
-     * @var string  $dir
      */
-    public $dir;
+    public string $dir = '';
 
     /**
      * File URL
-     *
-     * @var string  $file_url
      */
-    public $file_url;
+    public string $file_url = '';
 
     /**
      * File directory URL
-     *
-     * @var string  $dir_url
      */
-    public $dir_url;
+    public string $dir_url = '';
 
     /**
      * File extension
-     *
-     * @var string  $extension
      */
-    public $extension;
+    public string $extension = '';
 
     /**
      * File path relative to <var>$root</var> given in constructor
-     *
-     * @var string  $relname
      */
-    public $relname;
+    public string $relname = '';
 
     /**
      * Parent directory (ie. "..")
-     *
-     * @var bool     $parent
      */
-    public $parent = false;
+    public bool $parent = false;
 
     /**
      * File MimeType
      *
      * @see Dotclear\Helper\File\Files::getMimeType()
-     *
-     * @var string|null     $type
      */
-    public $type;
+    public ?string $type = null;
 
     /**
      * File MimeType prefix
-     *
-     * @var string      $type_prefix
      */
-    public $type_prefix;
+    public string $type_prefix = '';
 
     /**
      * File modification timestamp
-     *
-     * @var int     $mtime
      */
-    public $mtime;
+    public int $mtime = 0;
 
     /**
      * File size
-     *
-     * @var int     $size
      */
-    public $size;
+    public int $size = 0;
 
     /**
      * File permissions mode
-     *
-     * @var int     $mode
      */
-    public $mode;
+    public int $mode = 0;
 
     /**
      * File owner ID
-     *
-     * @var int     $uid
      */
-    public $uid;
+    public int $uid = 0;
 
     /**
      * File group ID
-     *
-     * @var int     $gid
      */
-    public $gid;
+    public int $gid = 0;
 
     /**
      * True if file or directory is writable
-     *
-     * @var bool    $w
      */
-    public $w;
+    public bool $w = false;
 
     /**
      * True if file is a directory
-     *
-     * @var bool    $d
      */
-    public $d;
+    public bool $d = false;
 
     /**
      * True if file file is executable or directory is traversable
-     *
-     * @var bool    $x
      */
-    public $x;
+    public bool $x = false;
 
     /**
      * True if file is a file
-     *
-     * @var bool    $f
      */
-    public $f;
+    public bool $f = false;
 
     /**
      * True if file or directory is deletable
-     *
-     * @var bool    $del
      */
-    public $del;
+    public bool $del = false;
 
     /**
      * Constructor

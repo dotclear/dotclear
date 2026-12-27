@@ -26,14 +26,12 @@ class Error implements ErrorInterface
      *
      * @var     string[]   $stack
      */
-    protected $stack = [];
+    protected array $stack = [];
 
     /**
      * True if stack is not empty
-     *
-     * @var     bool    $flag
      */
-    protected $flag = false;
+    protected bool $flag = false;
 
     /**
      * Constructs a new instance.

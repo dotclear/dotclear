@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\File\Zip;
@@ -35,9 +36,9 @@ class Zip
     /**
      * @var ?resource    $fp
      */
-    protected $fp;
+    protected mixed $fp = null;
 
-    protected string|int $memory_limit;
+    protected string|int $memory_limit = 0;
 
     /**
      * Memory limit has been modified during process?
@@ -227,12 +228,12 @@ class Zip
         fwrite(
             $fp,
             $ctrldir .
-            $this->eof_ctrl_dir .
-            pack('v', count($this->ctrl_dir)) . # total # of entries "on this disk"
-            pack('v', count($this->ctrl_dir)) . # total # of entries overall
-            pack('V', strlen($ctrldir)) . # size of central dir
-            pack('V', $this->old_offset) . # offset to start of central dir
-            "\x00\x00" # .zip file comment length
+                $this->eof_ctrl_dir .
+                pack('v', count($this->ctrl_dir)) . # total # of entries "on this disk"
+                pack('v', count($this->ctrl_dir)) . # total # of entries overall
+                pack('V', strlen($ctrldir)) . # size of central dir
+                pack('V', $this->old_offset) . # offset to start of central dir
+                "\x00\x00" # .zip file comment length
         );
     }
 
@@ -257,43 +258,43 @@ class Zip
 
         # Data descriptor
         $data_desc = "\x50\x4b\x03\x04" .
-        "\x0a\x00" . # ver needed to extract
-        "\x00\x00" . # gen purpose bit flag
-        "\x00\x00" . # compression method
-        pack('v', $mtime) . # last mod time
-        pack('v', $mdate) . # last mod date
-        pack('V', 0) . # crc32
-        pack('V', 0) . # compressed filesize
-        pack('V', 0) . # uncompressed filesize
-        pack('v', strlen($name)) . # length of pathname
-        pack('v', 0) . # extra field length
-        $name . # end of "local file header" segment
-        pack('V', 0) . # crc32
-        pack('V', 0) . # compressed filesize
-        pack('V', 0); # uncompressed filesize
+            "\x0a\x00" . # ver needed to extract
+            "\x00\x00" . # gen purpose bit flag
+            "\x00\x00" . # compression method
+            pack('v', $mtime) . # last mod time
+            pack('v', $mdate) . # last mod date
+            pack('V', 0) . # crc32
+            pack('V', 0) . # compressed filesize
+            pack('V', 0) . # uncompressed filesize
+            pack('v', strlen($name)) . # length of pathname
+            pack('v', 0) . # extra field length
+            $name . # end of "local file header" segment
+            pack('V', 0) . # crc32
+            pack('V', 0) . # compressed filesize
+            pack('V', 0); # uncompressed filesize
 
         $new_offset = $this->old_offset + strlen($data_desc);
         fwrite($fp, $data_desc);
 
         # Add to central record
         $cdrec = "\x50\x4b\x01\x02" .
-        "\x00\x00" . # version made by
-        "\x0a\x00" . # version needed to extract
-        "\x00\x00" . # gen purpose bit flag
-        "\x00\x00" . # compression method
-        pack('v', $mtime) . # last mod time
-        pack('v', $mdate) . # last mod date
-        pack('V', 0) . # crc32
-        pack('V', 0) . # compressed filesize
-        pack('V', 0) . # uncompressed filesize
-        pack('v', strlen($name)) . # length of filename
-        pack('v', 0) . # extra field length
-        pack('v', 0) . # file comment length
-        pack('v', 0) . # disk number start
-        pack('v', 0) . # internal file attributes
-        pack('V', 16) . # external file attributes  - 'directory' bit set
-        pack('V', $this->old_offset) . # relative offset of local header
-        $name;
+            "\x00\x00" . # version made by
+            "\x0a\x00" . # version needed to extract
+            "\x00\x00" . # gen purpose bit flag
+            "\x00\x00" . # compression method
+            pack('v', $mtime) . # last mod time
+            pack('v', $mdate) . # last mod date
+            pack('V', 0) . # crc32
+            pack('V', 0) . # compressed filesize
+            pack('V', 0) . # uncompressed filesize
+            pack('v', strlen($name)) . # length of filename
+            pack('v', 0) . # extra field length
+            pack('v', 0) . # file comment length
+            pack('v', 0) . # disk number start
+            pack('v', 0) . # internal file attributes
+            pack('V', 16) . # external file attributes  - 'directory' bit set
+            pack('V', $this->old_offset) . # relative offset of local header
+            $name;
 
         $this->old_offset = $new_offset;
         $this->ctrl_dir[] = $cdrec;
@@ -341,21 +342,21 @@ class Zip
 
         # Data descriptor
         $data_desc = "\x50\x4b\x03\x04" .
-        "\x14\x00" . # ver needed to extract
-        "\x00\x00" . # gen purpose bit flag
-        "\x08\x00" . # compression method
-        pack('v', $mtime) . # last mod time
-        pack('v', $mdate) . # last mod date
-        pack('V', $crc) . # crc32
-        pack('V', $c_len) . # compressed filesize
-        pack('V', $unc_len) . # uncompressed filesize
-        pack('v', strlen($name)) . # length of filename
-        pack('v', 0) . # extra field length
-        $name . # end of "local file header" segment
-        $zdata . # "file data" segment
-        pack('V', $crc) . # crc32
-        pack('V', $c_len) . # compressed filesize
-        pack('V', $unc_len); # uncompressed filesize
+            "\x14\x00" . # ver needed to extract
+            "\x00\x00" . # gen purpose bit flag
+            "\x08\x00" . # compression method
+            pack('v', $mtime) . # last mod time
+            pack('v', $mdate) . # last mod date
+            pack('V', $crc) . # crc32
+            pack('V', $c_len) . # compressed filesize
+            pack('V', $unc_len) . # uncompressed filesize
+            pack('v', strlen($name)) . # length of filename
+            pack('v', 0) . # extra field length
+            $name . # end of "local file header" segment
+            $zdata . # "file data" segment
+            pack('V', $crc) . # crc32
+            pack('V', $c_len) . # compressed filesize
+            pack('V', $unc_len); # uncompressed filesize
 
         fwrite($fp, $data_desc);
         unset($zdata);
@@ -364,23 +365,23 @@ class Zip
 
         # Add to central directory record
         $cdrec = "\x50\x4b\x01\x02" .
-        "\x00\x00" . # version made by
-        "\x14\x00" . # version needed to extract
-        "\x00\x00" . # gen purpose bit flag
-        "\x08\x00" . # compression method
-        pack('v', $mtime) . # last mod time
-        pack('v', $mdate) . # last mod date
-        pack('V', $crc) . # crc32
-        pack('V', $c_len) . # compressed filesize
-        pack('V', $unc_len) . # uncompressed filesize
-        pack('v', strlen($name)) . # length of filename
-        pack('v', 0) . # extra field length
-        pack('v', 0) . # file comment length
-        pack('v', 0) . # disk number start
-        pack('v', 0) . # internal file attributes
-        pack('V', 32) . # external file attributes - 'archive' bit set
-        pack('V', $this->old_offset) . # relative offset of local header
-        $name;
+            "\x00\x00" . # version made by
+            "\x14\x00" . # version needed to extract
+            "\x00\x00" . # gen purpose bit flag
+            "\x08\x00" . # compression method
+            pack('v', $mtime) . # last mod time
+            pack('v', $mdate) . # last mod date
+            pack('V', $crc) . # crc32
+            pack('V', $c_len) . # compressed filesize
+            pack('V', $unc_len) . # uncompressed filesize
+            pack('v', strlen($name)) . # length of filename
+            pack('v', 0) . # extra field length
+            pack('v', 0) . # file comment length
+            pack('v', 0) . # disk number start
+            pack('v', 0) . # internal file attributes
+            pack('V', 32) . # external file attributes - 'archive' bit set
+            pack('V', $this->old_offset) . # relative offset of local header
+            $name;
 
         $this->old_offset = $new_offset;
         $this->ctrl_dir[] = $cdrec;

@@ -27,7 +27,7 @@ class Iterator implements \Iterator
      *
      * @var resource    $_handle
      */
-    protected $_handle;
+    protected mixed $_handle;
 
     /**
      * Current index position

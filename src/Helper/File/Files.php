@@ -26,38 +26,34 @@ class Files
 {
     /**
      * Default directories mode
-     *
-     * @var        int|null     $dir_mode
      */
-    public static $dir_mode;
+    public static ?int $dir_mode = null;
 
     /**
      * Locked files resource stack.
      *
      * @var    array<string, resource>  $lock_stack
      */
-    protected static $lock_stack = [];
+    protected static array $lock_stack = [];
 
     /**
      * Locked files status stack.
      *
      * @var    array<string, bool>      $lock_disposable
      */
-    protected static $lock_disposable = [];
+    protected static array $lock_disposable = [];
 
     /**
      * Last lock attempt error
-     *
-     * @var    string       $lock_error
      */
-    protected static $lock_error = '';
+    protected static string $lock_error = '';
 
     /**
      * MIME types
      *
      * @var        array<string, string>    $mime_types
      */
-    public static $mime_types = [
+    public static array $mime_types = [
 
         // Open-office
         'odp' => 'application/vnd.oasis.opendocument.presentation',

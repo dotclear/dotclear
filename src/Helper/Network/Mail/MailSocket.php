@@ -26,7 +26,7 @@ class MailSocket
      *
      * @var        resource|null|false  $fp
      */
-    public static $fp;
+    public static mixed $fp = null;
 
     /**
      * Connection timeout (in seconds)

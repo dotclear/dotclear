@@ -591,9 +591,9 @@ class Ctx
          * @var string[]
          */
         $paths = [];
-        if (App::frontend()->theme !== null && is_string(App::frontend()->theme)) {
+        if (App::frontend()->theme !== null && App::frontend()->theme !== '') {
             $paths[] = App::frontend()->theme;
-            if (App::frontend()->parent_theme !== null && is_string(App::frontend()->parent_theme)) {
+            if (App::frontend()->parent_theme !== null && App::frontend()->parent_theme !== '') {
                 $paths[] = App::frontend()->parent_theme;
             }
         }

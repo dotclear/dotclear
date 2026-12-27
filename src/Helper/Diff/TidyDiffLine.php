@@ -20,24 +20,20 @@ class TidyDiffLine
 {
     /**
      * Line type
-     *
-     * @var string  $type
      */
-    public $type;
+    public string $type = '';
 
     /**
      * Line number for old and new context
      *
      * @var int[]   $lines
      */
-    public $lines;
+    public array $lines = [];
 
     /**
      * Line content
-     *
-     * @var string  $content
      */
-    public $content;
+    public string $content = '';
 
     /**
      * Constructor

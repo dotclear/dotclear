@@ -27,19 +27,19 @@ class Manager
      *
      * @since 2.41, protected, use Manager::getRoot()
      */
-    protected string $root;
+    protected string $root = '';
 
     /**
      * Files manager root URL
      *
      * @since 2.41, use Manager::getRootUrl()
      */
-    protected string $root_url;
+    protected string $root_url = '';
 
     /**
      * Working (current) directory
      */
-    protected string $pwd;
+    protected string $pwd = '';
 
     /**
      * Array of excluded items (path beginning with)

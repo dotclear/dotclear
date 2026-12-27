@@ -43,7 +43,7 @@ class UserPreferences implements UserPreferencesInterface
      *
      * @var     array<string, UserWorkspaceInterface>   $workspaces
      */
-    protected $workspaces = [];
+    protected array $workspaces = [];
 
     /**
      * Constructs a new instance.

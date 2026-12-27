@@ -12,6 +12,10 @@ declare(strict_types=1);
 namespace Dotclear\Process\Backend;
 
 use Dotclear\App;
+use Dotclear\Core\Backend\Action\ActionsComments;
+use Dotclear\Core\Backend\Action\ActionsPosts;
+use Dotclear\Core\Backend\Listing\ListingComments;
+use Dotclear\Core\Backend\Listing\ListingPosts;
 use Dotclear\Helper\Html\Form\Button;
 use Dotclear\Helper\Html\Form\Div;
 use Dotclear\Helper\Html\Form\Fieldset;
@@ -45,17 +49,13 @@ class Search
 
     /**
      * List of related entries
-     *
-     * @var null|\Dotclear\Core\Backend\Listing\ListingPosts|\Dotclear\Core\Backend\Listing\ListingComments   $list
      */
-    protected static $list;
+    protected static null|ListingPosts|ListingComments $list;
 
     /**
      * Available actions on entries
-     *
-     * @var null|\Dotclear\Core\Backend\Action\ActionsPosts|\Dotclear\Core\Backend\Action\ActionsComments   $actions
      */
-    protected static $actions;
+    protected static null|ActionsPosts|ActionsComments $actions;
 
     /**
      * Action performed?

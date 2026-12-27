@@ -26,7 +26,7 @@ class Value
      * @param string|false    $type        Data type
      */
     public function __construct(
-        protected $data,
+        protected mixed $data,
         protected string|false $type = false
     ) {
         if ($this->type === false) {

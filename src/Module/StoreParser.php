@@ -33,14 +33,14 @@ class StoreParser
      *
      * @var     array<string, array<string, mixed> >   $items
      */
-    protected $items = [];
+    protected array $items = [];
 
     /**
      * Array of Define instances of feed contents.
      *
      * @var     array<int,ModuleDefine>     $defines
      */
-    protected $defines = [];
+    protected array $defines = [];
 
     /**
      * XML bloc tag.

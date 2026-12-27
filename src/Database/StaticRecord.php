@@ -25,7 +25,7 @@ class StaticRecord extends Record
      *
      * @var array<array<array-key, mixed>>   $__data
      */
-    public $__data = [];
+    public array $__data = [];
 
     /**
      * Sort field name/index

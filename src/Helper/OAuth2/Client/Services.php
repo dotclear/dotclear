@@ -25,14 +25,14 @@ class Services
      *
      * @var     array<string, string>   $providers
      */
-    protected $providers = [];
+    protected array $providers = [];
 
     /**
      * Disabled providers ID.
      *
      * @var     string[]    $disabled
      */
-    protected $disabled = [];
+    protected array $disabled = [];
 
     /**
      * Services constructor.

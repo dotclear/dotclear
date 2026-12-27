@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Database;
@@ -24,10 +25,8 @@ class Cursor
 {
     /**
      * AbstractHandler
-     *
-     * @var ConnectionInterface   $__con
      */
-    private $__con;
+    private ConnectionInterface $__con;
 
     /**
      * @var        array<string, mixed>     $__data

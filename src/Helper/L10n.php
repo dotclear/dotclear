@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Dotclear\Helper;
 
+use Closure;
 use Dotclear\Interface\Helper\L10nInterface;
 
 /**
@@ -109,10 +110,8 @@ class L10n implements L10nInterface
 
     /**
      * Find plural msgstr index from gettext expression
-     *
-     * @var        callable     $language_pluralfunction
      */
-    protected static $language_pluralfunction;
+    protected static Closure $language_pluralfunction;
 
     ///@}
 
@@ -159,9 +158,11 @@ class L10n implements L10nInterface
             self::$language_pluralsnumber    = self::getLanguagePluralsNumber($code);
             self::$language_pluralexpression = self::getLanguagePluralExpression($code);
 
-            self::$language_pluralfunction = self::createPluralFunction(
-                self::$language_pluralsnumber,
-                self::$language_pluralexpression
+            self::$language_pluralfunction = Closure::fromCallable(
+                self::createPluralFunction(
+                    self::$language_pluralsnumber,
+                    self::$language_pluralexpression
+                )
             );
         }
 

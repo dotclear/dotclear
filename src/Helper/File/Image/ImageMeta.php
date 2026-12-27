@@ -29,35 +29,35 @@ class ImageMeta
      *
      * @var     array<string, mixed>    $xmp
      */
-    protected $xmp = [];
+    protected array $xmp = [];
 
     /**
      * Internal IPTC array
      *
      * @var     array<string, mixed>    $iptc
      */
-    protected $iptc = [];
+    protected array $iptc = [];
 
     /**
      * Internal EXIF array
      *
      * @var     array<string, mixed>    $exif
      */
-    protected $exif = [];
+    protected array $exif = [];
 
     /**
      * Internal XML array
      *
      * @var     array<string, mixed>    $xml
      */
-    protected $xml = [];
+    protected array $xml = [];
 
     /**
      * array $properties Final properties array
      *
      * @var     array<string, mixed>    $properties
      */
-    protected $properties = [
+    protected array $properties = [
         'Title'             => null,
         'Description'       => null,
         'Creator'           => null,
@@ -378,7 +378,7 @@ class ImageMeta
      *
      * @var        array<string, string>    $xml_to_property
      */
-    protected $xml_to_property = [
+    protected array $xml_to_property = [
         'title' => 'Title',
         'desc'  => 'Description',
     ];
@@ -388,7 +388,7 @@ class ImageMeta
      *
      * @var        array<string, string[]>  $xmp_reg
      */
-    protected $xmp_reg = [
+    protected array $xmp_reg = [
         'Title' => [
             '%<dc:title>\s*<rdf:Alt>\s*<rdf:li.*?>(.+?)</rdf:li>%msu',
         ],
@@ -478,7 +478,7 @@ class ImageMeta
      *
      * @var        array<string, string>    $iptc_ref
      */
-    protected $iptc_ref = [
+    protected array $iptc_ref = [
         '1#090' => 'Iptc.Envelope.CharacterSet', // Character Set used (32 chars max)
         '2#005' => 'Iptc.ObjectName',            // Title (64 chars max)
         '2#015' => 'Iptc.Category',              // (3 chars max)
@@ -510,7 +510,7 @@ class ImageMeta
      *
      * @var        array<string, string>    $iptc_to_property
      */
-    protected $iptc_to_property = [
+    protected array $iptc_to_property = [
         'Iptc.ObjectName'    => 'Title',
         'Iptc.Caption'       => 'Description',
         'Iptc.ByLine'        => 'Creator',
@@ -527,7 +527,7 @@ class ImageMeta
      *
      * @var        array<string, string>    $exif_to_property
      */
-    protected $exif_to_property = [
+    protected array $exif_to_property = [
         'ImageDescription'  => 'Description',
         'Artist'            => 'Creator',
         'Copyright'         => 'Rights',

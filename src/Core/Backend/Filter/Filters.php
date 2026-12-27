@@ -7,6 +7,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Backend\Filter;
@@ -40,21 +41,17 @@ class Filters
      *
      * @var     array<string, Filter>    $filters
      */
-    protected $filters = [];
+    protected array $filters = [];
 
     /**
      * Show filter indicator.
-     *
-     * @var     bool    $show
      */
-    protected $show = false;
+    protected bool $show = false;
 
     /**
      * Has user preferences.
-     *
-     * @var     bool    $has_user_pref
      */
-    protected $has_user_pref = false;
+    protected bool $has_user_pref = false;
 
     /**
      * Constructs a new instance.
@@ -123,7 +120,8 @@ class Filters
                 $this->filters['sortby']->options($filter->getOptions() ?? []);
 
                 $sortby = isset($_GET['sortby']) && is_string($sortby = $_GET['sortby']) ? $sortby : '';
-                if ($sortby !== ''
+                if (
+                    $sortby !== ''
                     && $filter->findOption($sortby)
                     && $sortby !== $this->userOptionSortby()
                 ) {
@@ -138,7 +136,8 @@ class Filters
                 $this->filters['order']->options(App::backend()->combos()->getOrderCombo());
 
                 $order = isset($_GET['order']) && is_string($order = $_GET['order']) ? $order : '';
-                if ($order !== ''
+                if (
+                    $order !== ''
                     && in_array($order, App::backend()->combos()->getOrderCombo(), true)
                     && $order !== $this->userOptionOrder()
                 ) {
@@ -153,7 +152,8 @@ class Filters
                 $this->filters['nb']->title($filter->getNbLabel() ?? '');
 
                 $nb = isset($_GET['nb']) && is_numeric($nb = $_GET['nb']) ? (int) $nb : 0;
-                if ($nb > 0
+                if (
+                    $nb > 0
                     && $nb !== $this->userOptionNb()
                 ) {
                     $this->show(true);
@@ -306,7 +306,8 @@ class Filters
             'columns' => [],
         ];
 
-        if (!empty($filters['sortby'])
+        if (
+            !empty($filters['sortby'])
             && is_string($filters['sortby'])
             && !empty($filters['order'])
             && is_string($filters['order'])
@@ -324,12 +325,14 @@ class Filters
                             $p[1] = call_user_func($p[1], $filters);
                         }
 
-                        if (in_array($key, ['from', 'where', 'sql'], true)
+                        if (
+                            in_array($key, ['from', 'where', 'sql'], true)
                             && is_string($params[$key])
                             && is_string($p[1])
                         ) {
                             $params[$key] .= $p[1];
-                        } elseif ($key === 'columns'
+                        } elseif (
+                            $key === 'columns'
                             && is_array($params['columns'])
                             && is_array($p[1])
                         ) {
@@ -420,7 +423,7 @@ class Filters
                 ->items([
                     $prime
                         ? (new Text('h4', __('Filters')))
-                            ->class('as_h3')
+                        ->class('as_h3')
                         : (new None()),
                     ...$items,
                 ]);
@@ -512,6 +515,6 @@ class Filters
                 (new Set())
                     ->items($hiddens),
             ])
-        ->render();
+            ->render();
     }
 }

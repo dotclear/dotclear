@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\Network\Feed;
@@ -23,59 +24,45 @@ class Parser
 {
     /**
      * Feed type
-     *
-     * @var string  $feed_type
      */
-    public $feed_type;
+    public string $feed_type = '';
 
     /**
      * Feed title
-     *
-     * @var string  $title
      */
-    public $title;
+    public string $title = '';
 
     /**
      * Feed link
-     *
-     * @var string  $link
      */
-    public $link;
+    public string $link = '';
 
     /**
      * Feed description
-     *
-     * @var string  $description
      */
-    public $description;
+    public string $description = '';
 
     /**
      * Feed publication date
-     *
-     * @var string  $pubdate
      */
-    public $pubdate;
+    public string $pubdate = '';
 
     /**
      * Feed generator
-     *
-     * @var string  $generator
      */
-    public $generator;
+    public string $generator = '';
 
     /**
      * Feed items
      *
      * @var stdClass[]  $items
      */
-    public $items = [];
+    public array $items = [];
 
     /**
      * Feed XML content
-     *
-     * @var SimpleXMLElement|false  $xml
      */
-    protected $xml;
+    protected false|SimpleXMLElement $xml;
 
     /**
      * Constructor.
@@ -365,7 +352,8 @@ class Parser
         if ($this->xml->link !== null) {
             foreach ($this->xml->link as $link) {
                 // @phpstan-ignore equal.notAllowed
-                if ($link['rel'] == 'alternate'
+                if (
+                    $link['rel'] == 'alternate'
                     && (
                         // @phpstan-ignore equal.notAllowed
                         $link['type'] == 'text/html'
@@ -390,7 +378,8 @@ class Parser
             if ($i->link !== null) {
                 foreach ($i->link as $link) {
                     // @phpstan-ignore equal.notAllowed
-                    if ($link['rel'] == 'alternate'
+                    if (
+                        $link['rel'] == 'alternate'
                         && (
                             // @phpstan-ignore equal.notAllowed
                             $link['type'] == 'text/html'

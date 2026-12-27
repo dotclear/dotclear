@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Module;
@@ -54,45 +55,35 @@ class StoreReader extends HttpClient
 
     /**
      * User agent used to query repository.
-     *
-     * @var     string  $user_agent
      */
-    protected $user_agent = 'Dotclear.org RepoBrowser/0.1';
+    protected string $user_agent = 'Dotclear.org RepoBrowser/0.1';
 
     /**
      * HTTP Cache validators.
      *
      * @var     array<string, mixed>|null  $validators
      */
-    protected $validators;
+    protected ?array $validators = null;
 
     /**
      * Cache temporary directory.
-     *
-     * @var     string|null     $cache_dir
      */
-    protected $cache_dir;
+    protected ?string $cache_dir = null;
 
     /**
      * Cache file prefix.
-     *
-     * @var     string  $cache_file_prefix
      */
-    protected $cache_file_prefix = self::CACHE_FOLDER;
+    protected string $cache_file_prefix = self::CACHE_FOLDER;
 
     /**
      * Cache TTL.
-     *
-     * @var     string  $cache_ttl
      */
-    protected $cache_ttl = '-1440 minutes';
+    protected string $cache_ttl = '-1440 minutes';
 
     /**
      * 'Cache' TTL on server failed.
-     *
-     * @var     bool    $cache_touch_on_fail
      */
-    protected $cache_touch_on_fail = true;
+    protected bool $cache_touch_on_fail = true;
 
     /**
      * Force query server.
@@ -100,10 +91,8 @@ class StoreReader extends HttpClient
      * * True: query server even if cache is not expired
      * * False: query server if there's no cache or cache is expired
      * * Null: query server only if there's no cache (we don't look at ttl)
-     *
-     * @var     null|bool   $force
      */
-    protected $force = false;
+    protected ?bool $force = false;
 
     /**
      * Last response source (from cache or repository).
@@ -478,7 +467,8 @@ class StoreReader extends HttpClient
                     Files::inheritChmod($cached_file);
                 }
 
-                if (App::config()->debugMode()
+                if (
+                    App::config()->debugMode()
                     && App::config()->devMode()
                 ) {
                     $fp = @fopen($cached_file_xml, 'wb');

@@ -78,7 +78,7 @@ class FlatImportV2 extends FlatBackup
     /**
      * @var array<string, array<array-key, int>>    $old_ids
      */
-    public $old_ids = [
+    public array $old_ids = [
         'category' => [],
         'post'     => [],
         'media'    => [],
@@ -87,7 +87,7 @@ class FlatImportV2 extends FlatBackup
     /**
      * @var array{categories: ?MetaRecord, cat_id: int, cat_lft: array<string, int>, post_id: int, media_id: int, comment_id: int, link_id: int, log_id: int, users: array<string, bool>}    $stack
      */
-    public $stack = [
+    public array $stack = [
         'categories' => null,
         'cat_id'     => 1,
         'cat_lft'    => [],
