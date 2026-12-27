@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Dotclear\Tests\Helper\File;
 
+use Exception;
 use PHPUnit\Framework\TestCase;
 
 class MediaManagerTest extends TestCase
@@ -141,5 +142,44 @@ class MediaManagerTest extends TestCase
             ['jail.md', 'valid.md'],
             array_map(static fn (\Dotclear\Helper\File\MediaFile $file): string => $file->basename, $manager->getFiles())
         );
+    }
+
+    public function testGetDirWithParentEntry(): void
+    {
+        $child = $this->root . DIRECTORY_SEPARATOR . 'sub' . DIRECTORY_SEPARATOR . 'child';
+        mkdir($child);
+
+        try {
+            $manager = new \Dotclear\Helper\File\MediaManager($this->root, $this->url);
+            $manager->chdir('sub');
+            $manager->getDir();
+
+            $dirs = $manager->getDirs();
+            $this->assertCount(2, $dirs);
+            $this->assertTrue($dirs[0]->parent);
+            $this->assertSame('FileManager', $dirs[0]->basename);
+            $this->assertSame('child', $dirs[1]->basename);
+        } finally {
+            rmdir($child);
+        }
+    }
+
+    public function testGetDirUnreadable(): void
+    {
+        $manager = new MediaManagerTester($this->root, $this->url);
+        $manager->setWorkingDirectory($this->root . DIRECTORY_SEPARATOR . 'does-not-exist');
+
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessageIsOrContains('Unable to read directory.');
+
+        $manager->getDir();
+    }
+}
+
+class MediaManagerTester extends \Dotclear\Helper\File\MediaManager
+{
+    public function setWorkingDirectory(string $directory): void
+    {
+        $this->pwd = $directory;
     }
 }

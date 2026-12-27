@@ -862,6 +862,211 @@ class FilesTest extends TestCase
         }
     }
 
+    private function skipIfPermissionsUnsupported(): void
+    {
+        if (DIRECTORY_SEPARATOR === '\\' || (function_exists('posix_getuid') && posix_getuid() === 0)) {
+            $this->markTestSkipped('Permission-based test requires an unprivileged Unix user.');
+        }
+    }
+
+    public function testDirIsDeletableWithUnwritableParent(): void
+    {
+        $this->skipIfPermissionsUnsupported();
+
+        $dir  = $this->getTempDir();
+        $root = $dir . DIRECTORY_SEPARATOR . 'locked-parent';
+        $sub  = $root . DIRECTORY_SEPARATOR . 'child';
+        mkdir($root);
+        mkdir($sub);
+
+        chmod($root, 0o555);
+        try {
+            $this->assertFalse(\Dotclear\Helper\File\Files::isDeletable($sub));
+        } finally {
+            chmod($root, 0o755);
+            $this->delTempDir($dir);
+        }
+    }
+
+    public function testDeltreeFailsOnUnremovableLink(): void
+    {
+        $this->skipIfPermissionsUnsupported();
+
+        $dir    = $this->getTempDir();
+        $target = $dir . DIRECTORY_SEPARATOR . 'target.txt';
+        $sub    = $dir . DIRECTORY_SEPARATOR . 'locked';
+        $link   = $sub . DIRECTORY_SEPARATOR . 'link';
+        file_put_contents($target, 'content');
+        mkdir($sub);
+        if (!@symlink($target, $link)) {
+            $this->markTestSkipped('Symbolic links are not supported here.');
+        }
+
+        chmod($sub, 0o555);
+        try {
+            $this->assertFalse(\Dotclear\Helper\File\Files::deltree($dir));
+            $this->assertFileExists($target);
+        } finally {
+            chmod($sub, 0o755);
+            $this->delTempDir($dir);
+        }
+    }
+
+    public function testDeltreeFailsOnUnremovableDirectory(): void
+    {
+        $this->skipIfPermissionsUnsupported();
+
+        $dir   = $this->getTempDir();
+        $root  = $dir . DIRECTORY_SEPARATOR . 'locked-parent';
+        $child = $root . DIRECTORY_SEPARATOR . 'child';
+        mkdir($root);
+        mkdir($child);
+
+        chmod($root, 0o555);
+        try {
+            $this->assertFalse(@\Dotclear\Helper\File\Files::deltree($dir));
+        } finally {
+            chmod($root, 0o755);
+            $this->delTempDir($dir);
+        }
+    }
+
+    public function testDeltreeFailsOnUnremovableFile(): void
+    {
+        $this->skipIfPermissionsUnsupported();
+
+        $dir  = $this->getTempDir();
+        $sub  = $dir . DIRECTORY_SEPARATOR . 'locked';
+        $file = $sub . DIRECTORY_SEPARATOR . 'file.txt';
+        mkdir($sub);
+        file_put_contents($file, 'content');
+
+        chmod($sub, 0o555);
+        try {
+            $this->assertFalse(@\Dotclear\Helper\File\Files::deltree($dir));
+        } finally {
+            chmod($sub, 0o755);
+            $this->delTempDir($dir);
+        }
+    }
+
+    public function testDeltreeReturnsFalseOnUnreadableDirectory(): void
+    {
+        $this->skipIfPermissionsUnsupported();
+
+        $dir = $this->getTempDir();
+        $sub = $dir . DIRECTORY_SEPARATOR . 'unreadable';
+        mkdir($sub);
+        file_put_contents($sub . DIRECTORY_SEPARATOR . 'file.txt', 'content');
+
+        chmod($sub, 0o000);
+        try {
+            $this->assertFalse(\Dotclear\Helper\File\Files::deltree($dir));
+        } finally {
+            chmod($sub, 0o755);
+            $this->delTempDir($dir);
+        }
+    }
+
+    public function testGetDirListUnreadableDirectory(): void
+    {
+        $this->skipIfPermissionsUnsupported();
+
+        $dir = $this->getTempDir();
+        $sub = $dir . DIRECTORY_SEPARATOR . 'unreadable';
+        mkdir($sub);
+
+        chmod($sub, 0o000);
+        try {
+            $this->expectException(Exception::class);
+            $this->expectExceptionMessageIsOrContains('Unable to open directory.');
+
+            \Dotclear\Helper\File\Files::getDirList($sub);
+        } finally {
+            chmod($sub, 0o755);
+            $this->delTempDir($dir);
+        }
+    }
+
+    public function testLockCreatesMissingParentDirectory(): void
+    {
+        $dir  = $this->getTempDir();
+        $file = $dir . DIRECTORY_SEPARATOR . 'nested' . DIRECTORY_SEPARATOR . 'lock.txt';
+
+        try {
+            $this->assertSame($file, \Dotclear\Helper\File\Files::lock($file));
+            $this->assertDirectoryExists(dirname($file));
+            $this->assertNotNull(\Dotclear\Helper\File\Files::getLockHandle($file));
+        } finally {
+            \Dotclear\Helper\File\Files::unlock($file);
+            $this->delTempDir($dir);
+        }
+    }
+
+    public function testLockFailsOnUnreadableExistingFile(): void
+    {
+        $this->skipIfPermissionsUnsupported();
+
+        $dir  = $this->getTempDir();
+        $file = $dir . DIRECTORY_SEPARATOR . 'unreadable.txt';
+        file_put_contents($file, 'content');
+        chmod($file, 0o000);
+
+        try {
+            $this->assertSame('', \Dotclear\Helper\File\Files::lock($file));
+            $this->assertSame("Can't open file", \Dotclear\Helper\File\Files::getlastLockError());
+        } finally {
+            chmod($file, 0o600);
+            $this->delTempDir($dir);
+        }
+    }
+
+    public function testLockFailsWhenAlreadyLockedElsewhere(): void
+    {
+        $dir  = $this->getTempDir();
+        $file = $dir . DIRECTORY_SEPARATOR . 'locked.txt';
+        file_put_contents($file, 'content');
+
+        $code = '$f = fopen($argv[1], "r+"); if ($f && flock($f, LOCK_EX | LOCK_NB)) { echo "LOCKED\n"; flush(); sleep(10); }';
+        $cmd  = escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($code) . ' ' . escapeshellarg($file);
+        $proc = proc_open($cmd, [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+
+        $this->assertIsResource($proc);
+        fclose($pipes[0]);
+
+        try {
+            $this->assertSame("LOCKED\n", fgets($pipes[1]));
+            $this->assertSame('', \Dotclear\Helper\File\Files::lock($file));
+            $this->assertSame("Can't lock file", \Dotclear\Helper\File\Files::getlastLockError());
+        } finally {
+            proc_terminate($proc);
+            fclose($pipes[1]);
+            fclose($pipes[2]);
+            proc_close($proc);
+            $this->delTempDir($dir);
+        }
+    }
+
+    public function testUnlockFailsWhenDisposableFileCannotBeRemoved(): void
+    {
+        $this->skipIfPermissionsUnsupported();
+
+        $dir  = $this->getTempDir();
+        $file = $dir . DIRECTORY_SEPARATOR . 'disposable.lock';
+
+        $this->assertSame($file, \Dotclear\Helper\File\Files::lock($file, true));
+        chmod($dir, 0o555);
+        try {
+            $this->expectException(Exception::class);
+            $this->expectExceptionMessageIsOrContains('File cannot be removed.');
+
+            \Dotclear\Helper\File\Files::unlock($file);
+        } finally {
+            chmod($dir, 0o755);
+            $this->delTempDir($dir);
+        }
+    }
+
     #[Depends('testGetDirList')]
     public function testTidyFilename(): void
     {

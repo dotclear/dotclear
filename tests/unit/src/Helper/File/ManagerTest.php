@@ -138,6 +138,7 @@ namespace Dotclear\Tests\Helper\File {
     use Dotclear\Helper\File\RenameMock;
     use Dotclear\Helper\File\RmdirMock;
     use Dotclear\Helper\File\UnlinkMock;
+    use Closure;
     use Exception;
     use PHPUnit\Framework\Attributes\Depends;
     use PHPUnit\Framework\Attributes\RunInSeparateProcess;
@@ -182,10 +183,20 @@ namespace Dotclear\Tests\Helper\File {
             if (is_dir($this->root . DIRECTORY_SEPARATOR . 'dir-item')) {
                 rmdir($this->root . DIRECTORY_SEPARATOR . 'dir-item');
             }
-            foreach (['dir-hidden', 'dir-visible', 'dir-excluded'] as $dirname) {
+            foreach (['dir-hidden', 'dir-visible', 'dir-excluded', 'dir-hidden-sub', 'dir-excluded-path', 'dir-unlink-error'] as $dirname) {
                 $dirpath = $this->root . DIRECTORY_SEPARATOR . $dirname;
                 if (is_dir($dirpath)) {
                     \Dotclear\Helper\File\Files::deltree($dirpath);
+                }
+            }
+            $child = $this->root . DIRECTORY_SEPARATOR . 'sub' . DIRECTORY_SEPARATOR . 'child';
+            if (is_dir($child)) {
+                rmdir($child);
+            }
+            foreach (['out-link', 'out-file-link'] as $link) {
+                $linkpath = $this->root . DIRECTORY_SEPARATOR . $link;
+                if (is_link($linkpath)) {
+                    unlink($linkpath);
                 }
             }
         }
@@ -1067,6 +1078,113 @@ namespace Dotclear\Tests\Helper\File {
             );
         }
 
+        public function testLegacyExcludePattern(): void
+        {
+            $manager = new ManagerTester($this->root, $this->url);
+            $manager->setLegacyExcludePattern('/excluded\.md$/');
+
+            $this->assertTrue($manager->isFileExcluded('excluded.md'));
+            $this->assertFalse($manager->isFileExcluded('valid.md'));
+        }
+
+        public function testGetDirUnreadable(): void
+        {
+            $manager = new ManagerTester($this->root, $this->url);
+            $manager->setWorkingDirectory($this->root . DIRECTORY_SEPARATOR . 'does-not-exist');
+
+            $this->expectException(Exception::class);
+            $this->expectExceptionMessageIsOrContains('Unable to read directory.');
+
+            $manager->getDir();
+        }
+
+        public function testSortHandlerWithParentEntry(): void
+        {
+            $manager = new \Dotclear\Helper\File\Manager($this->root, $this->url);
+            mkdir($this->root . DIRECTORY_SEPARATOR . 'sub' . DIRECTORY_SEPARATOR . 'child');
+            $manager->chdir('sub');
+            $manager->getDir();
+
+            $dirs = $manager->getDirs();
+            $this->assertCount(2, $dirs);
+            $this->assertTrue($dirs[0]->parent);
+            $this->assertSame('FileManager', $dirs[0]->basename);
+            $this->assertSame('child', $dirs[1]->basename);
+        }
+
+        public function testMoveFileJailErrors(): void
+        {
+            $manager = new ManagerTester($this->root, $this->url);
+
+            // Source outside the jail
+            $manager->inJailOverride = static fn (string $path): bool => !str_contains($path, 'valid.md');
+            try {
+                $manager->moveFile('valid.md', 'copied.md');
+                $this->fail('Expected source out of jail exception.');
+            } catch (Exception $exception) {
+                $this->assertSame('File is not in jail.', $exception->getMessage());
+            }
+
+            // Destination directory outside the jail
+            $manager->inJailOverride = static fn (string $path): bool => $path !== $manager->getRoot();
+            try {
+                $manager->moveFile('valid.md', 'copied.md');
+                $this->fail('Expected destination out of jail exception.');
+            } catch (Exception $exception) {
+                $this->assertSame('File is not in jail.', $exception->getMessage());
+            }
+        }
+
+        public function testRemoveDirWithHiddenSubDirectory(): void
+        {
+            $manager = new \Dotclear\Helper\File\Manager($this->root, $this->url);
+
+            $manager->makeDir('dir-hidden-sub');
+            mkdir($manager->getPwd() . DIRECTORY_SEPARATOR . 'dir-hidden-sub' . DIRECTORY_SEPARATOR . '.hidden-sub');
+
+            $this->expectException(Exception::class);
+            $this->expectExceptionMessageIsOrContains('Directory cannot be removed.');
+
+            $manager->removeDir('dir-hidden-sub');
+        }
+
+        public function testRemoveDirWithExcludedPath(): void
+        {
+            $manager = new \Dotclear\Helper\File\Manager($this->root, $this->url);
+            $manager->makeDir('dir-excluded-path');
+            $excluded = $manager->getPwd() . DIRECTORY_SEPARATOR . 'dir-excluded-path' . DIRECTORY_SEPARATOR . 'keep.txt';
+            file_put_contents($excluded, 'keep');
+            $manager->addExclusion([$excluded]);
+
+            $this->expectException(Exception::class);
+            $this->expectExceptionMessageIsOrContains('Directory cannot be removed.');
+
+            $manager->removeDir('dir-excluded-path');
+        }
+
+        public function testRemoveDirWithHiddenFileUnlinkError(): void
+        {
+            if (DIRECTORY_SEPARATOR === '\\' || (function_exists('posix_getuid') && posix_getuid() === 0)) {
+                $this->markTestSkipped('Permission-based test requires an unprivileged Unix user.');
+            }
+
+            $manager = new \Dotclear\Helper\File\Manager($this->root, $this->url);
+            $manager->makeDir('dir-unlink-error');
+            $hidden = $manager->getPwd() . DIRECTORY_SEPARATOR . 'dir-unlink-error' . DIRECTORY_SEPARATOR . '.DS_Store';
+            file_put_contents($hidden, 'metadata');
+
+            $dirpath = $manager->getPwd() . DIRECTORY_SEPARATOR . 'dir-unlink-error';
+            chmod($dirpath, 0o555);
+            try {
+                $this->expectException(Exception::class);
+                $this->expectExceptionMessageIsOrContains('Directory cannot be removed.');
+
+                $manager->removeDir('dir-unlink-error');
+            } finally {
+                chmod($dirpath, 0o755);
+            }
+        }
+
         private function assertExceptionMessage(string $message, callable $callback): void
         {
             try {
@@ -1083,6 +1201,16 @@ namespace Dotclear\Tests\Helper\File {
 
     class ManagerTester extends \Dotclear\Helper\File\Manager
     {
+        /** @var (Closure(string): bool)|null */
+        public ?Closure $inJailOverride = null;
+
+        protected function inJail(string $path): bool
+        {
+            return $this->inJailOverride instanceof Closure
+                ? ($this->inJailOverride)($path)
+                : parent::inJail($path);
+        }
+
         public function setWorkingDirectory(string $directory): void
         {
             $this->pwd = $directory;
@@ -1091,6 +1219,16 @@ namespace Dotclear\Tests\Helper\File {
         public function isPathInJail(string $path): bool
         {
             return $this->inJail($path);
+        }
+
+        public function isFileExcluded(string $file): bool
+        {
+            return $this->isFileExclude($file);
+        }
+
+        public function setLegacyExcludePattern(string $pattern): void
+        {
+            $this->exclude_pattern = $pattern;
         }
     }
 }
