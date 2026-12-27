@@ -293,10 +293,35 @@ class FilesTest extends TestCase
     }
 
     /**
+     * Test if a directory containing only hidden files is deletable
+     */
+    #[Depends('testDirIsDeletable')]
+    public function testDirIsDeletableWithHiddenFile(): void
+    {
+        $dir = $this->getTempDir();
+
+        $dirname = $dir . DIRECTORY_SEPARATOR . 'testDirIsDeletableWithHiddenFile';
+        mkdir($dirname, self::READ_WRITE_EXECUTE_USER_GROUP);
+        file_put_contents($dirname . DIRECTORY_SEPARATOR . '.DS_Store', 'metadata');
+
+        $this->assertTrue(
+            \Dotclear\Helper\File\Files::isDeletable($dirname)
+        );
+
+        file_put_contents($dirname . DIRECTORY_SEPARATOR . 'visible.md', 'visible');
+
+        $this->assertFalse(
+            \Dotclear\Helper\File\Files::isDeletable($dirname)
+        );
+
+        $this->delTempDir($dir);
+    }
+
+    /**
      * Test if a directory is deletable
      * TODO: Do it under Unix/Unix-like system
      */
-    #[Depends('testDirIsDeletable')]
+    #[Depends('testDirIsDeletableWithHiddenFile')]
     public function testDirIsNotDeletable(): void
     {
         $dir = $this->getTempDir();

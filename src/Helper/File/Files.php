@@ -258,7 +258,19 @@ class Files
         }
 
         if (is_dir($filename)) {
-            return is_writable(dirname($filename)) && count(static::scandir($filename)) <= 2;
+            if (!is_writable(dirname($filename))) {
+                return false;
+            }
+
+            // Hidden files (e.g. .DS_Store) are not listed by the manager,
+            // so they must not prevent an apparently empty directory from being removed.
+            foreach (static::scandir($filename) as $entry) {
+                if (!str_starts_with($entry, '.')) {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         return false;

@@ -355,6 +355,23 @@ class FileTest extends TestCase
         ;
     }
 
+    public function testDirWithHiddenFileIsDeletable(): void
+    {
+        $root = implode(DIRECTORY_SEPARATOR, [sys_get_temp_dir(), 'dotclear_file_hidden_' . uniqid()]);
+        $dir  = $root . DIRECTORY_SEPARATOR . 'only-hidden';
+        mkdir($dir, 0o700, true);
+        file_put_contents($dir . DIRECTORY_SEPARATOR . '.DS_Store', 'metadata');
+
+        try {
+            $file = new \Dotclear\Helper\File\File($dir, $root);
+
+            $this->assertTrue($file->d);
+            $this->assertTrue($file->del);
+        } finally {
+            \Dotclear\Helper\File\Files::deltree($root);
+        }
+    }
+
     public function testInvalid(): void
     {
         $file = new \Dotclear\Helper\File\File($this->root . DIRECTORY_SEPARATOR . 'invalid.md', $this->root);

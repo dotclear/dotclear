@@ -260,6 +260,21 @@ class Manager
     }
 
     /**
+     * File is ignored by the manager (hidden or excluded)
+     *
+     * Same file rules as getDir(): dotfiles and excluded files are not listed.
+     *
+     * @param string    $path         File full path
+     * @param string    $filename     File name
+     */
+    protected function isIgnoredFile(string $path, string $filename): bool
+    {
+        return str_starts_with($filename, '.')
+            || $this->isExclude($path)
+            || $this->isFileExclude($filename);
+    }
+
+    /**
      * Item in jail
      *
      * Returns true if file or directory $path is in jail (ie. not outside the {@link $root} directory).
@@ -344,7 +359,7 @@ class Manager
 
                             $directories[] = $directory;
                         }
-                    } elseif (!str_starts_with($filename, '.') && !$this->isFileExclude($filename)) {
+                    } elseif (!$this->isIgnoredFile($fullname, $filename)) {
                         $files[] = new File($fullname, $this->root, $this->root_url);
                     }
                 }
@@ -589,8 +604,44 @@ class Manager
             throw new Exception(__('Directory is not in jail.'));
         }
 
-        if (!Files::isDeletable($path)) {
+        // Files ignored by the manager (e.g. .DS_Store) must not prevent the removal
+        // of a directory that appears empty, but visible items must still block it.
+        $ignored_files = [];
+        try {
+            foreach (new DirectoryIterator($path) as $file) {
+                if ($file->isDot()) {
+                    continue;
+                }
+
+                $filename = $file->getFilename();
+                $fullname = $file->getPathname();
+
+                if ($this->inJail($fullname)
+                    && !$this->isExclude($fullname)
+                    && !$this->isIgnoredFile($fullname, $filename)
+                ) {
+                    throw new Exception(__('Directory cannot be removed.'));
+                }
+
+                // Never delete directories (no recursive removal) or excluded paths
+                if (!$file->isFile() || !$this->inJail($fullname) || $this->isExclude($fullname)) {
+                    throw new Exception(__('Directory cannot be removed.'));
+                }
+
+                $ignored_files[] = $fullname;
+            }
+        } catch (Exception) {
             throw new Exception(__('Directory cannot be removed.'));
+        }
+
+        if (!is_writable(dirname($path))) {
+            throw new Exception(__('Directory cannot be removed.'));
+        }
+
+        foreach ($ignored_files as $file) {
+            if (@unlink($file) === false) {
+                throw new Exception(__('Directory cannot be removed.'));
+            }
         }
 
         if (@rmdir($path) === false) {

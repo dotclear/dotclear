@@ -97,7 +97,7 @@ class MediaManager extends Manager
 
                             $directories[] = $directory;
                         }
-                    } elseif (!str_starts_with($filename, '.') && !$this->isFileExclude($filename)) {
+                    } elseif (!$this->isIgnoredFile($fullname, $filename)) {
                         $files[] = new MediaFile($fullname, $this->root, $this->root_url);
                     }
                 }

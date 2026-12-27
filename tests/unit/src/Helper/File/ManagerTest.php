@@ -182,6 +182,12 @@ namespace Dotclear\Tests\Helper\File {
             if (is_dir($this->root . DIRECTORY_SEPARATOR . 'dir-item')) {
                 rmdir($this->root . DIRECTORY_SEPARATOR . 'dir-item');
             }
+            foreach (['dir-hidden', 'dir-visible', 'dir-excluded'] as $dirname) {
+                $dirpath = $this->root . DIRECTORY_SEPARATOR . $dirname;
+                if (is_dir($dirpath)) {
+                    \Dotclear\Helper\File\Files::deltree($dirpath);
+                }
+            }
         }
 
         public function test(): void
@@ -1010,6 +1016,54 @@ namespace Dotclear\Tests\Helper\File {
 
             $this->assertFalse(
                 $manager->inFiles($manager->getPwd() . DIRECTORY_SEPARATOR . 'valid-item.md')
+            );
+        }
+
+        public function testRemoveDirWithHiddenFile(): void
+        {
+            $manager = new \Dotclear\Helper\File\Manager($this->root, $this->url);
+
+            $manager->makeDir('dir-hidden');
+            file_put_contents($manager->getPwd() . DIRECTORY_SEPARATOR . 'dir-hidden' . DIRECTORY_SEPARATOR . '.DS_Store', 'metadata');
+
+            $manager->removeDir('dir-hidden');
+
+            $this->assertFalse(
+                is_dir($manager->getPwd() . DIRECTORY_SEPARATOR . 'dir-hidden')
+            );
+        }
+
+        public function testRemoveDirWithVisibleFile(): void
+        {
+            $manager = new \Dotclear\Helper\File\Manager($this->root, $this->url);
+
+            $manager->makeDir('dir-visible');
+            $file = $manager->getPwd() . DIRECTORY_SEPARATOR . 'dir-visible' . DIRECTORY_SEPARATOR . 'visible.md';
+            file_put_contents($file, 'visible');
+
+            try {
+                $manager->removeDir('dir-visible');
+                $this->fail('Expected exception was not thrown.');
+            } catch (Exception $exception) {
+                $this->assertSame('Directory cannot be removed.', $exception->getMessage());
+            }
+
+            $this->assertFileExists($file);
+            $this->assertDirectoryExists(dirname($file));
+        }
+
+        public function testRemoveDirWithExcludedFile(): void
+        {
+            $manager = new \Dotclear\Helper\File\Manager($this->root, $this->url);
+            $manager->addExcludePattern('/^excluded\.md$/');
+
+            $manager->makeDir('dir-excluded');
+            file_put_contents($manager->getPwd() . DIRECTORY_SEPARATOR . 'dir-excluded' . DIRECTORY_SEPARATOR . 'excluded.md', 'excluded');
+
+            $manager->removeDir('dir-excluded');
+
+            $this->assertFalse(
+                is_dir($manager->getPwd() . DIRECTORY_SEPARATOR . 'dir-excluded')
             );
         }
 
