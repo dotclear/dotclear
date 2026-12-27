@@ -24,16 +24,9 @@ use Dotclear\Interface\Database\ConnectionInterface;
 class Cursor
 {
     /**
-     * AbstractHandler
+     * @var        array<string, mixed>     $data
      */
-    private ConnectionInterface $__con;
-
-    /**
-     * @var        array<string, mixed>     $__data
-     */
-    private array $__data;
-
-    private string $__table;
+    private array $data;
 
     /**
      * Constructor.
@@ -56,10 +49,11 @@ class Cursor
      * @param   ConnectionInterface     $con    Connection object
      * @param   string                  $table  Table name
      */
-    public function __construct(ConnectionInterface $con, string $table)
-    {
-        $this->__con = &$con;
-        $this->setTable($table);
+    public function __construct(
+        private readonly ConnectionInterface $con,
+        private string $table
+    ) {
+        $this->data = [];
     }
 
     /**
@@ -71,8 +65,8 @@ class Cursor
      */
     public function setTable(string $table): void
     {
-        $this->__table = $table;
-        $this->__data  = [];
+        $this->table = $table;
+        $this->data  = [];
     }
 
     /**
@@ -89,9 +83,9 @@ class Cursor
      * @param   string  $name   Field name
      * @param   mixed   $value  Field value
      */
-    public function setField(string $name, $value): void
+    public function setField(string $name, mixed $value): void
     {
-        $this->__data[$name] = is_array($value) ? $value[0] : $value;
+        $this->data[$name] = is_array($value) ? $value[0] : $value;
     }
 
     /**
@@ -103,7 +97,7 @@ class Cursor
      */
     public function unsetField(string $name): void
     {
-        unset($this->__data[$name]);
+        unset($this->data[$name]);
     }
 
     /**
@@ -113,7 +107,7 @@ class Cursor
      */
     public function isField(string $name): bool
     {
-        return isset($this->__data[$name]);
+        return isset($this->data[$name]);
     }
 
     /**
@@ -125,7 +119,7 @@ class Cursor
      */
     public function getField(string $name)
     {
-        return $this->__data[$name] ?? null;
+        return $this->data[$name] ?? null;
     }
 
     /**
@@ -214,7 +208,7 @@ class Cursor
             return (float) $value;
         }
 
-        return $null_allowed ? null : 0;
+        return $null_allowed ? null : 0.0;
     }
 
     /**
@@ -279,7 +273,7 @@ class Cursor
     }
 
     /**
-     * Set field string value
+     * Set field bool value
      *
      * @since 2.40
      *
@@ -300,7 +294,7 @@ class Cursor
      */
     public function clean(): void
     {
-        $this->__data = [];
+        $this->data = [];
     }
 
     // Query management
@@ -312,11 +306,11 @@ class Cursor
      */
     public function getInsert(): string
     {
-        $sql = new InsertStatement($this->__con);
+        $sql = new InsertStatement($this->con);
         $sql
-            ->into($this->__table)
-            ->columns(array_keys($this->__data))
-            ->values([array_values($this->__data)])
+            ->into($this->table)
+            ->columns(array_keys($this->data))
+            ->values([array_values($this->data)])
         ;
 
         return $sql->statement();
@@ -334,11 +328,11 @@ class Cursor
         // Legacy: remove WHERE from beginning of $where arg
         $where = trim((string) preg_replace('/^(?:\s*)WHERE(.*?)$/i', '$1', $where, 1));
 
-        $sql = new UpdateStatement($this->__con);
+        $sql = new UpdateStatement($this->con);
         $sql
-            ->from($this->__table)
-            ->columns(array_keys($this->__data))
-            ->values(array_values($this->__data))
+            ->from($this->table)
+            ->columns(array_keys($this->data))
+            ->values(array_values($this->data))
             ->where($where)
         ;
 
@@ -354,13 +348,13 @@ class Cursor
      */
     public function insert(): bool
     {
-        if ($this->__table === '') {
+        if ($this->table === '') {
             throw new DatabaseException('No table name.');
         }
 
         $insReq = $this->getInsert();
 
-        $this->__con->execute($insReq);
+        $this->con->execute($insReq);
 
         return true;
     }
@@ -376,12 +370,12 @@ class Cursor
      */
     public function update(string $where): bool
     {
-        if ($this->__table === '') {
+        if ($this->table === '') {
             throw new DatabaseException('No table name.');
         }
 
         $updReq = $this->getUpdate($where);
-        $this->__con->execute($updReq);
+        $this->con->execute($updReq);
 
         return true;
     }

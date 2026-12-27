@@ -127,6 +127,7 @@ class DatabaseHelpersTest extends TestCase
             $this->assertArrayHasKey('id', $schema->getColumns('sample'));
             $this->assertCount(1, $schema->getIndexes('sample'));
             $this->assertSame([], $schema->getReferences('sample'));
+            // @phpstan-ignore method.resultUnused
             $con->openCursor('sample');
 
             $current = new \Dotclear\Database\Structure($con);

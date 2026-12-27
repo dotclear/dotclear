@@ -107,13 +107,13 @@ class DatabaseTestAbstractHandler extends AbstractHandler
     public const HANDLER_SYNTAX = 'test';
 
     /** @var list<string> */
-    public array $queries    = [];
+    public array $queries = [];
 
-    public int $locks        = 0;
+    public int $locks = 0;
 
-    public int $unlocks      = 0;
+    public int $unlocks = 0;
 
-    public bool $persistent  = false;
+    public bool $persistent = false;
 
     public bool $fetchResult = true;
 
@@ -268,6 +268,7 @@ class AbstractHandlerTest extends TestCase
         $this->assertSame(['first' => "a\\'b", 'second' => ''], $con->escape(['first' => "a'b", 'second' => new \stdClass()]));
         $this->assertSame('NULL', $con->formatValue(null));
         $this->assertSame('', $con->formatValue(new \stdClass()));
+        // @phpstan-ignore method.resultUnused
         $con->openCursor('items');
         $con->vacuum('items');
 

@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\importExport;
@@ -25,8 +26,6 @@ class FlatExport
 {
     use TraitDynamicProperties;
 
-    private ConnectionInterface $con;
-
     private string $prefix;
 
     /**
@@ -41,9 +40,8 @@ class FlatExport
 
     public mixed $fp;
 
-    public function __construct(ConnectionInterface $con, string $out = 'php://output', ?string $prefix = null)
+    public function __construct(private ConnectionInterface $con, string $out = 'php://output', ?string $prefix = null)
     {
-        $this->con    = &$con;
         $this->prefix = $prefix ?? '';
 
         if (($this->fp = fopen($out, 'w')) === false) {
