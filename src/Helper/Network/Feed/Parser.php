@@ -351,8 +351,8 @@ class Parser
 
         if ($this->xml->link !== null) {
             foreach ($this->xml->link as $link) {
-                // @phpstan-ignore equal.notAllowed
                 if (
+                    // @phpstan-ignore equal.notAllowed
                     $link['rel'] == 'alternate'
                     && (
                         // @phpstan-ignore equal.notAllowed
@@ -377,8 +377,8 @@ class Parser
 
             if ($i->link !== null) {
                 foreach ($i->link as $link) {
-                    // @phpstan-ignore equal.notAllowed
                     if (
+                        // @phpstan-ignore equal.notAllowed
                         $link['rel'] == 'alternate'
                         && (
                             // @phpstan-ignore equal.notAllowed
