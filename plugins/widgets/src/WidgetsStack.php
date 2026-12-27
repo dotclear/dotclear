@@ -31,7 +31,7 @@ class WidgetsStack
      *
      * @param   mixed   $settings  Settings
      */
-    public static function load($settings): self
+    public static function load(mixed $settings): self
     {
         if (!is_array($settings)) {
             // Cope with old way to store widgets settings (serialized and base64 encoded)

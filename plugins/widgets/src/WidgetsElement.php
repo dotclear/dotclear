@@ -283,7 +283,7 @@ class WidgetsElement
      * @param   null|string     $title      The title
      * @param   bool            $render     The render
      */
-    public function renderSubtitle(?string $title, $render = true): string
+    public function renderSubtitle(?string $title, bool $render = true): string
     {
         if (empty($title) && $render) {
             return '';
@@ -490,7 +490,7 @@ class WidgetsElement
      *
      * @since 2.40 the 6th argument (opts) is no longer taken into account
      */
-    public function setting(string $name, string $title, $value, string $type = 'text', array $options = []): self
+    public function setting(string $name, string $title, mixed $value, string $type = 'text', array $options = []): self
     {
         $types = [
             // type (string) => list of items may be provided (boolean)

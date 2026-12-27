@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\widgets;
@@ -29,7 +30,7 @@ class FrontendTemplate
      *
      * @param   ArrayObject<string, mixed>     $attr   The attributes
      */
-    public static function tplWidgets($attr): string
+    public static function tplWidgets(ArrayObject $attr): string
     {
         $type = isset($attr['type']) && is_string($type = $attr['type']) ? $type : '';
 
@@ -38,8 +39,8 @@ class FrontendTemplate
 
         if ($type === '') {
             $res = self::class . '::widgetsHandler(' . Widgets::class . "::WIDGETS_NAV,'" . addslashes($disable) . "');" . "\n" .
-            '   ' . self::class . '::widgetsHandler(' . Widgets::class . "::WIDGETS_EXTRA,'" . addslashes($disable) . "');" . "\n" .
-            '   ' . self::class . '::widgetsHandler(' . Widgets::class . "::WIDGETS_CUSTOM,'" . addslashes($disable) . "');" . "\n";
+                '   ' . self::class . '::widgetsHandler(' . Widgets::class . "::WIDGETS_EXTRA,'" . addslashes($disable) . "');" . "\n" .
+                '   ' . self::class . '::widgetsHandler(' . Widgets::class . "::WIDGETS_CUSTOM,'" . addslashes($disable) . "');" . "\n";
         } else {
             if (!in_array($type, [Widgets::WIDGETS_NAV, Widgets::WIDGETS_EXTRA, Widgets::WIDGETS_CUSTOM], true)) {
                 $type = Widgets::WIDGETS_NAV;
@@ -95,8 +96,8 @@ class FrontendTemplate
 
         if ($type === '') {
             $res = self::class . '::ifWidgetsHandler(' . Widgets::class . '::WIDGETS_NAV) &&' . "\n" .
-            '   ' . self::class . '::ifWidgetsHandler(' . Widgets::class . '::WIDGETS_EXTRA) &&' . "\n" .
-            '   ' . self::class . '::ifWidgetsHandler(' . Widgets::class . '::WIDGETS_CUSTOM)' . "\n";
+                '   ' . self::class . '::ifWidgetsHandler(' . Widgets::class . '::WIDGETS_EXTRA) &&' . "\n" .
+                '   ' . self::class . '::ifWidgetsHandler(' . Widgets::class . '::WIDGETS_CUSTOM)' . "\n";
         } else {
             if (!in_array($type, [Widgets::WIDGETS_NAV, Widgets::WIDGETS_EXTRA, Widgets::WIDGETS_CUSTOM], true)) {
                 $type = Widgets::WIDGETS_NAV;
@@ -159,7 +160,7 @@ class FrontendTemplate
         $content = (string) preg_replace('/\{\{tpl:(?!lang).*?\}\}/msu', '', $content);
 
         return
-        '<?php ' . self::class . "::widgetHandler('" . addslashes($attr['id']) . "','" . str_replace("'", "\\'", $content) . "'); ?>";
+            '<?php ' . self::class . "::widgetHandler('" . addslashes($attr['id']) . "','" . str_replace("'", "\\'", $content) . "'); ?>";
     }
 
     /**
@@ -168,7 +169,7 @@ class FrontendTemplate
      * @param   string  $id     The widget identifier
      * @param   string  $xml    The xml (widget optional settings)
      */
-    public static function widgetHandler(string $id, $xml): void
+    public static function widgetHandler(string $id, string $xml): void
     {
         $widget = Widgets::$widgets->get($id);
         if (!$widget instanceof WidgetsElement) {
