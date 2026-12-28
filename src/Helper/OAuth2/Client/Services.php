@@ -122,8 +122,8 @@ class Services
         try {
             /** @var Provider $provider */
             $provider = new $class($consumer, $config, $http ?? $this->http);
-        } catch (Throwable) {
-            throw new Exception\InvalidService(sprintf(__('Failed to load provider "%s".'), $provider_id));
+        } catch (Throwable $e) {
+            throw new Exception\InvalidService(sprintf(__('Failed to load provider "%s".'), $provider_id), previous: $e);
         }
 
         return $provider;

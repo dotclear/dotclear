@@ -264,10 +264,10 @@ class ModuleExportFlat extends Module
 
                 unlink($export_file);
                 dotclear_exit();
-            } catch (Exception) {
+            } catch (Exception $e2) {
                 @unlink($export_file);
 
-                throw new Exception(__('Failed to compress export file.'));
+                throw new Exception(__('Failed to compress export file.'), previous: $e2);
             } finally {
                 unset($zip, $file_zipname);
                 App::session()->unset('export_file', 'export_filename');

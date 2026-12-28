@@ -141,7 +141,7 @@ class BasicServer
             }
         }
 
-        $this->message = new Message((string) $data);
+        $this->message = new Message($data);
 
         try {
             $this->message->parse();
@@ -263,9 +263,6 @@ class BasicServer
         echo $xml;
 
         dotclear_exit();
-
-        // False exit for PHPStan
-        exit;
     }
 
     /**

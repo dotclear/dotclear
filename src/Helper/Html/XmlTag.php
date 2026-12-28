@@ -93,7 +93,7 @@ class XmlTag
 
         // Validate tag content
         $content = $args[0] ?? null;
-        if ($content instanceof XmlTag
+        if ($content instanceof self
             || is_array($content)
             || is_scalar($content)
             || is_null($content)
@@ -154,7 +154,7 @@ class XmlTag
         } elseif (is_array($node)) {
             $child = new self();
             foreach ($node as $tag => $content) {
-                if ($content instanceof XmlTag
+                if ($content instanceof self
                     || is_array($content)
                     || is_scalar($content)
                     || is_null($content)
@@ -242,7 +242,7 @@ class XmlTag
      *
      * @param  int    $index Child node index
      */
-    public function getNode(int $index): string|XmlTag
+    public function getNode(int $index): string|self
     {
         if ($index < count($this->_nodes)) {
             return $this->_nodes[$index];

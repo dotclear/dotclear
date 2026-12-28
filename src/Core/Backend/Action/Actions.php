@@ -171,7 +171,7 @@ abstract class Actions
      *
      * @return  Actions     The actions page itself, enabling to chain addAction().
      */
-    public function addAction(array $actions, $callback): Actions
+    public function addAction(array $actions, $callback): self
     {
         foreach ($actions as $group => $options) {
             if (!is_array($options)) {

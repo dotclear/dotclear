@@ -82,7 +82,7 @@ function addMenuItem(string $section, string $desc, string $adminurl, string|arr
  * @param   string  $message    The message
  * @param   int     $code   The code
  */
-function __error(string $summary, string $message, int $code = 0): void
+function __error(string $summary, string $message, int $code = 0): never
 {
     throw (new Fault())->exception($summary, $code, new AppException($message, $code));
 }

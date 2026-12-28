@@ -24,7 +24,7 @@ interface PostMediaInterface
      *
      * @param   BlogInterface       $blog       The blog instance
      */
-    public function loadFromBlog(BlogInterface $blog): PostMediaInterface;
+    public function loadFromBlog(BlogInterface $blog): self;
 
     /**
      * The post media database table name.

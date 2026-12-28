@@ -137,8 +137,8 @@ class AntispamFilterFairTrackbacks extends SpamFilter
             if (!(bool) preg_match('/' . $pattern . '/', $tb_page)) {
                 throw new Exception('Unfair');
             }
-        } catch (Exception) {
-            throw new Exception('Trackback not allowed for this URL.');
+        } catch (Exception $e) {
+            throw new Exception('Trackback not allowed for this URL.', previous: $e);
         }
 
         return null;

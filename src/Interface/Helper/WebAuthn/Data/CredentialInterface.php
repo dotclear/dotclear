@@ -46,7 +46,7 @@ interface CredentialInterface
      *
      * @return  CredentialInterface     Self instance clone
      */
-    public function newFromArray(array $res): CredentialInterface;
+    public function newFromArray(array $res): self;
 
     /**
      * Get data.

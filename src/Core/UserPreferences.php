@@ -62,8 +62,8 @@ class UserPreferences implements UserPreferencesInterface
         if ($user_id !== '') {
             try {
                 $this->loadPrefs($user_workspace);
-            } catch (Throwable) {
-                throw new ProcessException(sprintf(__('Unable to retrieve workspaces: %s'), $this->core->db()->con()->error()));
+            } catch (Throwable $e) {
+                throw new ProcessException(sprintf(__('Unable to retrieve workspaces: %s'), $this->core->db()->con()->error()), previous: $e);
             }
         }
     }

@@ -1127,7 +1127,7 @@ class HttpClient extends Socket
      * @param string    $url                Request URL
      * @param string    $path               Resulting path
      */
-    public static function initClient(string $url, string &$path): false|HttpClient
+    public static function initClient(string $url, string &$path): false|self
     {
         $ssl  = false;
         $host = '';

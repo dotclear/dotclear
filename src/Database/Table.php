@@ -219,7 +219,7 @@ class Table
      *
      * @throws     DatabaseException
      */
-    public function field(string $name, string $type, int $len = 0, bool $null = true, $default = '', bool $strict = true): Table
+    public function field(string $name, string $type, int $len = 0, bool $null = true, $default = '', bool $strict = true): self
     {
         $type = strtolower($type);
 
@@ -256,7 +256,7 @@ class Table
      * @param      string                                                  $name           The name
      * @param      list{0: string, 1: int, 2: bool, 3: mixed, 4: bool}     $properties     The arguments
      */
-    public function __call(string $name, array $properties): Table
+    public function __call(string $name, array $properties): self
     {
         return $this->field($name, ...$properties);
     }
@@ -269,7 +269,7 @@ class Table
      *
      * @throws     DatabaseException
      */
-    public function primary(string $name, ...$fields): Table
+    public function primary(string $name, ...$fields): self
     {
         if ($this->has_primary) {
             throw new DatabaseException(sprintf('Table %s already has a primary key', $this->name));
@@ -284,7 +284,7 @@ class Table
      * @param      string         $name       The name
      * @param      string         ...$fields  The fields
      */
-    public function unique(string $name, ...$fields): Table
+    public function unique(string $name, ...$fields): self
     {
         return $this->newKey('unique', $name, $fields);
     }
@@ -296,7 +296,7 @@ class Table
      * @param      string              $type        The type
      * @param      string              ...$fields   The fields
      */
-    public function index(string $name, string $type, ...$fields): Table
+    public function index(string $name, string $type, ...$fields): self
     {
         $this->checkCols($fields);
 
@@ -346,7 +346,7 @@ class Table
      * @param      string           $name    The name
      * @param      string[]         $fields  The fields
      */
-    protected function newKey(string $type, string $name, array $fields): Table
+    protected function newKey(string $type, string $name, array $fields): self
     {
         $this->checkCols($fields);
 

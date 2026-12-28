@@ -25,22 +25,22 @@ interface ByteBufferInterface
      *
      * @param   string  $binary     The binary string
      */
-    public static function fromBinary(string $binary): ByteBufferInterface;
+    public static function fromBinary(string $binary): self;
 
     /**
      * Create a ByteBuffer from a base64 url encoded string.
      */
-    public static function fromBase64Url(string $base64url): ByteBufferInterface;
+    public static function fromBase64Url(string $base64url): self;
 
     /**
      * Create a ByteBuffer from a base64 url encoded string.
      */
-    public static function fromHex(string $hex): ByteBufferInterface;
+    public static function fromHex(string $hex): self;
 
     /**
      * Create a random ByteBuffer.
      */
-    public static function randomBuffer(int $length): ByteBufferInterface;
+    public static function randomBuffer(int $length): self;
 
     public function getBytes(int $offset, int $length): string;
 
@@ -69,7 +69,7 @@ interface ByteBufferInterface
      */
     public function getBinaryString(): string;
 
-    public function equals(string|ByteBufferInterface $buffer): bool;
+    public function equals(string|self $buffer): bool;
 
     /**
      * Get binary in hex format.

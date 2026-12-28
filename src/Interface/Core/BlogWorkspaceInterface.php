@@ -120,7 +120,7 @@ interface BlogWorkspaceInterface
      * @param   string              $workspace  The namespace ID
      * @param   MetaRecord          $rs         The recordset
      */
-    public function createFromBlog(?string $blog_id, string $workspace, ?MetaRecord $rs = null): BlogWorkspaceInterface;
+    public function createFromBlog(?string $blog_id, string $workspace, ?MetaRecord $rs = null): self;
 
     /**
      * Open a database table cursor.

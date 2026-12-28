@@ -422,7 +422,7 @@ class Blogroll
     public function updLinksStatus(array $ids, int $status): void
     {
         if (!App::auth()->check(App::auth()->makePermissions([
-            Blogroll::PERMISSION_BLOGROLL,
+            self::PERMISSION_BLOGROLL,
             App::auth()::PERMISSION_ADMIN,
             App::auth()::PERMISSION_CONTENT_ADMIN,
         ]), App::blog()->id())) {
@@ -455,7 +455,7 @@ class Blogroll
     public function delLinks(array $ids): void
     {
         if (!App::auth()->check(App::auth()->makePermissions([
-            Blogroll::PERMISSION_BLOGROLL,
+            self::PERMISSION_BLOGROLL,
             App::auth()::PERMISSION_ADMIN,
             App::auth()::PERMISSION_CONTENT_ADMIN,
         ]), App::blog()->id())) {

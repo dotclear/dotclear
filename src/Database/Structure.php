@@ -131,7 +131,7 @@ class Structure
      *
      * @param      Structure $s Structure to synchronize with
      */
-    public function synchronize(Structure $s): int
+    public function synchronize(self $s): int
     {
         $this->tables = [];
         $this->reverse();

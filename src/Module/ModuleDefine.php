@@ -361,7 +361,7 @@ class ModuleDefine
      * @param   string  $identifier     The identifier
      * @param   mixed   $value          The value
      */
-    public function set(string $identifier, $value = null): ModuleDefine
+    public function set(string $identifier, $value = null): self
     {
         if (array_key_exists($identifier, $this->default)) {
             // @phpstan-ignore assign.propertyType

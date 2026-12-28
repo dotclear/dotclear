@@ -97,7 +97,7 @@ class Core extends Container
     /**
      * Core instance.
      */
-    protected static Core $instance;
+    protected static self $instance;
 
     /**
      * Constructor gets container services.

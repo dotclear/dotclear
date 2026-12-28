@@ -254,16 +254,16 @@ class Widgets
 
         // Default widgets
         self::$default_widgets = [
-            Widgets::WIDGETS_NAV    => new WidgetsStack(),
-            Widgets::WIDGETS_EXTRA  => new WidgetsStack(),
-            Widgets::WIDGETS_CUSTOM => new WidgetsStack(),
+            self::WIDGETS_NAV    => new WidgetsStack(),
+            self::WIDGETS_EXTRA  => new WidgetsStack(),
+            self::WIDGETS_CUSTOM => new WidgetsStack(),
         ];
 
         $widgets_id = [
-            self::WIDGET_ID_SEARCH     => Widgets::WIDGETS_NAV,
-            self::WIDGET_ID_BESTOF     => Widgets::WIDGETS_NAV,
-            self::WIDGET_ID_CATEGORIES => Widgets::WIDGETS_NAV,
-            self::WIDGET_ID_SUBSCRIBE  => Widgets::WIDGETS_CUSTOM,
+            self::WIDGET_ID_SEARCH     => self::WIDGETS_NAV,
+            self::WIDGET_ID_BESTOF     => self::WIDGETS_NAV,
+            self::WIDGET_ID_CATEGORIES => self::WIDGETS_NAV,
+            self::WIDGET_ID_SUBSCRIBE  => self::WIDGETS_CUSTOM,
         ];
         foreach ($widgets_id as $widget_id => $widget_group) {
             $widget = self::$widgets->get($widget_id);

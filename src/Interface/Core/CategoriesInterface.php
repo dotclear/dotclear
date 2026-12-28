@@ -27,7 +27,7 @@ interface CategoriesInterface
      *
      * @return  CategoriesInterface     The blog categories instance
      */
-    public function createFromBlog(string $blog_id): CategoriesInterface;
+    public function createFromBlog(string $blog_id): self;
 
     /**
      * Categories table name.

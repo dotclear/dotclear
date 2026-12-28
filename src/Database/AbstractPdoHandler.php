@@ -77,8 +77,8 @@ abstract class AbstractPdoHandler extends AbstractHandler
 
         try {
             $link = new PDO($this->db_dsn($host, $user, $password, $database));
-        } catch (PDOException) {
-            throw new DatabaseException('Unable to connect to database');
+        } catch (PDOException $e) {
+            throw new DatabaseException('Unable to connect to database', previous: $e);
         }
 
         $this->db_post_connect($link);
@@ -92,8 +92,8 @@ abstract class AbstractPdoHandler extends AbstractHandler
 
         try {
             $link = new PDO($this->db_dsn($host, $user, $password, $database), null, null, [PDO::ATTR_PERSISTENT => true]);
-        } catch (PDOException) {
-            throw new DatabaseException('Unable to connect to database');
+        } catch (PDOException $e) {
+            throw new DatabaseException('Unable to connect to database', previous: $e);
         }
 
         $this->db_post_connect($link);

@@ -438,8 +438,8 @@ class Update
 
                 throw new Exception();
             }
-        } catch (Exception) {
-            throw new Exception(__('An error occurred while downloading archive.'));
+        } catch (Exception $e) {
+            throw new Exception(__('An error occurred while downloading archive.'), previous: $e);
         }
     }
 

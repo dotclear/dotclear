@@ -94,7 +94,7 @@ class Resources
      *
      * @return  Resources   Self instance
      */
-    public function set(string $group, string $entry, string $value): Resources
+    public function set(string $group, string $entry, string $value): self
     {
         $this->stack[$group][$entry] ??= $value;
 
@@ -108,7 +108,7 @@ class Resources
      *
      * @return  Resources   Self instance
      */
-    public function reset(string $group): Resources
+    public function reset(string $group): self
     {
         $this->stack[$group] = [];
 

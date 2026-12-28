@@ -295,7 +295,7 @@ interface ModulesInterface
      *
      * @throws  \Exception
      */
-    public static function installPackage(string $zip_file, ModulesInterface &$modules): int;
+    public static function installPackage(string $zip_file, self &$modules): int;
 
     /**
      * This method installs all modules having a _install file.

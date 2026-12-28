@@ -119,7 +119,7 @@ interface UserWorkspaceInterface
      * @param   string          $workspace  The workspace name
      * @param   MetaRecord      $rs         The recordset
      */
-    public function createFromUser(?string $user_id, string $workspace, ?MetaRecord $rs = null): UserWorkspaceInterface;
+    public function createFromUser(?string $user_id, string $workspace, ?MetaRecord $rs = null): self;
 
     /**
      * Open a database table cursor.

@@ -164,7 +164,7 @@ interface BlogInterface
      *
      * @return  BlogInterface   The blog instance
      */
-    public function loadFromBlog(string $blog_id): BlogInterface;
+    public function loadFromBlog(string $blog_id): self;
 
     /**
      * Open a database table cursor.

@@ -33,7 +33,7 @@ class InsertStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function into(null|string|array $c, bool $reset = false): InsertStatement
+    public function into(null|string|array $c, bool $reset = false): self
     {
         $this->from($c, $reset);
 
@@ -48,7 +48,7 @@ class InsertStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function lines(string|array $c, bool $reset = false): InsertStatement
+    public function lines(string|array $c, bool $reset = false): self
     {
         if ($reset) {
             $this->lines = [];
@@ -67,7 +67,7 @@ class InsertStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function line(string $c, bool $reset = false): InsertStatement
+    public function line(string $c, bool $reset = false): self
     {
         return $this->lines([$c], $reset);
     }
@@ -80,7 +80,7 @@ class InsertStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function values(array $c, bool $reset = false): InsertStatement
+    public function values(array $c, bool $reset = false): self
     {
         if ($reset) {
             $this->lines = [];

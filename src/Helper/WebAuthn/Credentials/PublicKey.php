@@ -37,8 +37,8 @@ class PublicKey implements PublicKeyInterface
         if (!$option->isConfigured()) {
             try {
                 $option->configure();
-            } catch (Exception) {
-                throw new CredentialsException('missconfigured public key option');
+            } catch (Exception $e) {
+                throw new CredentialsException('missconfigured public key option', previous: $e);
             }
         }
 

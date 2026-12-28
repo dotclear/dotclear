@@ -23,7 +23,7 @@ class TplNode
     /**
      * Basic tree structure : links to parent, children forest
      */
-    protected ?TplNode $parentNode = null;
+    protected ?self $parentNode = null;
 
     /**
      * Node children
@@ -68,7 +68,7 @@ class TplNode
      *
      * @param      TplNode|TplNodeBlock|TplNodeBlockDefinition|TplNodeText|TplNodeValue|TplNodeValueParent  $child  The child
      */
-    public function addChild(TplNode $child): void
+    public function addChild(self $child): void
     {
         $this->children->append($child);
         $child->setParent($this);
@@ -94,7 +94,7 @@ class TplNode
      *
      * @param      null|TplNode|TplNodeBlock|TplNodeBlockDefinition|TplNodeValue|TplNodeValueParent  $parent  The parent
      */
-    protected function setParent(?TplNode $parent): void
+    protected function setParent(?self $parent): void
     {
         $this->parentNode = $parent;
     }
@@ -106,7 +106,7 @@ class TplNode
      *
      * @return     null|TplNode|TplNodeBlock|TplNodeBlockDefinition|TplNodeValue|TplNodeValueParent  The parent.
      */
-    public function getParent(): ?TplNode
+    public function getParent(): ?self
     {
         return $this->parentNode;
     }

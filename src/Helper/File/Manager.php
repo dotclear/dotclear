@@ -364,8 +364,8 @@ class Manager
                     }
                 }
             }
-        } catch (Exception) {
-            throw new Exception('Unable to read directory.');
+        } catch (Exception $e) {
+            throw new Exception('Unable to read directory.', previous: $e);
         }
 
         $this->dir = [
@@ -630,8 +630,8 @@ class Manager
 
                 $ignored_files[] = $fullname;
             }
-        } catch (Exception) {
-            throw new Exception(__('Directory cannot be removed.'));
+        } catch (Exception $e) {
+            throw new Exception(__('Directory cannot be removed.'), previous: $e);
         }
 
         if (!is_writable(dirname($path))) {

@@ -90,14 +90,14 @@ class Optgroup extends Component
                 }
 
                 if ($value instanceof Component) {
-                    if ($value instanceof Option || $value instanceof Optgroup) {
+                    if ($value instanceof Option || $value instanceof self) {
                         $buffer .= $value->render($default);
                     } else {
                         $buffer .= $value->render();
                     }
                 } elseif (is_iterable($value)) {
                     $default_value = $default ?? (isset($this->default) ? (string) $this->default : null);
-                    $buffer .= (new Optgroup((string) $item))->items($value)->render($default_value);
+                    $buffer .= (new self((string) $item))->items($value)->render($default_value);
                 } else {
                     $default_value = $default ?? (isset($this->default) ? (string) $this->default : null);
                     $buffer .= (new Option((string) $item, $value))->render($default_value);

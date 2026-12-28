@@ -119,7 +119,7 @@ class SqlStatement
     {
         if (property_exists($this, $property)) {
             // @phpstan-ignore property.dynamicName (must be reviewed to avoid dynamic variable name, including extended classes)
-            return $this->$property;
+            return $this->{$property};
         }
 
         trigger_error('Unknown property ' . $property, E_USER_WARNING);
@@ -138,7 +138,7 @@ class SqlStatement
     {
         if (property_exists($this, $property)) {
             // @phpstan-ignore property.dynamicName (must be reviewed to avoid dynamic variable name, including extended classes)
-            $this->$property = $value;
+            $this->{$property} = $value;
         } else {
             trigger_error('Unknown property ' . $property, E_USER_WARNING);
         }
@@ -153,7 +153,7 @@ class SqlStatement
     {
         if (property_exists($this, $property)) {
             // @phpstan-ignore property.dynamicName (must be reviewed to avoid dynamic variable name, including extended classes)
-            return isset($this->$property);
+            return isset($this->{$property});
         }
 
         return false;
@@ -168,7 +168,7 @@ class SqlStatement
     {
         if (property_exists($this, $property)) {
             // @phpstan-ignore property.dynamicName (must be reviewed to avoid dynamic variable name, including extended classes)
-            unset($this->$property);
+            unset($this->{$property});
         }
     }
 

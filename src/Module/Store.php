@@ -388,10 +388,10 @@ class Store
                 $client->setOutput($dest);
                 $client->get($path);
                 unset($client);
-            } catch (Exception) {
+            } catch (Exception $e) {
                 unset($client);
 
-                throw new Exception(__('An error occurred while downloading the file.'));
+                throw new Exception(__('An error occurred while downloading the file.'), previous: $e);
             }
         } else {
             throw new Exception(__('An error occurred while downloading the file.'));

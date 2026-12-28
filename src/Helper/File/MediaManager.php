@@ -102,8 +102,8 @@ class MediaManager extends Manager
                     }
                 }
             }
-        } catch (Exception) {
-            throw new Exception('Unable to read directory.');
+        } catch (Exception $e) {
+            throw new Exception('Unable to read directory.', previous: $e);
         }
 
         $this->media_dir = [

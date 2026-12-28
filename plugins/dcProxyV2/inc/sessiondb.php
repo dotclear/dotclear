@@ -78,7 +78,7 @@ class SessionDB
         }
     }
 
-    public function createFromCookieName(string $cookie_name): SessionDB
+    public function createFromCookieName(string $cookie_name): self
     {
         return new self(
             $this->con,

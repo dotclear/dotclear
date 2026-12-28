@@ -43,7 +43,7 @@ class UpdateStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function reference(null|string|array $c, bool $reset = false): UpdateStatement
+    public function reference(null|string|array $c, bool $reset = false): self
     {
         $this->from($c, $reset);
 
@@ -58,7 +58,7 @@ class UpdateStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function ref(null|string|array $c, bool $reset = false): UpdateStatement
+    public function ref(null|string|array $c, bool $reset = false): self
     {
         $this->from($c, $reset);
 
@@ -73,7 +73,7 @@ class UpdateStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function set(string|array $c, bool $reset = false): UpdateStatement
+    public function set(string|array $c, bool $reset = false): self
     {
         if ($reset) {
             $this->sets = [];
@@ -96,7 +96,7 @@ class UpdateStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function sets(string|array $c, bool $reset = false): UpdateStatement
+    public function sets(string|array $c, bool $reset = false): self
     {
         return $this->set($c, $reset);
     }
@@ -110,7 +110,7 @@ class UpdateStatement extends SqlStatement
      *
      * @since 2.41
      */
-    public function setValue(string $column, mixed $value, bool $reset = false): UpdateStatement
+    public function setValue(string $column, mixed $value, bool $reset = false): self
     {
         return $this->set($column . ' = ' . $this->formatValue($value), $reset);
     }
@@ -124,7 +124,7 @@ class UpdateStatement extends SqlStatement
      *
      * @since 2.41
      */
-    public function setExpression(string $column, string $expression, bool $reset = false): UpdateStatement
+    public function setExpression(string $column, string $expression, bool $reset = false): self
     {
         return $this->set($column . ' = ' . $expression, $reset);
     }
@@ -134,7 +134,7 @@ class UpdateStatement extends SqlStatement
      *
      * @since 2.41
      */
-    public function setRaw(string $column, string $expression, bool $reset = false): UpdateStatement
+    public function setRaw(string $column, string $expression, bool $reset = false): self
     {
         return $this->setExpression($column, $expression, $reset);
     }
@@ -147,7 +147,7 @@ class UpdateStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function value(mixed $c, bool $reset = false): UpdateStatement
+    public function value(mixed $c, bool $reset = false): self
     {
         if ($reset) {
             $this->values = [];
@@ -170,7 +170,7 @@ class UpdateStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function values(mixed $c, bool $reset = false): UpdateStatement
+    public function values(mixed $c, bool $reset = false): self
     {
         return $this->value($c, $reset);
     }

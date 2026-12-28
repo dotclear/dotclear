@@ -93,8 +93,8 @@ class BlogSettings implements BlogSettingsInterface
 
         try {
             $rs = $sql->select();
-        } catch (Throwable) {
-            throw new ProcessException(sprintf(__('Unable to retrieve namespaces: %s.'), $this->core->db()->con()->error()));
+        } catch (Throwable $e) {
+            throw new ProcessException(sprintf(__('Unable to retrieve namespaces: %s.'), $this->core->db()->con()->error()), previous: $e);
         }
 
         /* Prevent empty tables (install phase, for instance) */

@@ -104,13 +104,11 @@ class Filter
      *
      * @param   string  $property   The property
      * @param   mixed   $value      The value
-     *
-     * @return  Filter|mixed  The filter instance
      */
     public function __set(string $property, mixed $value)
     {
         // @phpstan-ignore return.void
-        return $this->set($property, $value);
+        $this->set($property, $value);
     }
 
     /**
@@ -138,7 +136,7 @@ class Filter
      *
      * @return  Filter  The filter instance
      */
-    public function form(string $type): Filter
+    public function form(string $type): self
     {
         if (in_array($type, ['none', 'input', 'select', 'html'], true)) {
             $this->properties['form'] = $type;
@@ -154,7 +152,7 @@ class Filter
      *
      * @return  Filter  The filter instance
      */
-    public function title(string $title): Filter
+    public function title(string $title): self
     {
         $this->properties['title'] = $title;
 
@@ -171,7 +169,7 @@ class Filter
      *
      * @return  Filter  The filter instance
      */
-    public function options(array $options, bool $set_form = true): Filter
+    public function options(array $options, bool $set_form = true): self
     {
         $this->properties['options'] = $options;
         if ($set_form) {
@@ -190,7 +188,7 @@ class Filter
      *
      * @return  Filter  The filter instance
      */
-    public function values(array $values): Filter
+    public function values(array $values): self
     {
         $this->properties['values'] = $values;
 
@@ -204,7 +202,7 @@ class Filter
      *
      * @return  Filter  The filter instance
      */
-    public function value($value): Filter
+    public function value($value): self
     {
         $this->properties['value'] = $value;
 
@@ -218,7 +216,7 @@ class Filter
      *
      * @return  Filter  The filter instance
      */
-    public function prime(bool $prime): Filter
+    public function prime(bool $prime): self
     {
         $this->properties['prime'] = $prime;
 
@@ -233,7 +231,7 @@ class Filter
      *
      * @return  Filter  The filter instance
      */
-    public function html(string $contents, bool $set_form = true): Filter
+    public function html(string $contents, bool $set_form = true): self
     {
         $this->properties['html'] = $contents;
         if ($set_form) {
@@ -251,7 +249,7 @@ class Filter
      *
      * @return  Filter  The filter instance
      */
-    public function param(?string $name = null, $value = null): Filter
+    public function param(?string $name = null, $value = null): self
     {
         # filter id as param name
         $name ??= $this->properties['id'];

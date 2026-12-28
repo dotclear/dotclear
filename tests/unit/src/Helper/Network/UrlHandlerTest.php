@@ -450,7 +450,7 @@ class UrlHandlerTest extends TestCase
     public function testTypesAndErrorHandlerPropagation(): void
     {
         $url = new \Dotclear\Helper\Network\UrlHandler();
-        $url->register('post', 'post', '^post/(.+)$', static function (): void {
+        $url->register('post', 'post', '^post/(.+)$', static function (): never {
             throw new Exception('handler failed', 7);
         });
 
@@ -468,7 +468,7 @@ class UrlHandlerTest extends TestCase
         $url->callHandler('post', '42');
 
         $propagating = new \Dotclear\Helper\Network\UrlHandler();
-        $propagating->register('post', 'post', '^post/(.+)$', static function (): void {
+        $propagating->register('post', 'post', '^post/(.+)$', static function (): never {
             throw new Exception('handler failed', 7);
         });
         $propagating->registerError(static fn (?string $args, string $type, Exception $exception): bool => false);

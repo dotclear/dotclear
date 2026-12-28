@@ -404,7 +404,7 @@ class Favorites
      *
      * @return Favorites instance
      */
-    public function register(string $id, array $data): Favorites
+    public function register(string $id, array $data): self
     {
         $small_icon = null;
         if (isset($data['small-icon'])) {
@@ -486,7 +486,7 @@ class Favorites
      *
      * @return Favorites instance
      */
-    public function registerMultiple(array $data): Favorites
+    public function registerMultiple(array $data): self
     {
         foreach ($data as $favorite_id => $favorite_data) {
             $this->register($favorite_id, $favorite_data);

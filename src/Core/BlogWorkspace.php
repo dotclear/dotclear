@@ -125,8 +125,8 @@ class BlogWorkspace implements BlogWorkspaceInterface
 
             try {
                 $rs = $sql->select();
-            } catch (Throwable) {
-                throw new ProcessException(sprintf(__('Unable to retrieve settings: %s.'), $this->core->db()->con()->error()));
+            } catch (Throwable $e) {
+                throw new ProcessException(sprintf(__('Unable to retrieve settings: %s.'), $this->core->db()->con()->error()), previous: $e);
             }
         }
 

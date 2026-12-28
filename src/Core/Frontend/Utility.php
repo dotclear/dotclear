@@ -179,8 +179,8 @@ class Utility extends AbstractUtility
         if (App::config()->blogId() !== '') {
             try {
                 App::blog()->loadFromBlog(App::config()->blogId());
-            } catch (Throwable) {
-                throw new BlogException(__('Something went wrong while trying to read the database.'));
+            } catch (Throwable $e) {
+                throw new BlogException(__('Something went wrong while trying to read the database.'), previous: $e);
             }
         }
 

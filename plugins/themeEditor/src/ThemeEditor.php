@@ -350,8 +350,8 @@ class ThemeEditor
 
             // Updating inner files list
             $this->updateFileInList($type, $filename, $dest);
-        } catch (Exception) {
-            throw new Exception(sprintf(__('Unable to write file %s. Please check your theme files and folders permissions.'), $filename));
+        } catch (Exception $e) {
+            throw new Exception(sprintf(__('Unable to write file %s. Please check your theme files and folders permissions.'), $filename), previous: $e);
         }
     }
 
@@ -428,8 +428,8 @@ class ThemeEditor
                 // Updating template files list
                 $this->findTemplates();
             }
-        } catch (Exception) {
-            throw new Exception(sprintf(__('Unable to delete file %s. Please check your theme files and folders permissions.'), $filename));
+        } catch (Exception $e) {
+            throw new Exception(sprintf(__('Unable to delete file %s. Please check your theme files and folders permissions.'), $filename), previous: $e);
         }
     }
 

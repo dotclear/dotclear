@@ -212,7 +212,7 @@ class ModulesList
      *
      * @return    ModulesList self instance
      */
-    public function setList(string $id): ModulesList
+    public function setList(string $id): self
     {
         $this->defines  = [];
         $this->page_tab = '';
@@ -239,7 +239,7 @@ class ModulesList
      *
      * @return    ModulesList self instance
      */
-    protected function setPath(string $root): ModulesList
+    protected function setPath(string $root): self
     {
         $paths = explode(PATH_SEPARATOR, $root);
         $path  = array_pop($paths);
@@ -300,7 +300,7 @@ class ModulesList
      *
      * @return    ModulesList self instance
      */
-    public function setURL(string $url): ModulesList
+    public function setURL(string $url): self
     {
         $this->page_url = $url;
 
@@ -342,7 +342,7 @@ class ModulesList
      *
      * @return    ModulesList self instance
      */
-    public function setTab(string $tab): ModulesList
+    public function setTab(string $tab): self
     {
         $this->page_tab = $tab;
 
@@ -366,7 +366,7 @@ class ModulesList
      *
      * @return    ModulesList self instance
      */
-    public function setRedir(string $default = ''): ModulesList
+    public function setRedir(string $default = ''): self
     {
         $this->page_redir = empty($_REQUEST['redir']) || !is_string($_REQUEST['redir']) ? $default : $_REQUEST['redir'];
 
@@ -403,7 +403,7 @@ class ModulesList
      *
      * @return    ModulesList self instance
      */
-    public function displaySearch(): ModulesList
+    public function displaySearch(): self
     {
         $query = $this->getSearch();
 
@@ -461,7 +461,7 @@ class ModulesList
      *
      * @return    ModulesList self instance
      */
-    public function setIndex(string $str): ModulesList
+    public function setIndex(string $str): self
     {
         $this->nav_special = $str;
         $this->nav_list    = [...str_split(self::$nav_indexes), ...[$this->nav_special]];
@@ -488,7 +488,7 @@ class ModulesList
      *
      * @return    ModulesList self instance
      */
-    public function displayIndex(): ModulesList
+    public function displayIndex(): self
     {
         if ($this->defines === [] || $this->getSearch() !== null) {
             return $this;
@@ -573,7 +573,7 @@ class ModulesList
      *
      * @return     ModulesList     self instance
      */
-    public function setSort(string $field, bool $asc = true): ModulesList
+    public function setSort(string $field, bool $asc = true): self
     {
         $this->sort_field = $field;
         $this->sort_asc   = $asc;
@@ -598,7 +598,7 @@ class ModulesList
      *
      * @return  ModulesList self instance
      */
-    public function displaySort(): ModulesList
+    public function displaySort(): self
     {
         return $this;
     }
@@ -615,7 +615,7 @@ class ModulesList
      *
      * @return    ModulesList self instance
      */
-    public function setDefines(array $defines): ModulesList
+    public function setDefines(array $defines): self
     {
         $this->defines = [];
 
@@ -651,7 +651,7 @@ class ModulesList
      *
      * @return    ModulesList self instance
      */
-    public function setModules(array $modules): ModulesList
+    public function setModules(array $modules): self
     {
         App::deprecated()->set('adminModulesList::setDefines()', '2.26');
 
@@ -839,7 +839,7 @@ class ModulesList
      *
      * @return    ModulesList self instance
      */
-    public function displayModules(array $cols = ['name', 'version', 'desc'], array $actions = [], bool $nav_limit = false): ModulesList
+    public function displayModules(array $cols = ['name', 'version', 'desc'], array $actions = [], bool $nav_limit = false): self
     {
         $rows    = [];
         $headers = [];
@@ -2187,7 +2187,7 @@ class ModulesList
      *
      * @return    ModulesList self instance
      */
-    public function displayConfiguration(): ModulesList
+    public function displayConfiguration(): self
     {
         if (
             $this->config_define instanceof ModuleDefine

@@ -27,7 +27,7 @@ class JoinStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function type(string $type = ''): JoinStatement
+    public function type(string $type = ''): self
     {
         $this->type = strtoupper($type);
 
@@ -39,7 +39,7 @@ class JoinStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function left(): JoinStatement
+    public function left(): self
     {
         return $this->type('LEFT');
     }
@@ -49,7 +49,7 @@ class JoinStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function right(): JoinStatement
+    public function right(): self
     {
         return $this->type('RIGHT');
     }
@@ -59,7 +59,7 @@ class JoinStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function inner(): JoinStatement
+    public function inner(): self
     {
         return $this->type('INNER');
     }

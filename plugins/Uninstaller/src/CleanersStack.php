@@ -52,7 +52,7 @@ class CleanersStack implements Countable, Iterator
         return $this->stack[$offset] ?? null;
     }
 
-    public function set(CleanerParent $value): CleanersStack
+    public function set(CleanerParent $value): self
     {
         $this->stack[$value->id] ??= $value;
 

@@ -61,7 +61,7 @@ class SelectStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function join(string|array $c, bool $reset = false): SelectStatement
+    public function join(string|array $c, bool $reset = false): self
     {
         if ($reset) {
             $this->join = [];
@@ -84,7 +84,7 @@ class SelectStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function union(string|array $c, bool $reset = false): SelectStatement
+    public function union(string|array $c, bool $reset = false): self
     {
         if ($reset) {
             $this->union = [];
@@ -107,7 +107,7 @@ class SelectStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function having(string|array $c, bool $reset = false): SelectStatement
+    public function having(string|array $c, bool $reset = false): self
     {
         if ($reset) {
             $this->having = [];
@@ -130,7 +130,7 @@ class SelectStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function order(string|array $c, bool $reset = false): SelectStatement
+    public function order(string|array $c, bool $reset = false): self
     {
         if ($reset) {
             $this->order = [];
@@ -153,7 +153,7 @@ class SelectStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function group(string|array $c, bool $reset = false): SelectStatement
+    public function group(string|array $c, bool $reset = false): self
     {
         if ($reset) {
             $this->group = [];
@@ -176,7 +176,7 @@ class SelectStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function groupBy(string|array $c, bool $reset = false): SelectStatement
+    public function groupBy(string|array $c, bool $reset = false): self
     {
         return $this->group($c, $reset);
     }
@@ -188,7 +188,7 @@ class SelectStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function limit(null|int|string|array $limit): SelectStatement
+    public function limit(null|int|string|array $limit): self
     {
         $offset = null;
         if (is_array($limit)) {
@@ -218,7 +218,7 @@ class SelectStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function offset(int $offset): SelectStatement
+    public function offset(int $offset): self
     {
         $this->offset = $offset;
 
@@ -231,7 +231,7 @@ class SelectStatement extends SqlStatement
      *
      * @return self instance, enabling to chain calls
      */
-    public function distinct(bool $distinct = true): SelectStatement
+    public function distinct(bool $distinct = true): self
     {
         $this->distinct = $distinct;
 

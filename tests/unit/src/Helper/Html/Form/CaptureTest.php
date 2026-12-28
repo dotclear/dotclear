@@ -143,7 +143,7 @@ class CaptureTest extends TestCase
             echo 'Caller';
 
             $this->expectException(\Error::class);
-            new \Dotclear\Helper\Html\Form\Capture(static function (): void {
+            new \Dotclear\Helper\Html\Form\Capture(static function (): never {
                 echo 'Before error';
                 ob_start();
                 echo 'Discarded';

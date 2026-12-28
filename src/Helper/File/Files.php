@@ -182,8 +182,8 @@ class Files
             foreach ($dirfiles as $file) {
                 $res[] = $file->getFilename();
             }
-        } catch (Exception) {
-            throw new Exception('Unable to read directory.');
+        } catch (Exception $e) {
+            throw new Exception('Unable to read directory.', previous: $e);
         }
 
         if ($order) {
@@ -623,8 +623,8 @@ class Files
                     }
                 }
             }
-        } catch (Exception) {
-            throw new Exception('Unable to open directory.');
+        } catch (Exception $e) {
+            throw new Exception('Unable to open directory.', previous: $e);
         } finally {
             if ($real !== false) {
                 unset($parents[$real]);

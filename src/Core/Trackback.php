@@ -124,8 +124,8 @@ class Trackback implements TrackbackInterface
                 # Read response status
                 $status     = $http->getStatus();
                 $ping_error = '0';
-            } catch (Throwable) {
-                throw new BadRequestException(__('Unable to ping URL.'));
+            } catch (Throwable $e2) {
+                throw new BadRequestException(__('Unable to ping URL.'), previous: $e2);
             }
 
             if (!in_array($status, [200, 201, 202], true)) {
@@ -153,8 +153,8 @@ class Trackback implements TrackbackInterface
 
                 $http->post($path, $data, 'UTF-8');
                 $res = $http->getContent();
-            } catch (Throwable) {
-                throw new BadRequestException(__('Unable to ping URL.'));
+            } catch (Throwable $e2) {
+                throw new BadRequestException(__('Unable to ping URL.'), previous: $e2);
             }
 
             $pattern = '|<response>.*<error>(.*)</error>(.*)' .
@@ -178,8 +178,8 @@ class Trackback implements TrackbackInterface
             } catch (XmlRpcException $e) {
                 $ping_error = $e->getCode();
                 $ping_msg   = $e->getMessage();
-            } catch (Throwable) {
-                throw new BadRequestException(__('Unable to ping URL.'));
+            } catch (Throwable $e2) {
+                throw new BadRequestException(__('Unable to ping URL.'), previous: $e2);
             }
         }
 
@@ -259,8 +259,7 @@ class Trackback implements TrackbackInterface
         }
 
         if (!$err) {
-            $charset = $this->getCharsetFromRequest();
-            $charset ??= $this->detectCharset($title . ' ' . $excerpt . ' ' . $blog_name);
+            $charset = $this->getCharsetFromRequest() ?? $this->detectCharset($title . ' ' . $excerpt . ' ' . $blog_name);
 
             if (strtolower($charset) !== 'utf-8') {
                 $title     = Text::toUTF8($title, $charset);
@@ -363,8 +362,8 @@ class Trackback implements TrackbackInterface
 
             $comment = '';
             $this->addBacklink($posts->intField('post_id'), $from_url, $blog_name, $title, $excerpt, $comment);
-        } catch (Throwable) {
-            throw new BadRequestException(__('Sorry, an internal problem has occured.'));
+        } catch (Throwable $e) {
+            throw new BadRequestException(__('Sorry, an internal problem has occured.'), previous: $e);
         }
 
         return __('Thanks, mate. It was a pleasure.');
@@ -670,8 +669,7 @@ class Trackback implements TrackbackInterface
         }
 
         if ($header_ct !== false) {
-            $charset = $this->getCharsetFromRequest($header_ct);
-            $charset ??= $this->detectCharset($remote_content);
+            $charset = $this->getCharsetFromRequest($header_ct) ?? $this->detectCharset($remote_content);
 
             if (strtolower($charset) !== 'utf-8') {
                 $remote_content = Text::toUTF8($remote_content, $charset);

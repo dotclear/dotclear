@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Dotclear\Helper\Network\XmlRpc {
     use Exception;
 
-    function dotclear_exit(): void
+    function dotclear_exit(): never
     {
         throw new Exception('Exit application', 13);
     }

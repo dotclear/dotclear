@@ -64,7 +64,7 @@ class ByteBuffer implements JsonSerializable, Serializable, ByteBufferInterface,
      */
     public static function fromBinary(string $binary): ByteBufferInterface
     {
-        return new ByteBuffer($binary);
+        return new self($binary);
     }
 
     /**
@@ -79,7 +79,7 @@ class ByteBuffer implements JsonSerializable, Serializable, ByteBufferInterface,
             throw new ByteBufferException('Invalid base64 url string');
         }
 
-        return new ByteBuffer($bin);
+        return new self($bin);
     }
 
     /**
@@ -98,7 +98,7 @@ class ByteBuffer implements JsonSerializable, Serializable, ByteBufferInterface,
             throw new ByteBufferException('Invalid hex string');
         }
 
-        return new ByteBuffer($bin);
+        return new self($bin);
     }
 
     /**
@@ -109,11 +109,11 @@ class ByteBuffer implements JsonSerializable, Serializable, ByteBufferInterface,
     public static function randomBuffer(int $length): ByteBufferInterface
     {
         if (function_exists('random_bytes')) {
-            return new ByteBuffer(random_bytes($length < 1 ? 32 : $length));
+            return new self(random_bytes($length < 1 ? 32 : $length));
         }
 
         if (function_exists('openssl_random_pseudo_bytes')) {
-            return new ByteBuffer(openssl_random_pseudo_bytes($length));
+            return new self(openssl_random_pseudo_bytes($length));
         }
 
         throw new ByteBufferException('Cannot generate random bytes');
@@ -278,7 +278,7 @@ class ByteBuffer implements JsonSerializable, Serializable, ByteBufferInterface,
 
     public function jsonSerialize(): string
     {
-        if (ByteBuffer::$useBase64UrlEncoding) {
+        if (self::$useBase64UrlEncoding) {
             return rtrim(strtr(base64_encode($this->data), '+/', '-_'), '=');
         }
 

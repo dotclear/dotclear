@@ -144,8 +144,8 @@ class Message
             } else {
                 throw new Exception('XML Parser Error.');
             }
-        } catch (Exception) {
-            throw new Exception('XML Parser Error.');
+        } catch (Exception $e2) {
+            throw new Exception('XML Parser Error.', previous: $e2);
         }
 
         $this->_parser = xml_parser_create();

@@ -82,7 +82,7 @@ class StaticRecord extends Record
      *
      * @param array<array-key, mixed>        $data        Data array
      */
-    public static function newFromArray(?array $data): StaticRecord
+    public static function newFromArray(?array $data): self
     {
         if (!is_array($data)) {
             $data = [];

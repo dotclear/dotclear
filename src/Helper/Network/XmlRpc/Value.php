@@ -36,7 +36,7 @@ class Value
         if (($this->type === 'struct' || $this->type === 'array') && is_array($this->data)) {
             // Turn all the values in the array in to new Value objects
             foreach ($this->data as $key => $value) {
-                $this->data[$key] = new Value($value);
+                $this->data[$key] = new self($value);
             }
         }
     }
@@ -90,7 +90,7 @@ class Value
             case 'array':
                 $return = '<array><data>' . "\n";
                 foreach ((array) $this->data as $item) {
-                    $value = $item instanceof Value ? $item->getXml() : (new self($item))->getXml();
+                    $value = $item instanceof self ? $item->getXml() : (new self($item))->getXml();
                     $return .= '  <value>' . $value . "</value>\n";
                 }
 
@@ -99,7 +99,7 @@ class Value
             case 'struct':
                 $return = '<struct>' . "\n";
                 foreach ((array) $this->data as $name => $value) {
-                    $member_value = $value instanceof Value ? $value->getXml() : (new self($value))->getXml();
+                    $member_value = $value instanceof self ? $value->getXml() : (new self($value))->getXml();
                     $member_name  = sprintf('%s', $name);
                     $return .= '  <member><name>' . $member_name . '</name><value>' . $member_value . '</value></member>' . "\n";
                 }

@@ -32,7 +32,7 @@ interface BlogSettingsInterface
      *
      * @param   null|string     $blog_id    The blog ID
      */
-    public function createFromBlog(?string $blog_id): BlogSettingsInterface;
+    public function createFromBlog(?string $blog_id): self;
 
     /**
      * Create a new workspace.

@@ -70,7 +70,7 @@ class Uninstaller
     /**
      * Uninstaller instance.
      */
-    private static ?Uninstaller $uninstaller = null;
+    private static ?self $uninstaller = null;
 
     /**
      * Constructor load cleaners.
@@ -85,10 +85,10 @@ class Uninstaller
      *
      * @return  Uninstaller     Uninstaller instance
      */
-    public static function instance(): Uninstaller
+    public static function instance(): self
     {
-        if (!self::$uninstaller instanceof Uninstaller) {
-            self::$uninstaller = new Uninstaller();
+        if (!self::$uninstaller instanceof self) {
+            self::$uninstaller = new self();
         }
 
         return self::$uninstaller;
@@ -103,7 +103,7 @@ class Uninstaller
      *
      * @return  Uninstaller     Uninstaller instance
      */
-    public function loadModules(array $modules): Uninstaller
+    public function loadModules(array $modules): self
     {
         // reset uninstaller
         $this->module         = null;
@@ -169,7 +169,7 @@ class Uninstaller
      *
      * @return  Uninstaller     Uninstaller instance
      */
-    public function addUserAction(string $cleaner, string $action, string $ns, ?bool $default = null): Uninstaller
+    public function addUserAction(string $cleaner, string $action, string $ns, ?bool $default = null): self
     {
         if ($this->module instanceof ModuleDefine && ($res = $this->addAction($cleaner, $action, $ns, $default)) instanceof ActionDescriptor) {
             $this->user_actions[$this->module->getId()] ??= new ActionsStack();
@@ -194,7 +194,7 @@ class Uninstaller
      *
      * @return  Uninstaller     Uninstaller instance
      */
-    public function addDirectAction(string $cleaner, string $action, string $ns): Uninstaller
+    public function addDirectAction(string $cleaner, string $action, string $ns): self
     {
         if ($this->module instanceof ModuleDefine && ($res = $this->addAction($cleaner, $action, $ns, true)) instanceof ActionDescriptor) {
             $this->direct_actions[$this->module->getId()] ??= new ActionsStack();

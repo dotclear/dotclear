@@ -124,7 +124,7 @@ class Session implements SessionInterface
             throw new SessionException('Session is not configured');
         }
 
-        $this->handler = (new SessionHandler($this->core->db()->con(), $this->core->db()->con()->prefix() . Session::SESSION_TABLE_NAME, $this->ttl));
+        $this->handler = (new SessionHandler($this->core->db()->con(), $this->core->db()->con()->prefix() . self::SESSION_TABLE_NAME, $this->ttl));
         session_set_save_handler($this->handler);
 
         if (isset($_SESSION) && session_name() !== $this->cookie_name) {

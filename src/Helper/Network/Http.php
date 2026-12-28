@@ -6,6 +6,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Helper\Network;
@@ -184,9 +185,6 @@ class Http
         header('Location: ' . self::prepareRedirect($relative_url));
 
         dotclear_exit();
-
-        // Fake return (for PHPStan)
-        return '';
     }
 
     /**

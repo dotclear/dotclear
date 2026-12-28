@@ -105,7 +105,7 @@ class WebAuthnTest extends TestCase
             'allowCredentialsOption',
         ] as $service) {
             // @phpstan-ignore method.dynamicName, method.alreadyNarrowedType (each accessor is deliberately called by name to check that it builds its service)
-            $this->assertIsObject($container->$service());
+            $this->assertIsObject($container->{$service}());
         }
     }
 

@@ -24,7 +24,7 @@ interface FilterInterface
      *
      * @param   BlogInterface       $blog       The blog instance
      */
-    public function loadFromBlog(BlogInterface $blog): FilterInterface;
+    public function loadFromBlog(BlogInterface $blog): self;
 
     /// @name WikiToHtml methods
     ///@{

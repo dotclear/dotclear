@@ -144,16 +144,11 @@ abstract class Component
      * @param      string  $property  The property
      * @param      mixed   $value     The value
      *
-     * @return     self
-     *
      * @deprecated since 2.41
      */
     public function __set(string $property, mixed $value)
     {
         $this->properties[$property] = $value;
-
-        // @phpstan-ignore return.void
-        return $this;
     }
 
     /**

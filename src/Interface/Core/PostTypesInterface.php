@@ -63,7 +63,7 @@ interface PostTypesInterface
      *
      * @return  PostTypesInterface  This instance
      */
-    public function set(PostType $descriptor): PostTypesInterface;
+    public function set(PostType $descriptor): self;
 
     /**
      * Get the posts types.

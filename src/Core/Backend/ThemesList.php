@@ -81,7 +81,7 @@ class ThemesList extends ModulesList
      * @param      array<string>    $actions    The actions
      * @param      bool             $nav_limit  The navigation limit
      */
-    public function displayModules(array $cols = ['name', 'config', 'version', 'desc'], array $actions = [], bool $nav_limit = false): ThemesList
+    public function displayModules(array $cols = ['name', 'config', 'version', 'desc'], array $actions = [], bool $nav_limit = false): self
     {
         // Sort modules by id
         $sort_field = $this->getSort();

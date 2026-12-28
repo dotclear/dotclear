@@ -88,8 +88,8 @@ class UserWorkspace implements UserWorkspaceInterface
 
             try {
                 $this->getPrefs($rs);
-            } catch (Throwable) {
-                throw new ProcessException(sprintf(__('Unable to retrieve prefs: %s.'), $this->core->db()->con()->error()));
+            } catch (Throwable $e) {
+                throw new ProcessException(sprintf(__('Unable to retrieve prefs: %s.'), $this->core->db()->con()->error()), previous: $e);
             }
         }
     }
