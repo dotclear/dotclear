@@ -133,7 +133,7 @@ class WidgetsStack
     public function elements(bool $sorted = false): array
     {
         if ($sorted) {
-            uasort($this->widgets, function ($a, $b): int {
+            uasort($this->widgets, function (WidgetsElement $a, WidgetsElement $b): int {
                 $c = mb_strtolower($a->name());
                 $d = mb_strtolower($b->name());
 
