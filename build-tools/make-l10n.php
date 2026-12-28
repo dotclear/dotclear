@@ -9,13 +9,24 @@ $license_block = <<<EOF
      */
     EOF;
 
-require __DIR__ . '/../src/Interface/Helper/L10nInterface.php';
-require __DIR__ . '/../src/Helper/L10n.php';
+require_once __DIR__ . '/../src/Interface/Helper/L10nInterface.php';
+require_once __DIR__ . '/../src/Helper/L10n.php';
 
-$path = (!empty($_SERVER['argv'][1])) ? $_SERVER['argv'][1] : getcwd();
-$path = realpath($path);
+$argv = is_array($_SERVER['argv'] ?? null) ? $_SERVER['argv'] : [];
+$arg  = $argv[1] ?? null;
+$path = is_string($arg) && $arg !== '' ? $arg : getcwd();
+if ($path === false) {
+    fwrite(STDERR, "Unable to determine current working directory\n");
+    exit(1);
+}
 
-$cmd = 'find ' . $path . ' -type f -name \'*.po\' -not -path \'*demo*\'';
+$realPath = realpath($path);
+if ($realPath === false) {
+    fwrite(STDERR, sprintf("Invalid path: %s\n", $path));
+    exit(1);
+}
+
+$cmd = 'find ' . escapeshellarg($realPath) . ' -type f -name \'*.po\' -not -path \'*demo*\'';
 exec($cmd, $eres, $ret);
 
 $res = [];
