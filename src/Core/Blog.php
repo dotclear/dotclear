@@ -2405,7 +2405,7 @@ class Blog implements BlogInterface
 
         if (isset($params['post_status']) && $params['post_status'] !== '') {
             if (is_array($params['post_status'])) {
-                array_walk($params['post_status'], function (&$v): void {
+                array_walk($params['post_status'], function (mixed &$v): void {
                     if ($v !== null && is_numeric($v)) {
                         $v = (int) $v;
                     }

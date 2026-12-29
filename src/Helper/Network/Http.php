@@ -456,7 +456,7 @@ class Http
      */
     public static function trimRequest(): void
     {
-        $cleanup = function (&$value): void {
+        $cleanup = function (mixed &$value): void {
             $value = is_string($value) ? trim($value) : $value;
         };
 

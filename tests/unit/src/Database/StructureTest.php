@@ -240,7 +240,7 @@ class StructureTest extends TestCase
             $matcher   = $this->exactly(count($sql));
             $callIndex = 0;
             $con->expects($matcher)->method('execute')->with(
-                $this->callback(function ($query) use ($sql, &$callIndex): bool {
+                $this->callback(function (mixed $query) use ($sql, &$callIndex): bool {
                     $expected = $sql[$callIndex] ?? null;
                     ++$callIndex;
 

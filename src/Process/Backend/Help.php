@@ -41,7 +41,7 @@ class Help
          *
          * @return     array
          */
-        $helpPage = function (...$args): array {
+        $helpPage = function (mixed ...$args): array {
             // Init return value
             $ret = [
                 'content' => '',

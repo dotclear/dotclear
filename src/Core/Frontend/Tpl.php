@@ -568,7 +568,7 @@ class Tpl extends Template
          * @var array<string, string>
          */
         $patterns = $values;
-        array_walk($patterns, function (&$v, $k) use ($attr): void {
+        array_walk($patterns, function (string &$v, string $k) use ($attr): void {
             if (isset($attr[$k]) && is_string($attr[$k])) {
                 $v = addslashes($attr[$k]);
             }

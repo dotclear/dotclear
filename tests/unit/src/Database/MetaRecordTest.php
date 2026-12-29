@@ -104,14 +104,14 @@ class MetaRecordTest extends TestCase
 
         $info['con'] = $con;
 
-        $con->method('db_result_seek')->willReturnCallback(function ($res, $row) use (&$valid, &$pointer): bool {
+        $con->method('db_result_seek')->willReturnCallback(function (mixed $res, mixed $row) use (&$valid, &$pointer): bool {
             $valid   = ($row >= 0 && $row < 2);
             $pointer = $valid ? $row : 0;
 
             return $valid;
         });
 
-        $con->method('db_fetch_assoc')->willReturnCallback(function ($res) use (&$valid, &$pointer, $rows) {
+        $con->method('db_fetch_assoc')->willReturnCallback(function (mixed $res) use (&$valid, &$pointer, $rows) {
             if (!is_int($pointer)) {
                 throw new \LogicException('Database row pointer must be an integer.');
             }

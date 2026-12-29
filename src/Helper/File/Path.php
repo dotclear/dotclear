@@ -134,7 +134,7 @@ class Path
         $flatten = function (array $list): array {
             /** @var string[] $new */
             $new = [];
-            array_walk_recursive($list, function ($array) use (&$new): void {
+            array_walk_recursive($list, function (mixed $array) use (&$new): void {
                 $new[] = $array;
             });
 

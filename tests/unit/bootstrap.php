@@ -23,7 +23,7 @@ $__autoload = [
     'form'             => implode(DIRECTORY_SEPARATOR, [__DIR__, '..', '..', 'src', 'Helper', 'Html', 'Form', 'Legacy.php']),
     'formSelectOption' => implode(DIRECTORY_SEPARATOR, [__DIR__, '..', '..', 'src', 'Helper', 'Html', 'Form', 'Legacy.php']),
 ];
-spl_autoload_register(function ($name) use ($__autoload): void {
+spl_autoload_register(function (string $name) use ($__autoload): void {
     if (isset($__autoload[$name])) {
         require_once $__autoload[$name];
     }
