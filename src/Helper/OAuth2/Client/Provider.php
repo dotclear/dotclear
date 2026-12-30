@@ -244,7 +244,7 @@ abstract class Provider
      *
      * @return  string The code challenge
      */
-    public static function getPKCEChallenge(string $code_verifier): string
+    public static function getPKCEChallenge(#[\SensitiveParameter] string $code_verifier): string
     {
         $hash = hash('sha256', $code_verifier, true);
 

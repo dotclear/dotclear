@@ -61,7 +61,7 @@ class OAuth2Store extends Store
         return $ret instanceof Consumer ? $ret : new Consumer(['provider' => $provider]);
     }
 
-    public function setConsumer(string $provider, string $key = '', #[\SensitiveParameter] string $secret = '', string $domain = ''): void
+    public function setConsumer(string $provider, #[\SensitiveParameter] string $key = '', #[\SensitiveParameter] string $secret = '', string $domain = ''): void
     {
         // We never save consumer configuration as it is set for the wole plateforme in inc/oauth2.php
     }
@@ -91,7 +91,7 @@ class OAuth2Store extends Store
         return new Token($config);
     }
 
-    public function setToken(string $provider, string $user_id, ?Token $token = null): void
+    public function setToken(string $provider, string $user_id, #[\SensitiveParameter] ?Token $token = null): void
     {
         $this->delToken($provider, $user_id);
 

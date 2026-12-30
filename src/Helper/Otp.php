@@ -540,7 +540,7 @@ abstract class Otp
      *
      * @return  bool    True if code is valid
      */
-    public function verifyCode(string $code): bool
+    public function verifyCode(#[\SensitiveParameter] string $code): bool
     {
         $verified = false;
 

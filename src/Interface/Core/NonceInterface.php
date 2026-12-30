@@ -29,7 +29,7 @@ interface NonceInterface
      *
      * @param   string  $secret     The nonce
      */
-    public function checkNonce(string $secret): bool;
+    public function checkNonce(#[\SensitiveParameter] string $secret): bool;
 
     /**
      * Get the nonce HTML code.

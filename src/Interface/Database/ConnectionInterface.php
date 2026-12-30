@@ -75,7 +75,7 @@ interface ConnectionInterface
      *
      * @return mixed
      */
-    public function db_connect(string $host, string $user, string $password, string $database);
+    public function db_connect(string $host, string $user, #[\SensitiveParameter] string $password, string $database);
 
     /**
      * Open persistent connection
@@ -89,7 +89,7 @@ interface ConnectionInterface
      *
      * @return mixed
      */
-    public function db_pconnect(string $host, string $user, string $password, string $database);
+    public function db_pconnect(string $host, string $user, #[\SensitiveParameter] string $password, string $database);
 
     /**
      * Close connection
