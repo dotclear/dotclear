@@ -346,7 +346,7 @@ abstract class Provider
      *
      * @return  string|array<string, string>   The access token request parameters
      */
-    protected function getAccessTokenParameters(string $code): string|array
+    protected function getAccessTokenParameters(#[\SensitiveParameter] string $code): string|array
     {
         $key    = is_string($key = $this->consumer->get('key')) ? $key : '';
         $secret = is_string($secret = $this->consumer->get('secret')) ? $secret : '';
@@ -381,7 +381,7 @@ abstract class Provider
      *
      * @return  array<string, string>   The access token request headers
      */
-    protected function getAccessTokenHeaders(string $code): array
+    protected function getAccessTokenHeaders(#[\SensitiveParameter] string $code): array
     {
         return ['Accept' => 'application/json'];
     }
@@ -798,7 +798,7 @@ abstract class Provider
      *
      * @param   null|string     $code   The code
      */
-    protected function setCodeVerifier(?string $code): void
+    protected function setCodeVerifier(#[\SensitiveParameter] ?string $code): void
     {
         $_SESSION['code_verifier'] = $code;
     }

@@ -589,7 +589,7 @@ abstract class Otp
      *
      * @return  bool    True if codes match
      */
-    protected function compareTimeCodes(string $code): bool
+    protected function compareTimeCodes(#[\SensitiveParameter] string $code): bool
     {
         $ts = $this->getTimestamp();
 
@@ -627,7 +627,7 @@ abstract class Otp
      *
      * @return  bool    True if codes match
      */
-    protected function compareTimeCode(int $timestamp, string $code): bool
+    protected function compareTimeCode(int $timestamp, #[\SensitiveParameter] string $code): bool
     {
         if (hash_equals($this->getCode($timestamp), $code)) {
             // if verification succeeded, set credential as verified
