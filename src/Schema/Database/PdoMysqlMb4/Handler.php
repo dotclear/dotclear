@@ -39,7 +39,7 @@ class Handler extends PdoMysqlHandler
         return new Schema($this);
     }
 
-    public function db_dsn(string $host, string $user, string $password, string $database): string
+    public function db_dsn(string $host, string $user, #[\SensitiveParameter] string $password, string $database): string
     {
         return str_replace('charset=utf8;', 'charset=utf8mb4;', parent::db_dsn($host, $user, $password, $database));
     }

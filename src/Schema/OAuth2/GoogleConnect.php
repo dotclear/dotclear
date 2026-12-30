@@ -42,7 +42,7 @@ class GoogleConnect extends Provider
 
     public const SCOPE_DELIMITER = ' ';
 
-    public function getUser(Token $token): User
+    public function getUser(#[\SensitiveParameter] Token $token): User
     {
         return User::parseUser($this->request(Methods::GET, '/oauth2/v1/userinfo', ['alt' => 'json'], $token), [
             'uid'         => 'id',

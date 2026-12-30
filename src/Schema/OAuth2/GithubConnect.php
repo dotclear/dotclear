@@ -58,14 +58,14 @@ class GithubConnect extends Provider
         return sprintf(static::REVOKE_TOKEN_URL, rawurlencode($key));
     }
 
-    protected function getRevokeTokenParameters(Token $token): string
+    protected function getRevokeTokenParameters(#[\SensitiveParameter] Token $token): string
     {
         return (string) json_encode([
             'access_token' => $token->get('access_token'),
         ]);
     }
 
-    protected function getRevokeTokenHeaders(Token $token): array
+    protected function getRevokeTokenHeaders(#[\SensitiveParameter] Token $token): array
     {
         $key    = is_string($key = $this->consumer->get('key')) ? $key : '';
         $secret = is_string($secret = $this->consumer->get('secret')) ? $secret : '';
@@ -77,7 +77,7 @@ class GithubConnect extends Provider
         ];
     }
 
-    public function getUser(Token $token): User
+    public function getUser(#[\SensitiveParameter] Token $token): User
     {
         return User::parseUser($this->request(Methods::GET, 'user', [], $token), [
             'uid'         => 'id',

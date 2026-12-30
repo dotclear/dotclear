@@ -57,14 +57,14 @@ class Auth0Connect extends Provider
         return (string) json_encode(parent::getAccessTokenParameters($code));
     }
 
-    protected function getRevokeTokenHeaders(Token $token): array
+    protected function getRevokeTokenHeaders(#[\SensitiveParameter] Token $token): array
     {
         return [
             'content-type' => 'application/json',
         ];
     }
 
-    protected function getRevokeTokenParameters(Token $token): string
+    protected function getRevokeTokenParameters(#[\SensitiveParameter] Token $token): string
     {
         return (string) json_encode([
             'client_id'     => $this->consumer->get('key'),
@@ -73,7 +73,7 @@ class Auth0Connect extends Provider
         ]);
     }
 
-    public function getUser(Token $token): User
+    public function getUser(#[\SensitiveParameter] Token $token): User
     {
         return User::parseUser($this->request(Methods::GET, 'userinfo', [], $token), [
             'uid'         => 'sub',

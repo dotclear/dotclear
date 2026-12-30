@@ -1166,7 +1166,7 @@ class HttpClient extends Socket
      * @phpstan-param-out string|null  $user
      * @phpstan-param-out string|null  $pass
      */
-    public static function readURL(string $url, bool &$ssl, string &$host, int &$port, string &$path, string &$user, string &$pass): bool
+    public static function readURL(string $url, bool &$ssl, string &$host, int &$port, string &$path, string &$user, #[\SensitiveParameter] string &$pass): bool
     {
         $bits = parse_url($url);
 

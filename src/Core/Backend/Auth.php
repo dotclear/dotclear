@@ -202,7 +202,7 @@ class Auth extends Container
      *
      * @param   string  $pwd    The password given by user
      */
-    public function checkPassword(string $pwd): bool
+    public function checkPassword(#[\SensitiveParameter] string $pwd): bool
     {
         $token = $this->getVerifyToken();
         if ($token !== '') {
@@ -223,7 +223,7 @@ class Auth extends Container
      *
      * @param   string  $pwd    The password given by user
      */
-    public function confirmIdentity(string $pwd): bool
+    public function confirmIdentity(#[\SensitiveParameter] string $pwd): bool
     {
         return !App::auth()->allowPassChange() || $this->checkPassword($pwd);
     }

@@ -44,12 +44,12 @@ class SlackConnect extends Provider
      * @return array<array-key, mixed>
      */
     // @phpstan-ignore method.childReturnType
-    protected function getRevokeTokenParameters(Token $token): array
+    protected function getRevokeTokenParameters(#[\SensitiveParameter] Token $token): array
     {
         return [];
     }
 
-    public function getUser(Token $token): User
+    public function getUser(#[\SensitiveParameter] Token $token): User
     {
         return User::parseUser($this->request(Methods::GET, 'openid.connect.userInfo', [], $token), [
             'uid'         => 'sub',

@@ -75,7 +75,7 @@ abstract class Store
      * @param   string  $secret     The consumer secret
      * @param   string  $domain     The consumer domain
      */
-    abstract public function setConsumer(string $provider, string $key = '', string $secret = '', string $domain = ''): void;
+    abstract public function setConsumer(string $provider, #[\SensitiveParameter] string $key = '', #[\SensitiveParameter] string $secret = '', string $domain = ''): void;
 
     /**
      * Get a token (user).
@@ -98,7 +98,7 @@ abstract class Store
      * @param   string      $user_id    The user ID
      * @param   null|Token  $token      The token instance
      */
-    abstract public function setToken(string $provider, string $user_id, ?Token $token = null): void;
+    abstract public function setToken(string $provider, string $user_id, #[\SensitiveParameter] ?Token $token = null): void;
 
     /**
      * Unset (drop) a token (user).

@@ -44,7 +44,7 @@ interface DatabaseInterface extends ContainerInterface
      * @param   bool    $persistent     Persistent connection
      * @param   string  $prefix         Database tables prefix
      */
-    public function newCon(string $driver, string $host, string $database, string $user = '', string $password = '', bool $persistent = false, string $prefix = ''): ConnectionInterface;
+    public function newCon(string $driver, string $host, string $database, string $user = '', #[\SensitiveParameter] string $password = '', bool $persistent = false, string $prefix = ''): ConnectionInterface;
 
     /**
      * Get database structure handler.

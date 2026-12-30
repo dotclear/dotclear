@@ -49,7 +49,7 @@ class Handler extends AbstractPdoHandler
 
     protected bool $vacuum = false;
 
-    public function db_dsn(string $host, string $user, string $password, string $database): string
+    public function db_dsn(string $host, string $user, #[\SensitiveParameter] string $password, string $database): string
     {
         $handler = static::HANDLER_PDO;
 

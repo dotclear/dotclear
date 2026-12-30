@@ -55,7 +55,7 @@ class Handler extends AbstractPdoHandler
         return new Schema($this);
     }
 
-    public function db_dsn(string $host, string $user, string $password, string $database): string
+    public function db_dsn(string $host, string $user, #[\SensitiveParameter] string $password, string $database): string
     {
         return parent::db_dsn($host, $user, $password, $database) . 'charset=utf8;';
     }

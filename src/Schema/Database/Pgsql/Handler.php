@@ -60,7 +60,7 @@ class Handler extends AbstractHandler
      *
      * @return     string  The connection string.
      */
-    private function get_connection_string(string $host, string $user, string $password, string $database): string
+    private function get_connection_string(string $host, string $user, #[\SensitiveParameter] string $password, string $database): string
     {
         $str  = '';
         $port = false;
@@ -106,7 +106,7 @@ class Handler extends AbstractHandler
      *
      * @return     mixed
      */
-    public function db_connect(string $host, string $user, string $password, string $database)
+    public function db_connect(string $host, string $user, #[\SensitiveParameter] string $password, string $database)
     {
         self::precondition();
 
@@ -133,7 +133,7 @@ class Handler extends AbstractHandler
      *
      * @return     mixed
      */
-    public function db_pconnect(string $host, string $user, string $password, string $database)
+    public function db_pconnect(string $host, string $user, #[\SensitiveParameter] string $password, string $database)
     {
         self::precondition();
 

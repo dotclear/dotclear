@@ -43,7 +43,7 @@ class Handler extends MysqliHandler
      *
      * @return     mixed
      */
-    public function db_connect(string $host, string $user, string $password, string $database)
+    public function db_connect(string $host, string $user, #[\SensitiveParameter] string $password, string $database)
     {
         self::precondition();
 
@@ -83,7 +83,7 @@ class Handler extends MysqliHandler
      *
      * @return     mixed
      */
-    public function db_pconnect(string $host, string $user, string $password, string $database)
+    public function db_pconnect(string $host, string $user, #[\SensitiveParameter] string $password, string $database)
     {
         // No pconnect wtih mysqli, below code is for comatibility
         return $this->db_connect($host, $user, $password, $database);

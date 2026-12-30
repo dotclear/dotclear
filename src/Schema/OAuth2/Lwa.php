@@ -92,7 +92,7 @@ class Lwa extends Provider
         ];
     }
 
-    public function getUser(Token $token): User
+    public function getUser(#[\SensitiveParameter] Token $token): User
     {
         return User::parseUser($this->request(Methods::GET, 'user/profile', [], $token), [
             'uid'         => 'user_id',

@@ -36,7 +36,7 @@ abstract class AbstractPdoHandler extends AbstractHandler
     /**
      * Build PDO Data Source Name.
      */
-    public function db_dsn(string $host, string $user, string $password, string $database): string
+    public function db_dsn(string $host, string $user, #[\SensitiveParameter] string $password, string $database): string
     {
         $driver = static::HANDLER_PDO;
         $dsn    = $driver . ':';
@@ -71,7 +71,7 @@ abstract class AbstractPdoHandler extends AbstractHandler
         return $dsn;
     }
 
-    public function db_connect(string $host, string $user, string $password, string $database)
+    public function db_connect(string $host, string $user, #[\SensitiveParameter] string $password, string $database)
     {
         self::precondition();
 
@@ -86,7 +86,7 @@ abstract class AbstractPdoHandler extends AbstractHandler
         return $link;
     }
 
-    public function db_pconnect(string $host, string $user, string $password, string $database)
+    public function db_pconnect(string $host, string $user, #[\SensitiveParameter] string $password, string $database)
     {
         self::precondition();
 

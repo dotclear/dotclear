@@ -152,7 +152,7 @@ class Auth implements AuthInterface
     /// @name Credentials and user permissions
     ///@{
 
-    public function checkUser(string $user_id, ?string $pwd = null, ?string $user_key = null, bool $check_blog = true): bool
+    public function checkUser(string $user_id, #[\SensitiveParameter] ?string $pwd = null, #[\SensitiveParameter] ?string $user_key = null, bool $check_blog = true): bool
     {
         # Check user and password
         $sql = new SelectStatement();
@@ -338,17 +338,17 @@ class Auth implements AuthInterface
         return !$check_blog || $this->findUserBlog() !== false;
     }
 
-    public function crypt(string $pwd): string
+    public function crypt(#[\SensitiveParameter] string $pwd): string
     {
         return password_hash($pwd, PASSWORD_DEFAULT);
     }
 
-    public function cryptLegacy(string $pwd): string
+    public function cryptLegacy(#[\SensitiveParameter] string $pwd): string
     {
         return Crypt::hmac($this->core->config()->masterKey(), $pwd, $this->core->config()->cryptAlgo());
     }
 
-    public function checkPassword(string $pwd): bool
+    public function checkPassword(#[\SensitiveParameter] string $pwd): bool
     {
         if (!empty($this->user_info['user_pwd']) && is_string($this->user_info['user_pwd'])) {
             return password_verify($pwd, $this->user_info['user_pwd']);
@@ -659,7 +659,7 @@ class Auth implements AuthInterface
         return $key;
     }
 
-    public function recoverUserPassword(string $recover_key): array
+    public function recoverUserPassword(#[\SensitiveParameter] string $recover_key): array
     {
         $sql = new SelectStatement();
         $sql
