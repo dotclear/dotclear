@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\antispam\Filters;
@@ -166,8 +167,8 @@ class IpV6 extends SpamFilter
 
         // Display
         return
-        $this->displayForms($url, 'blackv6', __('Blocklist')) .
-        $this->displayForms($url, 'whitev6', __('Allowlist'));
+            $this->displayForms($url, 'blackv6', __('Blocklist')) .
+            $this->displayForms($url, 'whitev6', __('Allowlist'));
     }
 
     /**
@@ -248,7 +249,7 @@ class IpV6 extends SpamFilter
         if (App::auth()->isSuperAdmin()) {
             $super = (new Checkbox(['globalip', 'globalip_' . $type]))
                 ->label((new Label(__('Global IP (used for all blogs)'), Label::INSIDE_LABEL_AFTER))->class('classic'))
-            ->render();
+                ->render();
         }
 
         return (new Div('tab_' . $type))
@@ -274,7 +275,7 @@ class IpV6 extends SpamFilter
                     ]),
                 $rules_form,
             ])
-        ->render();
+            ->render();
     }
 
     /**
@@ -472,47 +473,51 @@ class IpV6 extends SpamFilter
      */
     private function inrange(string $ip, string $pattern): bool
     {
-        /**
-         * @var numeric-string $ipmin
-         * @var numeric-string $mask
-         */
         [$ipmin, $mask] = $this->ipmask($pattern);
+        $value          = $this->ip2long_v6($ip);
 
-        /**
-         * @var numeric-string $value
-         */
-        $value = $this->ip2long_v6($ip);
-
-        $ipmax = '';
-        if (str_contains($mask, ':')) {
-            // the mask is the last address of range
-            $ipmax = $this->ip2long_v6($mask);
-            if (function_exists('gmp_init')) {
-                $ipmax = gmp_init($ipmax, 10);
-            }
-        } elseif (function_exists('gmp_init')) {
-            // the mask is the number of addresses in range
-            $ipmax = gmp_add(gmp_init($ipmin, 10), gmp_sub(gmp_init($mask, 10), gmp_init(1)));
-        } elseif (function_exists('bcadd')) {
-            $ipmax = bcadd($ipmin, bcsub($mask, '1'));
-        } else {
-            trigger_error('GMP or BCMATH extension not installed!', E_USER_WARNING);
+        if ($value === '') {
+            return false;
         }
 
-        $min = 0;
-        $max = 0;
         if (function_exists('gmp_init')) {
+            if (str_contains($mask, ':')) {
+                $ipmaxVal = $this->ip2long_v6($mask);
+                if ($ipmaxVal === '') {
+                    return false;
+                }
+                $ipmax = gmp_init($ipmaxVal, 10);
+            } else {
+                $ipmax = gmp_add(gmp_init($ipmin, 10), gmp_sub(gmp_init($mask, 10), gmp_init(1)));
+            }
+
             $min = gmp_cmp(gmp_init($value, 10), gmp_init($ipmin, 10));
             $max = gmp_cmp(gmp_init($value, 10), $ipmax);
-        } elseif (function_exists('bcadd')) {
-            $min = bccomp($value, $ipmin);
-            // @phpstan-ignore argument.type
-            $max = bccomp($value, $ipmax);
-        } else {
-            trigger_error('GMP or BCMATH extension not installed!', E_USER_WARNING);
+
+            return ($min >= 0) && ($max <= 0);
         }
 
-        return ($min >= 0) && ($max <= 0);
+        if (function_exists('bcadd')) {
+            if (str_contains($mask, ':')) {
+                $ipmax = $this->ip2long_v6($mask);
+                if ($ipmax === '') {
+                    return false;
+                }
+            } elseif (is_numeric($mask)) {
+                $ipmax = bcadd($ipmin, bcsub($mask, '1'));
+            } else {
+                return false;
+            }
+
+            $min = bccomp($value, $ipmin);
+            $max = bccomp($value, $ipmax);
+
+            return ($min >= 0) && ($max <= 0);
+        }
+
+        trigger_error('GMP or BCMATH extension not installed!', E_USER_WARNING);
+
+        return false;
     }
 
     /**
@@ -522,7 +527,7 @@ class IpV6 extends SpamFilter
      *
      * @throws  Exception
      *
-     * @return array{0: string, 1: string}
+     * @return  array{0: numeric-string, 1: string}
      */
     private function ipmask(string $pattern): array
     {
@@ -562,6 +567,8 @@ class IpV6 extends SpamFilter
      * Convert IP v6 to long integer.
      *
      * @param   string  $ip     The IP
+     *
+     * @return  ''|numeric-string
      */
     private function ip2long_v6(string $ip): string
     {
@@ -572,14 +579,17 @@ class IpV6 extends SpamFilter
         }
 
         if (function_exists('gmp_init')) {
-            return gmp_strval(gmp_init($bin, 2), 10);
+            $dec = gmp_strval(gmp_init($bin, 2), 10);
+
+            return is_numeric($dec) ? $dec : '';
         }
 
         if (function_exists('bcadd')) {
             $dec = '0';
-            for ($i = 0; $i < strlen($bin); $i++) {
+            $len = strlen($bin);
+            for ($i = 0; $i < $len; $i++) {
                 $dec = bcmul($dec, '2', 0);
-                $dec = bcadd($dec, $bin[$i], 0);    // @phpstan-ignore argument.type
+                $dec = bcadd($dec, $bin[$i] === '1' ? '1' : '0', 0);
             }
 
             return $dec;
@@ -593,7 +603,7 @@ class IpV6 extends SpamFilter
     /**
      * Convert long integer to IP v6.
      *
-     * @param   string  $dec    The value
+     * @param   numeric-string  $dec    The value
      */
     private function long2ip_v6(string $dec): string
     {
