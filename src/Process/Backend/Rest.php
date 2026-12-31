@@ -416,6 +416,9 @@ class Rest
             }
         }
 
+        // Personal notes and author's email are only for those who can edit the entry
+        $editable = $rs->isEditable();
+
         return [
             'id' => $rs->intField('post_id'),
 
@@ -433,7 +436,7 @@ class Rest
             'post_excerpt_xhtml' => $rs->strField('post_excerpt_xhtml', true),
             'post_content'       => $rs->strField('post_content', true),
             'post_content_xhtml' => $rs->strField('post_content_xhtml', true),
-            'post_notes'         => $rs->strField('post_notes', true),
+            'post_notes'         => $editable ? $rs->strField('post_notes', true) : '',
             'post_status'        => $rs->intField('post_status', true),
             'post_selected'      => $rs->boolField('post_selected'),
             'post_open_comment'  => $rs->boolField('post_open_comment'),
@@ -443,7 +446,7 @@ class Rest
             'user_name'          => $rs->strField('user_name', true),
             'user_firstname'     => $rs->strField('user_firstname', true),
             'user_displayname'   => $rs->strField('user_displayname', true),
-            'user_email'         => $rs->strField('user_email', true),
+            'user_email'         => $editable ? $rs->strField('user_email', true) : '',
             'user_url'           => $rs->strField('user_url', true),
             'cat_title'          => $rs->strField('cat_title', true),
             'cat_url'            => $rs->strField('cat_url', true),
@@ -476,6 +479,11 @@ class Rest
             throw new Exception('No comment for this ID');
         }
 
+        // Comment's IP is only for those who can manage all entries and comments
+        $show_ip = App::auth()->check(App::auth()->makePermissions([
+            App::auth()::PERMISSION_CONTENT_ADMIN,
+        ]), App::blog()->id());
+
         return [
             'id' => $rs->intField('comment_id'),
 
@@ -494,7 +502,7 @@ class Rest
 
             'comment_display_content' => $rs->getContent(true),
 
-            'comment_ip'        => App::auth()->userID() !== '' ? $rs->strField('comment_ip', true) : '',
+            'comment_ip'        => $show_ip ? $rs->strField('comment_ip', true) : '',
             'comment_email'     => App::auth()->userID() !== '' ? $rs->strField('comment_email', true) : '',
             'comment_spam_disp' => App::auth()->userID() !== '' ? Antispam::statusMessage($rs) : '',
         ];
