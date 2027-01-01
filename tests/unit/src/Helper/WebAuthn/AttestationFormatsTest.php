@@ -434,6 +434,146 @@ class AttestationFormatsTest extends TestCase
         }
     }
 
+    /**
+     * Create an Ed25519 key pair and sign data with it.
+     *
+     * @return  array{string, string}   The PEM encoded public key and the signature
+     */
+    private function signEd25519(string $data): array
+    {
+        if (function_exists('sodium_crypto_sign_detached')) {
+            $keypair = sodium_crypto_sign_keypair();
+            $pem     = "-----BEGIN PUBLIC KEY-----\n"
+                . chunk_split(base64_encode("\x30\x2a\x30\x05\x06\x03\x2b\x65\x70\x03\x21\x00" . sodium_crypto_sign_publickey($keypair)), 64, "\n")
+                . "-----END PUBLIC KEY-----\n";
+
+            return [$pem, sodium_crypto_sign_detached($data, sodium_crypto_sign_secretkey($keypair))];
+        }
+
+        if (!defined('OPENSSL_KEYTYPE_ED25519')) {
+            $this->markTestSkipped('Ed25519 requires Sodium or PHP 8.4+');
+        }
+
+        $key = openssl_pkey_new(['private_key_type' => constant('OPENSSL_KEYTYPE_ED25519')]);
+        $this->assertNotFalse($key);
+        $details = openssl_pkey_get_details($key);
+        $this->assertIsArray($details);
+        $this->assertIsString($details['key']);
+        $this->assertTrue(openssl_sign($data, $signature, $key, 0));
+        $this->assertIsString($signature);
+
+        return [$details['key'], $signature];
+    }
+
+    public function testPackedSupportsEd25519SelfAttestation(): void
+    {
+        $clientHash        = hash('sha256', 'client-data', true);
+        [$pem, $signature] = $this->signEd25519('authenticator-data' . $clientHash);
+
+        $format = new Packed($this->selfAttestationAuthenticator($pem, -8));
+        $format->initFormat(['attStmt' => ['alg' => -8, 'sig' => ByteBuffer::fromBinary($signature)]]);
+        $this->assertTrue($format->validateAttestation($clientHash));
+        $this->assertFalse($format->validateAttestation('wrong-hash'));
+
+        // Altered signature, then signature of unexpected length
+        foreach ([$signature ^ str_pad("\x01", 64, "\x00"), 'bad-signature', ''] as $badSignature) {
+            $format = new Packed($this->selfAttestationAuthenticator($pem, -8));
+            $format->initFormat(['attStmt' => ['alg' => -8, 'sig' => ByteBuffer::fromBinary($badSignature)]]);
+            $this->assertFalse($format->validateAttestation($clientHash));
+        }
+
+        // Signature from another Ed25519 key
+        [$otherPem] = $this->signEd25519('other');
+        $format     = new Packed($this->selfAttestationAuthenticator($otherPem, -8));
+        $format->initFormat(['attStmt' => ['alg' => -8, 'sig' => ByteBuffer::fromBinary($signature)]]);
+        $this->assertFalse($format->validateAttestation($clientHash));
+    }
+
+    public function testPackedEd25519RequiresMatchingAlgorithmAndKey(): void
+    {
+        $clientHash        = hash('sha256', 'client-data', true);
+        [$pem, $signature] = $this->signEd25519('authenticator-data' . $clientHash);
+
+        // Statement algorithm is not the credential public key one
+        foreach ([[-8, -7], [-7, -8]] as [$statementAlg, $keyAlg]) {
+            $format = new Packed($this->selfAttestationAuthenticator($pem, $keyAlg));
+            $format->initFormat(['attStmt' => ['alg' => $statementAlg, 'sig' => ByteBuffer::fromBinary($signature)]]);
+
+            try {
+                $format->validateAttestation($clientHash);
+                $this->fail('Self attestation with another algorithm than credential public key one must fail');
+            } catch (AttestationException $attestationException) {
+                $this->assertSame('self attestation algorithm does not match credential public key algorithm', $attestationException->getMessage());
+            }
+        }
+
+        // EdDSA statement over a certificate that has an EC key, even if its ES256 signature is valid
+        [$key, $certificate] = $this->localEcCertificate('packed.test');
+        openssl_sign('authenticator-data' . $clientHash, $ecSignature, $key, OPENSSL_ALGO_SHA256);
+        $this->assertIsString($ecSignature);
+        $format = new Packed($this->selfAttestationAuthenticator($pem, -8));
+        $format->initFormat(['attStmt' => [
+            'alg' => -8,
+            'sig' => ByteBuffer::fromBinary($ecSignature),
+            'x5c' => [ByteBuffer::fromBinary($certificate)],
+        ]]);
+        $this->assertFalse($format->validateAttestation($clientHash));
+    }
+
+    public function testPackedSupportsEd25519Certificate(): void
+    {
+        $clientHash        = hash('sha256', 'client-data', true);
+        [$pem, $signature] = $this->signEd25519('authenticator-data' . $clientHash);
+        $toDer             = function (string $pem): string {
+            $der = base64_decode(implode('', array_slice(explode("\n", trim($pem)), 1, -1)), true);
+            $this->assertIsString($der);
+
+            return $der;
+        };
+
+        // OpenSSL functions can not create an Ed25519 certificate on all PHP versions,
+        // so put the Ed25519 public key in place of the one of an EC certificate (its own signature is not checked here)
+        [$key, $certificate] = $this->localEcCertificate('packed.test');
+        $details             = openssl_pkey_get_details($key);
+        $this->assertIsArray($details);
+        $this->assertIsString($details['key']);
+        $ecKey = $toDer($details['key']);
+        $edKey = $toDer($pem);
+        $this->assertSame(1, substr_count($certificate, $ecKey));
+        // Certificate and TBSCertificate sequences, both with their length on 2 bytes
+        $this->assertSame("\x30\x82", substr($certificate, 0, 2));
+        $this->assertSame("\x30\x82", substr($certificate, 4, 2));
+        $removed     = strlen($ecKey) - strlen($edKey);
+        $length      = static fn (int $offset): string => pack('n', ord($certificate[$offset]) * 256 + ord($certificate[$offset + 1]) - $removed);
+        $certificate = "\x30\x82" . $length(2) . "\x30\x82" . $length(6) . str_replace($ecKey, $edKey, substr($certificate, 8));
+
+        $format = new Packed($this->selfAttestationAuthenticator('', -7));
+        $format->initFormat(['attStmt' => [
+            'alg' => -8,
+            'sig' => ByteBuffer::fromBinary($signature),
+            'x5c' => [ByteBuffer::fromBinary($certificate)],
+        ]]);
+        $this->assertTrue($format->validateAttestation($clientHash));
+        $this->assertFalse($format->validateAttestation('wrong-hash'));
+    }
+
+    public function testOnlyPackedSupportsEd25519Statement(): void
+    {
+        $this->assertNull((new FormatBaseTester($this->authenticator()))->algorithm(-8));
+
+        foreach ([
+            new AndroidKey($this->authenticator()),
+            new Tpm($this->authenticator(), new ByteBuffer()),
+        ] as $format) {
+            try {
+                $format->initFormat(['attStmt' => ['ver' => '2.0', 'alg' => -8]]);
+                $this->fail('EdDSA is only supported by packed format');
+            } catch (AttestationException $attestationException) {
+                $this->assertSame('unsupported alg: -8', $attestationException->getMessage());
+            }
+        }
+    }
+
     public function testX5cMustBeAList(): void
     {
         $x5c = [1 => ByteBuffer::fromBinary('cert'), 0 => ByteBuffer::fromBinary('chain')];

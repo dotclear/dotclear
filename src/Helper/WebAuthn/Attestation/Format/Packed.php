@@ -11,6 +11,8 @@ declare(strict_types=1);
 namespace Dotclear\Helper\WebAuthn\Attestation\Format;
 
 use Dotclear\Helper\WebAuthn\Exception\AttestationException;
+use Dotclear\Helper\WebAuthn\Type\AlgEnum;
+use Dotclear\Helper\WebAuthn\Util\Ed25519;
 use Dotclear\Interface\Helper\WebAuthn\Attestation\Format\FormatPackedInterface;
 use Dotclear\Interface\Helper\WebAuthn\Util\ByteBufferInterface;
 
@@ -45,7 +47,7 @@ class Packed extends FormatBase implements FormatPackedInterface
         if (!is_array($attStmt)
             || !array_key_exists('alg', $attStmt)
             || !is_numeric($attStmt['alg'])
-            || is_null($this->_getCoseAlgorithm((int) $attStmt['alg']))
+            || !$this->_isSupportedAlgorithm((int) $attStmt['alg'])
         ) {
             $value = is_array($attStmt) && isset($attStmt['alg']) && is_scalar($attStmt['alg']) ? (string) $attStmt['alg'] : '';
 
@@ -133,6 +135,18 @@ class Packed extends FormatBase implements FormatPackedInterface
     }
 
     /**
+     * Check if statement algorithm is supported.
+     *
+     * EdDSA has a built-in hash, so it is not in the list of COSE algorithms with their OpenSSL digest.
+     *
+     * @since   2.41
+     */
+    protected function _isSupportedAlgorithm(int $alg): bool
+    {
+        return $alg === AlgEnum::EDDSA->value ? Ed25519::isSupported() : !is_null($this->_getCoseAlgorithm($alg));
+    }
+
+    /**
      * Validate if x5c is present.
      */
     protected function _validateOverX5c(string $clientDataHash): bool
@@ -149,6 +163,12 @@ class Packed extends FormatBase implements FormatPackedInterface
         // using the attestation public key in attestnCert with the algorithm specified in alg.
         $dataToVerify = $this->authenticator->getBinary();
         $dataToVerify .= $clientDataHash;
+
+        if ($this->_alg === AlgEnum::EDDSA->value) {
+            $details = openssl_pkey_get_details($publicKey);
+
+            return is_array($details) && is_string($details['key'] ?? null) && Ed25519::verify($dataToVerify, $this->_signature, $details['key']);
+        }
 
         $coseAlgorithm = $this->_getCoseAlgorithm($this->_alg);
 
@@ -176,7 +196,11 @@ class Packed extends FormatBase implements FormatPackedInterface
             throw new AttestationException('self attestation algorithm does not match credential public key algorithm');
         }
 
-        $publicKey     = $this->authenticator->getPublicKeyPem();
+        $publicKey = $this->authenticator->getPublicKeyPem();
+        if ($this->_alg === AlgEnum::EDDSA->value) {
+            return Ed25519::verify($dataToVerify, $this->_signature, $publicKey);
+        }
+
         $coseAlgorithm = $this->_getCoseAlgorithm($this->_alg);
         $openssl       = isset($coseAlgorithm->openssl) && is_numeric($openssl = $coseAlgorithm->openssl) ? (int) $openssl : 0;
         if ($openssl === 0) {
