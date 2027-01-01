@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Interface\Core;
@@ -83,12 +84,14 @@ interface CategoriesInterface
      *
      * @throws  \Dotclear\Exception\BadRequestException
      *
-     * @param   mixed   $data       The data
-     * @param   int     $target     The target
+     * @param   Cursor|array<array-key, mixed>  $data       The data
+     * @param   int                             $target     The target
      *
      * @return  ?int    The node id or null on error
+     *
+     * @todo check if keeping possible array type for $data is required
      */
-    public function addNode($data, int $target = 0): ?int;
+    public function addNode(Cursor|array $data, int $target = 0): ?int;
 
     /**
      * Update position.

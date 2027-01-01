@@ -274,7 +274,7 @@ class ThemeConfig
      * @param  string                                   $prop     property
      * @param  mixed                                    $value    value
      */
-    public static function prop(array &$css, string $selector, string $prop, $value): void
+    public static function prop(array &$css, string $selector, string $prop, mixed $value): void
     {
         if ((bool) $value) {
             $css[$selector][$prop] = $value;

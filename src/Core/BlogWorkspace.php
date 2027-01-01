@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core;
@@ -184,7 +185,7 @@ class BlogWorkspace implements BlogWorkspaceInterface
         return isset($this->{$array}[$name]);
     }
 
-    public function get($name)
+    public function get(string $name)
     {
         if (isset($this->settings[$name]) && isset($this->settings[$name]['value'])) {
             return $this->settings[$name]['value'];
@@ -213,7 +214,7 @@ class BlogWorkspace implements BlogWorkspaceInterface
         return is_numeric($value = $this->get($name)) ? (float) $value : ($null_allowed ? null : 0.0);
     }
 
-    public function getGlobal($name)
+    public function getGlobal(string $name)
     {
         if (isset($this->global_settings[$name]) && isset($this->global_settings[$name]['value'])) {
             return $this->global_settings[$name]['value'];
@@ -222,7 +223,7 @@ class BlogWorkspace implements BlogWorkspaceInterface
         return null;
     }
 
-    public function getLocal($name)
+    public function getLocal(string $name)
     {
         if (isset($this->local_settings[$name]) && isset($this->local_settings[$name]['value'])) {
             return $this->local_settings[$name]['value'];
@@ -231,24 +232,24 @@ class BlogWorkspace implements BlogWorkspaceInterface
         return null;
     }
 
-    public function __get($name)
+    public function __get(string $name)
     {
         return $this->get($name);
     }
 
-    public function set($name, $value): void
+    public function set(string $name, mixed $value): void
     {
         if (isset($this->settings[$name])) {
             $this->settings[$name]['value'] = $value;
         }
     }
 
-    public function __set($name, $value): void
+    public function __set(string $name, mixed $value): void
     {
         $this->set($name, $value);
     }
 
-    public function put(string $name, $value, ?string $type = null, ?string $label = null, bool $ignore_value = true, bool $global = false): void
+    public function put(string $name, mixed $value, ?string $type = null, ?string $label = null, bool $ignore_value = true, bool $global = false): void
     {
         if (!(bool) preg_match(self::NS_ID_SCHEMA, $name)) {
             throw new BadRequestException(sprintf(__('%s is not a valid setting id.'), $name));

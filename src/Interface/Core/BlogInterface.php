@@ -396,7 +396,7 @@ interface BlogInterface
      *
      * @return  MetaRecord  The categories.
      */
-    public function getCategories($params = []): MetaRecord;
+    public function getCategories(array|ArrayObject $params = []): MetaRecord;
 
     /**
      * Gets the category by its ID.
@@ -553,7 +553,7 @@ interface BlogInterface
      *
      * @return  MetaRecord  A record with some more capabilities
      */
-    public function getPosts($params = [], bool $count_only = false, ?SelectStatement $ext_sql = null): MetaRecord;
+    public function getPosts(array|ArrayObject $params = [], bool $count_only = false, ?SelectStatement $ext_sql = null): MetaRecord;
 
     /**
      * Returns a MetaRecord with post id, title and date for next or previous post
@@ -585,7 +585,7 @@ interface BlogInterface
      *
      * @return  MetaRecord  The langs.
      */
-    public function getLangs($params = []): MetaRecord;
+    public function getLangs(array|ArrayObject $params = []): MetaRecord;
 
     /**
      * Returns a MetaRecord with all distinct blog dates and post count.
@@ -607,7 +607,7 @@ interface BlogInterface
      *
      * @return  MetaRecord  The dates.
      */
-    public function getDates($params = []): MetaRecord;
+    public function getDates(array|ArrayObject $params = []): MetaRecord;
 
     /**
      * Creates a new entry. Takes a Cursor as input and returns the new entry ID.
@@ -627,7 +627,7 @@ interface BlogInterface
      * @param   int     $id     The post identifier
      * @param   Cursor  $cur    The post Cursor
      */
-    public function updPost($id, Cursor $cur): void;
+    public function updPost(int $id, Cursor $cur): void;
 
     /**
      * Update post status.
@@ -635,7 +635,7 @@ interface BlogInterface
      * @param   int     $id         The identifier
      * @param   int     $status     The status
      */
-    public function updPostStatus($id, int $status): void;
+    public function updPostStatus(int $id, int $status): void;
 
     /**
      * Updates posts status.
@@ -645,7 +645,7 @@ interface BlogInterface
      * @param   mixed   $ids        The identifiers
      * @param   int     $status     The status
      */
-    public function updPostsStatus($ids, int $status): void;
+    public function updPostsStatus(mixed $ids, int $status): void;
 
     /**
      * Updates posts first publication flag.
@@ -655,25 +655,25 @@ interface BlogInterface
      * @param   mixed   $ids        The identifiers
      * @param   int     $status     The flag
      */
-    public function updPostsFirstPub($ids, int $status): void;
+    public function updPostsFirstPub(mixed $ids, int $status): void;
 
     /**
      * Updates post selection.
      *
-     * @param   int     $id         The identifier
-     * @param   mixed   $selected   The selected flag
+     * @param   int         $id         The identifier
+     * @param   int|bool    $selected   The selected flag
      */
-    public function updPostSelected($id, $selected): void;
+    public function updPostSelected(int $id, int|bool $selected): void;
 
     /**
      * Updates posts selection.
      *
      * @throws  \Dotclear\Exception\UnauthorizedException
      *
-     * @param   mixed   $ids        The identifiers
-     * @param   mixed   $selected   The selected flag
+     * @param   mixed       $ids        The identifiers
+     * @param   int|bool    $selected   The selected flag
      */
-    public function updPostsSelected($ids, $selected): void;
+    public function updPostsSelected(mixed $ids, int|bool $selected): void;
 
     /**
      * Updates post category.
@@ -681,9 +681,9 @@ interface BlogInterface
      * <var>$cat_id</var> can be null.
      *
      * @param   int     $id         The identifier
-     * @param   mixed   $cat_id     The cat identifier
+     * @param   int     $cat_id     The cat identifier
      */
-    public function updPostCategory($id, $cat_id): void;
+    public function updPostCategory(int $id, int $cat_id): void;
 
     /**
      * Updates posts category.
@@ -693,9 +693,9 @@ interface BlogInterface
      * @throws  \Dotclear\Exception\UnauthorizedException
      *
      * @param   mixed   $ids        The identifiers
-     * @param   mixed   $cat_id     The cat identifier
+     * @param   int     $cat_id     The cat identifier
      */
-    public function updPostsCategory($ids, $cat_id): void;
+    public function updPostsCategory(mixed $ids, int $cat_id): void;
 
     /**
      * Updates posts category.
@@ -704,10 +704,10 @@ interface BlogInterface
      *
      * @throws  \Dotclear\Exception\UnauthorizedException
      *
-     * @param   mixed   $old_cat_id     The old cat identifier
-     * @param   mixed   $new_cat_id     The new cat identifier
+     * @param   int     $old_cat_id     The old cat identifier
+     * @param   int     $new_cat_id     The new cat identifier
      */
-    public function changePostsCategory($old_cat_id, $new_cat_id): void;
+    public function changePostsCategory(int $old_cat_id, int $new_cat_id): void;
 
     /**
      * Convert posts to HTML.
@@ -716,14 +716,14 @@ interface BlogInterface
      *
      * @param   mixed   $ids        The identifiers
      */
-    public function convertPostsToHtml($ids): void;
+    public function convertPostsToHtml(mixed $ids): void;
 
     /**
      * Deletes a post.
      *
      * @param   int     $id     The post identifier
      */
-    public function delPost($id): void;
+    public function delPost(int $id): void;
 
     /**
      * Deletes multiple posts.
@@ -733,7 +733,7 @@ interface BlogInterface
      *
      * @param   mixed   $ids    The posts identifiers
      */
-    public function delPosts($ids): void;
+    public function delPosts(mixed $ids): void;
 
     /**
      * Publishes all entries flaged as "scheduled".
@@ -745,7 +745,7 @@ interface BlogInterface
      *
      * @param   mixed   $ids    The posts identifiers
      */
-    public function firstPublicationEntries($ids): void;
+    public function firstPublicationEntries(mixed $ids): void;
 
     /**
      * Retrieves all users having posts on current blog.
@@ -765,7 +765,7 @@ interface BlogInterface
      * @param   string  $content        The content
      * @param   string  $content_xhtml  The content HTML
      */
-    public function setPostContent($post_id, $format, $lang, &$excerpt, &$excerpt_xhtml, &$content, &$content_xhtml): void;
+    public function setPostContent(int $post_id, string $format, string $lang, string &$excerpt, string &$excerpt_xhtml, string &$content, string &$content_xhtml): void;
 
     /**
      * Returns URL for a post according to blog setting <var>post_url_format</var>.
@@ -781,7 +781,7 @@ interface BlogInterface
      *
      * @return  string  The post url.
      */
-    public function getPostURL($url, $post_dt, $post_title, $post_id): string;
+    public function getPostURL(string $url, string $post_dt, string $post_title, int $post_id): string;
 
     /**
      * Parse entries queries adding parameters.
@@ -826,7 +826,7 @@ interface BlogInterface
      *
      * @return  MetaRecord  A record with some more capabilities
      */
-    public function getComments($params = [], bool $count_only = false, ?SelectStatement $ext_sql = null): MetaRecord;
+    public function getComments(array|ArrayObject $params = [], bool $count_only = false, ?SelectStatement $ext_sql = null): MetaRecord;
 
     /**
      * Creates a new comment. Takes a Cursor as input and returns the new comment ID.
@@ -844,15 +844,15 @@ interface BlogInterface
      * @param   int     $id     The comment identifier
      * @param   Cursor  $cur    The comment Cursor
      */
-    public function updComment($id, Cursor $cur): void;
+    public function updComment(int $id, Cursor $cur): void;
 
     /**
      * Updates comment status.
      *
      * @param   int     $id         The comment identifier
-     * @param   mixed   $status      The comment status
+     * @param   int     $status      The comment status
      */
-    public function updCommentStatus($id, $status): void;
+    public function updCommentStatus(int $id, int $status): void;
 
     /**
      * Updates comments status.
@@ -860,16 +860,16 @@ interface BlogInterface
      * @throws  \Dotclear\Exception\UnauthorizedException
      *
      * @param   mixed   $ids        The identifiers
-     * @param   mixed   $status     The status
+     * @param   int     $status     The status
      */
-    public function updCommentsStatus($ids, $status): void;
+    public function updCommentsStatus(mixed $ids, int $status): void;
 
     /**
      * Delete a comment.
      *
      * @param   int     $id     The comment identifier
      */
-    public function delComment($id): void;
+    public function delComment(int $id): void;
 
     /**
      * Delete comments.
@@ -879,7 +879,7 @@ interface BlogInterface
      *
      * @param   mixed   $ids    The comments identifiers
      */
-    public function delComments($ids): void;
+    public function delComments(mixed $ids): void;
 
     /**
      * Delete Junk comments.
@@ -908,5 +908,5 @@ interface BlogInterface
      *
      * @return  int[]
      */
-    public function cleanIds($ids): array;
+    public function cleanIds(mixed $ids): array;
 }

@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core;
@@ -138,7 +139,7 @@ class Categories implements CategoriesInterface
             ->where(trim($this->getCondition('', 'C2.')))
             ->where(trim($this->getCondition('', 'C1.')))
             ->order('C1.' . $this->f_left . ' ASC')
-        ->select() ?? MetaRecord::newFromArray([]);
+            ->select() ?? MetaRecord::newFromArray([]);
     }
 
     public function getParent(int $id, array $fields = []): MetaRecord
@@ -155,15 +156,11 @@ class Categories implements CategoriesInterface
             ->where(trim($this->getCondition('', 'C1.')))
             ->order('C1.' . $this->f_left . ' DESC')
             ->limit(1)
-        ->select() ?? MetaRecord::newFromArray([]);
+            ->select() ?? MetaRecord::newFromArray([]);
     }
 
-    public function addNode($data, int $target = 0): ?int
+    public function addNode(Cursor|array $data, int $target = 0): ?int
     {
-        if (!is_array($data) && !($data instanceof Cursor)) {
-            throw new BadRequestException('Invalid data block');
-        }
-
         if (is_array($data)) {
             $D    = $data;
             $data = $this->openCategoryCursor();
@@ -182,16 +179,16 @@ class Categories implements CategoriesInterface
             $id  = $sql
                 ->column($sql->max($this->f_id, 'n_id'))
                 ->from($this->table)
-            ->select()
-            ?->intField('n_id') ?? 0;
+                ->select()
+                ?->intField('n_id') ?? 0;
 
             $sql = new SelectStatement();
             $n_r = $sql
                 ->column($sql->max($this->f_right, 'n_r'))
                 ->from($this->table)
                 ->where(trim($this->getCondition('', '')))
-            ->select()
-            ?->intField('n_r') ?? 0;
+                ->select()
+                ?->intField('n_r') ?? 0;
 
             $last = $n_r === 0 ? 1 : $n_r;
 
@@ -230,7 +227,7 @@ class Categories implements CategoriesInterface
                 ->setValue($this->f_right, $right)
                 ->where($this->f_id . ' = ' . $id)
                 ->where(trim($this->getCondition('', '')))
-            ->update();
+                ->update();
 
             $this->core->db()->con()->commit();
         } catch (Throwable $throwable) {
@@ -258,7 +255,7 @@ class Categories implements CategoriesInterface
                 $sql
                     ->from($this->table)
                     ->where($this->f_id . ' = ' . $node)
-                ->delete();
+                    ->delete();
 
                 $sql = new UpdateStatement();
                 $sql
@@ -285,13 +282,13 @@ class Categories implements CategoriesInterface
                     )
                     ->where($this->f_right . ' > ' . $node_left)
                     ->where(trim($this->getCondition('', '')))
-                ->update();
+                    ->update();
             } else {
                 $sql = new DeleteStatement();
                 $sql
                     ->from($this->table)
                     ->where($sql->betweenExpression($this->f_left, (string) $node_left, (string) $node_right))
-                ->delete();
+                    ->delete();
 
                 $node_delta = $node_right - $node_left + 1;
 
@@ -314,7 +311,7 @@ class Categories implements CategoriesInterface
                     )
                     ->where($this->f_right . ' > ' . $node_right)
                     ->where(trim($this->getCondition('', '')))
-                ->update();
+                    ->update();
             }
 
             $this->core->db()->con()->commit();
@@ -333,7 +330,7 @@ class Categories implements CategoriesInterface
             ->from($this->table)
             ->where(trim($this->getCondition('', '')))
             ->order($this->f_left . ' ASC')
-        ->select() ?? MetaRecord::newFromArray([]);
+            ->select() ?? MetaRecord::newFromArray([]);
 
         $lft = 2;
         $this->core->db()->con()->begin();
@@ -347,7 +344,7 @@ class Categories implements CategoriesInterface
                     ->setValue($this->f_right, $lft++)
                     ->where($this->f_id . ' = ' . $rs->intField($this->f_id))
                     ->where(trim($this->getCondition('', '')))
-                ->update();
+                    ->update();
             }
 
             $this->core->db()->con()->commit();
@@ -383,14 +380,15 @@ class Categories implements CategoriesInterface
                 ->column($sql->as('0', 'level'))
                 ->from($this->table)
                 ->where(trim($this->getCondition('', '')))
-            ->select() ?? MetaRecord::newFromArray([]);
+                ->select() ?? MetaRecord::newFromArray([]);
         }
 
         $target_left  = $rs->intField($this->f_left);
         $target_right = $rs->intField($this->f_right);
         $target_level = $rs->intField('level');
 
-        if ($node_left === $target_left
+        if (
+            $node_left === $target_left
             || ($target_left >= $node_left && $target_left <= $node_right)
             || ($node_level === $target_level + 1 && $node_left > $target_left && $node_right < $target_right)
         ) {
@@ -491,7 +489,7 @@ class Categories implements CategoriesInterface
 
         $sql
             ->where(trim($this->getCondition('', '')))
-        ->update();
+            ->update();
     }
 
     public function setNodePosition(int $nodeA, int $nodeB, string $position = 'after'): void
@@ -636,7 +634,7 @@ class Categories implements CategoriesInterface
 
         $sql
             ->where(trim($this->getCondition('', '')))
-        ->update();
+            ->update();
     }
 
     /**

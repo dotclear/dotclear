@@ -148,7 +148,7 @@ interface BlogWorkspaceInterface
      *
      * @return  mixed   Returns setting value if exists.
      */
-    public function get($name);
+    public function get(string $name);
 
     /**
      * Get a string setting value.
@@ -213,7 +213,7 @@ interface BlogWorkspaceInterface
      *
      * @return  mixed   Returns global setting value if exists.
      */
-    public function getGlobal($name);
+    public function getGlobal(string $name);
 
     /**
      * Get a local setting value.
@@ -222,7 +222,7 @@ interface BlogWorkspaceInterface
      *
      * @return  mixed   Returns local setting value if exists.
      */
-    public function getLocal($name);
+    public function getLocal(string $name);
 
     /**
      * Magic alias of self::get().
@@ -231,7 +231,7 @@ interface BlogWorkspaceInterface
      *
      * @return  mixed
      */
-    public function __get($name);
+    public function __get(string $name);
 
     /**
      * Sets a setting in $settings property.
@@ -242,7 +242,7 @@ interface BlogWorkspaceInterface
      * @param   string  $name   The setting name
      * @param   mixed   $value  The setting value
      */
-    public function set($name, $value): void;
+    public function set(string $name, mixed $value): void;
 
     /**
      * Magic alias of self::set().
@@ -250,7 +250,7 @@ interface BlogWorkspaceInterface
      * @param   string  $name   The setting name
      * @param   mixed   $value  The setting value
      */
-    public function __set($name, $value): void;
+    public function __set(string $name, mixed $value): void;
 
     /**
      * Creates or updates a setting.
@@ -270,7 +270,7 @@ interface BlogWorkspaceInterface
      * @param   bool    $ignore_value   Change setting value or not
      * @param   bool    $global         Setting is global
      */
-    public function put(string $name, $value, ?string $type = null, ?string $label = null, bool $ignore_value = true, bool $global = false): void;
+    public function put(string $name, mixed $value, ?string $type = null, ?string $label = null, bool $ignore_value = true, bool $global = false): void;
 
     /**
      * Rename an existing setting in a wrokspace.

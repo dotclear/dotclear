@@ -57,7 +57,7 @@ class Behavior implements BehaviorInterface
         return $this->stack;
     }
 
-    public function callBehavior(string $behavior, ...$args): string
+    public function callBehavior(string $behavior, mixed ...$args): string
     {
         $res = '';
         foreach ($this->getBehavior($behavior) as $f) {

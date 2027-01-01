@@ -450,7 +450,7 @@ class Blog implements BlogInterface
         $this->triggerComments($id, $del);
     }
 
-    public function triggerComments($ids, bool $del = false, array $affected_posts = []): void
+    public function triggerComments(mixed $ids, bool $del = false, array $affected_posts = []): void
     {
         $comments_ids = $this->cleanIds($ids);
 
@@ -537,7 +537,7 @@ class Blog implements BlogInterface
         return $this->categories;
     }
 
-    public function getCategories($params = []): MetaRecord
+    public function getCategories(array|ArrayObject $params = []): MetaRecord
     {
         $c_params = [];
         if (isset($params['post_type'])) {
@@ -1038,7 +1038,7 @@ class Blog implements BlogInterface
     /// @name Entries management methods
     ///@{
 
-    public function getPosts($params = [], bool $count_only = false, ?SelectStatement $ext_sql = null): MetaRecord
+    public function getPosts(array|ArrayObject $params = [], bool $count_only = false, ?SelectStatement $ext_sql = null): MetaRecord
     {
         # --BEHAVIOR-- coreBlogBeforeGetPosts
         $params = $params instanceof ArrayObject ? $params : new ArrayObject($params);
@@ -1364,7 +1364,7 @@ class Blog implements BlogInterface
         return $rs;
     }
 
-    public function getLangs($params = []): MetaRecord
+    public function getLangs(array|ArrayObject $params = []): MetaRecord
     {
         $params = $params instanceof ArrayObject ? $params : new ArrayObject($params);
         $sql    = new SelectStatement();
@@ -1409,7 +1409,7 @@ class Blog implements BlogInterface
         return $sql->select() ?? MetaRecord::newFromArray([]);
     }
 
-    public function getDates($params = []): MetaRecord
+    public function getDates(array|ArrayObject $params = []): MetaRecord
     {
         $dt_f  = '%Y-%m-%d';
         $dt_fc = '%Y%m%d';
@@ -1589,7 +1589,7 @@ class Blog implements BlogInterface
         return $post_id;
     }
 
-    public function updPost($id, Cursor $cur): void
+    public function updPost(int $id, Cursor $cur): void
     {
         if (!$this->core->auth()->check($this->core->auth()->makePermissions([
             $this->core->auth()::PERMISSION_USAGE,
@@ -1655,12 +1655,12 @@ class Blog implements BlogInterface
         $this->firstPublicationEntries($id);
     }
 
-    public function updPostStatus($id, int $status): void
+    public function updPostStatus(int $id, int $status): void
     {
         $this->updPostsStatus($id, $status);
     }
 
-    public function updPostsStatus($ids, int $status): void
+    public function updPostsStatus(mixed $ids, int $status): void
     {
         if (!$this->core->auth()->check($this->core->auth()->makePermissions([
             $this->core->auth()::PERMISSION_PUBLISH,
@@ -1694,7 +1694,7 @@ class Blog implements BlogInterface
         $this->firstPublicationEntries($posts_ids);
     }
 
-    public function updPostsFirstPub($ids, int $status): void
+    public function updPostsFirstPub(mixed $ids, int $status): void
     {
         if (!$this->core->auth()->check($this->core->auth()->makePermissions([
             $this->core->auth()::PERMISSION_PUBLISH,
@@ -1728,12 +1728,12 @@ class Blog implements BlogInterface
         $this->firstPublicationEntries($posts_ids);
     }
 
-    public function updPostSelected($id, $selected): void
+    public function updPostSelected(int $id, int|bool $selected): void
     {
         $this->updPostsSelected($id, $selected);
     }
 
-    public function updPostsSelected($ids, $selected): void
+    public function updPostsSelected(mixed $ids, int|bool $selected): void
     {
         if (!$this->core->auth()->check($this->core->auth()->makePermissions([
             $this->core->auth()::PERMISSION_USAGE,
@@ -1766,12 +1766,12 @@ class Blog implements BlogInterface
         $this->triggerBlog();
     }
 
-    public function updPostCategory($id, $cat_id): void
+    public function updPostCategory(int $id, int $cat_id): void
     {
         $this->updPostsCategory($id, $cat_id);
     }
 
-    public function updPostsCategory($ids, $cat_id): void
+    public function updPostsCategory(mixed $ids, int $cat_id): void
     {
         if (!$this->core->auth()->check($this->core->auth()->makePermissions([
             $this->core->auth()::PERMISSION_USAGE,
@@ -1781,7 +1781,6 @@ class Blog implements BlogInterface
         }
 
         $posts_ids = $this->cleanIds($ids);
-        $cat_id    = is_numeric($cat_id) ? (int) $cat_id : 0;
 
         $sql = new UpdateStatement();
         $sql
@@ -1804,7 +1803,7 @@ class Blog implements BlogInterface
         $this->triggerBlog();
     }
 
-    public function changePostsCategory($old_cat_id, $new_cat_id): void
+    public function changePostsCategory(int $old_cat_id, int $new_cat_id): void
     {
         if (!$this->core->auth()->check($this->core->auth()->makePermissions([
             $this->core->auth()::PERMISSION_CATEGORIES,
@@ -1812,9 +1811,6 @@ class Blog implements BlogInterface
         ]), $this->id)) {
             throw new UnauthorizedException(__('You are not allowed to change entries category.'));
         }
-
-        $old_cat_id = is_numeric($old_cat_id) ? (int) $old_cat_id : 0;
-        $new_cat_id = is_numeric($new_cat_id) ? (int) $new_cat_id : 0;
 
         $sql = new UpdateStatement();
         $sql
@@ -1830,7 +1826,7 @@ class Blog implements BlogInterface
         $this->triggerBlog();
     }
 
-    public function convertPostsToHtml($ids): void
+    public function convertPostsToHtml(mixed $ids): void
     {
         if (!$this->core->auth()->check($this->core->auth()->makePermissions([
             $this->core->auth()::PERMISSION_USAGE,
@@ -1864,12 +1860,12 @@ class Blog implements BlogInterface
         $this->triggerBlog();
     }
 
-    public function delPost($id): void
+    public function delPost(int $id): void
     {
         $this->delPosts($id);
     }
 
-    public function delPosts($ids): void
+    public function delPosts(mixed $ids): void
     {
         if (!$this->core->auth()->check($this->core->auth()->makePermissions([
             $this->core->auth()::PERMISSION_DELETE,
@@ -1967,7 +1963,7 @@ class Blog implements BlogInterface
         }
     }
 
-    public function firstPublicationEntries($ids): void
+    public function firstPublicationEntries(mixed $ids): void
     {
         $posts = $this->getPosts([
             'post_id'       => $this->cleanIds($ids),
@@ -2216,7 +2212,7 @@ class Blog implements BlogInterface
         $cur->setStrField('post_content_xhtml', $post_content_xhtml);
     }
 
-    public function setPostContent($post_id, $format, $lang, &$excerpt, &$excerpt_xhtml, &$content, &$content_xhtml): void
+    public function setPostContent(int $post_id, string $format, string $lang, string &$excerpt, string &$excerpt_xhtml, string &$content, string &$content_xhtml): void
     {
         if ($format === 'wiki') {
             $this->core->filter()->initWikiPost();
@@ -2289,7 +2285,7 @@ class Blog implements BlogInterface
         $content_xhtml = $_content_xhtml->getContent();
     }
 
-    public function getPostURL($url, $post_dt, $post_title, $post_id): string
+    public function getPostURL(string $url, string $post_dt, string $post_title, int $post_id): string
     {
         $url = trim($url);
 
@@ -2470,7 +2466,7 @@ class Blog implements BlogInterface
     /// @name Comments management methods
     ///@{
 
-    public function getComments($params = [], bool $count_only = false, ?SelectStatement $ext_sql = null): MetaRecord
+    public function getComments(array|ArrayObject $params = [], bool $count_only = false, ?SelectStatement $ext_sql = null): MetaRecord
     {
         $params = $params instanceof ArrayObject ? $params : new ArrayObject($params);
         $sql    = $ext_sql instanceof SelectStatement ? clone $ext_sql : new SelectStatement();
@@ -2739,7 +2735,7 @@ class Blog implements BlogInterface
         return $comment_id;
     }
 
-    public function updComment($id, Cursor $cur): void
+    public function updComment(int $id, Cursor $cur): void
     {
         if (!$this->core->auth()->check($this->core->auth()->makePermissions([
             $this->core->auth()::PERMISSION_USAGE,
@@ -2814,12 +2810,12 @@ class Blog implements BlogInterface
         $this->triggerBlog();
     }
 
-    public function updCommentStatus($id, $status): void
+    public function updCommentStatus(int $id, int $status): void
     {
         $this->updCommentsStatus($id, $status);
     }
 
-    public function updCommentsStatus($ids, $status): void
+    public function updCommentsStatus(mixed $ids, int $status): void
     {
         if (!$this->core->auth()->check($this->core->auth()->makePermissions([
             $this->core->auth()::PERMISSION_PUBLISH,
@@ -2829,7 +2825,6 @@ class Blog implements BlogInterface
         }
 
         $co_ids = $this->cleanIds($ids);
-        $status = is_numeric($status) ? (int) $status : 0;
 
         $sql = new UpdateStatement();
         $sql
@@ -2855,12 +2850,12 @@ class Blog implements BlogInterface
         $this->triggerBlog();
     }
 
-    public function delComment($id): void
+    public function delComment(int $id): void
     {
         $this->delComments($id);
     }
 
-    public function delComments($ids): void
+    public function delComments(mixed $ids): void
     {
         if (!$this->core->auth()->check($this->core->auth()->makePermissions([
             $this->core->auth()::PERMISSION_DELETE,
@@ -3022,7 +3017,7 @@ class Blog implements BlogInterface
     /**
      * @return int[]
      */
-    public function cleanIds($ids): array
+    public function cleanIds(mixed $ids): array
     {
         $clean_ids = [];
 

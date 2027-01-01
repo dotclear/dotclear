@@ -116,7 +116,7 @@ class UserPref
      *              ? ArrayObject<string, array{string, array<string, array{bool, string}>}>
      *              : ArrayObject<int, array<string, array{bool, string}>|string>)
      */
-    public static function getUserColumns(?string $type = null, $columns = null): ArrayObject
+    public static function getUserColumns(?string $type = null, null|array|ArrayObject $columns = null): ArrayObject
     {
         # Get default colums (admin lists)
         $cols = self::getDefaultColumns();

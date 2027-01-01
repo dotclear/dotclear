@@ -83,7 +83,7 @@ class Deprecated implements DeprecatedInterface
         $log->addLog($cursor);
     }
 
-    public static function get($limit, bool $count_only = false): MetaRecord
+    public static function get(mixed $limit, bool $count_only = false): MetaRecord
     {
         return App::log()->getLogs(['limit' => $limit, 'log_table' => self::DEPRECATED_LOG_TABLE], $count_only);
     }
