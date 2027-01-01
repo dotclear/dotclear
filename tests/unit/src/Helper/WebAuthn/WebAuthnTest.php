@@ -292,6 +292,35 @@ class WebAuthnTest extends TestCase
         $this->assertSame(AttestationFormatsEnum::NONE->value, TestWebAuthnStore::$credentials[0]->attestationFormat());
     }
 
+    public function testCreateRegistrationWithPackedEd25519SelfAttestation(): void
+    {
+        if (!function_exists('sodium_crypto_sign_detached')) {
+            $this->markTestSkipped('Sodium is not available');
+        }
+
+        $webauthn = $this->configuredWebAuthn();
+        $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
+
+        $keypair  = sodium_crypto_sign_keypair();
+        $cose     = "\xa4\x01\x01\x03\x27\x20\x06\x21\x58\x20" . sodium_crypto_sign_publickey($keypair);
+        $authData = hash('sha256', 'example.test', true) . "\x41" . pack('N', 0)
+            . str_repeat("\0", 16) . pack('n', 1) . 'c' . $cose;
+        $client      = $this->clientData('webauthn.create');
+        $signature   = sodium_crypto_sign_detached($authData . hash('sha256', $client, true), sodium_crypto_sign_secretkey($keypair));
+        $attestation = "\xa3\x63fmt\x66packed\x67attStmt\xa2\x63alg\x27\x63sig\x58\x40" . $signature . "\x68authData"
+            . "\x58" . pack('C', strlen($authData)) . $authData;
+
+        $this->assertTrue($webauthn->processCreate($client, $attestation, ''));
+        $this->assertSame(AttestationFormatsEnum::PACKED->value, TestWebAuthnStore::$credentials[0]->attestationFormat());
+
+        // The registered passkey can be used to sign in
+        $webauthn->store()->setChallenge(ByteBuffer::fromBinary('nonce'));
+        $client    = $this->clientData('webauthn.get');
+        $authData  = hash('sha256', 'example.test', true) . "\x01" . pack('N', 1);
+        $signature = sodium_crypto_sign_detached($authData . hash('sha256', $client, true), sodium_crypto_sign_secretkey($keypair));
+        $this->assertSame('user', $webauthn->processGet('c', $client, $authData, $signature, 'user'));
+    }
+
     public function testGetAssertionVerifiesSignatureAndUpdatesCounter(): void
     {
         $webauthn   = $this->configuredWebAuthn();
