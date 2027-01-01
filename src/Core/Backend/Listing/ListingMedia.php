@@ -54,7 +54,7 @@ class ListingMedia extends Listing
      * @param   bool            $query          The query
      * @param   string          $page_adminurl  The page adminurl
      */
-    public function display(MediaPage $filters, string $enclose_block = '', $query = false, string $page_adminurl = 'admin.media'): void
+    public function display(MediaPage $filters, string $enclose_block = '', bool $query = false, string $page_adminurl = 'admin.media'): void
     {
         $nb_items   = $this->rs_count - (!empty($filters->d) ? 1 : 0);
         $nb_folders = !empty($filters->d) ? -1 : 0;

@@ -7,6 +7,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 /**
@@ -171,7 +172,7 @@ abstract class Actions
      *
      * @return  Actions     The actions page itself, enabling to chain addAction().
      */
-    public function addAction(array $actions, $callback): self
+    public function addAction(array $actions, callable $callback): self
     {
         foreach ($actions as $group => $options) {
             if (!is_array($options)) {
@@ -295,12 +296,12 @@ abstract class Actions
     /**
      * Setup redirection arguments
      *
-     *  by default, $_POST fields as defined in redirect_fields attributes
+     *  by default, ArrayObject from $_POST fields as defined in redirect_fields attributes
      *  are set into redirect_args.
      *
-     * @param   array<int|string, mixed>|ArrayObject<int|string, mixed>   $from   input to parse fields from (usually $_POST)
+     * @param   ArrayObject<int|string, mixed>   $from   input to parse fields from (usually ArrayObject from $_POST)
      */
-    protected function setupRedir($from): void
+    protected function setupRedir(ArrayObject $from): void
     {
         foreach ($this->redirect_fields as $field) {
             if (isset($from[$field]) && is_scalar($from[$field])) {

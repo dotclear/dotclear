@@ -187,7 +187,9 @@ class Manage
             return;
         }
 
-        $head = App::backend()->page()->jsPageTabs(App::backend()->default_tab);
+        $default_tab = is_string($default_tab = App::backend()->default_tab) ? $default_tab : null;
+        $head        = App::backend()->page()->jsPageTabs($default_tab);
+
         if (!App::auth()->prefs()->get('accessibility')->getBool('nodragdrop', false)) {
             $head .= App::backend()->page()->jsLoad('js/jquery/jquery-ui.custom.js') .
                 App::backend()->page()->jsLoad('js/jquery/jquery.ui.touch-punch.js') .

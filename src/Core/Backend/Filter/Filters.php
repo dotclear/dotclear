@@ -228,7 +228,7 @@ class Filters
      *
      * @return  mixed   The filter value
      */
-    public function add($filter = null, $value = null)
+    public function add(Filter|array|string|null $filter = null, mixed $value = null)
     {
         # empty filter (ex: do not show form if there are no categories on a blog)
         if (empty($filter)) {
@@ -380,7 +380,7 @@ class Filters
      * @param   list{0:string, 1:string}|string     $adminurl   The registered adminurl
      * @param   string                              $extra      The extra contents
      */
-    public function display($adminurl, string $extra = ''): void
+    public function display(array|string $adminurl, string $extra = ''): void
     {
         $tab = '';
         if (is_array($adminurl)) {

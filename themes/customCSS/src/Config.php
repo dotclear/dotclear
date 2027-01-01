@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Theme\customCSS;
@@ -154,7 +155,7 @@ class Config
                             ->label((new Label(__('Select the template set to use with this theme:'), Label::IL_TF))->suffix($default)),
                     ]),
             ])
-        ->render();
+            ->render();
 
         if (App::auth()->prefs()->get('interface')->getBool('colorsyntax', false)) {
             echo
@@ -164,7 +165,7 @@ class Config
                         'name'  => 'editor_css',
                         'id'    => 'css',
                         'mode'  => 'css',
-                        'theme' => App::auth()->prefs()->get('interface')->getStr('colorsyntax_theme'),
+                        'theme' => App::auth()->prefs()->get('interface')->getStr('colorsyntax_theme', false),
                     ],
                 ]
             );

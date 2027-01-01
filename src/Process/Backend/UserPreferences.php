@@ -832,6 +832,8 @@ class UserPreferences
 
     public static function render(): void
     {
+        $tab = is_string($tab = App::backend()->tab) ? $tab : null;
+
         App::backend()->page()->open(
             __('Preferences'),
             (self::$user_acc_nodragdrop ? '' : App::backend()->page()->jsLoad('js/_preferences-dragdrop.js')) .
@@ -851,7 +853,7 @@ class UserPreferences
                     'passkeycancelled' => __('Passkey registration was cancelled or has timed out.'),
                 ]) .
                 App::backend()->page()->jsLoad('js/_preferences.js') .
-                App::backend()->page()->jsPageTabs(App::backend()->tab) .
+                App::backend()->page()->jsPageTabs($tab) .
                 App::backend()->page()->jsConfirmClose('user-form', 'opts-forms', 'favs-form', 'db-forms') .
                 App::backend()->page()->jsAdsBlockCheck() .
 

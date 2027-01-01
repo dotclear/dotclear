@@ -317,7 +317,7 @@ class ModulesList
      *
      * @return   string Clean page URL
      */
-    public function getURL($queries = '', bool $with_tab = true, ?string $force_tab = null, bool $parametric = true): string
+    public function getURL(string|array $queries = '', bool $with_tab = true, ?string $force_tab = null, bool $parametric = true): string
     {
         $query = '';
         if (!empty($queries)) {

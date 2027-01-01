@@ -1264,7 +1264,7 @@ class Page
      *
      * @param      mixed  ...$params  The parameters
      */
-    public static function helpBlock(...$params): void
+    public static function helpBlock(mixed ...$params): void
     {
         if (App::auth()->prefs()->get('interface')->getBool('hidehelpbutton', false)) {
             return;
@@ -1438,7 +1438,7 @@ class Page
      * @param      string  $id     The identifier
      * @param      mixed   $vars   The variables
      */
-    public static function jsJson(string $id, $vars): string
+    public static function jsJson(string $id, mixed $vars): string
     {
         return Html::jsJson($id, $vars);
     }
@@ -1613,7 +1613,7 @@ class Page
      *
      * @param      mixed  ...$args  The arguments
      */
-    public static function jsConfirmClose(...$args): string
+    public static function jsConfirmClose(mixed ...$args): string
     {
         $js = [
             'prompt'     => __('You have unsaved changes.'),
@@ -1660,9 +1660,9 @@ class Page
     /**
      * Get HTML code to load page tabs JS
      *
-     * @param      mixed   $default  The default
+     * @param      ?string   $default  The default
      */
-    public static function jsPageTabs($default = null): string
+    public static function jsPageTabs(?string $default = null): string
     {
         $js = [
             'default' => $default,
@@ -1812,12 +1812,12 @@ class Page
     /**
      * Get HTML code to run Codemirror
      *
-     * @param      mixed        $name   The HTML name attribute
-     * @param      null|string  $id     The HTML id attribute
-     * @param      mixed        $mode   The Codemirror mode
-     * @param      string       $theme  The theme
+     * @param      string|array<array-key, array{name: string, id: string, mode: string, theme: string}>    $name   The HTML name attribute
+     * @param      ?string                                                                                  $id     The HTML id attribute
+     * @param      string                                                                                   $mode   The Codemirror mode
+     * @param      string                                                                                   $theme  The theme
      */
-    public static function jsRunCodeMirror($name, ?string $id = null, $mode = null, string $theme = ''): string
+    public static function jsRunCodeMirror(string|array $name, ?string $id = null, string $mode = '', string $theme = ''): string
     {
         if (is_array($name)) {
             $js = $name;
@@ -1978,15 +1978,15 @@ class Page
      * Sets the x frame options.
      *
      * @param      array<string, string>|ArrayObject<string, string>    $headers  The headers
-     * @param      mixed                                                $origin   The origin
+     * @param      ?string                                              $origin   The origin
      */
-    public static function setXFrameOptions(array|ArrayObject $headers, $origin = null): void
+    public static function setXFrameOptions(array|ArrayObject $headers, ?string $origin = null): void
     {
         if (self::$xframe_loaded) {
             return;
         }
 
-        if (is_string($origin)) {
+        if (is_string($origin) && $origin !== '') {
             $url                        = parse_url($origin);
             $headers['x-frame-options'] = sprintf('X-Frame-Options: %s', is_array($url) && isset($url['host']) ?
                 ('ALLOW-FROM ' . (isset($url['scheme']) ? $url['scheme'] . ':' : '') . '//' . $url['host']) :
