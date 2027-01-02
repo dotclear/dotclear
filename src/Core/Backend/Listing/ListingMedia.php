@@ -7,6 +7,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Backend\Listing;
@@ -18,7 +19,6 @@ use Dotclear\Core\Backend\MediaPage;
 use Dotclear\Helper\Date;
 use Dotclear\Helper\File\Files;
 use Dotclear\Helper\File\MediaFile;
-use Dotclear\Helper\Html\Form\Caption;
 use Dotclear\Helper\Html\Form\Checkbox;
 use Dotclear\Helper\Html\Form\Div;
 use Dotclear\Helper\Html\Form\Img;
@@ -65,14 +65,14 @@ class ListingMedia extends Listing
                 ->items([
                     (new Strong(__('No file matches the filter'))),
                 ])
-            ->render();
+                ->render();
         } elseif ($nb_items < 1) {
             echo (new Para())
                 ->class('info')
                 ->items([
                     (new Strong(__('No file.'))),
                 ])
-            ->render();
+                ->render();
         }
 
         $page = is_numeric($page = $filters->page) ? (int) $page : 0;
@@ -132,7 +132,6 @@ class ListingMedia extends Listing
                 ->items([
                     (new Table())
                         ->class('media-item-bloc')
-                        ->caption(new Caption($caption))
                         ->items([
                             (new Tr())
                                 ->items([
@@ -151,12 +150,15 @@ class ListingMedia extends Listing
                             ...$files,
                         ]),
                 ])
-            ->render();
+                ->render();
+            if ($enclose_block !== '') {
+                $buffer = sprintf($enclose_block, $buffer, '');
+            }
         } else {
             $buffer_files = (new Div())
                 ->class('media-items-bloc')
                 ->items($files)
-            ->render();
+                ->render();
             if ($enclose_block !== '') {
                 $buffer_files = sprintf($enclose_block, $buffer_files, '');
             }
@@ -164,23 +166,24 @@ class ListingMedia extends Listing
             $buffer = (new Set())
                 ->items([
                     $dirs === [] ?
-                        (new None()) :
-                        (new Div())
-                            ->class('folders-group')
-                            ->items($dirs),
+                        (new None()) : (new Div())
+                        ->class('folders-group')
+                        ->items($dirs),
                     (new Text(null, $buffer_files)),
-                    (new Div())
-                        ->class('media-stats')
-                        ->items([
-                            (new Note())
-                                ->class('form-stats')
-                                ->text($caption),
-                        ]),
                 ])
-            ->render();
+                ->render();
         }
 
-        echo $pager->getLinks() . $buffer . $pager->getLinks();
+        $stats = (new Div())
+            ->class('media-stats')
+            ->items([
+                (new Note())
+                    ->class('form-stats')
+                    ->text($caption),
+            ])
+            ->render();
+
+        echo $pager->getLinks() . $buffer . $stats . $pager->getLinks();
     }
 
     /**
@@ -391,40 +394,36 @@ class ListingMedia extends Listing
                             (new Set())
                                 ->items([
                                     (bool) $file->d ?
-                                        (new None()) :
-                                        (new Set())
-                                            ->items([
-                                                (bool) $file->media_priv ?
-                                                    (new Img('images/locker.svg'))
-                                                        ->class(['media-private', 'mark', 'mark-locked'])
-                                                        ->alt(__('private media')) :
-                                                    (new None()),
-                                                (new Text(null, App::media()->getMediaTitle($file))),
-                                            ]),
+                                        (new None()) : (new Set())
+                                        ->items([
+                                            (bool) $file->media_priv ?
+                                                (new Img('images/locker.svg'))
+                                                ->class(['media-private', 'mark', 'mark-locked'])
+                                                ->alt(__('private media')) : (new None()),
+                                            (new Text(null, App::media()->getMediaTitle($file))),
+                                        ]),
                                 ]),
                         ]),
                     (new Td())
                         ->class(['nowrap', 'count'])
                         ->items([
                             (bool) $file->d ?
-                                (new None()) :
-                                (new Timestamp($media_dtstr))
-                                    ->datetime(Date::iso8601((int) strtotime($media_dtstr), $user_tz)),
+                                (new None()) : (new Timestamp($media_dtstr))
+                                ->datetime(Date::iso8601((int) strtotime($media_dtstr), $user_tz)),
                         ]),
                     (new Td())
                         ->class(['nowrap', 'count'])
                         ->items([
                             (bool) $file->d ?
-                                (new None()) :
-                                (new Set())
-                                    ->separator(' - ')
-                                    ->items([
-                                        (new Text(null, Files::size($file_size))),
-                                        (new Link())
-                                            ->class($class_open)
-                                            ->href($file_url)
-                                            ->text(__('open')),
-                                    ]),
+                                (new None()) : (new Set())
+                                ->separator(' - ')
+                                ->items([
+                                    (new Text(null, Files::size($file_size))),
+                                    (new Link())
+                                        ->class($class_open)
+                                        ->href($file_url)
+                                        ->text(__('open')),
+                                ]),
                         ]),
                 ]);
         }
@@ -435,9 +434,8 @@ class ListingMedia extends Listing
                 ->items([
                     (bool) $file->media_priv ?
                         (new Img('images/locker.svg'))
-                            ->class(['media-private', 'mark', 'mark-locked'])
-                            ->alt(__('private media')) :
-                        (new None()),
+                        ->class(['media-private', 'mark', 'mark-locked'])
+                        ->alt(__('private media')) : (new None()),
                     (new Text(null, App::media()->getMediaTitle($file))),
                 ]);
             $list[] = (new Li())
@@ -482,8 +480,7 @@ class ListingMedia extends Listing
                     ]),
                 count($list) > 0 ?
                     (new Ul())
-                        ->items($list) :
-                    (new None()),
+                    ->items($list) : (new None()),
             ]);
     }
 
