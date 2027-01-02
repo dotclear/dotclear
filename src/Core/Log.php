@@ -239,7 +239,7 @@ class Log implements LogInterface
             ->delete();
     }
 
-    public function delLogs($id, bool $all = false): void
+    public function delLogs(null|int|array $id, bool $all = false): void
     {
         if ($all) {
             $this->delAllLogs();

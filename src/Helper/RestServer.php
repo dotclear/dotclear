@@ -78,7 +78,7 @@ class RestServer implements RestInterface
      *
      * @return  mixed
      */
-    protected function callFunction(string $name, array $get, array $post, $param = null)
+    protected function callFunction(string $name, array $get, array $post, mixed $param = null)
     {
         if (isset($this->functions[$name])) {
             if ($param !== null) {
@@ -100,7 +100,7 @@ class RestServer implements RestInterface
      * @param   int     $format     Response format
      * @param   mixed   $param  Supplemental parameter
      */
-    public function serve(string $encoding = 'UTF-8', int $format = self::DEFAULT_RESPONSE, $param = null): bool
+    public function serve(string $encoding = 'UTF-8', int $format = self::DEFAULT_RESPONSE, mixed $param = null): bool
     {
         if (!in_array($format, [self::XML_RESPONSE, self::JSON_RESPONSE], true)) {
             $format = self::DEFAULT_RESPONSE;

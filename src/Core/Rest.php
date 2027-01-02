@@ -37,7 +37,7 @@ class Rest extends RestServer
         parent::__construct();
     }
 
-    public function serve(string $encoding = 'UTF-8', int $format = parent::XML_RESPONSE, $param = null): bool
+    public function serve(string $encoding = 'UTF-8', int $format = parent::XML_RESPONSE, mixed $param = null): bool
     {
         return parent::serve(
             $encoding,

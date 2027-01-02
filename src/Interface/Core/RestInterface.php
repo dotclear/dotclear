@@ -62,7 +62,7 @@ interface RestInterface
      * @param int       $format         Response format
      * @param mixed     $param          Supplemental parameter
      */
-    public function serve(string $encoding = 'UTF-8', int $format = self::DEFAULT_RESPONSE, $param = null): bool;
+    public function serve(string $encoding = 'UTF-8', int $format = self::DEFAULT_RESPONSE, mixed $param = null): bool;
 
     /**
      * Serve or not the REST requests.

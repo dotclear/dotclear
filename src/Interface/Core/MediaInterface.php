@@ -250,7 +250,7 @@ interface MediaInterface
      *
      * @return  MediaFile[]     Array of MediaFile.
      */
-    public function getPostMedia(int $post_id, $media_id = null, $link_type = null): array;
+    public function getPostMedia(int $post_id, mixed $media_id = null, mixed $link_type = null): array;
 
     /**
      * Return media title.
@@ -340,7 +340,7 @@ interface MediaInterface
      *
      * @return  int|false    New media ID or false
      */
-    public function createFile(string $name, ?string $title = null, bool $private = false, $dt = null, bool $force = true);
+    public function createFile(string $name, ?string $title = null, bool $private = false, mixed $dt = null, bool $force = true);
 
     /**
      * Updates a file in database.
@@ -488,7 +488,7 @@ interface MediaInterface
      * @param   string  $alt        The alternate text
      * @param   string  $descr      The description
      */
-    public static function audioPlayer(string $type, string $url, ?string $player = null, $args = null, bool $fallback = false, bool $preload = true, string $alt = '', string $descr = ''): string;
+    public static function audioPlayer(string $type, string $url, ?string $player = null, mixed $args = null, bool $fallback = false, bool $preload = true, string $alt = '', string $descr = ''): string;
 
     /**
      * Returns HTML code for video player (HTML5).
@@ -502,7 +502,7 @@ interface MediaInterface
      * @param   string  $alt        The alternate text
      * @param   string  $descr      The description
      */
-    public static function videoPlayer(string $type, string $url, ?string $player = null, $args = null, bool $fallback = false, bool $preload = true, string $alt = '', string $descr = ''): string;
+    public static function videoPlayer(string $type, string $url, ?string $player = null, mixed $args = null, bool $fallback = false, bool $preload = true, string $alt = '', string $descr = ''): string;
 
     /**
      * Returns HTML code for MP3 player (HTML5).
@@ -513,5 +513,5 @@ interface MediaInterface
      * @param   bool    $fallback   The fallback (not more used)
      * @param   bool    $preload    Add preload="auto" attribute if true, else preload="none"
      */
-    public static function mp3player(string $url, ?string $player = null, $args = null, bool $fallback = false, bool $preload = true): string;
+    public static function mp3player(string $url, ?string $player = null, mixed $args = null, bool $fallback = false, bool $preload = true): string;
 }

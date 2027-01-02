@@ -78,7 +78,7 @@ interface LogInterface
      * @param   null|int|array<int,string|int>  $id     The identifier(s)
      * @param   bool                            $all    Remove all logs
      */
-    public function delLogs($id, bool $all = false): void;
+    public function delLogs(null|int|array $id, bool $all = false): void;
 
     /**
      * Deletes all log.

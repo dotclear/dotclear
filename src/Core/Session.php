@@ -156,7 +156,7 @@ class Session implements SessionInterface
         call_user_func_array(setcookie(...), $this->getCookieParameters(false, -600));
     }
 
-    public function getCookieParameters($value = null, int $expire = 0): array
+    public function getCookieParameters(mixed $value = null, int $expire = 0): array
     {
         return [
             (string) session_name(),
@@ -189,7 +189,7 @@ class Session implements SessionInterface
         return $_SESSION[$key] ?? null;
     }
 
-    public function unset(...$keys): void
+    public function unset(string ...$keys): void
     {
         array_walk($keys, function (string $value): void {
             unset($_SESSION[$value]);

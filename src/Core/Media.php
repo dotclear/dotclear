@@ -393,7 +393,7 @@ class Media extends MediaManager implements MediaInterface
      * @param      string  $event    The event
      * @param      mixed   ...$args  The arguments
      */
-    protected function callFileHandler(string $type, string $event, ...$args): void
+    protected function callFileHandler(string $type, string $event, mixed ...$args): void
     {
         if (!empty($this->file_handler[$type][$event])) {
             foreach ($this->file_handler[$type][$event] as $f) {
@@ -1035,7 +1035,7 @@ class Media extends MediaManager implements MediaInterface
         $rs = $sql->select();
 
         $this->media_dir = ['dirs' => [], 'files' => []];
-        $f_res     = [];
+        $f_res           = [];
         if ($rs instanceof MetaRecord) {
             while ($rs->fetch()) {
                 if (($fr = $this->fileRecord($rs)) instanceof MediaFile) {
@@ -1060,7 +1060,7 @@ class Media extends MediaManager implements MediaInterface
     /**
      * @return MediaFile[]
      */
-    public function getPostMedia(int $post_id, $media_id = null, $link_type = null): array
+    public function getPostMedia(int $post_id, mixed $media_id = null, mixed $link_type = null): array
     {
         $params = [
             'post_id'    => $post_id,
@@ -1377,7 +1377,7 @@ class Media extends MediaManager implements MediaInterface
         $this->core->behavior()->callBehavior('coreAfterMediaDirDelete', $directory);
     }
 
-    public function createFile(string $name, ?string $title = null, bool $private = false, $dt = null, bool $force = true): false|int
+    public function createFile(string $name, ?string $title = null, bool $private = false, mixed $dt = null, bool $force = true): false|int
     {
         if ($this->root_missing) {
             return false;
@@ -1951,7 +1951,7 @@ class Media extends MediaManager implements MediaInterface
         return true;
     }
 
-    public static function audioPlayer(string $type, string $url, ?string $player = null, $args = null, bool $fallback = false, bool $preload = true, string $alt = '', string $descr = ''): string
+    public static function audioPlayer(string $type, string $url, ?string $player = null, mixed $args = null, bool $fallback = false, bool $preload = true, string $alt = '', string $descr = ''): string
     {
         $aria_label  = $alt   !== '' ? ' aria-label="' . Html::escapeHTML($alt) . '"' : '';
         $description = $descr !== '' ? '<p>' . $descr . '</p>' : '';
@@ -1963,7 +1963,7 @@ class Media extends MediaManager implements MediaInterface
             '</audio>';
     }
 
-    public static function videoPlayer(string $type, string $url, ?string $player = null, $args = null, bool $fallback = false, bool $preload = true, string $alt = '', string $descr = ''): string
+    public static function videoPlayer(string $type, string $url, ?string $player = null, mixed $args = null, bool $fallback = false, bool $preload = true, string $alt = '', string $descr = ''): string
     {
         $video = '';
         if ($type !== 'video/x-flv') {
@@ -1994,7 +1994,7 @@ class Media extends MediaManager implements MediaInterface
         return $video;
     }
 
-    public static function mp3player(string $url, ?string $player = null, $args = null, bool $fallback = false, bool $preload = true): string
+    public static function mp3player(string $url, ?string $player = null, mixed $args = null, bool $fallback = false, bool $preload = true): string
     {
         return self::audioPlayer('audio/mpeg', $url, $player, $args, false, $preload);
     }

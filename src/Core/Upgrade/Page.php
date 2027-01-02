@@ -469,7 +469,7 @@ class Page extends BackendPage
      *
      * @param   mixed   ...$params  The parameters
      */
-    public static function helpBlock(...$params): void
+    public static function helpBlock(mixed ...$params): void
     {
         if (App::auth()->prefs()->get('interface')->getBool('hidehelpbutton', false)) {
             return;

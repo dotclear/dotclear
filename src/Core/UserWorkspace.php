@@ -239,19 +239,19 @@ class UserWorkspace implements UserWorkspaceInterface
         return $this->get($name);
     }
 
-    public function set(string $name, $value): void
+    public function set(string $name, mixed $value): void
     {
         if (isset($this->prefs[$name])) {
             $this->prefs[$name]['value'] = $value;
         }
     }
 
-    public function __set(string $name, $value): void
+    public function __set(string $name, mixed $value): void
     {
         $this->set($name, $value);
     }
 
-    public function put(string $name, $value, ?string $type = null, ?string $label = null, bool $ignore_value = true, bool $global = false): void
+    public function put(string $name, mixed $value, ?string $type = null, ?string $label = null, bool $ignore_value = true, bool $global = false): void
     {
         if (!(bool) preg_match(self::WS_ID_SCHEMA, $name)) {
             throw new BadRequestException(sprintf(__('%s is not a valid pref id.'), $name));

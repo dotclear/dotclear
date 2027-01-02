@@ -239,7 +239,7 @@ interface UserWorkspaceInterface
      * @param   string  $name   The pref name
      * @param   mixed   $value  The pref value
      */
-    public function set(string $name, $value): void;
+    public function set(string $name, mixed $value): void;
 
     /**
      * Magic alias of self::set().
@@ -247,7 +247,7 @@ interface UserWorkspaceInterface
      * @param   string  $name   The pref name
      * @param   mixed   $value  The pref value
      */
-    public function __set(string $name, $value): void;
+    public function __set(string $name, mixed $value): void;
 
     /**
      * Creates or updates a preference.
@@ -267,7 +267,7 @@ interface UserWorkspaceInterface
      * @param   bool    $ignore_value   Change pref value or not
      * @param   bool    $global         Pref is global
      */
-    public function put(string $name, $value, ?string $type = null, ?string $label = null, bool $ignore_value = true, bool $global = false): void;
+    public function put(string $name, mixed $value, ?string $type = null, ?string $label = null, bool $ignore_value = true, bool $global = false): void;
 
     /**
      * Rename an existing preference in a Workspace.

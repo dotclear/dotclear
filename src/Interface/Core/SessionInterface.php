@@ -89,7 +89,7 @@ interface SessionInterface
      *
      * @return  list{0:string,1:string,2:int,3:string,4:string,5:bool,6:bool}
      */
-    public function getCookieParameters($value = null, int $expire = 0): array;
+    public function getCookieParameters(mixed $value = null, int $expire = 0): array;
 
     /**
      * Check if sessions are active and a session exists.
@@ -124,5 +124,5 @@ interface SessionInterface
      *
      * @param   string  $keys   The keys
      */
-    public function unset(...$keys): void;
+    public function unset(string ...$keys): void;
 }

@@ -326,7 +326,7 @@ class Update
      *
      * @param   string   ...$args    The arguments
      */
-    public function setForcedFiles(...$args): void
+    public function setForcedFiles(string ...$args): void
     {
         $this->forced_files = $args;
     }
@@ -336,7 +336,7 @@ class Update
      *
      * @param   mixed   $n  The new value
      */
-    public function setNotify($n): void
+    public function setNotify(mixed $n): void
     {
         if (!is_writable($this->cache_file)) {
             return;
@@ -761,7 +761,7 @@ class Update
      * @param   mixed   $k  The key/index
      * @param   int     $n  array_walk() 3rd arg
      */
-    protected function parseLine(&$v, $k, int $n): void
+    protected function parseLine(mixed &$v, mixed $k, int $n): void
     {
         $value = is_scalar($v) ? (string) $v : '';
         if (!(bool) preg_match('#^([\da-f]{32})\s+(.+?)$#', $value, $m)) {

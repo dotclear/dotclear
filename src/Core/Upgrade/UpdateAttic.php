@@ -49,7 +49,7 @@ class UpdateAttic extends Update
         $this->cache_file = $cache_dir . DIRECTORY_SEPARATOR . self::CACHE_FILENAME;
     }
 
-    public function setNotify($n): void
+    public function setNotify(mixed $n): void
     {
     }
 
