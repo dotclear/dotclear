@@ -7,6 +7,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Upgrade\GrowUp;
@@ -34,6 +35,7 @@ class GrowUp_2_41_lt
                 'plugins/DotclearWatch/dcstore.xml',
                 'plugins/DotclearWatch/LICENSE',
                 'plugins/DotclearWatch/README.md',
+                'plugins/maintenance/js/dc.maintenance.js', // Renamed to manage.js
             ],
             // Folders
             [

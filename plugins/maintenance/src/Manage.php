@@ -6,6 +6,7 @@
  * @copyright   Olivier Meunier & Association Dotclear
  * @copyright   AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\maintenance;
@@ -261,7 +262,7 @@ class Manage
             My::cssLoad('style');
         if (self::$task_in_progress && self::$task->ajax()) {
             $head .= App::backend()->page()->jsJson('maintenance', ['wait' => __('Please wait...')]) .
-                My::jsLoad('dc.maintenance');
+                My::jsLoad('manage');
         } else {
             $head .= App::backend()->page()->jsConfirmClose('settings-form');
         }
@@ -299,7 +300,7 @@ class Manage
                     Html::escapeHTML(self::$task->name())                                   => '',
                 ]
             ) .
-            App::backend()->notices()->getNotices();
+                App::backend()->notices()->getNotices();
 
             // Content
             if (str_starts_with($res, '<')) {
@@ -322,7 +323,7 @@ class Manage
                         ->class('back')
                         ->text(__('Back')),
                 ])
-            ->render();
+                ->render();
 
             echo (new Form('step-form'))
                 ->method('post')
@@ -341,7 +342,7 @@ class Manage
                             ]),
                         ]),
                 ])
-            ->render();
+                ->render();
         } else {
             // Page title
 
@@ -352,7 +353,7 @@ class Manage
                     My::name()    => '',
                 ]
             ) .
-            App::backend()->notices()->getNotices();
+                App::backend()->notices()->getNotices();
 
             $date_format = App::blog()->settings()->get('system')->getStr('date_format', false) ?: '%F';
             $time_format = App::blog()->settings()->get('system')->getStr('time_format', false) ?: '%T';
@@ -390,7 +391,7 @@ class Manage
                                 $note = (new Span(sprintf(
                                     __('Last execution of this task was on %s.'),
                                     Date::str($date_format, $ts) . ' ' .
-                                    Date::str($time_format, $ts)
+                                        Date::str($time_format, $ts)
                                 ) . ' ' . __('You should execute it now.')))
                                     ->class('warn');
                             }
@@ -429,14 +430,14 @@ class Manage
                                             ...My::hiddenFields(),
                                             (new Hidden(['tab'], $tab_obj->id())),
                                             (new Submit([$tab_obj->id() . '-submit'], __('Execute task'))),
-                                            (new Button([$tab_obj->id() . '-back'], __('Back')))->class(['go-back','reset','hidden-if-no-js']),
+                                            (new Button([$tab_obj->id() . '-back'], __('Back')))->class(['go-back', 'reset', 'hidden-if-no-js']),
                                         ]),
                                     (new Note())
                                         ->class(['form-note', 'info'])
                                         ->text(__('This may take a very long time.')),
                                 ]),
                         ])
-                    ->render();
+                        ->render();
                 }
             }
 
@@ -471,11 +472,11 @@ class Manage
                                         (new Hidden(['task'], $t->id())),
                                         (new Hidden(['tab'], $t->id())),
                                         (new Submit([$t->id() . '-submit'], __('Execute task'))),
-                                        (new Button([$t->id() . '-back'], __('Back')))->class(['go-back','reset','hidden-if-no-js']),
+                                        (new Button([$t->id() . '-back'], __('Back')))->class(['go-back', 'reset', 'hidden-if-no-js']),
                                     ]),
                             ]),
                     ])
-                ->render();
+                    ->render();
             }
 
             // Settings
@@ -578,11 +579,11 @@ class Manage
                                     (new Hidden(['tab'], 'settings')),
                                     (new Hidden(['save_settings'], '1')),
                                     (new Submit(['settings-submit'], __('Save'))),
-                                    (new Button(['settings-back'], __('Back')))->class(['go-back','reset','hidden-if-no-js']),
+                                    (new Button(['settings-back'], __('Back')))->class(['go-back', 'reset', 'hidden-if-no-js']),
                                 ]),
                         ]),
                 ])
-            ->render();
+                ->render();
 
             // System tab
             if (App::auth()->isSuperAdmin()) {
@@ -642,17 +643,17 @@ class Manage
                                             ]),
                                     ]),
                                 (new Para())
-                                     ->class('form-buttons')
-                                     ->items([
-                                         ...My::hiddenFields(),
-                                         (new Hidden(['tab'], 'system')),
-                                         (new Hidden(['save_system'], '1')),
-                                         (new Submit(['system-submit'], __('Save'))),
-                                         (new Button(['system-back'], __('Back')))->class(['go-back','reset','hidden-if-no-js']),
-                                     ]),
+                                    ->class('form-buttons')
+                                    ->items([
+                                        ...My::hiddenFields(),
+                                        (new Hidden(['tab'], 'system')),
+                                        (new Hidden(['save_system'], '1')),
+                                        (new Submit(['system-submit'], __('Save'))),
+                                        (new Button(['system-back'], __('Back')))->class(['go-back', 'reset', 'hidden-if-no-js']),
+                                    ]),
                             ]),
                     ])
-                ->render();
+                    ->render();
             }
         }
 
