@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Frontend;
@@ -163,7 +164,7 @@ trait TplCommentsTrait
      *
      * @param      ArrayObject<string, mixed>    $attr     The attributes
      */
-    public function CommentAuthorURL($attr): string
+    public function CommentAuthorURL(ArrayObject $attr): string
     {
         return '<?= ' . sprintf($this->getFilters($attr), 'App::frontend()->context()->comments->getAuthorURL()') . ' ?>';
     }
@@ -507,11 +508,11 @@ trait TplCommentsTrait
     public function CommentHelp(ArrayObject $attr, string $content): string
     {
         return
-        "<?php if (App::blog()->settings()->get('system')->getBool('wiki_comments', false)) {\n" .
-        "  echo __('Comments can be formatted using a simple wiki syntax.');\n" .
-        "} else {\n" .
-        "  echo __('HTML code is displayed as text and web addresses are automatically converted.');\n" .
-        '} ?>';
+            "<?php if (App::blog()->settings()->get('system')->getBool('wiki_comments', false)) {\n" .
+            "  echo __('Comments can be formatted using a simple wiki syntax.');\n" .
+            "} else {\n" .
+            "  echo __('HTML code is displayed as text and web addresses are automatically converted.');\n" .
+            '} ?>';
     }
 
     /**

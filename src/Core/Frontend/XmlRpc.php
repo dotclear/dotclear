@@ -72,7 +72,7 @@ class XmlRpc extends IntrospectionServer
      *
      * @param   mixed    $data   The data
      */
-    public function serve($data = false): void
+    public function serve(mixed $data = false): void
     {
         parent::serve();
     }
@@ -83,7 +83,7 @@ class XmlRpc extends IntrospectionServer
      * @param   string  $methodname     The methodname
      * @param   mixed   $args           The arguments
      */
-    protected function call(string $methodname, $args): mixed
+    protected function call(string $methodname, mixed $args): mixed
     {
         try {
             $rsp = @parent::call($methodname, $args);
@@ -114,7 +114,7 @@ class XmlRpc extends IntrospectionServer
      * @param   mixed   $args           The arguments
      * @param   mixed   $rsp            The response
      */
-    private function debugTrace(string $methodname, $args, $rsp): void
+    private function debugTrace(string $methodname, mixed $args, mixed $rsp): void
     {
         if (!$this->debug) {
             return;

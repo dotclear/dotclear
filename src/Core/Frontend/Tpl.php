@@ -311,7 +311,7 @@ class Tpl extends Template
      * @param      array<string, mixed>|ArrayObject<string, mixed>  $attr     The attributes
      * @param      string                                           $content  The content
      */
-    public function compileBlockNode(string $tag, $attr, string $content): string
+    public function compileBlockNode(string $tag, array|ArrayObject $attr, string $content): string
     {
         $this->current_tag = $tag;
         $attr              = $attr instanceof ArrayObject ? $attr : new ArrayObject($attr);
@@ -337,7 +337,7 @@ class Tpl extends Template
      * @param      array<string, mixed>|ArrayObject<string, mixed>  $attr      The attributes
      * @param      string                                           $str_attr  The attributes (one string form)
      */
-    public function compileValueNode(string $tag, $attr, string $str_attr): string
+    public function compileValueNode(string $tag, array|ArrayObject $attr, string $str_attr): string
     {
         $this->current_tag = $tag;
         $attr              = $attr instanceof ArrayObject ? $attr : new ArrayObject($attr);
@@ -373,7 +373,7 @@ class Tpl extends Template
      *
      * @return     array<int|string, mixed>  The filters' parameters.
      */
-    public function getFiltersParams($attr, $default = []): array
+    public function getFiltersParams(array|ArrayObject $attr, array|ArrayObject $default = []): array
     {
         $def    = $default instanceof ArrayObject ? $default->getArrayCopy() : $default;
         $params = array_merge(
@@ -413,7 +413,7 @@ class Tpl extends Template
      *
      * @return     string  The filters.
      */
-    public function getFilters($attr, $default = []): string
+    public function getFilters(array|ArrayObject $attr, array|ArrayObject $default = []): string
     {
         $params = $this->getFiltersParams($attr, $default);
 

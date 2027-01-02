@@ -7,6 +7,7 @@
  * @copyright Olivier Meunier & Association Dotclear
  * @copyright AGPL-3.0
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Core\Frontend;
@@ -92,7 +93,8 @@ class Ctx
     {
         if (isset($this->stack[$name])) {
             $v = array_pop($this->stack[$name]);
-            if ($v instanceof MetaRecord
+            if (
+                $v instanceof MetaRecord
                 && isset($this->stack['cur_loop'])
             ) {
                 array_pop($this->stack['cur_loop']);
@@ -156,7 +158,7 @@ class Ctx
      * @param      mixed   $enc_url     The encode url
      * @param      string  $tag         The tag
      */
-    public static function global_filter(string $str, $enc_xml, $rem_html, $cut_string, $lower_case, $upper_case, $enc_url, string $tag = ''): string
+    public static function global_filter(string $str, mixed $enc_xml, mixed $rem_html, mixed $cut_string, mixed $lower_case, mixed $upper_case, mixed $enc_url, string $tag = ''): string
     {
         App::deprecated()->set('Ctx::global_filters()', '2.11');
 
@@ -185,7 +187,7 @@ class Ctx
      * @param string    $str        The string
      * @param mixed     $arg        The arguments (filter option as length, …)
      */
-    private static function default_filters(string $filter, string $str, $arg): string
+    private static function default_filters(string $filter, string $str, mixed $arg): string
     {
         return match ($filter) {
             // Remove HTML tags
@@ -234,9 +236,12 @@ class Ctx
         $filters = [
             'strip_tags',                             // Removes HTML tags (mono line)
             'remove_html',                            // Removes HTML tags
-            'encode_xml', 'encode_html',              // Encode HTML entities
+            'encode_xml',
+            'encode_html',              // Encode HTML entities
             'cut_string',                             // Cut string (length in $args['cut_string'])
-            'lower_case', 'capitalize', 'upper_case', // Case transformations
+            'lower_case',
+            'capitalize',
+            'upper_case', // Case transformations
             'encode_url',                             // URL encode (as for insert in query string)
         ];
 
@@ -406,13 +411,15 @@ class Ctx
                     $cat_url .= ' ?not';
                 }
 
-                if (App::frontend()->context()->exists('categories')
+                if (
+                    App::frontend()->context()->exists('categories')
                     && App::frontend()->context()->categories instanceof MetaRecord
                     && (bool) preg_match($pattern, $cat_url)
                 ) {
                     $ctx_cat_url = App::frontend()->context()->categories->strField('cat_url');
                     $cat_url     = preg_replace($pattern, $ctx_cat_url, $cat_url);
-                } elseif (App::frontend()->context()->exists('posts')
+                } elseif (
+                    App::frontend()->context()->exists('posts')
                     && App::frontend()->context()->posts instanceof MetaRecord
                     && (bool) preg_match($pattern, $cat_url)
                 ) {
@@ -641,7 +648,7 @@ class Ctx
                 if ((bool) preg_match('/^([^\s]*)\s+(.*)$/', $smiley, $matches)) {
                     $smiley_code = '/(\G|\s+|>)(' . preg_quote($matches[1], '/') . ')(\s+|[<]|\Z)/ms';
                     $smiley_img  = '$1<img src="' . $url . $matches[2] . '" ' .
-                    'alt="$2" class="smiley">$3';
+                        'alt="$2" class="smiley">$3';
                     $definitions[$smiley_code] = $smiley_img;
                 }
             }
@@ -722,9 +729,9 @@ class Ctx
         $tokens = [];
 
         $match = '(?s:<!(?:--.*?--\s*)+>)|' .   // comment
-        '(?s:<\?.*?\?>)|' .                     // processing instruction
-                                                // regular tags
-        '(?:<[/!$]?[-a-zA-Z0-9:]+\b(?>[^"\'>]+|"[^"]*"|\'[^\']*\')*>)';
+            '(?s:<\?.*?\?>)|' .                     // processing instruction
+            // regular tags
+            '(?:<[/!$]?[-a-zA-Z0-9:]+\b(?>[^"\'>]+|"[^"]*"|\'[^\']*\')*>)';
 
         $pattern = sprintf('{(%s)}', $match);
         $parts   = preg_split($pattern, $str, -1, PREG_SPLIT_DELIM_CAPTURE);
@@ -824,7 +831,7 @@ class Ctx
                 return (new Img($src))
                     ->class($class)
                     ->alt($alt)
-                ->render();
+                    ->render();
             }
         } catch (Exception) {
             // Ignore exception as it is not important not finding any image in content in a public context
